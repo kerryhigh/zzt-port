@@ -4965,22 +4965,40 @@ if ($DamagingTouchOnly) {
 	Write-Host 'Compiling the direct Turbo Pascal damaging-touch probe.'
 	Invoke-DosboxSession 'DAMTOUCH-COMPILE' @('TPC.EXE /B /EBIN /UBIN DAMAGE.PAS > DAMAGE-COMPILE.LOG')
 	$damageOutput = Join-Path $stageRoot 'DAMAGE.OUT'
+	$damageCellOutput = Join-Path $stageRoot 'DAMAGEC.OUT'
 	$damageCaptures = [Collections.Generic.List[byte[]]]::new()
+	$damageCellCaptures = [Collections.Generic.List[byte[]]]::new()
 	foreach ($runName in @('DAMAGE-RUN-A', 'DAMAGE-RUN-B')) {
 		if (Test-Path -LiteralPath $damageOutput -PathType Leaf) {
 			Remove-Item -LiteralPath $damageOutput -Force
+		}
+		if (Test-Path -LiteralPath $damageCellOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $damageCellOutput -Force
 		}
 		Write-Host "Running direct Turbo Pascal damage/slime capture in fresh session $runName."
 		Invoke-DosboxSession $runName @('BIN\DAMAGE.EXE') '5000'
 		if (-not (Test-Path -LiteralPath $damageOutput -PathType Leaf)) {
 			throw "Focused ElementDamagingTouch probe did not write DAMAGE.OUT in $runName. See $stageRoot\$runName.LOG."
 		}
+		if (-not (Test-Path -LiteralPath $damageCellOutput -PathType Leaf)) {
+			throw "Focused DamageStat reentry cell probe did not write DAMAGEC.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
 		$damageCaptures.Add([IO.File]::ReadAllBytes($damageOutput))
+		$damageCellCaptures.Add([IO.File]::ReadAllBytes($damageCellOutput))
 	}
 	if ([Convert]::ToBase64String($damageCaptures[0]) -cne [Convert]::ToBase64String($damageCaptures[1])) {
 		throw 'Direct Turbo Pascal damage/slime captures differ across two fresh DOSBox-X sessions.'
 	}
 	Write-Host 'Direct Turbo Pascal damage/slime capture repeated byte-identically in two fresh DOSBox-X sessions.'
+	if ([Convert]::ToBase64String($damageCellCaptures[0]) -cne [Convert]::ToBase64String($damageCellCaptures[1])) {
+		throw 'Direct Turbo Pascal DamageStat reentry cell captures differ across two fresh DOSBox-X sessions.'
+	}
+	$damageCellHash = (Get-FileHash -LiteralPath $damageCellOutput -Algorithm SHA256).Hash
+	if ($damageCellHash -cne '4FAA374C34E685CF1793597923E14F292A49C9E253507E573CF3AE2EBC0A1468') {
+		throw "Direct Turbo Pascal DamageStat reentry cell capture differs from the pinned oracle (SHA-256 $damageCellHash)."
+	}
+	Write-Host 'Direct Turbo Pascal DamageStat reentry cell capture repeated byte-identically in two fresh DOSBox-X sessions.'
+	Write-Host 'Direct Turbo Pascal DamageStat reentry cell capture matches its pinned 49-byte oracle output.'
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
@@ -4993,6 +5011,10 @@ if ($DamagingTouchOnly) {
 			$damageOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GAME.PAS DamageStat sound comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-damage-reenter-cell.js' `
+			$damageCellOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GAME.PAS DamageStat reentry cell comparison failed with exit code $LASTEXITCODE." }
 		& node 'tools/pascal-compat/compare-slime-touch.js' `
 			$damageOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

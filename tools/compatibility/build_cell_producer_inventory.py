@@ -942,6 +942,32 @@ SLIME_TOUCH_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+DAMAGE_STAT_REENTER_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/DAMAGE.PAS",
+        "tools/pascal-compat/compare-damage-reenter-cell.js",
+        "tools/pascal-compat/verify.ps1 -DamagingTouchOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-damage-reenter-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-damage-reenter-cell-writes.md",
+    "verification_result": (
+        "Two fresh TP 5.5/DOSBox-X sessions repeat the pinned 49-byte DAMAGEC.OUT capture byte-for-byte. "
+        "The current direct D/DP comparison matches both ordered writes at screen (29,11), attribute $0F, "
+        "CP437 space $20 (10/10 event fields): DamageStat's direct redraw at GAME.PAS:1184 is followed "
+        "by DrawPlayerSurroundings' redraw of the old player cell. The existing six DamageStat state/sound "
+        "routes and shared runtime suite pass. AC002 remains partial, AC005 remains pending; no integrated "
+        "replay or blocker closure is claimed."
+    ),
+}
+
 
 DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 888): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
@@ -962,6 +988,7 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 587): BOMB_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 562): BOMB_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 776): SLIME_TOUCH_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1184): DAMAGE_STAT_REENTER_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 713): ENERGIZER_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 697): STAR_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 420): SPINNING_GUN_TICK_CELL_DIRECT_VERIFICATION,

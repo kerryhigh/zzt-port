@@ -52,6 +52,11 @@ static int16_t damaging_touch_output[20];
 #define PLAYER_DAMAGE_SOUND_BYTES 26
 #define PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE (10 + PLAYER_DAMAGE_SOUND_BYTES + 2 + 5)
 static int16_t player_damage_sound_outputs[PLAYER_DAMAGE_SOUND_CASE_COUNT * PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE];
+#define DAMAGE_REENTER_CELL_MAX_EVENTS 2
+static bool damage_reenter_cell_capture_enabled;
+static int damage_reenter_cell_event_count;
+static int damage_reenter_cell_event_overflow;
+static int16_t damage_reenter_cell_outputs[2 + DAMAGE_REENTER_CELL_MAX_EVENTS * 4];
 static int16_t passage_touch_output[47];
 static bool force_elapsed_for_tick_check;
 static bool integrated_fixed_clock_enabled;
@@ -693,6 +698,18 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (damage_reenter_cell_capture_enabled && x == 29 && y == 11) {
+		if (damage_reenter_cell_event_count < DAMAGE_REENTER_CELL_MAX_EVENTS) {
+			int offset = 2 + damage_reenter_cell_event_count * 4;
+			damage_reenter_cell_outputs[offset] = x;
+			damage_reenter_cell_outputs[offset + 1] = y;
+			damage_reenter_cell_outputs[offset + 2] = color;
+			damage_reenter_cell_outputs[offset + 3] = character;
+		} else {
+			damage_reenter_cell_event_overflow = 1;
+		}
+		damage_reenter_cell_event_count++;
+	}
 	if (slime_tick_cell_capture_enabled) {
 		int offset = slime_tick_cell_capture_case_index * SLIME_TICK_CELL_OUTPUT_STRIDE;
 		if (slime_tick_cell_event_count < SLIME_TICK_CELL_MAX_EVENTS) {
@@ -7067,8 +7084,8 @@ static int capture_player_damage_sound_case(int case_index, int16_t health, bool
 	state.board.tiles[30][12].color = 0x1F;
 	state.world.info.health = health;
 	state.board.info.reenter_when_zapped = reenter;
-	state.board.info.start_player_x = 30;
-	state.board.info.start_player_y = 12;
+	state.board.info.start_player_x = reenter ? 50 : 30;
+	state.board.info.start_player_y = reenter ? 25 : 12;
 	state.tick_duration = 4;
 	state.game_state = GS_PLAY;
 	state.sound.enabled = false;
@@ -7078,7 +7095,16 @@ static int capture_player_damage_sound_case(int case_index, int16_t health, bool
 	state.sound.buffer_len = 0;
 	state.func_draw_sidebar = test_sidebar_update;
 
+	damage_reenter_cell_capture_enabled = reenter;
+	damage_reenter_cell_event_count = 0;
+	damage_reenter_cell_event_overflow = 0;
+	memset(damage_reenter_cell_outputs, 0, sizeof(damage_reenter_cell_outputs));
 	zoo_board_damage_stat(&state, 0);
+	damage_reenter_cell_capture_enabled = false;
+	damage_reenter_cell_outputs[0] = (int16_t) damage_reenter_cell_event_count;
+	damage_reenter_cell_outputs[1] = (int16_t) damage_reenter_cell_event_overflow;
+	if (reenter && (damage_reenter_cell_event_count != DAMAGE_REENTER_CELL_MAX_EVENTS
+		|| damage_reenter_cell_event_overflow)) return 3;
 	message_length = state.board.info.io_message_valid
 		? state.board.info.io_message_length : 0;
 	if (message_length < 0 || message_length > 5
@@ -7177,6 +7203,10 @@ int32_t run_player_damage_sound_capture_checks(void) {
 
 uint32_t player_damage_sound_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_damage_sound_outputs;
+}
+
+uint32_t damage_reenter_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) damage_reenter_cell_outputs;
 }
 
 static int check_passage_touch(void) {

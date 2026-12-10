@@ -2,11 +2,28 @@ program DamageProbe;
 uses Crt, Video, GameVars, Elements, Sounds, Game;
 var
 	captureCell: boolean;
+	captureDamageCell: boolean;
 	capturedCellCount: integer;
 	capturedCellX, capturedCellY, capturedCellColor, capturedCellCharacter: array[1..2] of byte;
+	damageCellCount: integer;
+	damageCellOverflow: boolean;
+	damageCellX, damageCellY, damageCellColor, damageCellCharacter: array[1..2] of byte;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
+	if captureDamageCell and (x = 29) and (y = 11) then begin
+		damageCellCount := damageCellCount + 1;
+		if damageCellCount <= 2 then begin
+			damageCellX[damageCellCount] := x;
+			damageCellY[damageCellCount] := y;
+			damageCellColor[damageCellCount] := color;
+			if Length(text) > 0 then
+				damageCellCharacter[damageCellCount] := Ord(text[1])
+			else
+				damageCellCharacter[damageCellCount] := 0;
+		end else
+			damageCellOverflow := true;
+	end;
 	if captureCell and (x = 10) and (y = 9) then begin
 		capturedCellCount := capturedCellCount + 1;
 		if capturedCellCount <= 2 then begin
@@ -23,6 +40,7 @@ end;
 {$F-}
 var
 	output: text;
+	cellOutput: text;
 	deltaX, deltaY: integer;
 
 procedure ResetScene;
@@ -71,6 +89,18 @@ begin
 	WriteLn(output);
 end;
 
+procedure PrintDamageReenterCell(var stream: text);
+var
+	i: integer;
+begin
+	Write(stream, 'damage-reenter-cell ', damageCellCount, ' ', Ord(damageCellOverflow));
+	for i := 1 to 2 do
+		Write(stream, ' ', damageCellX[i], ' ', damageCellY[i], ' ',
+			damageCellColor[i], ' ', damageCellCharacter[i]);
+	WriteLn(stream);
+	Flush(stream);
+end;
+
 begin
 	VideoWriteText := QuietWrite;
 	TickSpeed := 4;
@@ -78,6 +108,8 @@ begin
 	New(IoTmpBuf);
 	Assign(output, 'DAMAGE.OUT');
 	Rewrite(output);
+	Assign(cellOutput, 'DAMAGEC.OUT');
+	Rewrite(cellOutput);
 
 	ResetScene;
 	World.Info.Health := 15;
@@ -94,10 +126,16 @@ begin
 	ResetScene;
 	World.Info.Health := 15;
 	Board.Info.ReenterWhenZapped := true;
-	Board.Info.StartPlayerX := 30;
-	Board.Info.StartPlayerY := 12;
+	Board.Info.StartPlayerX := 50;
+	Board.Info.StartPlayerY := 25;
+	damageCellCount := 0;
+	damageCellOverflow := false;
+	captureDamageCell := true;
 	DamageStat(0);
+	captureDamageCell := false;
+	if (damageCellCount <> 2) or damageCellOverflow then Halt(91);
 	PrintState('damage-reenter');
+	PrintDamageReenterCell(cellOutput);
 
 	ResetScene;
 	Board.StatCount := 1;
@@ -163,5 +201,6 @@ begin
 	PrintState('damaging-touch');
 
 	Close(output);
+	Close(cellOutput);
 	Dispose(IoTmpBuf);
 end.
