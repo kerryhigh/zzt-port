@@ -21,6 +21,22 @@ The broader caller/event matrix and cross-product of all element states and colo
 - Production uses `tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks`, which calls the actual `zoo_board_draw_tile` implementation and captures its real video callback. It does not substitute a renderer model. `compare-board-tile-output.js` compares all 639 captured values and reports surrounding cases on a mismatch.
 - The source-derived assertions additionally check fixed empty-cell output, darkness shade bytes, text foreground attributes in color/monochrome modes, and that draw callbacks emit the tile's post-callback color. In particular, Star's original color mutation is preserved.
 
+## Frozen `VideoWriteText` leaf mapping
+
+The retained capture reaches each of the seven direct output statements in `GAME.PAS::BoardDrawTile`. The direct event stream does not tag statement locations; these assignments use the controlled element IDs and display modes in `TILEOUT.PAS` together with the unchanged Pascal branch order:
+
+| Inventory ID | Source branch | Fixture route |
+| --- | --- | --- |
+| `E2-08-CELL-GAME-0379` | Empty glyph | Case 0 draws `E_EMPTY` with darkness off. |
+| `E2-08-CELL-GAME-0382` | Element `DrawProc`, then write | Case 4 draws `E_PLAYER`, whose element definition has a draw procedure. |
+| `E2-08-CELL-GAME-0384` | Ordinary element character | Case 1 draws a non-text element without a draw procedure. |
+| `E2-08-CELL-GAME-0388` | White text special case | Case 53 draws `E_TEXT_WHITE` in color mode. |
+| `E2-08-CELL-GAME-0390` | Monochrome text attribute | Cases 54-60 draw all seven text colors with `VideoMonochrome` enabled. |
+| `E2-08-CELL-GAME-0392` | Color text attribute | Cases 47-52 draw the first six text colors in color mode. |
+| `E2-08-CELL-GAME-0396` | Darkness shade | Case 61 draws an ordinary element while dark, without torch illumination or `ForceDarknessOff`. |
+
+One current differential recheck used the retained two-session Pascal capture and the freshly rebuilt current production `oop_movement.wasm`. `node tools/pascal-compat/compare-board-tile-output.js tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out build/runtime-compatibility/oop_movement.wasm` exited 0 and matched 71/71 cases. The current `zoo_game.c` SHA-256 is still `c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606`, the tested `zoo_board_draw_tile` source; this recheck added no Pascal session. It credits these seven output leaves only. AC002 remains partial, AC005 remains pending, and no integrated fixture or clean-suite credit is added.
+
 ## Verification
 
 Command, from the repository root:

@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 9,
-    "partial_direct_evidence": 71,
+    "verified_direct_D_DP": 16,
+    "partial_direct_evidence": 64,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -349,7 +349,22 @@
       "evidence_group": "board_draw_tile_leaf",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "verification_result": "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text (case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-0382",
@@ -364,7 +379,22 @@
       "evidence_group": "board_draw_tile_leaf",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "verification_result": "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text (case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-0384",
@@ -379,7 +409,22 @@
       "evidence_group": "board_draw_tile_leaf",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "verification_result": "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text (case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-0388",
@@ -394,7 +439,22 @@
       "evidence_group": "board_draw_tile_leaf",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "verification_result": "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text (case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-0390",
@@ -409,7 +469,22 @@
       "evidence_group": "board_draw_tile_leaf",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "verification_result": "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text (case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-0392",
@@ -424,7 +499,22 @@
       "evidence_group": "board_draw_tile_leaf",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "verification_result": "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text (case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-0396",
@@ -439,7 +529,22 @@
       "evidence_group": "board_draw_tile_leaf",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "verification_result": "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text (case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-DRAW-GAME-0406",

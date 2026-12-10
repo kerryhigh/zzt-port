@@ -201,6 +201,27 @@ BOARD_BORDER_DIRECT_VERIFICATION = {
         "including duplicate corners, the strict torch boundary, ForceDarknessOff, and color/monochrome text."
     ),
 }
+BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/TILEOUT.PAS",
+        "tools/pascal-compat/compare-board-tile-output.js",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+    "verification_result": (
+        "The retained direct Pascal capture was generated twice in fresh sessions and repeated byte-identically. "
+        "One current-producer D/DP comparison matched 71/71 cases and 639/639 values. Source-map cases reach all seven "
+        "BoardDrawTile VideoWriteText leaves: Empty (case 0), DrawProc (case 4), ordinary element (case 1), white text "
+        "(case 53), monochrome text (cases 54-60), color text (cases 47-52), and darkness (case 61). "
+        "This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
+    ),
+}
 DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -233,6 +254,13 @@ DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 407): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 411): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 412): BOARD_BORDER_DIRECT_VERIFICATION,
+    ("GAME.PAS", 379): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
+    ("GAME.PAS", 382): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
+    ("GAME.PAS", 384): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
+    ("GAME.PAS", 388): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
+    ("GAME.PAS", 390): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
+    ("GAME.PAS", 392): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
+    ("GAME.PAS", 396): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1291): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1298): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
 }
