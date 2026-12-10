@@ -8292,6 +8292,128 @@
       "cell_producer_inventory_sha256_at_test_time": "1c9387b54159a40394f9a216abf9b57d603d7d14bad979262aa79e365ce86eb8",
       "direct_pascal_cell_capture_bytes": 224,
       "direct_pascal_cell_capture_sha256": "09c8e7836ca87519451b96ec0dadfed9e6040fd0bf124478db78a2b20ad98cb"
+    },
+    {
+      "id": "2026-12-10-e2-08-transporter-tick-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "ElementTransporterTick BoardDrawTile call at ELEMENTS.PAS:656",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "3d3e0d6ba25a8fa897a88c2ebbd5b7fa6a296e95",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 3661,
+      "direct_pascal_raw_output_sha256": "4fcc13da1b6b8aaa8adacd4a908631507bdd05066b57531dbf067d261b26066a",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-transporter-tick-cell-events.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 16,
+      "cases_total": 16,
+      "fields_matched": 112,
+      "fields_total": 112,
+      "state_branch_fields_matched": 32,
+      "state_branch_fields_total": 32,
+      "ordered_cell_writes_matched": 16,
+      "ordered_cell_writes_total": 16,
+      "event_fields_matched": 80,
+      "event_fields_total": 80,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 306813,
+      "production_wasm_sha256": "159498915542b48e67ee77c879114148050efa207a0c1d80999359caddc600e1",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-transporter-tick-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 62,
+      "cell_producer_inventory_partial": 18,
+      "cell_producer_inventory_source_only": 184,
+      "summary": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions repeated the complete 3,661-byte DRAWPRB.OUT capture byte-for-byte. Two current D/DP comparisons each matched all 16 ElementTransporterTick direction/frame routes and 112/112 values: 32 route identifiers and 80 ordered cell-event fields. Each route redraws exactly one cell at screen (9,9), attribute $0F, with the source-selected CP437 glyph. The shared runtime suite passed twice. This verifies ELEMENTS.PAS:656 only; AC002 remains partial and AC005 remains pending; no acceptance, integrated replay, clean-suite, or blocker-closure credit.",
+      "detail": "North phases 0-3 emit CP437 $5E/$7E/$5E/$2D; South emits $76/$5F/$76/$2D; West emits $28/$3C/$28/$B3; East emits $29/$3E/$29/$B3. All 16 events are at screen coordinate (9,9) with DOS attribute $0F. Repeated D/DP runs repeat the same 16 routes and add no route coverage.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "ndk_clang": "27.2.12479018 / Clang 18.0.3",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 306813,
+        "sha256": "159498915542b48e67ee77c879114148050efa207a0c1d80999359caddc600e1"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "0644a43072ceef058e61e333561e1600b864a0745dd2e762b8689a73350c2ba6",
+        "comparator_sha256": "e5fd021fb05771b6aac0c18d87e5a2e59e8e378ddc11c4dc363719362a108b4f",
+        "pascal_verifier_sha256": "750b96d00836156afb2a3812ee81f4ccfc54def5da212826aebcb1d3593aa4a",
+        "production_capture_harness_sha256": "3f803d9bfb042a5fb46a4d07b0e41d159eabb700df1494bfe00fcc13b29071dc",
+        "runtime_verifier_sha256": "46d5329e9a7a5104ea415d83553b216b6480555584ac2db30e725d956f2bcc6a",
+        "cell_inventory_builder_sha256": "9c3c6711798f127b76b605180adb462226f92091fb74fb64f602edc3cc73a599",
+        "cell_inventory_after_verification_sha256": "ac76d51654eddab58522675853fd6ecfdc0a9d5f1a2514d27a80e7746dd68eb3"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ElementDrawOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (run twice; both exit 0; each performs fresh Pascal capture, full runtime suite, and D/DP element-draw comparison)",
+        "py tools/compatibility/build_cell_producer_inventory.py --check (exit 0; 264 frozen source locations: 62 verified, 18 partial, 184 presentation-only/source-derived, 0 pending)"
+      ],
+      "oracle_interventions": "DRAWPRB.PAS prepares four controlled transporter direction states and each of four CurrentTick phases, then invokes the original ElementDefs[E_TRANSPORTER].TickProc. Its preinstalled QuietWrite callback captures the original BoardDrawTile callback arguments and suppresses physical text output only. The production harness calls the shared transporter tick and actual BoardDrawTile/video callback. No gameplay semantics, game-loop scheduling, RNG, clock, allocator result, pointer value, sound output, or framebuffer is substituted.",
+      "blocker_closure_credit": false,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0656"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_bytes": 3661,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-element-draw/DRAWPRB.OUT",
+        "build/DRAWPRB-FIRST.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-transporter-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "8d2bf0d63bf53e8e83721f29eb0414f496820202",
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "direct_differential_exit_codes": [
+        0,
+        0
+      ],
+      "source_tree_sha": "8f6b77c92da977412aff1e6128bc7303f9367fdc",
+      "local_source_commit": "948f182319d9c24cb39a3178dd1716a27108986f",
+      "local_source_tree_sha": "8f6b77c92da977412aff1e6128bc7303f9367fdc",
+      "published_source_commit": "da1e501ca5bb7fc53b3ecc60b4f470c7139bcaa6",
+      "published_revision": "da1e501ca5bb7fc53b3ecc60b4f470c7139bcaa6",
+      "published_parent": "ed1cd04b3e5d9d3cdfdbe1acc3cffce69f6a28ba",
+      "published_tree_sha": "8f6b77c92da977412aff1e6128bc7303f9367fdc",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "explained_test_harness_diagnostic_failures": 0,
+      "initial_diagnostic": null,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "1c9387b54159a40394f9a216abf9b57d603d7d14bad979262aa79e365ce86eb8"
     }
   ]
 }
