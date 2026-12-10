@@ -1,5 +1,5 @@
 program ElementDrawProbe;
-uses Crt, Video, GameVars, Elements, Game, Input;
+uses Crt, Video, GameVars, Elements, Game, Input, Sounds;
 var
 	output: text;
 	phase, direction: integer;
@@ -89,6 +89,59 @@ begin
 	for i := 1 to writeCount do
 		Write(output, ' ', playerWriteValues[i, 1], ' ', playerWriteValues[i, 2],
 			' ', playerWriteValues[i, 3], ' ', playerWriteValues[i, 4]);
+	WriteLn(output);
+end;
+
+procedure CapturePlayerSoundTick(labelText: string; torchTicks, energizerTicks: integer);
+var
+	i: integer;
+begin
+	BoardCreate;
+	Board.StatCount := 0;
+	Board.Stats[0].X := 10;
+	Board.Stats[0].Y := 10;
+	Board.Stats[0].Under.Element := E_EMPTY;
+	Board.Stats[0].Under.Color := $70;
+	Board.Tiles[10][10].Element := E_PLAYER;
+	Board.Tiles[10][10].Color := $1F;
+	ElementDefs[E_PLAYER].Character := #2;
+	World.Info.Health := 100;
+	World.Info.Ammo := 0;
+	World.Info.Torches := 0;
+	World.Info.TorchTicks := torchTicks;
+	World.Info.EnergizerTicks := energizerTicks;
+	Board.Info.TimeLimitSec := 0;
+	CurrentTick := 0;
+	TickSpeed := 4;
+	TickTimeDuration := 4;
+	InputDeltaX := 0;
+	InputDeltaY := 0;
+	InputShiftPressed := false;
+	InputShiftAccepted := false;
+	InputKeyPressed := #0;
+	PlayerDirX := 0;
+	PlayerDirY := 0;
+	GamePaused := false;
+	GamePlayExitRequested := false;
+	SoundEnabled := true;
+	SoundBlockQueueing := false;
+	SoundClearQueue;
+	SoundCurrentPriority := -1;
+	SoundBufferPos := 1;
+	SoundDurationMultiplier := 1;
+	SoundDurationCounter := 1;
+	ElementDefs[E_PLAYER].TickProc(0);
+	Write(output, 'player-sound ', labelText,
+		' ', World.Info.TorchTicks, ' ', World.Info.EnergizerTicks,
+		' ', Ord(SoundEnabled), ' ', Ord(SoundBlockQueueing),
+		' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying),
+		' ', SoundBufferPos, ' ', SoundDurationMultiplier,
+		' ', SoundDurationCounter, ' ', Length(SoundBuffer));
+	for i := 1 to 14 do
+		if i <= Length(SoundBuffer) then
+			Write(output, ' ', Ord(SoundBuffer[i]))
+		else
+			Write(output, ' 0');
 	WriteLn(output);
 end;
 
@@ -231,6 +284,8 @@ begin
 	WorldCreate;
 	Assign(output, 'DRAWPRB.OUT');
 	Rewrite(output);
+	{ Restore the prior DOS timer vector so sound queues remain stable during capture. }
+	SoundUninstall;
 
 	CaptureStar('15', $0F);
 	CaptureStar('14', $0E);
@@ -273,6 +328,8 @@ begin
 	CapturePlayerTick('normal-character-reset', 0, 3, 1, $1F);
 	CapturePlayerTick('normal-color-reset', 0, 3, 2, $0F);
 	CapturePlayerTick('normal-stable', 0, 3, 2, $1F);
+	CapturePlayerSoundTick('torch-expiry', 1, 0);
+	CapturePlayerSoundTick('energizer-warning', 0, 11);
 	for direction := 0 to 3 do
 		CapturePusher(direction);
 	for phase := 0 to 5 do

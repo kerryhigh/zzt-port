@@ -63,6 +63,15 @@ for (const playerCase of playerGlyphCases) {
   expectedRows.push(`player ${playerCase.name} ${fields.join(' ')}`);
   pascalValues.push(...fields);
 }
+for (const [name, torchTicks, energizerTicks, priority, bytes] of [
+  ['torch-expiry', 0, 0, 3, [48, 1, 32, 1, 16, 1]],
+  ['energizer-warning', 0, 10, 9, [32, 3, 26, 3, 23, 3, 22, 3, 21, 3, 19, 3, 16, 3]],
+]) {
+  const fields = [torchTicks, energizerTicks, 1, 0, priority, 1, 1, 1, 1, bytes.length,
+    ...bytes, ...Array.from({ length: 14 - bytes.length }, () => 0)];
+  expectedRows.push(`player-sound ${name} ${fields.join(' ')}`);
+  pascalValues.push(...fields);
+}
 for (const [direction, character] of [[0, 16], [1, 17], [2, 30], [3, 31]]) {
   expectedRows.push(`pusher ${direction} ${character}`);
   pascalValues.push(direction, character);
@@ -128,11 +137,13 @@ for (let i = 0; i < rows.length; i++) {
   const productionValues = new Int16Array(instance.exports.memory.buffer, pointer, pascalValues.length);
   for (let i = 0; i < pascalValues.length; i++) {
     if (productionValues[i] !== pascalValues[i]) {
-      throw new Error(`Element draw value ${i + 1} differs: production ${productionValues[i]}, Turbo Pascal ${pascalValues[i]}`);
+      const start = Math.max(0, i - 3);
+      const end = Math.min(pascalValues.length, i + 4);
+      throw new Error(`Element draw value ${i + 1} differs: production ${productionValues[i]}, Turbo Pascal ${pascalValues[i]}; expected[${start}..${end - 1}]=[${pascalValues.slice(start, end)}], production=[${Array.from(productionValues.slice(start, end))}]`);
     }
   }
 
-  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher, Duplicator, Object, Bomb byte behavior, all Line masks, Spinning Gun, Blink Wall, and 24 Conveyor ticks match.');
+  console.log('Turbo Pascal versus production element behavior: Star/Transporter/Player drawing, Player torch-expiry and energizer-warning sound queues, Pusher, Duplicator, Object, Bomb byte behavior, all Line masks, Spinning Gun, Blink Wall, and 24 Conveyor ticks match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
