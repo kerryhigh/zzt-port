@@ -5676,9 +5676,9 @@
       "evidence_class": "D+DP",
       "result": "passed_supplemental_direct_Pascal_production_differential; E2-08-AC005 remains pending",
       "acceptance_case_status": "pending",
-      "source_revision": "55a6110eef2eb07c28aea8c96037311fd716d65a",
-      "source_tree_sha": "a7040b6304335ec28dc7ed23e35d70088fc7b83b",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "6827113cfe2943db85b369af313cde0c6604452d",
+      "source_tree_sha": "20501c257340f07bad00edc72d1bb74b65268254",
+      "worktree_changes_included_in_checkpoint": false,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
@@ -5737,7 +5737,12 @@
       "oracle_interventions": "Reconstructed Pascal gameplay/editor source is unmodified. The probe calls SoundUninstall before PauseOnError to restore the prior DOS INT 1Ch timer vector; this prevents sound timer ticks from advancing the queue while the original Delay(2000) runs. The production comparison invokes only shared zoo_sound_parse_n and zoo_sound_queue at the source callsite effect. No timer, clock, RNG, allocator, gameplay, editor UI, or audio hardware behavior is substituted.",
       "blocker_closure_credit": false,
       "verification_exit_code": 0,
-      "verification_status": "passed"
+      "verification_status": "passed",
+      "published_source_commit": "612510713181202b5d8d276e5e3e7d23e22b281a",
+      "published_source_tree_sha": "20501c257340f07bad00edc72d1bb74b65268254",
+      "published_parent": "4fc0354fee8468e72171e5532d5d69313bc702ef",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true
     }
   ]
 }
