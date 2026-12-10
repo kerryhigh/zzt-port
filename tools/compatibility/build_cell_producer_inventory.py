@@ -34,11 +34,11 @@ def group(scope, status, evidence_class, implementations, fixtures, evidence, re
 GROUPS = {
     "shared_board_draw_calls": group(
         "shared_engine_output", "partial", "D+DP+I",
-        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "tools/runtime-compat/oop_movement.c::test_video_write"],
-        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/CONVPRB.PAS", "tools/pascal-compat/CENTIPR.PAS", "tools/pascal-compat/BLINKPRB.PAS", "tools/pascal-compat/compare-board-border-output.js", "tools/pascal-compat/compare-conveyor-tick.js", "tools/pascal-compat/compare-centipede-tick.js", "tools/pascal-compat/compare-blink-wall-tick.js", "tools/pascal-compat/verify.ps1", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
-        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", SOURCE_AUDIT],
-        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 ordered writes), two Conveyor tick calls (53 writes), and the Centipede head tick call (36 writes). The remaining caller/branch event matrix is still open.",
-        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"],
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "tools/runtime-compat/oop_movement.c::test_video_write"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/STATMOVE.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/CONVPRB.PAS", "tools/pascal-compat/CENTIPR.PAS", "tools/pascal-compat/BLINKPRB.PAS", "tools/pascal-compat/compare-stat-move.js", "tools/pascal-compat/compare-board-border-output.js", "tools/pascal-compat/compare-conveyor-tick.js", "tools/pascal-compat/compare-centipede-tick.js", "tools/pascal-compat/compare-blink-wall-tick.js", "tools/pascal-compat/verify.ps1", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-writes.md", SOURCE_AUDIT],
+        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 writes), two Conveyor tick calls (53 writes), the Centipede head tick call (36 writes), and MoveStat's player redraw/torch-difference sites (164 ordered writes). The remaining caller/branch event matrix is still open.",
+        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out"],
     ),
     "editor_board_draw_calls": group(
         "presentation_adapter", "presentation_only", "S",
@@ -468,7 +468,37 @@ TEXT_WINDOW_CLOSE_DIRECT_VERIFICATION = {
     ),
 }
 
+MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_oop_stat_move_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/STATMOVE.PAS",
+        "tools/pascal-compat/compare-stat-move.js",
+        "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-writes.md",
+    "verification_result": (
+        "Two fresh direct Turbo Pascal sessions repeated the 990-field STATMOVE capture byte-for-byte. "
+        "One current D/DP comparison matched all 990 fields, including three player routes with 164 ordered "
+        "cell writes (656 x/y/attribute/CP437 fields): 20 writes for adjacent dark-room movement with an "
+        "active torch, 142 writes for the board-edge surroundings branch, and 2 writes for an unlit board. "
+        "The adjacent route covers GAME.PAS:1034, :1035, and the 18 XOR-difference writes from :1045. "
+        "The focused production runtime suite passed. This is caller-slice evidence only; AC002 remains partial, "
+        "AC005 remains pending, and no integrated replay credit is claimed."
+    ),
+}
+
+
 DRAW_SITE_VERIFICATION = {
+    ("GAME.PAS", 1034): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1035): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1045): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 406): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 407): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 411): BOARD_BORDER_DIRECT_VERIFICATION,
