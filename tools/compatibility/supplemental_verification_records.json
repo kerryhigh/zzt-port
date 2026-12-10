@@ -5316,9 +5316,9 @@
       "evidence_class": "D+DP+S",
       "result": "passed_supplemental_direct_Pascal_production_differential; prompt UI remains unverified",
       "acceptance_case_status": "partial",
-      "source_revision": "d957e8d790a7d711d15e46522cbe075708fbd5a7",
-      "source_tree_sha": "56bb71984e873b1307b80b7f71de68467ce157a8",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+      "source_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
+      "worktree_changes_included_in_checkpoint": false,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
@@ -5413,9 +5413,18 @@
           "non_fatal_build_notes": [
             "Android metrics settings were not writable",
             "SDK XML v4 produced a tooling-version warning"
+          ],
+          "tasks": [
+            "assembleDebug"
           ]
         }
-      }
+      },
+      "production_engine_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+      "published_source_commit": "f6a7e84007542539420e0d5a5e96bd16a19ddcf5",
+      "published_source_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
+      "published_parent": "d11d7b6c7fc3e8af87d2f5dcf6e564baa93cd822",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true
     }
   ]
 }

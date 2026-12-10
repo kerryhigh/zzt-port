@@ -9431,41 +9431,39 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
-      "verified_tree_sha": "8302925ca8613ceee1056ced36a0b26ad65a3eaf",
-      "local_source_commit": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
-      "published_revision": "cb71fc435ab2678ebe3a4ad7e167c03520479a20",
-      "published_tree_sha": "8302925ca8613ceee1056ced36a0b26ad65a3eaf",
-      "publication_status": "The connected GitHub integration verified this exact checkout tree on public main before the platform recheck.",
+      "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+      "verified_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
+      "local_source_commit": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+      "published_revision": "f6a7e84007542539420e0d5a5e96bd16a19ddcf5",
+      "published_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
+      "publication_status": "The connected GitHub integration verified public main at f6a7e84007542539420e0d5a5e96bd16a19ddcf5; its tree matches this local checkpoint and its parent maps to d11d7b6c7fc3e8af87d2f5dcf6e564baa93cd822. The progress report and evidence were read back through the integration.",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-debug-prompt.md",
       "android": {
-        "source_revision": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
-        "engine_source_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
+        "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+        "engine_source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
         "exit_code": 0,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-        "artifact_bytes": 1124046,
-        "artifact_sha256": "a6965fcb432b0e5c60a3edae86f516fdeb211b6ceeba3fc6ba2a69ab4508713d",
-        "android_test_artifact": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
-        "android_test_artifact_bytes": 67144,
-        "android_test_artifact_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa",
+        "artifact_bytes": 1124510,
+        "artifact_sha256": "EC51A060AAD559AA07180EAAC5CF137C42AAD3A1EEF14ADAB7727DA2F1D33F3F",
         "native_abis": [
           "arm64-v8a",
           "x86_64"
         ],
         "device_tested": false,
-        "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest",
+        "command": "gradlew.bat --offline assembleDebug",
         "gradle": "8.11.1",
-        "java": "Temurin 17.0.20.1",
         "ndk": "27.2.12479018",
-        "android_compat_exit_code": 0,
-        "android_compat_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1",
         "warnings": [
-          "Android metrics settings file was not writable.",
+          "Android metrics settings were not writable.",
           "Installed SDK processing tools reported an SDK XML version mismatch."
+        ],
+        "tasks": [
+          "assembleDebug"
         ]
       },
       "windows": {
-        "source_revision": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
-        "engine_source_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
+        "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+        "engine_source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
@@ -9475,18 +9473,12 @@
           "sharp_bilinear_integer_and_fractional",
           "win32_pcm_pascal_drum_timing"
         ],
-        "artifact": "build/windows-stage1/Release/ZZT.exe",
+        "artifact": "build/windows-e2-04-playerq/Release/ZZT.exe",
         "artifact_bytes": 147456,
-        "artifact_sha256": "a47f1396a17c9a1d0333aed7346dfe8a7c5e582940da779c57dfe58a15080d6c",
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
-        "compiler": "Visual Studio 2022 MSBuild 17.14.19",
-        "windows_sdk": "10.0.26100.0",
-        "warnings": [
-          "MSVC conversion, signedness, and unused-variable warnings; build and CTest passed."
-        ]
-      },
-      "engine_source_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
-      "evidence": "tools/compatibility/evidence/2026-12-08-shared-engine-platform-builds.md"
+        "artifact_sha256": "AD9B029B7A2CCC4656C5BF97D52BD0F9D4B12DD9E70B5EB9C1DD006E8E938B7F",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory build/windows-e2-04-playerq",
+        "compiler": "MSVC 19.44.35215.0"
+      }
     },
     "e2_04_touch_callback_revalidation": {
       "date": "2026-11-29",
@@ -27297,9 +27289,9 @@
         "blocker": "E2-04",
         "acceptance_case": "E2-04-AC001",
         "routine": "ElementPlayerTick '?' debug-prompt dispatch and continuation",
-        "source_revision": "d957e8d790a7d711d15e46522cbe075708fbd5a7",
-        "source_tree_sha": "56bb71984e873b1307b80b7f71de68467ce157a8",
-        "production_engine_revision": "d957e8d790a7d711d15e46522cbe075708fbd5a7",
+        "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+        "source_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
+        "production_engine_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
         "result": "passed_supplemental_direct_Pascal_production_differential; prompt UI remains unverified",
         "acceptance_case_status": "partial",
         "cases_matched": 1,
@@ -27327,7 +27319,7 @@
         "evidence_class": "D+DP+S",
         "differential_comparisons_passed": 1,
         "detail": "Two fresh direct-Pascal sessions repeat the ?/HEALTH PlayerTick result byte-identically; production matches 24/24 state fields and all action/key/continuation invariants. The focused runtime suite passes. Prompt editing, visible UI, H/F routes, key-slot actions, and physical sound remain open; no acceptance case, integrated fixture, clean-suite credit, or blocker closure.",
-        "worktree_changes_included_in_checkpoint": true,
+        "worktree_changes_included_in_checkpoint": false,
         "oracle_intervention": "A one-shot staged GAME.PAS hook supplies HEALTH at the PromptString boundary. PromptString input editing and drawing are bypassed; GameDebugPrompt, ElementPlayerTick, timer, and sound gameplay semantics remain original. The production WASM harness links the actual zoo_callstack.c and uses a deterministic eight-node allocator for continuation nodes.",
         "production_capture": {
           "path": "build/runtime-compatibility/world_reload.wasm",
@@ -27376,9 +27368,17 @@
             "non_fatal_build_notes": [
               "Android metrics settings were not writable",
               "SDK XML v4 produced a tooling-version warning"
+            ],
+            "tasks": [
+              "assembleDebug"
             ]
           }
-        }
+        },
+        "published_source_commit": "f6a7e84007542539420e0d5a5e96bd16a19ddcf5",
+        "published_source_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
+        "published_parent": "d11d7b6c7fc3e8af87d2f5dcf6e564baa93cd822",
+        "published_checkpoint_verified": true,
+        "published_file_read_verified": true
       }
     ],
     "e2_09_editor_set_copy": {

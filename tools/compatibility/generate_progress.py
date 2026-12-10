@@ -830,11 +830,18 @@ def main() -> None:
     windows_build = platform_builds.get("windows", {})
     if android_build:
         android_abis = ", ".join(android_build.get("native_abis", [])) or "not recorded"
+        android_tasks = android_build.get("tasks", ["assembleDebug", "assembleDebugAndroidTest"])
+        android_task_summary = " and ".join(android_tasks) or "not recorded"
+        ran_android_test_task = any("androidtest" in task.lower() for task in android_tasks)
+        android_test_artifact = android_build.get("android_test_artifact_bytes")
+        android_test_summary = (
+            f"androidTest APK {android_test_artifact if android_test_artifact is not None else 'size not recorded'} bytes"
+            if ran_android_test_task else "androidTest APK task not run"
+        )
         android_build_summary = (
-            f"Checkout `{platform_revision}`: assembleDebug and assembleDebugAndroidTest exit "
+            f"Checkout `{platform_revision}`: {android_task_summary} exit "
             f"{android_build.get('exit_code', 'not recorded')}; native ABIs {android_abis}; "
-            f"debug APK {android_build.get('artifact_bytes', 'not recorded')} bytes and "
-            f"androidTest APK {android_build.get('android_test_artifact_bytes', 'not recorded')} bytes; "
+            f"debug APK {android_build.get('artifact_bytes', 'not recorded')} bytes; {android_test_summary}; "
             f"device tested: {'yes' if android_build.get('device_tested') else 'no'}."
             f"{platform_evidence_link}"
         )
