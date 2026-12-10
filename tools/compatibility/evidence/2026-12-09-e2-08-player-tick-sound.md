@@ -41,4 +41,4 @@ The command was run twice from the repository root; both exits were **0**. Each 
 
 ## Scope left open
 
-This adds evidence to E2-08-AC003 only. It adds no acceptance case, integrated fixture, clean-staging E2-11 credit, or blocker closure. Other Player tick cues, producer ordering across actual gameplay cycles, and the remaining source-level sound producers still require verification. Physical speaker/PCM output remains outside the engine milestone.
+This adds evidence to E2-08-AC003 only. It adds no acceptance case, integrated fixture, clean-staging E2-11 credit, or blocker closure. The existing `PLAYERST.PAS`/`compare-player-tick.js` probe covers the successful shot cue, and `TIMLIM.PAS`/`compare-player-tick.js::compareTimedBoardProbe` already covers the time-limit warning cue and 16 timed-board checkpoints; those tests are cross-reused without duplicating them here. Gameplay-wide producer ordering and other source-level sound producers remain open. Physical speaker/PCM output remains outside the engine milestone.

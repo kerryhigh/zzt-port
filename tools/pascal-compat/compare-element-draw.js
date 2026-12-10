@@ -72,16 +72,6 @@ for (const [name, torchTicks, energizerTicks, priority, bytes] of [
   expectedRows.push(`player-sound ${name} ${fields.join(' ')}`);
   pascalValues.push(...fields);
 }
-for (const [name, timerTicks, finalBoardTimeSec, finalBoardTimeHsec, priority, bytes] of [
-  ['countdown-before-due', 16, 9, 0, -1, []],
-  ['countdown-warning', 17, 10, 102, 3, [64, 6, 69, 6, 64, 6, 53, 6, 64, 6, 69, 6, 64, 10]],
-]) {
-  const fields = [timerTicks, finalBoardTimeSec, finalBoardTimeHsec, 20, 100, 1, 0, priority,
-    bytes.length > 0 ? 1 : 0, 1, 1, 1, bytes.length,
-    ...bytes, ...Array.from({ length: 14 - bytes.length }, () => 0)];
-  expectedRows.push(`player-countdown-sound ${name} ${fields.join(' ')}`);
-  pascalValues.push(...fields);
-}
 for (const [direction, character] of [[0, 16], [1, 17], [2, 30], [3, 31]]) {
   expectedRows.push(`pusher ${direction} ${character}`);
   pascalValues.push(direction, character);
@@ -153,7 +143,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production element behavior: Star/Transporter/Player drawing, Player torch-expiry, energizer, and time-limit countdown sound queues, Pusher, Duplicator, Object, Bomb byte behavior, all Line masks, Spinning Gun, Blink Wall, and 24 Conveyor ticks match.');
+  console.log('Turbo Pascal versus production element behavior: Star/Transporter/Player drawing, Player torch-expiry and energizer-warning sound queues, Pusher, Duplicator, Object, Bomb byte behavior, all Line masks, Spinning Gun, Blink Wall, and 24 Conveyor ticks match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
