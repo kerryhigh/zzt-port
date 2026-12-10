@@ -781,6 +781,32 @@ DOOR_TOUCH_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+ELEMENT_MOVE_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_move",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_element_move_capture_checks",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/ELMOVE.PAS",
+        "tools/pascal-compat/compare-element-move.js",
+        "tools/pascal-compat/verify.ps1 -ElementMoveOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-element-move-cell-writes.md",
+    "verification_result": (
+        "Two fresh direct Pascal captures repeated the pinned 214-byte ELMOVE.OUT output byte-for-byte. "
+        "The D/DP comparison matched both ElementMove routes and all 68/68 state/draw fields. In the tile-only "
+        "route, the ordered BoardDrawTile calls at ELEMENTS.PAS:888 and :890 each emit one exact cell write: "
+        "the moved Boulder at screen (11,9), attribute $2E and CP437 $FE, then the old cell at (10,9), "
+        "attribute $0F and CP437 $20. The stat-present route and shared runtime suite also passed. This verifies "
+        "these two call sites for the no-stat branch only; AC002 remains partial and AC005 remains pending."
+    ),
+}
+
 SCROLL_TICK_CELL_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -889,6 +915,8 @@ SLIME_TOUCH_CELL_DIRECT_VERIFICATION = {
 
 
 DRAW_SITE_VERIFICATION = {
+    ("ELEMENTS.PAS", 888): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 890): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 747): SLIME_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 762): SLIME_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1105): DOOR_TOUCH_CELL_DIRECT_VERIFICATION,
