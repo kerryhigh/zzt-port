@@ -7226,6 +7226,114 @@
       "blocker_closure_credit": false,
       "published_source_commit": "843d9eb50078c997c879b342434c36b182d40ba6",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-10-e2-08-add-remove-stat-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_callsite_ids": [
+        "E2-08-DRAW-GAME-0923",
+        "E2-08-DRAW-GAME-0947"
+      ],
+      "routine": "AddStat and RemoveStat tile redraws",
+      "evidence_class": "D+DP",
+      "result": "passed",
+      "acceptance_case_status": "partial",
+      "source_revision": "7e88df68d2a91e396b4db126176e34ce09e038d1",
+      "source_tree_sha": "3510a4ee157c28011e882e36e0c10813eb527486",
+      "local_source_commit": "7e88df68d2a91e396b4db126176e34ce09e038d1",
+      "local_source_tree_sha": "3510a4ee157c28011e882e36e0c10813eb527486",
+      "published_revision": "81c4439ad7e1fa9dc3ef7e64cb7672ce8dedc3e9",
+      "published_parent": "843d9eb50078c997c879b342434c36b182d40ba6",
+      "published_tree_sha": "3510a4ee157c28011e882e36e0c10813eb527486",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "180cf59e52472c845d04ae21f0c43f7a16e07dcd2d6b69e64ab0f65ab092a8f2",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 2692,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-stat-move/STATMOVE1.OUT",
+        "build/pascal-compat-stat-move/STATMOVE2.OUT"
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out",
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "901fe4a9166f6a4063984ad8009a11a1e5268e19",
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "cases_matched": 4,
+      "cases_total": 4,
+      "fields_matched": 990,
+      "fields_total": 990,
+      "ordered_cell_writes_matched": 6,
+      "ordered_cell_writes_total": 6,
+      "event_fields_matched": 24,
+      "event_fields_total": 24,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 302035,
+      "production_wasm_sha256": "65cd9d5f3aa350ccdcf5b6d5208a8ab4ddfe66bb5056461dd0f14ebb9d62b66c",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 0,
+      "initial_diagnostic": "",
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-add-remove-stat-cell-writes.md",
+      "summary": "Two fresh direct Pascal sessions repeated the 2,692-byte STATMOVE capture exactly. One current D/DP comparison matched all 990 probe fields. Four RemoveStat/AddStat routes matched six ordered writes and 24 event fields; the focused runtime suite passed 1/1. GAME.PAS:923 and :947 now have direct evidence; AC002 remains partial and AC005 pending. No acceptance case, integrated replay, clean-suite credit, or blocker closure was added.",
+      "detail": "Two standalone RemoveStat routes produced one restored-tile draw each, including legal fringe coordinate (61,26). Two RemoveStat-then-AddStat allocation routes produced two ordered writes each: the restore draw, then the replacement AddStat draw. The second route preserves script data shared with an active stat. Output tuples matched (9,9,15,32), (60,25,15,32), then (9,9,42,0) for each allocation-reuse route.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "ndk_clang": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 302035,
+        "sha256": "65cd9d5f3aa350ccdcf5b6d5208a8ab4ddfe66bb5056461dd0f14ebb9d62b66c"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "6ff27ca74fde3dcb5d29019f577534c13c92f3fc9606359a902d4764590b8a9a",
+        "comparator_sha256": "aca2106fc176efec3aaade1c68be619724bac95bfc647a963f53e7fdeff9af66",
+        "pascal_verifier_sha256": "7a58f6fdcc412afa9d62ccf5fef393f14d860ea7d2213fc08e4515d2eda49946",
+        "production_capture_harness_sha256": "127a1f4a928454de0b258505f47777d11fc5e9a9e322f11967b7bafbfd1d3212",
+        "runtime_verifier_sha256": "bbd78b8a4216bd7073c5de7d54929417a8c2f050a598f5a56f115d2c467de5de"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)",
+        "node tools/pascal-compat/compare-stat-move.js STATMOVE1.OUT STATMOVE2.OUT oop_movement.wasm (invoked by the focused verifier)"
+      ],
+      "oracle_interventions": "STATMOVE.PAS assigns an output-only VideoWriteText callback and captures ordered writes during controlled calls to unchanged Pascal RemoveStat and AddStat routines. Setups control stat/tile fields and include both non-shared and shared active-data allocation reuse. Production invokes the actual zoo_stat_remove, zoo_stat_add, zoo_board_draw_tile, and video callback. No game-loop, gameplay semantic, RNG, clock, allocator result, pointer-equality, or hardware-output behavior was substituted.",
+      "blocker_closure_credit": false,
+      "published_source_commit": "81c4439ad7e1fa9dc3ef7e64cb7672ce8dedc3e9",
+      "differential_comparisons_passed": 1
     }
-]
+  ]
 }
