@@ -9171,6 +9171,124 @@
       "cell_producer_inventory_source_only": 184,
       "cell_producer_inventory_pending": 0,
       "differential_comparisons_passed": 2
+    },
+    {
+      "id": "2026-12-10-e2-08-oop-char-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "OopExecute #CHAR BoardDrawTile call at OOP.PAS:785",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "bcc4891502fe1771c923662b1dbb8eb74289157f",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 93,
+      "direct_pascal_raw_output_sha256": "8dd9b0a5befc7e14db869e4b556ab7a0fa320e54f9fd9f366d970e79ed5bddff",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/OOPCHARC.OUT",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 8,
+      "cases_total": 8,
+      "fields_matched": 36,
+      "fields_total": 36,
+      "ordered_cell_writes_matched": 3,
+      "ordered_cell_writes_total": 3,
+      "event_fields_matched": 12,
+      "event_fields_total": 12,
+      "one_byte_text_lengths_matched": 3,
+      "one_byte_text_lengths_total": 3,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 58534,
+      "production_wasm_sha256": "2e927b8ec91c580c41095d85bfda432c8213e96d578d92c7d3f5759679dd923c",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-oop-char-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Two fresh DOSBox-X sessions running the Turbo Pascal 5.5 OOPCHARC.PAS probe repeated the 93-byte capture byte-for-byte. The D/DP comparator matched all eight #CHAR value routes, 24/24 header fields, 12/12 cell fields, and 3/3 one-byte lengths; only values 1, 127, and 255 redraw the selected glyph. The full focused runtime suite passed. AC002 remains partial and AC005 pending; no integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "The original Pascal OopExecute sets P1 and invokes BoardDrawTile at OOP.PAS:785 for values 1, 127, and 255. Each emits one screen-cell write at (9,9), attribute $0F, with the exact CP437 character byte. Values -32768, -1, 0, 256, and 32767 preserve P1 and emit no cell write.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_place_tile_cell.wasm (ignored generated artifact)",
+        "bytes": 58534,
+        "sha256": "2e927b8ec91c580c41095d85bfda432c8213e96d578d92c7d3f5759679dd923c"
+      },
+      "source_hashes": {
+        "pascal_reference_oop_sha256": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+        "production_zoo_oop_sha256": "25c4ea0b5865ed67d6b8a78032a47cde138d932c623bd5fdd6efb0c35971211f",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "pascal_probe_sha256": "d67f549388995b40d0242c06be07ab92eb7639134bf2de8f2213208700248055",
+        "comparator_sha256": "e6bafac33cc946bd8c604386ea2795863b5b0cdc31c2e0641e2392aaaee97855",
+        "pascal_verifier_sha256": "43bceb643d66def3aba3aa21f67cbd1d23ee7341e0e193a23cc683a05a7f9507",
+        "production_capture_harness_sha256": "7c41b86c1aea9de36f32cd1994076c468a1c5ae46164cdbbdd332f6eb0806123",
+        "runtime_verifier_sha256": "ff29b7679f8a03997877b8302105745e3f02163a4ecf3599389162eb97e07c37",
+        "cell_inventory_builder_sha256": "91d13d01234c07216e38f123392eaab4163411b403e77331cba440a9002a77f1"
+      },
+      "verification_commands": [
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopCharCellOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh Pascal captures, pinned-oracle check, direct D/DP comparison, complete focused runtime suite)",
+        "node --check tools/pascal-compat/compare-oop-char-cells.js (exit 0); PowerShell AST parse and git diff --check (exit 0)",
+        "python tools/compatibility/build_cell_producer_inventory.py --check (exit 0; 264 rows: 75 verified, 5 partial, 184 source-classified, 0 pending)"
+      ],
+      "oracle_interventions": "OOPCHARC.PAS sets an Object stat at (10,10), initial P1=$A5 and cycle 3, selects each existing #CHAR boundary script, installs a capture-only VideoWriteText callback for screen cell (9,9), calls original OopExecute, then records captured coordinates, attribute, text length and CP437 byte. No Pascal gameplay body is modified. Production runs shared zoo_oop_execute, zoo_board_draw_tile, and zoo_e_object_draw with the same deterministic state and callback. Local C library helpers implement only test-harness runtime functions for the freestanding WASM capture; they are not production game changes.",
+      "blocker_closure_credit": false,
+      "source_callsite_ids": [
+        "E2-08-DRAW-OOP-0785"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_bytes": 93,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-oop-char-cell/OOPCHARC1.OUT",
+        "build/pascal-compat-oop-char-cell/OOPCHARC2.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/pascal-compat/oracle-outputs/OOPCHARC.OUT"
+      ],
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "source_tree_sha": "79945080d53237370241a41f9c926a24477ed6f4",
+      "local_source_commit": "bcc4891502fe1771c923662b1dbb8eb74289157f",
+      "local_source_tree_sha": "79945080d53237370241a41f9c926a24477ed6f4",
+      "published_source_commit": "9867867cf645ddaa00991a0ac2ab2a5330f5b8a8",
+      "published_revision": "9867867cf645ddaa00991a0ac2ab2a5330f5b8a8",
+      "published_parent": "70dcdf0072011132126ef8e6be13633688364ba1",
+      "published_tree_sha": "79945080d53237370241a41f9c926a24477ed6f4",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "explained_test_harness_diagnostic_failures": 2,
+      "initial_diagnostic": "The first production harness run used unresolved strlen/strcmp helpers as no-op imports, leaving the OOP script unread and causing false local assertions. The harness was changed to provide defined local string/memory helpers; final run passed. No gameplay-source or Pascal-oracle mismatch.",
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 75,
+      "cell_producer_inventory_partial": 5,
+      "cell_producer_inventory_source_only": 184,
+      "cell_producer_inventory_pending": 0
     }
   ]
 }

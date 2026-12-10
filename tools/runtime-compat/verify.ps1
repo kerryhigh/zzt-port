@@ -386,6 +386,7 @@ $oopPlaceTileCellArgs = @(
 	'-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
 	'-I', $buildDir,
 	'-Wl,--no-entry', '-Wl,--export=run_oop_place_tile_cell_capture_checks', '-Wl,--export=oop_place_tile_cell_output_ptr',
+	'-Wl,--export=run_oop_char_cell_capture_checks', '-Wl,--export=oop_char_cell_output_ptr',
 	'-Wl,--allow-undefined', '-Wl,--export-memory', '-Wl,--gc-sections',
 	'-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
 	$oopPlaceTileCellSource, $zooGameSource, $zooElementsSource, '-o', $oopPlaceTileCellWasm

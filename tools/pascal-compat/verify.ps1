@@ -16,6 +16,7 @@ param(
     [switch]$OopZapRestoreOnly,
     [switch]$OopThrowstarOnly,
     [switch]$OopPlaceTileOnly,
+    [switch]$OopCharCellOnly,
     [switch]$OopPutPushOnly,
     [switch]$OopShootBoardOnly,
     [switch]$OopRestartLabelOnly,
@@ -275,6 +276,7 @@ $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPromptOnly) { 'pascal-compat-debug-prompt' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowLineBranchesOnly) { 'pascal-compat-window-line-branches' } elseif ($TextWindowOpenOnly) { 'pascal-compat-window-open' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
+if ($OopCharCellOnly) { $stageName = 'pascal-compat-oop-char-cell' }
 if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
 if ($PauseOnErrorOnly) { $stageName = 'pascal-compat-pause-on-error' }
 if ($BoardTileOnly) { $stageName = 'pascal-compat-board-tile' }
@@ -866,6 +868,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDWIN.PAS') -Destination (Joi
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIV.PAS') -Destination (Join-Path $stageRoot 'OOPGIV.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIVU.PAS') -Destination (Join-Path $stageRoot 'OOPGIVU.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPCHAR.PAS') -Destination (Join-Path $stageRoot 'OOPCHAR.PAS')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPCHARC.PAS') -Destination (Join-Path $stageRoot 'OOPCHARC.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUT.PAS') -Destination (Join-Path $stageRoot 'OOPPUT.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUSH.PAS') -Destination (Join-Path $stageRoot 'OOPPUSH.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPBUL.PAS') -Destination (Join-Path $stageRoot 'OOPBUL.PAS')
@@ -4002,6 +4005,77 @@ if ($OopPutPushOnly) {
         Pop-Location
     }
     Write-Host 'Focused OOP #PUT push direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($OopCharCellOnly) {
+    Write-Host 'Compiling the reconstructed Pascal engine and direct OOP #CHAR BoardDrawTile probe.'
+    Invoke-DosboxSession 'OOPCHC-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Remove-Item -LiteralPath (Join-Path $stageBin 'OOPCHARC.EXE') -Force -ErrorAction SilentlyContinue
+    Invoke-DosboxSession 'OOPCHC-COMPILE' @('TPC.EXE /B /EBIN /UBIN OOPCHARC.PAS > OOPCHARC.LOG') 'max'
+    $compileLog = Join-Path $stageRoot 'OOPCHARC.LOG'
+    if (-not (Test-Path -LiteralPath $compileLog -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal OOP #CHAR cell probe compilation failed. See $compileLog."
+    }
+    $probeExe = Join-Path $stageBin 'OOPCHARC.EXE'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf)) {
+        throw "Turbo Pascal did not produce BIN\OOPCHARC.EXE. See $compileLog."
+    }
+
+    $captures = [Collections.Generic.List[byte[]]]::new()
+    foreach ($sessionIndex in 1..2) {
+        foreach ($caseId in 1..8) {
+            Remove-Item -LiteralPath (Join-Path $stageRoot ('OCHC{0:D2}.OUT' -f $caseId)) -Force -ErrorAction SilentlyContinue
+        }
+        $commands = [Collections.Generic.List[string]]::new()
+        for ($caseId = 1; $caseId -le 8; $caseId++) {
+            $commands.Add(('BIN\OOPCHARC.EXE {0}' -f $caseId))
+        }
+        Invoke-DosboxSession "OOPCHC-DIRECT-$sessionIndex" $commands.ToArray() 'max' $stageRoot 120000
+        $rows = [Collections.Generic.List[string]]::new()
+        for ($caseId = 1; $caseId -le 8; $caseId++) {
+            $casePath = Join-Path $stageRoot ('OCHC{0:D2}.OUT' -f $caseId)
+            if (-not (Test-Path -LiteralPath $casePath -PathType Leaf)) {
+                throw "Direct Turbo Pascal OOP #CHAR cell case $caseId did not write $casePath."
+            }
+            $caseRows = [IO.File]::ReadAllLines($casePath)
+            if ($caseRows.Count -ne 1) { throw "Unexpected OOP #CHAR cell output in $casePath." }
+            $fields = $caseRows[0].Trim() -split '\s+'
+            $expectedWrites = if ($caseId -ge 4 -and $caseId -le 6) { 1 } else { 0 }
+            if ($fields.Count -ne (3 + 5 * $expectedWrites) -or $fields[0] -ne "$caseId" -or
+                $fields[1] -ne "$expectedWrites" -or $fields[2] -ne '0') {
+                throw "Unexpected Turbo Pascal OOP #CHAR cell case $caseId output: $($caseRows[0])"
+            }
+            $rows.Add($caseRows[0].Trim())
+        }
+        $capturePath = Join-Path $stageRoot "OOPCHARC$sessionIndex.OUT"
+        [IO.File]::WriteAllLines($capturePath, $rows, [Text.Encoding]::ASCII)
+        $captures.Add([IO.File]::ReadAllBytes($capturePath))
+    }
+    if ([Convert]::ToBase64String($captures[0]) -cne [Convert]::ToBase64String($captures[1])) {
+        throw 'Direct Turbo Pascal OOP #CHAR cell captures differ across two fresh DOSBox-X sessions.'
+    }
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\OOPCHARC.OUT'
+    if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
+        throw "Pinned direct Pascal OOP #CHAR cell output is missing: $pinnedOutput"
+    }
+    if ([Convert]::ToBase64String($captures[0]) -cne [Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput))) {
+        throw 'Fresh direct Pascal OOP #CHAR cell capture differs from the pinned OOPCHARC.OUT oracle.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-char-cells.js' `
+            (Join-Path $stageRoot 'OOPCHARC1.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_place_tile_cell.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #CHAR cell comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused OOP #CHAR state and ordered cell-write direct Pascal and D/DP comparison passed.'
     return
 }
 
@@ -8780,6 +8854,37 @@ for ($caseId = 1; $caseId -le 8; $caseId++) {
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'OOPCHAR.OUT'), $oopCharRows, [Text.Encoding]::ASCII)
 
+Write-Host 'Compiling and running direct Turbo Pascal OOP #CHAR BoardDrawTile cell cases: OOPCHARCPRB'
+Remove-Item -LiteralPath (Join-Path $stageBin 'OOPCHARC.EXE') -Force -ErrorAction SilentlyContinue
+foreach ($caseId in 1..8) {
+    Remove-Item -LiteralPath (Join-Path $stageRoot ('OCHC{0:D2}.OUT' -f $caseId)) -Force -ErrorAction SilentlyContinue
+}
+$oopCharCellCommands = [Collections.Generic.List[string]]::new()
+$oopCharCellCommands.Add('TPC.EXE /B /EBIN /UBIN OOPCHARC.PAS > OOPCHARC.LOG')
+for ($caseId = 1; $caseId -le 8; $caseId++) {
+    $oopCharCellCommands.Add(('BIN\OOPCHARC.EXE {0}' -f $caseId))
+}
+Invoke-DosboxSession 'OOPCHARCPRB' $oopCharCellCommands.ToArray() 'max' $stageRoot 120000
+$oopCharCellCompileLog = Join-Path $stageRoot 'OOPCHARC.LOG'
+if (-not (Test-Path -LiteralPath $oopCharCellCompileLog -PathType Leaf) -or
+    [IO.File]::ReadAllText($oopCharCellCompileLog) -match 'Error\s+\d+:') {
+    throw "Turbo Pascal OOP #CHAR cell probe compilation failed. See $oopCharCellCompileLog."
+}
+$oopCharCellRows = [Collections.Generic.List[string]]::new()
+for ($caseId = 1; $caseId -le 8; $caseId++) {
+    $caseOutputPath = Join-Path $stageRoot ('OCHC{0:D2}.OUT' -f $caseId)
+    if (-not (Test-Path -LiteralPath $caseOutputPath -PathType Leaf)) {
+        throw "Turbo Pascal OOP #CHAR cell case $caseId did not create its output file."
+    }
+    $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
+    $expectedWrites = if ($caseId -ge 4 -and $caseId -le 6) { 1 } else { 0 }
+    if ($caseOutput.Count -ne 1 -or $caseOutput[0].Trim() -notmatch ('^\s*{0}\s+{1}\s+0(?:\s+-?\d+){{{2}}}$' -f $caseId, $expectedWrites, (5 * $expectedWrites))) {
+        throw "Unexpected Turbo Pascal OOP #CHAR cell case $caseId output: $([string]::Join('; ', $caseOutput))"
+    }
+    $oopCharCellRows.Add($caseOutput[0].Trim())
+}
+[IO.File]::WriteAllLines((Join-Path $stageRoot 'OOPCHARC.OUT'), $oopCharCellRows, [Text.Encoding]::ASCII)
+
 Write-Host 'Compiling and running direct Turbo Pascal OOP #PUT board-edge cases: OOPPUTPRB'
 $oopPutCommands = [Collections.Generic.List[string]]::new()
 $oopPutCommands.Add('TPC.EXE /B /EBIN /UBIN OOPPUT.PAS > OOPPUT.LOG')
@@ -11310,6 +11415,10 @@ try {
         (Join-Path $stageRoot 'OOPCHAR.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #CHAR comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-oop-char-cells.js' `
+        (Join-Path $stageRoot 'OOPCHARC.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_place_tile_cell.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #CHAR cell comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-oop-put.js' `
         (Join-Path $stageRoot 'OOPPUT.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')

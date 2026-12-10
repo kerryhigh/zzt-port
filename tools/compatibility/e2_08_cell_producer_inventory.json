@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 74,
-    "partial_direct_evidence": 6,
+    "verified_direct_D_DP": 75,
+    "partial_direct_evidence": 5,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -4721,8 +4721,28 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_draw",
+          "tools/runtime-compat/oop_place_tile_cell.c::capture_oop_char_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/OOPCHARC.PAS",
+          "tools/pascal-compat/compare-oop-char.js",
+          "tools/pascal-compat/compare-oop-char-cells.js",
+          "tools/pascal-compat/verify.ps1 -OopCharCellOnly",
+          "tools/runtime-compat/oop_place_tile_cell.c"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/OOPCHARC.OUT",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-oop-char-cell-writes.md",
+        "verification_result": "Two fresh DOSBox-X runs of the Turbo Pascal 5.5-compiled OOPCHARC.PAS probe repeated the pinned 93-byte capture byte-for-byte (SHA-256 8dd9b0a5befc7e14db869e4b556ab7a0fa320e54f9fd9f366d970e79ed5bddff). The direct Pascal/production comparison matched 8/8 #CHAR routes, 24/24 route/header fields, 12/12 ordered cell fields, and all 3 one-byte lengths: only values 1, 127, and 255 redraw Object tile (10,10) at screen (9,9), attribute $0F, with the selected CP437 byte; the five other values emit no cell write. The full focused runtime suite passed. This verifies OOP.PAS:785 for these existing boundary cases; AC002 remains partial, AC005 pending, with no integrated-fixture or blocker-closure credit."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0104",

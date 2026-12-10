@@ -865,6 +865,36 @@ OOP_PLACE_TILE_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+OOP_CHAR_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_draw",
+        "tools/runtime-compat/oop_place_tile_cell.c::capture_oop_char_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/OOPCHAR.PAS",
+        "tools/pascal-compat/OOPCHARC.PAS",
+        "tools/pascal-compat/compare-oop-char.js",
+        "tools/pascal-compat/compare-oop-char-cells.js",
+        "tools/pascal-compat/verify.ps1 -OopCharCellOnly",
+        "tools/runtime-compat/oop_place_tile_cell.c",
+    ],
+    "oracle_output": "tools/pascal-compat/oracle-outputs/OOPCHARC.OUT",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-oop-char-cell-writes.md",
+    "verification_result": (
+        "Two fresh DOSBox-X runs of the Turbo Pascal 5.5-compiled OOPCHARC.PAS probe repeated the pinned "
+        "93-byte capture byte-for-byte (SHA-256 8dd9b0a5befc7e14db869e4b556ab7a0fa320e54f9fd9f366d970e79ed5bddff). "
+        "The direct Pascal/production comparison matched 8/8 #CHAR routes, 24/24 route/header fields, "
+        "12/12 ordered cell fields, and all 3 one-byte lengths: only values 1, 127, and 255 redraw Object "
+        "tile (10,10) at screen (9,9), attribute $0F, with the selected CP437 byte; the five other values "
+        "emit no cell write. The full focused runtime suite passed. This verifies OOP.PAS:785 for these "
+        "existing boundary cases; AC002 remains partial, AC005 pending, with no integrated-fixture or "
+        "blocker-closure credit."
+    ),
+}
+
 BOMB_TOUCH_CELL_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -1010,6 +1040,7 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 1105): DOOR_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1017): SCROLL_TICK_CELL_DIRECT_VERIFICATION,
     ("OOP.PAS", 438): OOP_PLACE_TILE_CELL_DIRECT_VERIFICATION,
+    ("OOP.PAS", 785): OOP_CHAR_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1220): OOP_PLACE_TILE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 656): TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
