@@ -20,7 +20,7 @@ Acceptance status counts are generated from the frozen checklist inventory and t
 | E2-05 | partial | 4/5 | 1 | 0 | 80.0% |
 | E2-06 | partial | 0/5 | 4 | 1 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
-| E2-08 | partial | 2/5 | 2 | 1 | 40.0% |
+| E2-08 | partial | 3/5 | 1 | 1 | 60.0% |
 | E2-09 | partial | 2/5 | 3 | 0 | 40.0% |
 | E2-10 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-11 | open | 0/5 | 0 | 5 | 0.0% |
@@ -29,7 +29,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **26**; partial: **22**; pending: **10**; failing: **0**.
+- Passing/complete: **27**; partial: **21**; pending: **10**; failing: **0**.
 - Required evidence classes mapped: **58/58**; D: 46, S: 16, P: 15, DP: 52, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **10**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
@@ -625,6 +625,12 @@ Total unclassified source inventory entries: **653**; explicitly excluded: **112
 - Tested source commit `eafe64c619953a6fafd4fd39b5bfd5ff694158f8` (tree `ed7e7272a4cac272e2c76286d13bf4fef3ef9149`); published mirror [`e95c8bc217ffaa06046b80eb0995d0c4f67fac54`](https://github.com/kerryhigh/zzt-port/commit/e95c8bc217ffaa06046b80eb0995d0c4f67fac54) (tree `ed7e7272a4cac272e2c76286d13bf4fef3ef9149`).
 - Toolchain: Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Node v22.19.0; Python 3.13.7.
 - Evidence: [`tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md`](tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md).
+
+### Current E2-08 sound-producer inventory
+
+- Frozen source-call inventory: **41/41** runtime `SoundQueue` call sites have mapped direct compiled-Pascal and production differential evidence; **1** editor-only call site remains pending under E2-08-AC005. The subordinate inventory adds no acceptance IDs or duplicate probe totals: [`e2_08_sound_producer_inventory.json`](tools/compatibility/e2_08_sound_producer_inventory.json).
+- Integrated sound-order evidence: **10/10** frozen gameplay fixtures; **17** ordered logical sound events and **0** event differences across per-cycle/state-transition checkpoints. Physical speaker output remains environment-dependent and excluded.
+- E2-08-AC003 acceptance status: **complete** (D/DP producer matrix plus I replay support). E2-08 remains open; this acceptance closure does not change the **2/11** release-blocker count.
 
 ## Recent progress (latest 8 recorded entries)
 

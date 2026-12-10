@@ -1,0 +1,1283 @@
+{
+  "schema_version": 1,
+  "inventory_id": "E2-08-SOUND-PRODUCER-CALLSITES-V1",
+  "frozen_date": "2026-12-10",
+  "acceptance_scope": "Existing E2-08-AC003 requirement; this is a subordinate source-call mapping, not a new acceptance case or scope expansion.",
+  "related_acceptance_cases": [
+    "E2-08-AC003",
+    "E2-08-AC005"
+  ],
+  "call_source": "Direct SoundQueue invocations in reconstructed GAME.PAS, ELEMENTS.PAS, and OOP.PAS. Sound/NoSound adapter calls and SoundQueue declaration are not part of this queue-producer list.",
+  "reference_source_revision": "tools/compatibility/reference_source_hashes.sha256",
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+    "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50"
+  },
+  "summary": {
+    "source_callsites_total": 42,
+    "runtime_gameplay_callsites_total": 41,
+    "runtime_gameplay_callsites_verified_D_DP": 41,
+    "all_source_callsites_verified_D_DP": 41,
+    "pending_callsites": 1,
+    "AC003_scope_complete": true,
+    "AC005_sound_scope_complete": false
+  },
+  "groups": {
+    "pause_on_error": {
+      "id": "E2-08-SG-PAUSE-ON-ERROR",
+      "producer": "Editor saved-world refusal cue",
+      "production_implementation": [
+        "No shared production counterpart identified; original GAME.PAS::PauseOnError is called by EDITOR.PAS:746."
+      ],
+      "test_fixture": [
+        "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:746"
+      ],
+      "oracle_output": [],
+      "evidence": [],
+      "evidence_class": "S",
+      "status": "pending",
+      "verification_result": "Unverified D/DP. This editor-only path is outside gameplay producer criterion E2-08-AC003 and remains unresolved for E2-08-AC005."
+    },
+    "damage_stat": {
+      "id": "E2-08-SG-DAMAGE-STAT",
+      "producer": "GAME.PAS::DamageStat",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DAMAGE.PAS",
+        "tools/pascal-compat/compare-player-damage-sound.js",
+        "tools/runtime-compat/oop_movement.c::run_player_damage_sound_capture_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-damaging-touch/DAMAGE.OUT (hash and normalization recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "6/6 player/non-player routes and 139/139 fields matched; all five DamageStat SoundQueue branches are represented."
+    },
+    "board_attack": {
+      "id": "E2-08-SG-BOARD-ATTACK",
+      "producer": "GAME.PAS::BoardAttack",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_attack_tile",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/BEARPROBE.PAS",
+        "tools/pascal-compat/compare-bear-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "The selected Breakable attack reaches the priority-2 attack cue after DamageStat; 6/6 Bear routes and 86/86 captured integers matched, including final sound priority/state."
+    },
+    "board_shoot": {
+      "id": "E2-08-SG-BOARD-SHOOT",
+      "producer": "GAME.PAS::BoardShoot",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/OOPBUL.PAS",
+        "tools/pascal-compat/compare-oop-shoot-projectile.js",
+        "tools/runtime-compat/board_shoot.c::run_oop_shoot_board_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "4/4 Empty, Water, Solid, and Breakable cases and 248/248 fields matched, including the Breakable sound cue and blocked/success queue outcomes."
+    },
+    "passage_teleport": {
+      "id": "E2-08-SG-PASSAGE-TELEPORT",
+      "producer": "GAME.PAS::BoardPassageTeleport",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_passage_teleport",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/PASSAGE.PAS",
+        "tools/pascal-compat/compare-passage-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_passage_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport-current-routine-mapping.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "1/1 selected last-matching-passage route and 47/47 fields matched, including all 30 transition sound bytes."
+    },
+    "game_debug_prompt": {
+      "id": "E2-08-SG-GAME-DEBUG-PROMPT",
+      "producer": "GAME.PAS::GameDebugPrompt",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DEBUGPR.PAS",
+        "tools/pascal-compat/compare-game-debug-prompt.js",
+        "tools/runtime-compat/oop_movement.c::run_game_debug_prompt_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.json (oracle output metadata)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "16 controlled commands and 4,000 captured state fields matched; the original routine queues its common priority-10 cue after each command."
+    },
+    "bullet_tick": {
+      "id": "E2-08-SG-BULLET-TICK",
+      "producer": "ELEMENTS.PAS::ElementBulletTick",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/BULLETPR.PAS",
+        "tools/pascal-compat/compare-bullet-sound.js",
+        "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-bullet-tick-sound.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-bullet-tick-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "6/6 bullet paths and 132/132 state/sound fields matched, including all three ricochet cues."
+    },
+    "bomb_tick": {
+      "id": "E2-08-SG-BOMB-TICK",
+      "producer": "ELEMENTS.PAS::ElementBombTick",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/BOMBPRB.PAS",
+        "tools/pascal-compat/compare-bomb-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "6/6 idle, odd/even countdown, warning melody, detonation, and byte-wrap routes matched 138/138 fields."
+    },
+    "bomb_touch": {
+      "id": "E2-08-SG-BOMB-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementBombTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/BOMBPRB.PAS",
+        "tools/pascal-compat/compare-bomb-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_bomb_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-bomb-touch/BOMB.OUT (hash recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "The activation producer route matched 1/1 case and 22/22 state/sound fields; push and blocked outcomes are separately source-reviewed."
+    },
+    "transporter_move": {
+      "id": "E2-08-SG-TRANSPORTER-MOVE",
+      "producer": "ELEMENTS.PAS::ElementTransporterMove",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TRANSPRT.PAS",
+        "tools/pascal-compat/compare-transporter-touch.js",
+        "tools/runtime-compat/transporter.c"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-transporter-touch/TRANSPRT.OUT (hash recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "5/5 routes and 62/62 printed player, delta, priority, length, and sound-byte fields matched."
+    },
+    "energizer_touch": {
+      "id": "E2-08-SG-ENERGIZER-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementEnergizerTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/ENERGYPR.PAS",
+        "tools/pascal-compat/compare-energizer-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_energizer_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-energizer-touch/ENERGY.OUT (hash recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "3/3 first, repeat, and broadcast routes and 484/484 captured fields matched, including the 112-byte queues."
+    },
+    "slime_touch": {
+      "id": "E2-08-SG-SLIME-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementSlimeTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DAMAGE.PAS",
+        "tools/pascal-compat/compare-slime-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_slime_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md (DAMAGE.OUT route)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "1/1 direct Slime-touch route and 19/19 fields matched, including priority interaction and all active queue bytes."
+    },
+    "duplicator_tick": {
+      "id": "E2-08-SG-DUPLICATOR-TICK",
+      "producer": "ELEMENTS.PAS::ElementDuplicatorTick",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/PUSHDUP.PAS",
+        "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+        "tools/runtime-compat/oop_movement.c::capture_push_tick_state"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/PUSHDUP-TICK.EXPECTED"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-01-e2-08-pusher-duplicator-sound-complete.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "The existing eight Duplicator routes are part of 12/12 Pusher/Duplicator cases; full queue capture matched 828/828 fields and 60 active bytes."
+    },
+    "scroll_touch": {
+      "id": "E2-08-SG-SCROLL-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementScrollTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/SCROLLTH.PAS",
+        "tools/pascal-compat/compare-scroll-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_scroll_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-02-e2-08-scroll-touch-sound.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-02-e2-08-scroll-touch-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "2/2 default-title and @Scroll routes matched 522/522 queue fields and 40/40 active bytes."
+    },
+    "key_touch": {
+      "id": "E2-08-SG-KEY-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementKeyTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DOORPRB.PAS",
+        "tools/pascal-compat/compare-key-touch-message.js",
+        "tools/runtime-compat/oop_movement.c::run_key_touch_message_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "16/16 first/duplicate routes across all eight key indices matched 1,408/1,408 state, message, and sound fields."
+    },
+    "ammo_gem_touch": {
+      "id": "E2-08-SG-AMMO-GEM-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementAmmoTouch / ElementGemTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/ITEMDIF.PAS",
+        "tools/pascal-compat/ITEMMSG.PAS",
+        "tools/pascal-compat/compare-item-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_item_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-item-touch/ITEMDIF.OUT and ITEMMSG.OUT (hashes recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+        "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "8/8 ordinary, signed-wrap, first-message, and repeated pickup routes matched 288/288 direct fields; E2-10-F03 also compares their ordered gameplay events."
+    },
+    "door_touch": {
+      "id": "E2-08-SG-DOOR-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementDoorTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DOORPRB.PAS",
+        "tools/pascal-compat/compare-door-sound.js",
+        "tools/runtime-compat/oop_movement.c::run_door_sound_capture_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-door-sound/DOORPRB.OUT (hash recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "17/17 Black-key alias and colored locked/open routes matched 272/272 sound priority/length/byte fields."
+    },
+    "pushable_touch": {
+      "id": "E2-08-SG-PUSHABLE-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementPushableTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/PUSHTCH.PAS",
+        "tools/pascal-compat/compare-pushable-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "The 16-route current direct matrix matched 1,008/1,008 fields, including push and transporter sound queues."
+    },
+    "pusher_tick": {
+      "id": "E2-08-SG-PUSHER-TICK",
+      "producer": "ELEMENTS.PAS::ElementPusherTick",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/PUSHDUP.PAS",
+        "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+        "tools/runtime-compat/oop_movement.c::capture_push_tick_state"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/PUSHDUP-TICK.EXPECTED"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-01-e2-08-pusher-duplicator-sound-complete.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "The four Pusher routes are part of 12/12 Pusher/Duplicator cases; full queue capture matched 828/828 fields and 60 active bytes."
+    },
+    "torch_touch": {
+      "id": "E2-08-SG-TORCH-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementTorchTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TORCHPR.PAS",
+        "tools/pascal-compat/compare-torch-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_torch_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-torch-touch/TORCH.OUT (hash recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-torch-touch-producer.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "2/2 first/repeat routes matched 35/35 sound/state fields, including signed counter wrap."
+    },
+    "invisible_touch": {
+      "id": "E2-08-SG-INVISIBLE-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementInvisibleTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TERRAIN.PAS",
+        "tools/pascal-compat/compare-terrain-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_terrain_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "Two Invisible routes are among the six terrain cases; all six cases and 70/70 fields matched."
+    },
+    "forest_touch": {
+      "id": "E2-08-SG-FOREST-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementForestTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TERRAIN.PAS",
+        "tools/pascal-compat/compare-terrain-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_terrain_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "Both first-use/repeat Forest routes are among the six terrain cases; all six cases and 70/70 fields matched."
+    },
+    "water_touch": {
+      "id": "E2-08-SG-WATER-TOUCH",
+      "producer": "ELEMENTS.PAS::ElementWaterTouch",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_water_touch",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TERRAIN.PAS",
+        "tools/pascal-compat/compare-terrain-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_terrain_touch_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "The Water no-op touch sound route is among the six terrain cases; all six cases and 70/70 fields matched."
+    },
+    "player_shoot": {
+      "id": "E2-08-SG-PLAYER-SHOOT",
+      "producer": "ELEMENTS.PAS::ElementPlayerTick successful-shot cue",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/PLAYERST.PAS",
+        "tools/pascal-compat/compare-player-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-verification/PLAYERST.OUT (oracle hash recorded in latest_verification.json)"
+      ],
+      "evidence": [
+        "tools/pascal-compat/PLAYERST.PAS",
+        "tools/pascal-compat/compare-player-tick.js",
+        "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "Existing PLAYERST direct/production comparison covers successful shot queues for held-direction and space-key routes, plus blocked/limit/no-direction cases."
+    },
+    "player_tick_cues": {
+      "id": "E2-08-SG-PLAYER-TICK-CUES",
+      "producer": "ELEMENTS.PAS::ElementPlayerTick torch expiry and Energizer warning",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerSoundTick",
+        "tools/pascal-compat/compare-element-draw.js",
+        "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "2/2 routes and 48/48 normalized state/sound fields matched in two fresh direct comparisons."
+    },
+    "player_time_limit": {
+      "id": "E2-08-SG-PLAYER-TIME-LIMIT",
+      "producer": "ELEMENTS.PAS::ElementPlayerTick time-limit warning",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TIMLIM.PAS",
+        "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+        "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-verification/TIMLIM.OUT (hash recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "16/16 timed-board checkpoints and 1,584/1,584 fields matched, including exact warning cue and adjacent timer/damage boundaries."
+    },
+    "oop_error": {
+      "id": "E2-08-SG-OOP-ERROR",
+      "producer": "OOP.PAS::OopError",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/OOPERR.PAS",
+        "tools/pascal-compat/compare-oop-errors.js",
+        "tools/runtime-compat/oop_errors.c"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "All nine OopError call sites and 144/144 stable message, cursor, timer, and sound fields matched."
+    },
+    "oop_shoot": {
+      "id": "E2-08-SG-OOP-SHOOT",
+      "producer": "OOP.PAS::OopExecute #SHOOT",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/OOPSHOOT.PAS",
+        "tools/pascal-compat/compare-oop-shoot.js",
+        "tools/runtime-compat/oop_label.c::run_oop_shoot_sound_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-sound-shoot/OOPSHOT.OUT (hash recorded in evidence)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "2/2 success/blocked producer cases and 24/24 queue/state fields matched; the real BoardShoot path is separately compared for four target classes."
+    },
+    "oop_play": {
+      "id": "E2-08-SG-OOP-PLAY",
+      "producer": "OOP.PAS::OopExecute #PLAY",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/OOPPLAY.PAS",
+        "tools/pascal-compat/compare-oop-play.js",
+        "tools/runtime-compat/oop_label.c::run_oop_play_sound_checks"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-sound-play/OOPPLAY.OUT and tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md",
+        "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md",
+        "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "6/6 producer routes and 337/337 queue/state fields matched at the parser boundary; grammar probes separately match 31/31 cases and 649/649 output bytes."
+    }
+  },
+  "callsites": [
+    {
+      "id": "E2-08-SP-GAME-0648",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "scope": "editor_only_world_refusal",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:648",
+      "routine": "PauseOnError",
+      "source_text": "SoundQueue(1, SoundParse('s004x114x9'));",
+      "evidence_group": "pause_on_error",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-SP-GAME-1180",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1180",
+      "routine": "DamageStat",
+      "source_text": "SoundQueue(4, #32#1#35#1#39#1#48#1#16#1);",
+      "evidence_group": "damage_stat",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1194",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1194",
+      "routine": "DamageStat",
+      "source_text": "SoundQueue(4, #16#1#32#1#19#1#35#1);",
+      "evidence_group": "damage_stat",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1196",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1196",
+      "routine": "DamageStat",
+      "source_text": "SoundQueue(5, #32#3#35#3#39#3#48#3#39#3#42#3#50#3#55#3#53#3#56#3#64#3#69#3#16#10);",
+      "evidence_group": "damage_stat",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1201",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1201",
+      "routine": "DamageStat",
+      "source_text": "E_BULLET: SoundQueue(3, #32#1);",
+      "evidence_group": "damage_stat",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1204",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1204",
+      "routine": "DamageStat",
+      "source_text": "SoundQueue(3, #64#1#16#1#80#1#48#1)",
+      "evidence_group": "damage_stat",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1242",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1242",
+      "routine": "BoardAttack",
+      "source_text": "SoundQueue(2, #16#1);",
+      "evidence_group": "board_attack",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1267",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1267",
+      "routine": "BoardShoot",
+      "source_text": "SoundQueue(2, #16#1);",
+      "evidence_group": "board_shoot",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1349",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1349",
+      "routine": "BoardPassageTeleport",
+      "source_text": "SoundQueue(4, #48#1#52#1#55#1#49#1#53#1#56#1#50#1#54#1#57#1#51#1#55#1#58#1#52#1#56#1#64#1);",
+      "evidence_group": "passage_teleport",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-GAME-1405",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1405",
+      "routine": "GameDebugPrompt",
+      "source_text": "SoundQueue(10, #39#4);",
+      "evidence_group": "game_debug_prompt",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0343",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:343",
+      "routine": "ElementBulletTick",
+      "source_text": "SoundQueue(1, #249#1);",
+      "evidence_group": "bullet_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0364",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:364",
+      "routine": "ElementBulletTick",
+      "source_text": "SoundQueue(1, #249#1);",
+      "evidence_group": "bullet_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0374",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:374",
+      "routine": "ElementBulletTick",
+      "source_text": "SoundQueue(1, #249#1);",
+      "evidence_group": "bullet_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0565",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:565",
+      "routine": "ElementBombTick",
+      "source_text": "SoundQueue(1, #96#1#80#1#64#1#48#1#32#1#16#1);",
+      "evidence_group": "bomb_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0574",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:574",
+      "routine": "ElementBombTick",
+      "source_text": "SoundQueue(1, #248#1)",
+      "evidence_group": "bomb_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0576",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:576",
+      "routine": "ElementBombTick",
+      "source_text": "SoundQueue(1, #245#1);",
+      "evidence_group": "bomb_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0589",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:589",
+      "routine": "ElementBombTouch",
+      "source_text": "SoundQueue(4, #48#1#53#1#64#1#69#1#80#1);",
+      "evidence_group": "bomb_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0640",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:640",
+      "routine": "ElementTransporterMove",
+      "source_text": "SoundQueue(3, #48#1#66#1#52#1#70#1#56#1#74#1#64#1#82#1);",
+      "evidence_group": "transporter_move",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0704",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:704",
+      "routine": "ElementEnergizerTouch",
+      "source_text": "SoundQueue(9, #32#3#35#3#36#3#37#3#53#3#37#3#35#3#32#3",
+      "evidence_group": "energizer_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0777",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:777",
+      "routine": "ElementSlimeTouch",
+      "source_text": "SoundQueue(2, #32#1#35#1);",
+      "evidence_group": "slime_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0996",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:996",
+      "routine": "ElementDuplicatorTick",
+      "source_text": "SoundQueue(3, #48#2#50#2#52#2#53#2#55#2);",
+      "evidence_group": "duplicator_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-0998",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:998",
+      "routine": "ElementDuplicatorTick",
+      "source_text": "SoundQueue(3, #24#1#22#1);",
+      "evidence_group": "duplicator_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1033",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1033",
+      "routine": "ElementScrollTouch",
+      "source_text": "SoundQueue(2, SoundParse('c-c+d-d+e-e+f-f+g-g'));",
+      "evidence_group": "scroll_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1050",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1050",
+      "routine": "ElementKeyTouch",
+      "source_text": "SoundQueue(2, #48#2#32#2);",
+      "evidence_group": "key_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1056",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1056",
+      "routine": "ElementKeyTouch",
+      "source_text": "SoundQueue(2, #64#1#68#1#71#1#64#1#68#1#71#1#64#1#68#1#71#1#80#2);",
+      "evidence_group": "key_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1066",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1066",
+      "routine": "ElementAmmoTouch",
+      "source_text": "SoundQueue(2, #48#1#49#1#50#1);",
+      "evidence_group": "ammo_gem_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1082",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1082",
+      "routine": "ElementGemTouch",
+      "source_text": "SoundQueue(2, #64#1#55#1#52#1#48#1);",
+      "evidence_group": "ammo_gem_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1111",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1111",
+      "routine": "ElementDoorTouch",
+      "source_text": "SoundQueue(3, #48#1#55#1#59#1#48#1#55#1#59#1#64#4);",
+      "evidence_group": "door_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1114",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1114",
+      "routine": "ElementDoorTouch",
+      "source_text": "SoundQueue(3, #23#1#16#1);",
+      "evidence_group": "door_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1121",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1121",
+      "routine": "ElementPushableTouch",
+      "source_text": "SoundQueue(2, #21#1);",
+      "evidence_group": "pushable_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1155",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1155",
+      "routine": "ElementPusherTick",
+      "source_text": "SoundQueue(2, #21#1);",
+      "evidence_group": "pusher_tick",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1179",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1179",
+      "routine": "ElementTorchTouch",
+      "source_text": "SoundQueue(3, #48#1#57#1#52#2);",
+      "evidence_group": "torch_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1188",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1188",
+      "routine": "ElementInvisibleTouch",
+      "source_text": "SoundQueue(3, #18#1#16#1);",
+      "evidence_group": "invisible_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1198",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1198",
+      "routine": "ElementForestTouch",
+      "source_text": "SoundQueue(3, #57#1);",
+      "evidence_group": "forest_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1262",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1262",
+      "routine": "ElementWaterTouch",
+      "source_text": "SoundQueue(3, #64#1#80#1);",
+      "evidence_group": "water_touch",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1379",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1379",
+      "routine": "ElementPlayerTick",
+      "source_text": "SoundQueue(2, #64#1#48#1#32#1);",
+      "evidence_group": "player_shoot",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1463",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1463",
+      "routine": "ElementPlayerTick",
+      "source_text": "SoundQueue(3, #48#1#32#1#16#1);",
+      "evidence_group": "player_tick_cues",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1474",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1474",
+      "routine": "ElementPlayerTick",
+      "source_text": "SoundQueue(9, #32#3#26#3#23#3#22#3#21#3#19#3#16#3)",
+      "evidence_group": "player_tick_cues",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-ELEMENTS-1487",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1487",
+      "routine": "ElementPlayerTick",
+      "source_text": "SoundQueue(3, #64#6#69#6#64#6#53#6#64#6#69#6#64#10);",
+      "evidence_group": "player_time_limit",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-OOP-0044",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:44",
+      "routine": "OopError",
+      "source_text": "SoundQueue(5, #80#10);",
+      "evidence_group": "oop_error",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-OOP-0648",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:648",
+      "routine": "OopExecute",
+      "source_text": "SoundQueue(2, #48#1#38#1);",
+      "evidence_group": "oop_shoot",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-SP-OOP-0775",
+      "acceptance_case_ids": [
+        "E2-08-AC003",
+        "E2-08-AC005"
+      ],
+      "scope": "gameplay_runtime",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:775",
+      "routine": "OopExecute",
+      "source_text": "SoundQueue(-1, textLine);",
+      "evidence_group": "oop_play",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    }
+  ],
+  "integrated_order_evidence": {
+    "evidence_class": "I",
+    "manifest": "tools/compatibility/integrated_replay_fixture_manifest.json",
+    "required_fixtures": 10,
+    "completed_fixtures": 10,
+    "logical_sound_events": 17,
+    "logical_sound_event_differences": 0,
+    "comparison": "Each required integrated replay compares ordered logical SoundQueue requests and queue state at its cycle/state-transition checkpoints; hardware sound is excluded.",
+    "evidence": [
+      "COMPATIBILITY_PROGRESS.md:E2-10 integrated replay results",
+      "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+      "tools/compatibility/evidence/2026-11-25-e2-10-sound-event-capture.md"
+    ]
+  },
+  "remaining_limitations": [
+    "The single Editor.PAS caller of PauseOnError queues a refusal cue but has no direct production differential; it is outside E2-08-AC003 gameplay scope and remains pending for AC005.",
+    "This inventory covers logical SoundQueue calls only. Sound/NoSound device requests are adapter-level and are not counted in the AC003 queue-capture denominator.",
+    "Sound-device waveform, PIT interrupt cadence, and audible output are environment-dependent and excluded; controlled logical timer ticks are directly compared in SOUNDTIK and TIMLIM probes."
+  ]
+}

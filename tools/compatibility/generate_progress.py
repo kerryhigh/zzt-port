@@ -16,6 +16,7 @@ SERIALIZATION_MANIFEST = ROOT / "tools/compatibility/serialization_fixture_manif
 SERIALIZATION_FIELD_AUDIT = ROOT / "tools/compatibility/serialization_field_audit.json"
 INTEGRATED_FIXTURE_MANIFEST = ROOT / "tools/compatibility/integrated_replay_fixture_manifest.json"
 SUPPLEMENTAL_RUNS = ROOT / "tools/compatibility/supplemental_verification_records.json"
+SOUND_PRODUCER_INVENTORY = ROOT / "tools/compatibility/e2_08_sound_producer_inventory.json"
 OUT = ROOT / "COMPATIBILITY_PROGRESS.md"
 
 # Later source review clarified that OopReadValue accepts digits only; preserve
@@ -59,6 +60,11 @@ def main() -> None:
         json.loads(INTEGRATED_FIXTURE_MANIFEST.read_text(encoding="utf-8"))
         if INTEGRATED_FIXTURE_MANIFEST.exists()
         else {"required_fixture_count": 0, "fixtures": []}
+    )
+    sound_producer_inventory = (
+        json.loads(SOUND_PRODUCER_INVENTORY.read_text(encoding="utf-8"))
+        if SOUND_PRODUCER_INVENTORY.exists()
+        else {}
     )
     integrated_fixtures = integrated_fixture_manifest.get("fixtures", [])
     required_fixture_count = integrated_fixture_manifest.get("required_fixture_count", 0)
@@ -1959,6 +1965,17 @@ def main() -> None:
             f"- Tested source commit `{door_touch_sound.get('tested_source_revision', 'not recorded')}` (tree `{door_touch_sound.get('tested_source_tree_sha', 'not recorded')}`); published mirror [`{door_touch_sound.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{door_touch_sound.get('published_source_commit', 'not recorded')}) (tree `{door_touch_sound.get('published_source_tree_sha', 'not recorded')}`).",
             f"- Toolchain: {door_touch_sound.get('toolchain', {}).get('pascal', 'Pascal version not recorded')}; DOSBox-X {door_touch_sound.get('toolchain', {}).get('dosbox_x', 'version not recorded')}; Node {door_touch_sound.get('toolchain', {}).get('node', 'version not recorded')}; Python {door_touch_sound.get('toolchain', {}).get('python', 'version not recorded')}.",
             f"- Evidence: [`{door_touch_sound.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md).",
+        ])
+    sound_source_summary = sound_producer_inventory.get("summary", {})
+    integrated_sound = sound_producer_inventory.get("integrated_order_evidence", {})
+    if sound_source_summary:
+        lines.extend([
+            "",
+            "### Current E2-08 sound-producer inventory",
+            "",
+            f"- Frozen source-call inventory: **{sound_source_summary.get('runtime_gameplay_callsites_verified_D_DP', 0)}/{sound_source_summary.get('runtime_gameplay_callsites_total', 0)}** runtime `SoundQueue` call sites have mapped direct compiled-Pascal and production differential evidence; **{sound_source_summary.get('pending_callsites', 0)}** editor-only call site remains pending under E2-08-AC005. The subordinate inventory adds no acceptance IDs or duplicate probe totals: [`e2_08_sound_producer_inventory.json`](tools/compatibility/e2_08_sound_producer_inventory.json).",
+            f"- Integrated sound-order evidence: **{integrated_sound.get('completed_fixtures', 0)}/{integrated_sound.get('required_fixtures', 0)}** frozen gameplay fixtures; **{integrated_sound.get('logical_sound_events', 0)}** ordered logical sound events and **{integrated_sound.get('logical_sound_event_differences', 0)}** event differences across per-cycle/state-transition checkpoints. Physical speaker output remains environment-dependent and excluded.",
+            f"- E2-08-AC003 acceptance status: **{acceptance_status_by_id.get('E2-08-AC003', 'unclassified')}** (D/DP producer matrix plus I replay support). E2-08 remains open; this acceptance closure does not change the **{closed}/11** release-blocker count.",
         ])
     lines.extend([
         "",
