@@ -969,6 +969,39 @@ DAMAGE_STAT_REENTER_CELL_DIRECT_VERIFICATION = {
 }
 
 
+PLAYER_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/DRAWPRB.PAS",
+        "tools/pascal-compat/compare-element-draw.js",
+        "tools/pascal-compat/verify.ps1 -ElementDrawOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": (
+        "build/pascal-compat-element-draw/DRAWPRB.OUT; 3661 bytes; SHA-256 "
+        "4fcc13da1b6b8aaa8adacd4a908631507bdd05066b57531dbf067d261b26066a; generated, not committed"
+    ),
+    "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-player-tick-cell-callsite-cross-reference.md",
+        "tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md",
+    ],
+    "verification_result": (
+        "Two fresh current-source ElementDrawOnly runs produced byte-identical 3661-byte Pascal captures; "
+        "the production element-draw differential and shared runtime suite passed in both runs. The frozen "
+        "AC004 probe covers 18 original Player tick routes, including all 14 energized CurrentTick residues, "
+        "energizer expiry duplicate redraws, both normal-reset predicates, and stable no-redraw; its recorded "
+        "direct D/DP result is 144/144 Player state/write fields. This maps only ELEMENTS.PAS:1333, :1337, "
+        "and :1477 to direct D/DP evidence. No integrated fixture credit or acceptance-status change; AC002 "
+        "remains partial and AC005 remains pending."
+    ),
+}
+
+
 DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 888): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 890): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
@@ -989,6 +1022,9 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 562): BOMB_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 776): SLIME_TOUCH_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1184): DAMAGE_STAT_REENTER_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1333): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1337): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1477): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 713): ENERGIZER_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 697): STAR_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 420): SPINNING_GUN_TICK_CELL_DIRECT_VERIFICATION,

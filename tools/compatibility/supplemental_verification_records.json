@@ -9074,6 +9074,103 @@
       "cell_producer_inventory_partial": 9,
       "cell_producer_inventory_source_only": 184,
       "cell_producer_inventory_pending": 0
+    },
+    {
+      "id": "2026-12-10-e2-08-player-tick-cell-callsite-cross-reference",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC004",
+      "routine": "ElementPlayerTick BoardDrawTile calls at ELEMENTS.PAS:1333, :1337, and :1477",
+      "evidence_class": "D+DP",
+      "result": "passed_current_source_direct_Pascal_production_differential; AC004 remains complete; AC002 partial and AC005 pending",
+      "acceptance_case_status": "complete",
+      "source_revision": "da4e549c5354cd06148c1ca2ebb305084d21cfd6",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 3661,
+      "direct_pascal_raw_output_sha256": "4fcc13da1b6b8aaa8adacd4a908631507bdd05066b57531dbf067d261b26066a",
+      "oracle_capture": "build/pascal-compat-element-draw/DRAWPRB.OUT (ignored build artifact)",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-player-tick-cell-callsite-cross-reference.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Two fresh current-source ElementDrawOnly runs repeated the 3,661-byte Pascal capture byte-for-byte and each passed the production element-draw differential plus shared runtime suite. Reused AC004 direct evidence maps the energized redraw, normal-reset redraw, and Energizer-expiry redraw at ELEMENTS.PAS:1333, :1337, and :1477 to D/DP. AC004 remains complete; AC002 remains partial and AC005 pending. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "Current Pascal output SHA-256 4fcc13da1b6b8aaa8adacd4a908631507bdd05066b57531dbf067d261b26066a, identical across two fresh sessions. Prior AC004 route matrix: 18 Player tick routes and 144/144 direct D/DP state/write fields.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 308720,
+        "sha256": "a9411e23820b7dee7d8beb2d3ae7b938c1e07e1fa77416d7465bfa3a0f5d0aca"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "0644a43072ceef058e61e333561e1600b864a0745dd2e762b8689a73350c2ba6",
+        "comparator_sha256": "e5fd021fb05771b6aac0c18d87e5a2e59e8e378ddc11c4dc363719362a108b4f"
+      },
+      "verification_commands": [
+        "pwsh -NoProfile -File tools/pascal-compat/verify.ps1 -ElementDrawOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (run twice; both exit 0; identical captures, D/DP and runtime suite pass)"
+      ],
+      "oracle_interventions": "DRAWPRB.PAS initializes deterministic Player/world state and CurrentTick/Energizer values, assigns VideoWriteText to a quiet capture callback, and invokes original ElementDefs[E_PLAYER].TickProc(0). Production invokes current shared Player tick/draw callbacks. No Pascal gameplay body is modified.",
+      "blocker_closure_credit": false,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-1333",
+        "E2-08-DRAW-ELEMENTS-1337",
+        "E2-08-DRAW-ELEMENTS-1477"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC004",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_bytes": 3661,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-element-draw/DRAWPRB.OUT"
+      ],
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_exit_codes": [
+        0,
+        0
+      ],
+      "source_tree_sha": "d12471c70bf6c5af15a58c9d49d170c1e0e72642",
+      "local_source_commit": "da4e549c5354cd06148c1ca2ebb305084d21cfd6",
+      "local_source_tree_sha": "d12471c70bf6c5af15a58c9d49d170c1e0e72642",
+      "published_source_commit": "70dcdf0072011132126ef8e6be13633688364ba1",
+      "published_revision": "70dcdf0072011132126ef8e6be13633688364ba1",
+      "published_parent": "9065f130e857a147fb7b97d775a2c3cf02c8ae1c",
+      "published_tree_sha": "d12471c70bf6c5af15a58c9d49d170c1e0e72642",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "explained_test_harness_diagnostic_failures": 0,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "5ad2ac22a62a1411e99cff1ca0d9af669ed5b231138b74a71cc3a7ef7159dff1",
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 71,
+      "cell_producer_inventory_partial": 9,
+      "cell_producer_inventory_source_only": 184,
+      "cell_producer_inventory_pending": 0,
+      "differential_comparisons_passed": 2
     }
   ]
 }
