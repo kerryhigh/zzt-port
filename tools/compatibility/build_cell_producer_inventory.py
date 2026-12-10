@@ -673,6 +673,33 @@ BOMB_TICK_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+SLIME_TOUCH_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_touch",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/DAMAGE.PAS",
+        "tools/pascal-compat/compare-slime-touch.js",
+        "tools/pascal-compat/verify.ps1 -DamagingTouchOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-slime-touch-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-slime-touch-cell-writes.md",
+    "verification_result": (
+        "Two fresh TP 5.5/DOSBox-X sessions repeat the complete DAMAGE.OUT capture byte-for-byte. One current "
+        "D/DP comparison matches the existing SlimeTouch state route (19/19 fields) and both ordered writes "
+        "(9/9 event fields, 28/28 total): RemoveStat restores the underlying empty tile before the explicit "
+        "ElementSlimeTouch Breakable redraw at ELEMENTS.PAS:776. The focused runtime suite, ElementDamagingTouch, "
+        "and six DamageStat sound routes pass. AC002 remains partial, AC005 remains pending, and no integrated "
+        "replay or blocker closure credit is claimed."
+    ),
+}
+
 
 DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
@@ -683,6 +710,7 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 1196): TERRAIN_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 587): BOMB_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 562): BOMB_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 776): SLIME_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 494): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 498): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1034): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,

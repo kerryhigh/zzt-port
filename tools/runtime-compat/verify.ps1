@@ -538,7 +538,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_energizer_touch_capture_checks', '-Wl,--export=energizer_touch_state_output_ptr', '-Wl,--export=energizer_touch_message_output_ptr', '-Wl,--export=energizer_touch_sound_output_ptr',
 	'-Wl,--export=energizer_touch_broadcast_state_output_ptr', '-Wl,--export=energizer_touch_broadcast_message_output_ptr', '-Wl,--export=energizer_touch_broadcast_sound_output_ptr',
 	'-Wl,--export=run_terrain_touch_capture_checks', '-Wl,--export=terrain_touch_output_ptr', '-Wl,--export=terrain_touch_cell_output_ptr',
-	'-Wl,--export=run_slime_touch_capture_checks', '-Wl,--export=slime_touch_output_ptr',
+	'-Wl,--export=run_slime_touch_capture_checks', '-Wl,--export=slime_touch_output_ptr', '-Wl,--export=slime_touch_cell_output_ptr',
 	'-Wl,--export=run_damaging_touch_capture_checks', '-Wl,--export=damaging_touch_output_ptr',
 	'-Wl,--export=run_player_damage_sound_capture_checks', '-Wl,--export=player_damage_sound_output_ptr',
 	'-Wl,--export=run_passage_touch_capture_checks', '-Wl,--export=passage_touch_output_ptr',

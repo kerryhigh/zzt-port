@@ -1,8 +1,24 @@
 program DamageProbe;
 uses Crt, Video, GameVars, Elements, Sounds, Game;
+var
+	captureCell: boolean;
+	capturedCellCount: integer;
+	capturedCellX, capturedCellY, capturedCellColor, capturedCellCharacter: array[1..2] of byte;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
+	if captureCell and (x = 10) and (y = 9) then begin
+		capturedCellCount := capturedCellCount + 1;
+		if capturedCellCount <= 2 then begin
+			capturedCellX[capturedCellCount] := x;
+			capturedCellY[capturedCellCount] := y;
+			capturedCellColor[capturedCellCount] := color;
+			if Length(text) > 0 then
+				capturedCellCharacter[capturedCellCount] := Ord(text[1])
+			else
+				capturedCellCharacter[capturedCellCount] := 0;
+		end;
+	end;
 end;
 {$F-}
 var
@@ -42,6 +58,17 @@ begin
 		Write(output, ' ', Ord(SoundBuffer[i]));
 	WriteLn(output, ' delta ', deltaX, ' ', deltaY);
 	Flush(output);
+end;
+
+procedure PrintSlimeTouchCell;
+var
+	i: integer;
+begin
+	Write(output, 'slime-touch-cell ', capturedCellCount);
+	for i := 1 to 2 do
+		Write(output, ' ', capturedCellX[i], ' ', capturedCellY[i], ' ',
+			capturedCellColor[i], ' ', capturedCellCharacter[i]);
+	WriteLn(output);
 end;
 
 begin
@@ -116,8 +143,13 @@ begin
 	Board.Stats[1].Under.Color := $70;
 	Board.Tiles[11][10].Element := E_SLIME;
 	Board.Tiles[11][10].Color := $3A;
+	capturedCellCount := 0;
+	captureCell := true;
 	ElementDefs[E_SLIME].TouchProc(11, 10, 0, deltaX, deltaY);
+	captureCell := false;
+	if capturedCellCount <> 2 then Halt(90);
 	PrintState('slime-touch');
+	PrintSlimeTouchCell;
 
 	ResetScene;
 	Board.StatCount := 1;

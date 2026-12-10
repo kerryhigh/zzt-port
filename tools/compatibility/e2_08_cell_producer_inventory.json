@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 57,
-    "partial_direct_evidence": 23,
+    "verified_direct_D_DP": 58,
+    "partial_direct_evidence": 22,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -2812,8 +2812,27 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DAMAGE.PAS",
+          "tools/pascal-compat/compare-slime-touch.js",
+          "tools/pascal-compat/verify.ps1 -DamagingTouchOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-slime-touch-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-slime-touch-cell-writes.md",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions repeat the complete DAMAGE.OUT capture byte-for-byte. One current D/DP comparison matches the existing SlimeTouch state route (19/19 fields) and both ordered writes (9/9 event fields, 28/28 total): RemoveStat restores the underlying empty tile before the explicit ElementSlimeTouch Breakable redraw at ELEMENTS.PAS:776. The focused runtime suite, ElementDamagingTouch, and six DamageStat sound routes pass. AC002 remains partial, AC005 remains pending, and no integrated replay or blocker closure credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0825",

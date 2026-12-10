@@ -8,6 +8,12 @@ if (!pascalPath || !wasmPath) {
 const lines = fs.readFileSync(pascalPath, 'ascii').split(/\r?\n/);
 const line = lines.find(candidate => candidate.startsWith('slime-touch '));
 if (!line) throw new Error('Turbo Pascal DAMAGE.OUT is missing the slime-touch row');
+const cellLine = lines.find(candidate => candidate.startsWith('slime-touch-cell '));
+if (!cellLine) throw new Error('Turbo Pascal DAMAGE.OUT is missing the slime-touch-cell row');
+const expectedCell = cellLine.trim().split(/\s+/).slice(1).map(Number);
+if (expectedCell.length !== 9 || expectedCell.some(value => !Number.isInteger(value))) {
+  throw new Error('Malformed Turbo Pascal slime-touch-cell row: ' + cellLine);
+}
 
 const match = line.match(/^slime-touch health (-?\d+) player (-?\d+) (-?\d+) tile (-?\d+) (-?\d+) message "([^"]*)" stats (-?\d+)(?: (-?\d+))? sound (-?\d+) (-?\d+)((?: -?\d+)*) delta (-?\d+) (-?\d+)$/);
 if (!match) throw new Error('Malformed Turbo Pascal slime-touch row: ' + line);
@@ -66,7 +72,21 @@ const expected = [
       throw new Error('ElementSlimeTouch ' + names[index] + ' differs: production=' + actual[index] + ', Turbo Pascal=' + expected[index]);
     }
   }
+  const cellPointer = instance.exports.slime_touch_cell_output_ptr();
+  const actualCell = new Int16Array(instance.exports.memory.buffer, cellPointer, expectedCell.length);
+  const cellNames = [
+    'target-coordinate write count',
+    'RemoveStat video x', 'RemoveStat video y', 'RemoveStat DOS color attribute', 'RemoveStat CP437 character',
+    'ElementSlimeTouch video x', 'ElementSlimeTouch video y', 'ElementSlimeTouch DOS color attribute', 'ElementSlimeTouch CP437 character',
+  ];
+  for (let index = 0; index < expectedCell.length; index++) {
+    if (actualCell[index] !== expectedCell[index]) {
+      throw new Error('ElementSlimeTouch ordered cell event ' + cellNames[index]
+        + ' differs: production=' + actualCell[index] + ', Turbo Pascal=' + expectedCell[index]);
+    }
+  }
   console.log('Turbo Pascal versus production ElementSlimeTouch: the direct DAMAGE probe matches 1/1 case and ' + expected.length + '/' + expected.length + ' state, stat, sound, and touch-delta fields.');
+  console.log('ElementSlimeTouch nested redraw order matches: ' + expectedCell[0] + ' writes and ' + expectedCell.length + '/' + expectedCell.length + ' ordered event fields.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;

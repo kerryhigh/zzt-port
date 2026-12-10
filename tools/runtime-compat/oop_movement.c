@@ -43,6 +43,10 @@ static int creature_random_count;
 static int16_t creature_random_max[4];
 static int16_t creature_random_value[4];
 static int16_t slime_touch_output[19];
+static int16_t slime_touch_cell_outputs[9];
+static bool slime_touch_cell_capture_enabled;
+static int slime_touch_cell_event_count;
+static int slime_touch_cell_event_overflow;
 static int16_t damaging_touch_output[20];
 #define PLAYER_DAMAGE_SOUND_CASE_COUNT 6
 #define PLAYER_DAMAGE_SOUND_BYTES 26
@@ -662,6 +666,18 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 			bomb_tick_cell_event_overflow = 1;
 		}
 		bomb_tick_cell_event_count++;
+	}
+	if (slime_touch_cell_capture_enabled && x == 10 && y == 9) {
+		if (slime_touch_cell_event_count < 2) {
+			int offset = 1 + slime_touch_cell_event_count * 4;
+			slime_touch_cell_outputs[offset] = x;
+			slime_touch_cell_outputs[offset + 1] = y;
+			slime_touch_cell_outputs[offset + 2] = color;
+			slime_touch_cell_outputs[offset + 3] = character;
+		} else {
+			slime_touch_cell_event_overflow = 1;
+		}
+		slime_touch_cell_event_count++;
 	}
 	if (torch_touch_cell_capture_enabled && x == 9 && y == 9) {
 		int offset = torch_touch_cell_case_index * 5;
@@ -6704,7 +6720,13 @@ static int check_shared_damage_and_slime_touch(void) {
 	state.world.info.health = 100;
 	state.tick_duration = 4;
 	state.sound.current_priority = -1;
+	slime_touch_cell_event_count = 0;
+	slime_touch_cell_event_overflow = 0;
+	slime_touch_cell_capture_enabled = true;
 	zoo_element_defs[ZOO_E_SLIME].touch_func(&state, 11, 10, 0, &dx, &dy);
+	slime_touch_cell_capture_enabled = false;
+	slime_touch_cell_outputs[0] = slime_touch_cell_event_count;
+	if (slime_touch_cell_event_count != 2 || slime_touch_cell_event_overflow) return 80;
 	if (state.board.stat_count != 0 || state.board.tiles[11][10].element != ZOO_E_BREAKABLE
 		|| state.board.tiles[11][10].color != 0x3A) return 60;
 	if (state.sound.current_priority != 3 || state.sound.buffer_len != sizeof(slime_sound)) return 61;
@@ -6741,6 +6763,10 @@ int32_t run_slime_touch_capture_checks(void) {
 
 uint32_t slime_touch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) slime_touch_output;
+}
+
+uint32_t slime_touch_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) slime_touch_cell_outputs;
 }
 
 int32_t run_damaging_touch_capture_checks(void) {

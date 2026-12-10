@@ -4923,15 +4923,25 @@ if ($DamagingTouchOnly) {
 	if ($engineLogText -match 'Error\s+\d+:') {
 		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
 	}
-	Write-Host 'Compiling and running the direct Turbo Pascal damaging-touch probe.'
-	Invoke-DosboxSession 'DAMTOUCH-ONLY' @(
-		'TPC.EXE /B /EBIN /UBIN DAMAGE.PAS > DAMAGE.LOG',
-		'BIN\DAMAGE.EXE'
-	) '5000'
+	Write-Host 'Compiling the direct Turbo Pascal damaging-touch probe.'
+	Invoke-DosboxSession 'DAMTOUCH-COMPILE' @('TPC.EXE /B /EBIN /UBIN DAMAGE.PAS > DAMAGE-COMPILE.LOG')
 	$damageOutput = Join-Path $stageRoot 'DAMAGE.OUT'
-	if (-not (Test-Path -LiteralPath $damageOutput -PathType Leaf)) {
-		throw "Focused ElementDamagingTouch probe did not write DAMAGE.OUT. See $stageRoot\DAMTOUCH-ONLY.LOG."
+	$damageCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('DAMAGE-RUN-A', 'DAMAGE-RUN-B')) {
+		if (Test-Path -LiteralPath $damageOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $damageOutput -Force
+		}
+		Write-Host "Running direct Turbo Pascal damage/slime capture in fresh session $runName."
+		Invoke-DosboxSession $runName @('BIN\DAMAGE.EXE') '5000'
+		if (-not (Test-Path -LiteralPath $damageOutput -PathType Leaf)) {
+			throw "Focused ElementDamagingTouch probe did not write DAMAGE.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$damageCaptures.Add([IO.File]::ReadAllBytes($damageOutput))
 	}
+	if ([Convert]::ToBase64String($damageCaptures[0]) -cne [Convert]::ToBase64String($damageCaptures[1])) {
+		throw 'Direct Turbo Pascal damage/slime captures differ across two fresh DOSBox-X sessions.'
+	}
+	Write-Host 'Direct Turbo Pascal damage/slime capture repeated byte-identically in two fresh DOSBox-X sessions.'
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
@@ -4944,6 +4954,10 @@ if ($DamagingTouchOnly) {
 			$damageOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GAME.PAS DamageStat sound comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-slime-touch.js' `
+			$damageOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementSlimeTouch comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}

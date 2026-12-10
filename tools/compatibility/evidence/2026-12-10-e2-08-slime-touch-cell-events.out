@@ -1,0 +1,9 @@
+damage-nonlethal health 5 player 4 127 tile 0 0 message "Ouch!" stats 1 20 sound 4 8 16 1 32 1 19 1 35 1 delta 2 -1
+damage-lethal health 0 player 4 127 tile 0 0 message "Ouch!" stats 1 20 sound 5 26 32 3 35 3 39 3 48 3 39 3 42 3 50 3 55 3 53 3 56 3 64 3 69 3 16 10 delta 2 -1
+damage-reenter health 5 player 0 127 tile 0 0 message "Ouch!" stats 1 20 sound 4 8 16 1 32 1 19 1 35 1 delta 2 -1
+damage-stat-bullet health 100 player 4 31 tile 0 112 message "" stats 0 sound 3 2 32 1 delta 2 -1
+damage-stat-object health 100 player 4 31 tile 0 112 message "" stats 0 sound -1 0 delta 2 -1
+damage-stat-other health 100 player 4 31 tile 0 112 message "" stats 0 sound 3 8 64 1 16 1 80 1 48 1 delta 2 -1
+slime-touch health 100 player 4 31 tile 23 58 message "" stats 0 sound 3 8 64 1 16 1 80 1 48 1 delta 2 -1
+slime-touch-cell 2 10 9 15 32 10 9 58 177
+damaging-touch health 90 player 4 127 tile 0 112 message "Ouch!" stats 1 20 sound 4 8 16 1 32 1 19 1 35 1 delta 2 -1
