@@ -307,6 +307,7 @@ static zoo_sound_driver player_movement_sound_driver = {
 static int16_t player_shoot_outputs[5 * 24];
 static int16_t player_branch_outputs[11 * 82];
 static int16_t player_key_outputs[2 * 12];
+static int16_t player_key_upcase_outputs[256];
 static int16_t player_death_outputs[3 * 19];
 static int16_t player_paused_move_output[3 * 14];
 #define PLAYER_TIME_LIMIT_CASE_COUNT 16
@@ -7183,6 +7184,18 @@ int32_t run_player_branch_capture_checks(void) {
 
 uint32_t player_branch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_branch_outputs;
+}
+
+int32_t run_player_key_upcase_capture_checks(void) {
+	int value;
+	for (value = 0; value <= 255; value++) {
+		player_key_upcase_outputs[value] = (int16_t) zoo_toupper((uint8_t) value);
+	}
+	return 0;
+}
+
+uint32_t player_key_upcase_output_ptr(void) {
+	return (uint32_t) (uintptr_t) player_key_upcase_outputs;
 }
 
 static int check_player_death_tick(void) {

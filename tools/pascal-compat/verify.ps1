@@ -5099,6 +5099,7 @@ if ($PlayerBranchesOnly) {
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERDE.PAS') -Destination (Join-Path $stageRoot 'PLAYERDE.PAS')
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERTR.PAS') -Destination (Join-Path $stageRoot 'PLAYERTR.PAS')
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERTH.PAS') -Destination (Join-Path $stageRoot 'PLAYERTH.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'KEYUPC.PAS') -Destination (Join-Path $stageRoot 'KEYUPC.PAS')
 	Write-Host 'Compiling the reconstructed Pascal engine units for focused PlayerTick branch probes.'
 	Invoke-DosboxSession 'PLAYERBR-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
 	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
@@ -5142,6 +5143,22 @@ if ($PlayerBranchesOnly) {
 	if (-not (Test-Path -LiteralPath $playerTorchOutput -PathType Leaf)) {
 		throw "Focused PlayerTick Torch modulo probe did not write PLAYERTH.OUT. See $stageRoot\PLAYERTH-ONLY.LOG."
 	}
+	Write-Host 'Compiling and running the direct Turbo Pascal UpCase byte-table probe.'
+	Invoke-DosboxSession 'KEYUPC-ONLY' @(
+		'TPC.EXE /B /EBIN KEYUPC.PAS > KEYUPC.LOG',
+		'BIN\KEYUPC.EXE'
+	) '5000'
+	$playerKeyUpcaseOutput = Join-Path $stageRoot 'KEYUPC.OUT'
+	if (-not (Test-Path -LiteralPath $playerKeyUpcaseOutput -PathType Leaf)) {
+		throw "Focused Pascal UpCase probe did not write KEYUPC.OUT. See $stageRoot\KEYUPC-ONLY.LOG."
+	}
+	$pinnedPlayerKeyUpcaseOutput = Join-Path $PSScriptRoot 'oracle-outputs\KEYUPC.OUT'
+	if (-not (Test-Path -LiteralPath $pinnedPlayerKeyUpcaseOutput -PathType Leaf) -or
+		-not [Linq.Enumerable]::SequenceEqual(
+			[byte[]][IO.File]::ReadAllBytes($playerKeyUpcaseOutput),
+			[byte[]][IO.File]::ReadAllBytes($pinnedPlayerKeyUpcaseOutput))) {
+		throw 'Direct Turbo Pascal UpCase output differs from the pinned 256-byte oracle table.'
+	}
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
@@ -5162,10 +5179,14 @@ if ($PlayerBranchesOnly) {
 			$playerTorchOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick Torch modulo comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-key-upcase.js' `
+			$playerKeyUpcaseOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production UpCase byte-table comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
-	Write-Host 'Focused PlayerTick message, bullet-count, death, transporter, and Torch modulo direct Pascal and D/DP comparisons passed.'
+	Write-Host 'Focused PlayerTick branch routes and all 256 Pascal UpCase byte values passed direct Pascal and D/DP comparison.'
 	return
 }
 

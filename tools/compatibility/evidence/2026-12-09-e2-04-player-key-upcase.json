@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "blocker": "E2-04",
+  "acceptance_case": "E2-04-AC001",
+  "inventory_case": "E2-04-BR-ELEMENTS-1407",
+  "routine": "ElementPlayerTick case-selector UpCase(InputKeyPressed)",
+  "evidence_class": "D+DP+S",
+  "result": "passed_supplemental_exhaustive_byte_normalization; acceptance case remains partial",
+  "acceptance_case_status": "partial",
+  "source_revision": "d9a65d9230cdd0e9d3ef44ce36fc621bdbd82a19",
+  "production_implementation": [
+    "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+    "third_party/libzoo/include/zoo.h::zoo_toupper"
+  ],
+  "oracle_probe": "tools/pascal-compat/KEYUPC.PAS",
+  "production_probe": "tools/runtime-compat/oop_movement.c::run_player_key_upcase_capture_checks",
+  "direct_pascal_sessions": 3,
+  "direct_pascal_sessions_passed": 3,
+  "direct_pascal_output_repeated_identically": true,
+  "direct_pascal_raw_output_bytes": 2061,
+  "direct_pascal_raw_output_sha256": "ec19ad25f1cf102a36d6e90fc5a32c0ae44bdaa348e0a140b92d76f9d074a608",
+  "oracle_capture": "tools/pascal-compat/oracle-outputs/KEYUPC.OUT",
+  "direct_differential_comparisons": 3,
+  "direct_differential_comparisons_passed": 3,
+  "cases_matched_per_run": 256,
+  "cases_total_per_run": 256,
+  "fields_matched_per_run": 256,
+  "fields_total_per_run": 256,
+  "aggregate_fields_matched": 768,
+  "aggregate_fields_total": 768,
+  "runtime_suite_runs": 3,
+  "runtime_suite_runs_passed": 3,
+  "runtime_suite_exit_codes": [0, 0, 0],
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "unexplained_mismatches": 0,
+  "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-key-upcase.md",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+  "inventory_case_count": 58,
+  "toolchain": {
+    "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+    "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+    "android_ndk": "27.2.12479018 / Clang 18.0.3",
+    "node": "v22.19.0",
+    "python": "3.13.7"
+  },
+  "production_capture": {
+    "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+    "bytes": 296447,
+    "sha256": "770DF56B75F519252E18CED581DB1409F157FF436BCDD5119EAF9CED5E6B3FC"
+  },
+  "captured_fields": [
+    "input byte 0..255",
+    "Turbo Pascal UpCase result ordinal",
+    "production zoo_toupper result byte"
+  ],
+  "oracle_interventions": "KEYUPC.PAS invokes the Turbo Pascal 5.5 built-in UpCase on Char values 0..255 and captures ordinal results. The production capture applies the existing zoo_toupper macro to the same input bytes. No engine, gameplay, clock, RNG, allocator, or reference-source semantics were modified.",
+  "branch_mapping": "S: ELEMENTS.PAS:1407 applies UpCase before selecting the character cases. This result verifies the byte-normalization mapping only; it does not prove that every PlayerTick case arm is implemented or directly exercised.",
+  "known_unresolved_routes": [
+    "H/F text-window presentation handoff",
+    "? debug-prompt handoff",
+    "key-slot interactions not enumerated by this capture"
+  ],
+  "summary": "Three focused PlayerBranchesOnly runs each captured the original Turbo Pascal UpCase result for all 256 byte inputs and compared it to the production zoo_toupper macro: 256/256 mappings per run, 768/768 aggregate. Raw Pascal captures were byte-identical and each focused runtime suite passed. No acceptance case, integrated fixture, clean-suite credit, or blocker closure; E2-04-AC001 remains partial.",
+  "verification_status": "passed; supplemental only"
+}

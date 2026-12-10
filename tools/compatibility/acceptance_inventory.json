@@ -37271,20 +37271,41 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1407",
         "source_text": "case UpCase(InputKeyPressed) of",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/PLAYERMV.PAS",
           "tools/pascal-compat/PLAYERST.PAS",
           "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERBR.PAS",
           "tools/pascal-compat/PLAYERDE.PAS",
           "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/KEYUPC.PAS",
+          "tools/pascal-compat/oracle-outputs/KEYUPC.OUT",
           "tools/pascal-compat/compare-player-tick.js",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/pascal-compat/compare-player-key-upcase.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_player_key_upcase_capture_checks",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.md",
+          "tools/compatibility/evidence/2026-12-05-e2-03-keyboard-save-tape.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-key-upcase.md",
           "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
           "tools/pascal-compat/compare-player-abort.js",
           "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
         ],
-        "verification_result": "partial: direct PlayerTick cases cover P/B and Q/Escape prompt routes; T/S/H/F/? and key-slot interactions are not fully enumerated here."
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+          "third_party/libzoo/include/zoo.h::zoo_toupper"
+        ],
+        "oracle_probe": "tools/pascal-compat/KEYUPC.PAS::Turbo Pascal UpCase over every byte input",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/KEYUPC.OUT",
+          "bytes": 2061,
+          "sha256": "ec19ad25f1cf102a36d6e90fc5a32c0ae44bdaa348e0a140b92d76f9d074a608",
+          "repeat_path": "tools/pascal-compat/oracle-outputs/KEYUPC.OUT",
+          "repeat_sha256": "ec19ad25f1cf102a36d6e90fc5a32c0ae44bdaa348e0a140b92d76f9d074a608"
+        },
+        "verification_result": "partial: `P/B` direct routes, `T` direct/integrated routes, `S` typed-save continuation, and `Q/Escape` prompt/loop routes are cross-referenced. Three fresh Turbo Pascal sessions and three production comparisons match all 256 `UpCase` byte mappings per run (768/768 total); captures repeat byte-identically. This verifies normalization only, not every `case` arm. `H/F/?` presentation/debug dispatch and key-slot interactions remain unresolved at the shared-engine/UI boundary; E2-04-AC001 remains partial."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1409",

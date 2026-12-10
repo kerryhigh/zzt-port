@@ -5066,6 +5066,80 @@
       "summary": "Two fresh focused runs each compiled and ran two direct Pascal PlayerTick routes and compared both against production: 2/2 cases and 30/30 fields per run. Raw captures repeat byte-identically and the runtime suite passed twice. The existing E2-10 dark-room timer evidence remains; this adds no fixture or acceptance ID. E2-04-AC001 remains partial.",
       "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40.md",
       "verification_status": "passed; supplemental only"
+    },
+    {
+      "id": "2026-12-09-e2-04-player-key-upcase",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "routine": "ElementPlayerTick key case selector byte normalization",
+      "evidence_class": "D+DP+S",
+      "result": "passed_supplemental_exhaustive_byte_normalization; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "d9a65d9230cdd0e9d3ef44ce36fc621bdbd82a19",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 3,
+      "direct_pascal_sessions_passed": 3,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 2061,
+      "direct_pascal_raw_output_sha256": "ec19ad25f1cf102a36d6e90fc5a32c0ae44bdaa348e0a140b92d76f9d074a608",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/KEYUPC.OUT",
+      "direct_differential_comparisons": 3,
+      "direct_differential_comparisons_passed": 3,
+      "cases_matched": 256,
+      "cases_total": 256,
+      "fields_matched": 256,
+      "fields_total": 256,
+      "metrics_are_per_run": true,
+      "aggregate_fields_matched": 768,
+      "aggregate_fields_total": 768,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
+      "runtime_suite_exit_codes": [0, 0, 0],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-key-upcase.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Supplemental E2-04 key normalization: three fresh TP 5.5 sessions repeat the same 2,061-byte output; each D/DP comparison matched 256/256 UpCase byte mappings and each focused runtime suite passed. P/B, T, S, and Q/Escape routes are cross-referenced, while H/F/? UI/debug dispatch and key-slot interactions remain unresolved. No acceptance case, E2-10 fixture, clean-suite credit, or blocker closure; AC001 remains partial.",
+      "detail": "D is Turbo Pascal 5.5 UpCase(Chr(value)) for 0..255. DP compares the same values against the shared production zoo_toupper macro. S maps ELEMENTS.PAS:1407 to that normalization. This does not exercise every ElementPlayerTick case arm.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 296447,
+        "sha256": "770DF56B75F519252E18CED581DB1409F157FF436BCDD5119EAF9CED5E6B3FC"
+      },
+      "source_hashes": {
+        "ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "zoo.h": "8d467947f03190084eb167664bc024ceaa8d0c9ac1b872db4b648d3180d9a654",
+        "zoo_elements.c": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
+        "KEYUPC.PAS": "47980ef81fa3538311eee3ccd8f014ff2daa21b0d7d5ca3c958541ea5ddba851",
+        "compare-player-key-upcase.js": "16b1b66fcfd5815805a3c4e9372a60e37045977c6fc8cd462f0c17b2a8ca163f",
+        "pascal-verify.ps1": "22578af26b0f650d5bd252c5069e60c725f78dae582518682aa29c6b98de0265",
+        "oop_movement.c": "2eef412f4ff5b46c20e622f678f1b7a848ba27bb7e5f6f8ae97bbd533fd88d45",
+        "runtime-verify.ps1": "ff36fd3dcba1defecaed1c2d2a0424b9b8ccddedf6cc4a13788c6fa7a250f803",
+        "acceptance_inventory_sha256": "344f1cb1635ccd8da225fe0359f0ac941d48e82f04e1a353f9f9142084cb6425"
+      },
+      "oracle_interventions": "KEYUPC.PAS invokes the original Turbo Pascal 5.5 built-in UpCase for Char values 0..255 and captures ordinals. Production applies the existing zoo_toupper macro to those same byte values. No Pascal gameplay routine, production engine semantic, clock, RNG, allocator sequence, or UI was modified.",
+      "branch_mapping": "S: the source branch at ELEMENTS.PAS:1407 normalizes InputKeyPressed with UpCase before selecting cases. This proves the byte mapping only, not each case arm.",
+      "known_unresolved_routes": [
+        "H/F text-window presentation dispatch",
+        "? debug-prompt dispatch",
+        "key-slot interactions not enumerated by this capture"
+      ],
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (run three times; all exit 0)"
+      ],
+      "differential_comparisons_passed": 3,
+      "verification_status": "passed; supplemental only"
     }
   ]
 }
