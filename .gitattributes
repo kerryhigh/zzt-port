@@ -141,3 +141,5 @@ tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out -text !eo
 tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-1.out -text !eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-2.out -text !eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.out -text !eol whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-1.out -text !eol whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-2.out -text !eol whitespace=cr-at-eol

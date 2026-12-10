@@ -37128,9 +37128,22 @@
           "tools/pascal-compat/PAUSEMV.PAS",
           "tools/pascal-compat/compare-player-tick.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+        "tools/pascal-compat/PLAYERTR.PAS",
+        "tools/pascal-compat/compare-player-transporter.js",
+        "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+        "tools/runtime-compat/oop_movement.c::check_player_transporter_tick",
+        "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter.md"
         ],
-        "verification_result": "partial: movement routes retain nonzero deltas after TouchProc; a TouchProc that consumes the movement delta is not directly isolated here."
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_transporter_touch -> zoo_e_transporter_move, exercised with the zoo_e_player_tick continuation by tools/runtime-compat/oop_movement.c::check_player_transporter_tick",
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-1.out",
+        "bytes": 126,
+        "sha256": "0827bf270bd3b9a44c5aca435c1f28c9088ae531e2d336fe3c9b58eff982224d",
+        "repeat_path": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-2.out",
+        "repeat_sha256": "0827bf270bd3b9a44c5aca435c1f28c9088ae531e2d336fe3c9b58eff982224d"
+      },
+      "verification_result": "supplemental direct-Pascal and production differential passed: reverse transporter touch leaves both movement deltas zero, transports the player from x=10 to x=13, and the PlayerTick post-touch movement condition is false; 23/23 captured fields matched in two runs. E2-04-AC001 and E2-04 remain partial; no integrated-fixture or clean-suite credit."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1394",

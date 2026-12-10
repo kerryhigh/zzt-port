@@ -239,6 +239,7 @@ static int scroll_window_cell_overflow;
 static int scroll_window_case_index;
 static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
+static int16_t player_transporter_outputs[23];
 #define OOP_STAT_REMOVE_OUTPUT_FIELDS 95
 static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
 #define OOP_BIND_REMOVE_SCRIPT_BYTES 22
@@ -7466,6 +7467,65 @@ static int check_player_movement_tick(void) {
 	return 0;
 }
 
+static void capture_player_transporter_state(void) {
+	int16_t *out = player_transporter_outputs;
+	int tile_x;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.input.delta_x;
+	*out++ = state.input.delta_y;
+	*out++ = state.player_dir_x;
+	*out++ = state.player_dir_y;
+	*out++ = state.board.stat_count;
+	for (tile_x = 10; tile_x <= 15; tile_x++) {
+		*out++ = state.board.tiles[tile_x][10].element;
+		*out++ = state.board.tiles[tile_x][10].color;
+	}
+	*out++ = state.board.stats[0].under.element;
+	*out++ = state.board.stats[0].under.color;
+	*out++ = state.sound.current_priority;
+	*out = state.sound.buffer_len;
+}
+
+static int check_player_transporter_tick(void) {
+	int result;
+	reset_player_shoot_state();
+	state.board.stats[0].under.color = 0x17;
+	state.board.stat_count = 0;
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0;
+	state.board.tiles[12][10].element = ZOO_E_EMPTY;
+	state.board.tiles[12][10].color = 0;
+	state.board.tiles[13][10].element = ZOO_E_EMPTY;
+	state.board.tiles[13][10].color = 0;
+	state.board.tiles[14][10].element = ZOO_E_EMPTY;
+	state.board.tiles[14][10].color = 0;
+	state.board.tiles[15][10].element = ZOO_E_EMPTY;
+	state.board.tiles[15][10].color = 0;
+	zoo_stat_add(&state, 11, 10, ZOO_E_TRANSPORTER, 0x2A, 1, &zoo_stat_template_default);
+	state.board.stats[1].step_x = 1;
+	state.board.stats[1].step_y = 0;
+	zoo_stat_add(&state, 12, 10, ZOO_E_TRANSPORTER, 0x2A, 1, &zoo_stat_template_default);
+	state.board.stats[2].step_x = -1;
+	state.board.stats[2].step_y = 0;
+	state.input.delta_x = 1;
+	result = tick_player_movement();
+	if (result != 0) return result;
+	capture_player_transporter_state();
+	if (state.board.stats[0].x != 13 || state.board.stats[0].y != 10
+		|| state.input.delta_x != 0 || state.input.delta_y != 0
+		|| state.player_dir_x != 1 || state.player_dir_y != 0) return 2;
+	if (state.board.stat_count != 2
+		|| state.board.tiles[10][10].element != ZOO_E_EMPTY || state.board.tiles[10][10].color != 0x17
+		|| state.board.tiles[11][10].element != ZOO_E_TRANSPORTER || state.board.tiles[11][10].color != 0x2A
+		|| state.board.tiles[12][10].element != ZOO_E_TRANSPORTER || state.board.tiles[12][10].color != 0x2A
+		|| state.board.tiles[13][10].element != ZOO_E_PLAYER || state.board.tiles[13][10].color != 0x1F
+		|| state.board.tiles[14][10].element != ZOO_E_EMPTY || state.board.tiles[14][10].color != 0
+		|| state.board.tiles[15][10].element != ZOO_E_EMPTY || state.board.tiles[15][10].color != 0
+		|| state.board.stats[0].under.element != ZOO_E_EMPTY || state.board.stats[0].under.color != 0) return 3;
+	return 0;
+}
+
 static int check_player_movement_sound_tick(void) {
 	int case_index;
 	for (case_index = 0; case_index < PLAYER_MOVEMENT_SOUND_CASE_COUNT; case_index++) {
@@ -10336,12 +10396,21 @@ int32_t run_player_movement_sound_capture_checks(void) {
 	return check_player_movement_sound_tick();
 }
 
+int32_t run_player_transporter_capture_checks(void) {
+	memset(player_transporter_outputs, 0, sizeof(player_transporter_outputs));
+	return check_player_transporter_tick();
+}
+
 uint32_t player_movement_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_movement_outputs;
 }
 
 uint32_t player_movement_sound_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_movement_sound_outputs;
+}
+
+uint32_t player_transporter_output_ptr(void) {
+	return (uint32_t) (uintptr_t) player_transporter_outputs;
 }
 
 uint32_t player_shoot_output_ptr(void) {

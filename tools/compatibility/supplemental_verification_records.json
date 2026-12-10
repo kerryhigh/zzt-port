@@ -4906,6 +4906,85 @@
       "oracle_interventions": "PLAYERDE setup fixes Health=0, key=p, GamePaused=false and captures the pause flag after the original ElementPlayerTick. The existing PlayerKEY route provides the positive-health P control. VideoWriteText is replaced with the existing no-op output hook only. The PlayerTick routine and Pascal source remain untouched; the branch predicate value is S-mapped from controlled inputs and captured outcome.",
       "summary": "Two fresh TP 5.5 direct sessions repeat identically; both comparisons match 3/3 death routes and 57/57 fields per run, and the focused runtime suite passes 2/2. The new dead-pause route leaves GamePaused false; alongside the existing positive-health P route, both frozen health-gate outcomes are covered. AC001 remains partial; no new acceptance, E2-10, or clean-suite credit.",
       "detail": "PLAYERDE retains dead-space and dead-existing-stat controls and appends GamePaused to each captured row. The third route starts with Health=0 and lowercase p; Pascal UpCase reaches the P key case, whose Health>0 body does not set GamePaused. Production captures the same state using the shared PlayerTick. No gameplay source changed."
+    },
+    {
+      "id": "2026-12-09-e2-04-player-transporter",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "inventory_case": "E2-04-BR-ELEMENTS-1393",
+      "routine": "ElementPlayerTick post-touch movement-delta continuation after ElementTransporterTouch",
+      "evidence_class": "D+DP+S",
+      "result": "passed_supplemental_direct_Pascal_production_differential; branch row verified, AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "cba7083020779feba872cf76696a5c9e60b14262",
+      "source_tree_sha": "285d2b501a467b244924a40bf0bfa707fef5e3c3",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 126,
+      "direct_pascal_capture_sha256": "0827bf270bd3b9a44c5aca435c1f28c9088ae531e2d336fe3c9b58eff982224d",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-1.out",
+      "repeat_capture": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-2.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 23,
+      "fields_total": 23,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 295000,
+        "sha256": "4735c0692505d8dc4df50dabf533f0a0f37c89fa7b996c0681cf67359d90c4b3"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'"
+      ],
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "turbo_pascal_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "clang": "18.0.3"
+      },
+      "source_hashes": {
+        "ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "PLAYERTR.PAS": "fdecd325a1b656a294830b505f06c6ace4b427a19cc5ba8ebe344561a3999fea",
+        "compare-player-transporter.js": "a0e514153f360cc6b6c7dd24b727c743035cd5c84732888c3f03a1abd7b30a2e",
+        "pascal-verify.ps1": "72e0e401b060ea72ba3831c526b16c8f8fbb9cd178b5fca400fb3fa54db80d79",
+        "oop_movement.c": "0a5c2548fa43c59a78949bf9f184aeabebce71a26423719e4cc14a340a7b9704",
+        "runtime-verify.ps1": "9c86b8e9f99dccd19e228bb3fccbd4e0584a68f6671c9866bcf51b91e1384b65",
+        "zoo_elements.c": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8"
+      },
+      "captured_fields": [
+        "player position x/y",
+        "InputDeltaX/InputDeltaY",
+        "PlayerDirX/PlayerDirY",
+        "Board.StatCount",
+        "element/color at row y=10 columns 10 through 15",
+        "player under-tile element/color",
+        "sound priority and buffered sound length"
+      ],
+      "oracle_interventions": "The unchanged reconstructed Pascal PlayerTick is called through ElementDefs[E_PLAYER].TickProc. Probe setup creates a controlled player at (10,10), a +X transporter at (11,10), its reverse-facing partner at (12,10), and an empty exit tile at (13,10), then supplies delta (+1,0). VideoWriteText is replaced with the existing no-op callback; WorldCreate/AddStat initialize the board. Sound is disabled as in the direct transporter probe. No gameplay routine, clock/RNG behavior, or expected output was altered. Production invokes the actual transporter touch callback and PlayerTick continuation through the existing tick_player_movement harness.",
+      "branch_mapping": "S: ELEMENTS.PAS:1393 tests the post-touch movement deltas. ElementTransporterTouch sets both to zero; the recorded zero deltas plus transported destination prove the callback-consumed route. The comparison is D+DP; mapping to the exact Pascal branch site is source-derived.",
+      "unexplained_mismatches": 0,
+      "unexplained_differences": 0,
+      "summary": "Two focused runs each compiled and ran the unchanged Pascal transporter PlayerTick probe and compared one route field-for-field against the shared production callbacks: 1/1 cases and 23/23 fields per run. Both raw 126-byte captures are identical. The focused runtime compatibility suite passed twice. This verifies only the transporter-consumed-delta route for existing branch row E2-04-BR-ELEMENTS-1393; E2-04-AC001 remains partial and receives no E2-10 or clean-suite credit.",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter.md",
+      "verification_status": "passed; supplemental only"
     }
   ]
 }
