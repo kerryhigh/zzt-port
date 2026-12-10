@@ -9,7 +9,8 @@ if (!pascalOutput || !wasmPath) {
 const labels = [
   'no-shoot-message', 'no-shoot-hidden', 'no-ammo-message', 'no-ammo-hidden',
   'torch-light-message', 'torch-light-hidden', 'torch-empty-message',
-  'torch-empty-hidden', 'torch-already-active'
+  'torch-empty-hidden', 'torch-already-active', 'enemy-bullet-ignored',
+  'mixed-bullet-count-at-limit'
 ];
 const rows = fs.readFileSync(pascalOutput, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== labels.length) {
@@ -46,5 +47,5 @@ const expected = rows.map((row, index) => {
       comparisons++;
     }
   }
-  console.log(`Turbo Pascal versus production ElementPlayerTick message branches: ${labels.length}/${labels.length} cases and ${comparisons}/${comparisons} fields match.`);
+  console.log(`Turbo Pascal versus production ElementPlayerTick message and bullet-count branches: ${labels.length}/${labels.length} cases and ${comparisons}/${comparisons} fields match.`);
 })().catch((error) => { console.error(error); process.exitCode = 1; });

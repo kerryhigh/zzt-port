@@ -4751,7 +4751,84 @@
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
       "summary": "Current-source direct compiled Pascal ElementPlayerTick and shared production outputs match all 9/9 PLAYERBR routes and 738/738 captured fields; one shared runtime suite passed. The frozen branch rows at ELEMENTS.PAS:1410 and :1411 now map both sides through captured message routes plus the existing integrated dark-room activation. The branch predicates themselves were not instrumented; assignments are S-derived. No new acceptance ID, integrated fixture, clean-suite, or blocker closure.",
       "detail": "PLAYERBR controls one Torch in a light room, zero Torches in a dark room, and a Torch timer already active. The dark-room available-Torch true route is reused from the existing DARKIN integrated capture. Raw current output matches the previously pinned PLAYERBR hash. One fresh Pascal session was run in this checkpoint; no repeatability claim is added. No production gameplay code changed."
+    },
+    {
+      "id": "2026-12-09-e2-04-player-bullet-loop",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "routine": "ElementPlayerTick inclusive bullet-count loop, player-source predicate, shot limit, and BoardShoot result",
+      "evidence_class": "D+DP+S+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "83939199068196241b793dd7516016ace8b59a16",
+      "source_tree_sha": "7407859dfd4462432257042cf030751f30496129",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 2288,
+      "direct_pascal_capture_sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+      "repeat_capture": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 11,
+      "cases_total": 11,
+      "fields_matched": 902,
+      "fields_total": 902,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "branch_rows_updated": [
+        "E2-04-BR-ELEMENTS-1368",
+        "E2-04-BR-ELEMENTS-1369",
+        "E2-04-BR-ELEMENTS-1374",
+        "E2-04-BR-ELEMENTS-1375"
+      ],
+      "production_routes_matched": 11,
+      "production_routes_total": 11,
+      "captured_fields_matched": 902,
+      "captured_fields_total": 902,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; DOSBox-X SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "ndk": "27.2.12479018",
+        "clang": "18.0.3"
+      },
+      "source_hashes": {
+        "ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "PLAYERBR.PAS": "4E07DB52F32E7D651DC9F1A98A4326AF91D776631EBA952818FF0733C4D79C7B",
+        "compare-player-branches.js": "BB37C0A9F963E15B972631A4FCDB4F4F8BA7366FC2C17182D1D4C470722E8229",
+        "verify.ps1": "896507C1DE8F57EC1DC2D349D6A18728D3B7284903E3CC0CF57B98FD2DDA6DE6",
+        "oop_movement.c": "053E62788D1934D6806D27FEF63A93732611A8A005E1C5382B31B173853742EB",
+        "zoo_elements.c": "09D754012504974AB46CA6349B94454EE3A8220D31C4B45A838B95C7268711E8"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 292860,
+        "sha256": "9B4C43973338C2331DE2F2974CB432DBA1A2A21501668E41A51E4785FB74B846"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (run twice; both exit 0)"
+      ],
+      "oracle_interventions": "Direct Pascal setup uses BoardShoot to create controlled enemy-source and player-source Bullet stats with known order, fixes MaxShots=1 and player input, and replaces VideoWriteText with a no-op capture callback only. ElementPlayerTick, BoardShoot, and source semantics are unchanged. Internal loop counter, bulletCount, and branch values are not instrumented; loop/predicate assignments are S-derived from setup plus Pascal source order. Production calls zoo_e_player_tick through the shared runtime harness. No clock, RNG, allocator history, or hardware output is substituted.",
+      "summary": "Two fresh TP 5.5 direct captures repeat byte-identically; two D/DP invocations match all 11/11 PlayerTick routes and 902/902 fields each; focused runtime suite passes 2/2. Enemy-source Bullet is excluded; a player-source Bullet in the final inclusive StatCount slot counts and blocks another shot at MaxShots=1. Four existing branch rows gain source mapping. E2-04 remains partial; no new acceptance, integrated fixture, or clean-suite credit.",
+      "detail": "The existing nine PLAYERBR routes remain unchanged. Enemy-only setup begins at StatCount=1 and has two inclusive iterations, then fires successfully. The mixed setup begins at StatCount=2 and has three inclusive iterations; its player-source Bullet at index StatCount is counted and the player shot is refused. Both 2,288-byte raw captures are identical. No production gameplay source changed."
     }
-
   ]
 }

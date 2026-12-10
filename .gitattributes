@@ -136,4 +136,6 @@ tools/pascal-compat/oracle-outputs/LION.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/SHARK.OUT -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out -text !eol whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out -text !eol whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out -text !eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.out -text !eol whitespace=cr-at-eol

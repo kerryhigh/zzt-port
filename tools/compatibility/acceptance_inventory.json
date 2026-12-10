@@ -36735,7 +36735,7 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1368",
         "source_text": "for i := 0 to Board.StatCount do",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S+P",
         "test_fixture": [
           "tools/pascal-compat/PLAYERMV.PAS",
           "tools/pascal-compat/PLAYERST.PAS",
@@ -36744,9 +36744,68 @@
           "tools/pascal-compat/PAUSEMV.PAS",
           "tools/pascal-compat/compare-player-tick.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out"
         ],
-        "verification_result": "partial: direct cases execute the bullet-count loop with player-only and existing player-shot stats; zero/multiple mixed-source and unusual stat-order cases remain open."
+        "verification_result": "partial: two fresh direct Pascal/production runs match all 11 PlayerTick routes and 902 fields; inclusive-loop execution is mapped at 2 and 3 source-derived iterations. Broader stat arrangements and integrated loop effects remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PLAYERBR.PAS::ElementDefs[E_PLAYER].TickProc",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+        "last_evidence_date": "2026-12-09",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "enemy-bullet-ignored",
+            "mixed-bullet-count-at-limit"
+          ],
+          "false_case_names": [
+            "enemy-bullet-ignored",
+            "mixed-bullet-count-at-limit"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "enemy-bullet-ignored": "enemy-bullet-ignored",
+            "mixed-bullet-count-at-limit": "mixed-bullet-count-at-limit"
+          },
+          "mapping_basis": "S: each route enters the inclusive FOR body and exits once; controlled pre-tick StatCount values 1 and 2 imply 2 and 3 iterations. The counter is not instrumented, so iteration counts are source-derived.",
+          "true_iterations_per_case_by_case_id": {
+            "enemy-bullet-ignored": 2,
+            "mixed-bullet-count-at-limit": 3
+          },
+          "false_loop_exit_per_case": 1
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 11,
+          "cases_total": 11,
+          "state_fields_matched": 902,
+          "state_fields_total": 902,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292860,
+            "sha256": "9B4C43973338C2331DE2F2974CB432DBA1A2A21501668E41A51E4785FB74B846"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1369",
@@ -36758,7 +36817,7 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1369",
         "source_text": "if (Board.Tiles[Board.Stats[i].X][Board.Stats[i].Y].Element = E_BULLET)",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S+P",
         "test_fixture": [
           "tools/pascal-compat/PLAYERMV.PAS",
           "tools/pascal-compat/PLAYERST.PAS",
@@ -36767,9 +36826,79 @@
           "tools/pascal-compat/PAUSEMV.PAS",
           "tools/pascal-compat/compare-player-tick.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out"
         ],
-        "verification_result": "partial: a Player-shot match and a non-bullet false path are compared (D/DP); a non-player-source bullet and mixed stat ordering remain open."
+        "verification_result": "partial: two fresh direct Pascal/production runs match all 11 PlayerTick routes and 902 fields; enemy-source false and final-slot player-source true outcomes are mapped from controlled setup and source order. Other stat arrangements and integrated loop effects remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PLAYERBR.PAS::ElementDefs[E_PLAYER].TickProc",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+        "last_evidence_date": "2026-12-09",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "mixed-bullet-count-at-limit"
+          ],
+          "false_case_names": [
+            "no-shoot-message",
+            "no-shoot-hidden",
+            "no-ammo-message",
+            "no-ammo-hidden",
+            "torch-light-message",
+            "torch-light-hidden",
+            "torch-empty-message",
+            "torch-empty-hidden",
+            "torch-already-active",
+            "enemy-bullet-ignored"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "enemy-bullet-ignored": "enemy-bullet-ignored",
+            "mixed-bullet-count-at-limit": "mixed-bullet-count-at-limit",
+            "no-ammo-hidden": "no-ammo-hidden",
+            "no-ammo-message": "no-ammo-message",
+            "no-shoot-hidden": "no-shoot-hidden",
+            "no-shoot-message": "no-shoot-message",
+            "torch-already-active": "torch-already-active",
+            "torch-empty-hidden": "torch-empty-hidden",
+            "torch-empty-message": "torch-empty-message",
+            "torch-light-hidden": "torch-light-hidden",
+            "torch-light-message": "torch-light-message"
+          },
+          "mapping_basis": "S: the first ten routes have no player-source Bullet at scan time (the enemy-only case contains SHOT_SOURCE_ENEMY); the mixed route has a player-source Bullet at the final inclusive StatCount slot. Predicate values are inferred from controlled setup and Pascal source order."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 11,
+          "cases_total": 11,
+          "state_fields_matched": 902,
+          "state_fields_total": 902,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292860,
+            "sha256": "9B4C43973338C2331DE2F2974CB432DBA1A2A21501668E41A51E4785FB74B846"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1374",
@@ -36781,7 +36910,7 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1374",
         "source_text": "if bulletCount < Board.Info.MaxShots then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S+P",
         "test_fixture": [
           "tools/pascal-compat/PLAYERMV.PAS",
           "tools/pascal-compat/PLAYERST.PAS",
@@ -36790,9 +36919,78 @@
           "tools/pascal-compat/PAUSEMV.PAS",
           "tools/pascal-compat/compare-player-tick.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out"
         ],
-        "verification_result": "passed for under-limit and at-limit player bullet count outcomes (D/DP)."
+        "verification_result": "passed for under-limit and at-limit bullet-count outcomes (D/DP); supplemental enemy-only and mixed-source cases also match in two fresh runs. Broader shot-limit values and integrated firing remain open under E2-04.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PLAYERBR.PAS::ElementDefs[E_PLAYER].TickProc",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+        "last_evidence_date": "2026-12-09",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "no-ammo-message",
+            "no-ammo-hidden",
+            "shoot-held-right",
+            "shoot-space-down",
+            "enemy-bullet-ignored"
+          ],
+          "false_case_names": [
+            "no-shoot-message",
+            "no-shoot-hidden",
+            "shoot-limit",
+            "mixed-bullet-count-at-limit"
+          ],
+          "not_reached_case_names": [
+            "shoot-space-no-direction"
+          ],
+          "route_names_by_case_id": {
+            "enemy-bullet-ignored": "enemy-bullet-ignored",
+            "mixed-bullet-count-at-limit": "mixed-bullet-count-at-limit",
+            "no-ammo-hidden": "no-ammo-hidden",
+            "no-ammo-message": "no-ammo-message",
+            "no-shoot-hidden": "no-shoot-hidden",
+            "no-shoot-message": "no-shoot-message",
+            "shoot-held-right": "shoot-held-right",
+            "shoot-limit": "shoot-limit",
+            "shoot-space-down": "shoot-space-down",
+            "shoot-space-no-direction": "shoot-space-no-direction"
+          },
+          "mapping_basis": "S maps bulletCount against MaxShots from controlled setup. D/DP confirms the enemy-only count 0 < 1 route and the mixed count 1 < 1 route; existing PLAYERST cases retain ordinary under/at-limit coverage."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 11,
+          "cases_total": 11,
+          "state_fields_matched": 902,
+          "state_fields_total": 902,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292860,
+            "sha256": "9B4C43973338C2331DE2F2974CB432DBA1A2A21501668E41A51E4785FB74B846"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1375",
@@ -36804,7 +37002,7 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1375",
         "source_text": "if BoardShoot(E_BULLET, X, Y, PlayerDirX, PlayerDirY, SHOT_SOURCE_PLAYER) then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S+P",
         "test_fixture": [
           "tools/pascal-compat/PLAYERMV.PAS",
           "tools/pascal-compat/PLAYERST.PAS",
@@ -36813,9 +37011,80 @@
           "tools/pascal-compat/PAUSEMV.PAS",
           "tools/pascal-compat/compare-player-tick.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out"
         ],
-        "verification_result": "passed for BoardShoot success and blocked-shot refusal (D/DP); the no-ammo and no-shooting-place messages are not covered by these cases."
+        "verification_result": "passed for BoardShoot success and blocked-shot refusal (D/DP); supplemental success and mixed-limit not-reached routes also match in two fresh runs. No-ammo and no-shooting-place messages remain separate branches.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PLAYERBR.PAS::ElementDefs[E_PLAYER].TickProc",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md",
+        "last_evidence_date": "2026-12-09",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "shoot-held-right",
+            "shoot-space-down",
+            "enemy-bullet-ignored"
+          ],
+          "false_case_names": [
+            "shoot-blocked"
+          ],
+          "not_reached_case_names": [
+            "no-shoot-message",
+            "no-shoot-hidden",
+            "no-ammo-message",
+            "no-ammo-hidden",
+            "shoot-limit",
+            "shoot-space-no-direction",
+            "mixed-bullet-count-at-limit"
+          ],
+          "route_names_by_case_id": {
+            "enemy-bullet-ignored": "enemy-bullet-ignored",
+            "mixed-bullet-count-at-limit": "mixed-bullet-count-at-limit",
+            "no-ammo-hidden": "no-ammo-hidden",
+            "no-ammo-message": "no-ammo-message",
+            "no-shoot-hidden": "no-shoot-hidden",
+            "no-shoot-message": "no-shoot-message",
+            "shoot-blocked": "shoot-blocked",
+            "shoot-held-right": "shoot-held-right",
+            "shoot-limit": "shoot-limit",
+            "shoot-space-down": "shoot-space-down",
+            "shoot-space-no-direction": "shoot-space-no-direction"
+          },
+          "mapping_basis": "S maps BoardShoot outcomes from setup and existing blocked-target fixture. The focused enemy-only route reaches successful BoardShoot; mixed-at-limit does not reach this call."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-1.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop-2.out",
+              "bytes": 2288,
+              "sha256": "FB465E0338CDDE529C99A84B6FF7017927C025CE321338B9917D9E8D54420F3D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 11,
+          "cases_total": 11,
+          "state_fields_matched": 902,
+          "state_fields_total": 902,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292860,
+            "sha256": "9B4C43973338C2331DE2F2974CB432DBA1A2A21501668E41A51E4785FB74B846"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-bullet-loop.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1387",

@@ -126,6 +126,25 @@ begin
 	PrintCase(labelText);
 end;
 
+procedure TryShootWithBullets(labelText: string; mixedSources: boolean);
+begin
+	SetupPlayer;
+	Board.Info.MaxShots := 1;
+	if mixedSources then begin
+		if not BoardShoot(E_BULLET, 20, 12, 1, 0, SHOT_SOURCE_ENEMY) then
+			Halt(101);
+		if not BoardShoot(E_BULLET, 20, 14, 1, 0, SHOT_SOURCE_PLAYER) then
+			Halt(102);
+	end else begin
+		if not BoardShoot(E_BULLET, 20, 12, 1, 0, SHOT_SOURCE_ENEMY) then
+			Halt(103);
+	end;
+	InputShiftPressed := true;
+	InputDeltaX := 1;
+	ElementDefs[E_PLAYER].TickProc(0);
+	PrintCase(labelText);
+end;
+
 begin
 	VideoWriteText := QuietWrite;
 	New(IoTmpBuf);
@@ -141,6 +160,8 @@ begin
 	TryTorch('torch-empty-message', 0, 0, true, true);
 	TryTorch('torch-empty-hidden', 0, 0, true, false);
 	TryTorch('torch-already-active', 1, 2, true, true);
+	TryShootWithBullets('enemy-bullet-ignored', false);
+	TryShootWithBullets('mixed-bullet-count-at-limit', true);
 
 	Close(output);
 	WorldUnload;

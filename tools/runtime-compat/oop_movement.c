@@ -303,7 +303,7 @@ static zoo_sound_driver player_movement_sound_driver = {
 	capture_player_movement_sound
 };
 static int16_t player_shoot_outputs[5 * 24];
-static int16_t player_branch_outputs[9 * 82];
+static int16_t player_branch_outputs[11 * 82];
 static int16_t player_key_outputs[2 * 12];
 static int16_t player_death_outputs[2 * 18];
 static int16_t player_paused_move_output[3 * 14];
@@ -7148,6 +7148,29 @@ static int check_player_branch_routes(void) {
 	state.board.info.is_dark = true;
 	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
 	capture_player_branch_state(8);
+
+	setup_player_branch_state();
+	state.board.info.max_shots = 1;
+	zoo_stat_add(&state, 21, 12, ZOO_E_BULLET,
+		zoo_element_defs[ZOO_E_BULLET].color, 1, &zoo_stat_template_default);
+	state.board.stats[1].p1 = 1;
+	state.input.actions_held[ZOO_ACTION_SHOOT] = true;
+	state.input.delta_x = 1;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(9);
+
+	setup_player_branch_state();
+	state.board.info.max_shots = 1;
+	zoo_stat_add(&state, 21, 12, ZOO_E_BULLET,
+		zoo_element_defs[ZOO_E_BULLET].color, 1, &zoo_stat_template_default);
+	state.board.stats[1].p1 = 1;
+	zoo_stat_add(&state, 21, 14, ZOO_E_BULLET,
+		zoo_element_defs[ZOO_E_BULLET].color, 1, &zoo_stat_template_default);
+	state.board.stats[2].p1 = 0;
+	state.input.actions_held[ZOO_ACTION_SHOOT] = true;
+	state.input.delta_x = 1;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(10);
 	return 0;
 }
 
