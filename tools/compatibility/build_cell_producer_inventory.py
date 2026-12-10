@@ -859,7 +859,8 @@ OOP_PLACE_TILE_CELL_DIRECT_VERIFICATION = {
         "matched 261/261 cell routes, 518 ordered writes and 2855/2855 route/header/cell values: changed tiles "
         "draw the cleared old tile before the placed tile (two writes), same-element placement redraws once, and "
         "the protected player tile emits no write. The complete focused runtime suite passed. This verifies "
-        "OOP.PAS:438 for the existing placement routes; E2-08-AC002 remains partial and AC005 remains pending, "
+        "GAME.PAS:1220 for its no-stat branch and OOP.PAS:438 for the existing placement routes; E2-08-AC002 "
+        "remains partial and AC005 remains pending, "
         "with no integrated replay or blocker-closure credit."
     ),
 }
@@ -950,6 +951,7 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 1105): DOOR_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1017): SCROLL_TICK_CELL_DIRECT_VERIFICATION,
     ("OOP.PAS", 438): OOP_PLACE_TILE_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1220): OOP_PLACE_TILE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 656): TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,

@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 69,
-    "partial_direct_evidence": 11,
+    "verified_direct_D_DP": 70,
+    "partial_direct_evidence": 10,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -1650,8 +1650,26 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_place_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_place_tile_cell.c::capture_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPCLL.PAS",
+          "tools/pascal-compat/compare-oop-place-tile-cells.js",
+          "tools/pascal-compat/verify.ps1 -OopPlaceTileOnly",
+          "tools/runtime-compat/oop_place_tile_cell.c"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/OOPCLL.OUT",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-oop-place-tile-cell-writes.md",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions each compiled and ran OOPCLL.PAS, repeated the pinned 8620-byte oracle byte-for-byte (SHA-256 53F282A15C57FFAFE8F249A7C97F3835625216C69EAAA9C149121C2F741161D4), and the existing state probe still matched 261/261 routes and 2088/2088 fields. One D/DP comparison matched 261/261 cell routes, 518 ordered writes and 2855/2855 route/header/cell values: changed tiles draw the cleared old tile before the placed tile (two writes), same-element placement redraws once, and the protected player tile emits no write. The complete focused runtime suite passed. This verifies GAME.PAS:1220 for its no-stat branch and OOP.PAS:438 for the existing placement routes; E2-08-AC002 remains partial and AC005 remains pending, with no integrated replay or blocker-closure credit."
+      }
     },
     {
       "id": "E2-08-DRAW-GAME-1401",
@@ -4610,7 +4628,7 @@
         ],
         "oracle_output": "tools/pascal-compat/oracle-outputs/OOPCLL.OUT",
         "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-oop-place-tile-cell-writes.md",
-        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions each compiled and ran OOPCLL.PAS, repeated the pinned 8620-byte oracle byte-for-byte (SHA-256 53F282A15C57FFAFE8F249A7C97F3835625216C69EAAA9C149121C2F741161D4), and the existing state probe still matched 261/261 routes and 2088/2088 fields. One D/DP comparison matched 261/261 cell routes, 518 ordered writes and 2855/2855 route/header/cell values: changed tiles draw the cleared old tile before the placed tile (two writes), same-element placement redraws once, and the protected player tile emits no write. The complete focused runtime suite passed. This verifies OOP.PAS:438 for the existing placement routes; E2-08-AC002 remains partial and AC005 remains pending, with no integrated replay or blocker-closure credit."
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions each compiled and ran OOPCLL.PAS, repeated the pinned 8620-byte oracle byte-for-byte (SHA-256 53F282A15C57FFAFE8F249A7C97F3835625216C69EAAA9C149121C2F741161D4), and the existing state probe still matched 261/261 routes and 2088/2088 fields. One D/DP comparison matched 261/261 cell routes, 518 ordered writes and 2855/2855 route/header/cell values: changed tiles draw the cleared old tile before the placed tile (two writes), same-element placement redraws once, and the protected player tile emits no write. The complete focused runtime suite passed. This verifies GAME.PAS:1220 for its no-stat branch and OOP.PAS:438 for the existing placement routes; E2-08-AC002 remains partial and AC005 remains pending, with no integrated replay or blocker-closure credit."
       }
     },
     {
