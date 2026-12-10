@@ -6304,6 +6304,128 @@
       ],
       "oracle_interventions": "Two fresh DOSBox-X sessions compile and run the original TextWindowDrawOpen source. The staged VIDEO.PAS provides a deterministic framebuffer and captures VideoWriteText/VideoMove only; TXTWIND.PAS drawing semantics remain untouched. Production directly calls the actual zoo_window_draw_open and zoo_window_draw_open_finish routines with deterministic state and display callbacks. No gameplay, RNG, clock, allocation, or hardware output is substituted.",
       "blocker_closure_credit": false
+    },
+    {
+      "id": "2026-12-10-e2-08-text-window-line-call-sites",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_callsite_ids": [
+        "E2-08-CELL-TXTWIND-0155",
+        "E2-08-CELL-TXTWIND-0157",
+        "E2-08-CELL-TXTWIND-0185",
+        "E2-08-CELL-TXTWIND-0190"
+      ],
+      "routine": "TextWindowDrawLine selected/unselected, formatted-content, and boundary output branches",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_repeatable_direct_Pascal_production_differential; AC002 remains partial; AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "4b84bc4ac865cfd88e91206a5da2892be7af7537",
+      "source_tree_sha": "c844d8244931ac8b7d413ebc99a1c2533b30a0f9",
+      "local_source_commit": "0f4ae91df5532f746e3380107029da2d13af3f1e",
+      "published_revision": "3e230734612216c0caa8d86ca4a1d9a317cd7995",
+      "published_parent": "3a35bd1db827989bce2d12ed2342c6c7466215f3",
+      "published_tree_sha": "1cf798b1271fd21c11b2f71b80adc3e2a759ec78",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 122284,
+      "direct_pascal_capture_files": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+          "bytes": 73,
+          "sha256": "452be5f1a9f886b4ea88a5019548f7748876e909e44f65e1d64a7f00d9ddf4a7",
+          "git_blob_sha": "1a4e5aaf171fe72010abafada62cfab05fb5fa43"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out",
+          "bytes": 67829,
+          "sha256": "acdf5381e13973566189f7f8044f809c6f343a529c63c87b7ecd6dfe3c1cd089",
+          "git_blob_sha": "4e36e5296b457fee2c0be100896980232a0f104e"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out",
+          "bytes": 54382,
+          "sha256": "7c68a1f858e717de8a2b8ea84f54d107162af581de7bddb10a2d8751c0487065",
+          "git_blob_sha": "fedbc91527356fbe1f210744a8f425a2d98cd9db"
+        }
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out"
+      ],
+      "oracle_git_blob_sha": "1a4e5aaf171fe72010abafada62cfab05fb5fa43",
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 4,
+      "cases_total": 4,
+      "ordered_cell_writes_matched": 3403,
+      "ordered_cell_writes_total": 3403,
+      "fields_matched": 13612,
+      "fields_total": 13612,
+      "final_screen_bytes_matched": 16000,
+      "final_screen_bytes_total": 16000,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 8651,
+      "production_wasm_sha256": "3555ae0a79b5fb4ff30e03b60da2f4d0f8c62089e6ec599714f3d674b5076dc2",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-call-sites.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "summary": "Two fresh direct Pascal sessions repeated byte-identically; two current D/DP comparisons matched 4/4 append/formatted-line cases, 3403/3403 ordered writes and 13612/13612 event fields, plus 16000/16000 final screen bytes. Runtime suite passed 2/2. Four TextWindowDrawLine source rows are verified; AC002 remains partial and AC005 remains pending.",
+      "detail": "Fixture cases include an empty line, 50-byte CP437 line, over-limit input, and multiple formatted lines. In the multiple-line case the selected $Centered line and unselected lines exercise row selection, formatting, and boundaries. No-formatting, !/colon prefix, and file-view hint writes remain open. No clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/window_append.wasm (ignored generated artifact)",
+        "bytes": 8651,
+        "sha256": "3555ae0a79b5fb4ff30e03b60da2f4d0f8c62089e6ec599714f3d674b5076dc2"
+      },
+      "source_hashes": {
+        "pascal_reference_txtwind_sha256": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
+        "production_zoo_window_classic_sha256": "3eb8014a64bbc0f3c3280a255d04cad0e9becdad100b5f33239dda0f42b64313",
+        "runtime_window_append_harness_sha256": "787c968a29d2d39f704e9eb4fb01c768321886bb85261bac5e13f093806487ee",
+        "runtime_compat_verify_script_sha256": "2428ea02867081f090f09151249b6311d6600714eddfd32d5a5c721f61de8c19",
+        "pascal_probe_sha256": "af9cc89705be9327dc4c1499f3a27b76a6884b6d2e00aeb02795297414a6d180",
+        "differential_comparator_sha256": "9ca67ca00643970305ac1cf1c43354a14a0ce8e242465a227395c4b285b4f39a",
+        "pascal_verify_script_sha256": "7789efc4a3464dc6ebf59c2cbcba147ef0c3dcca3d19a64e5a61a54edcaeec1c",
+        "frozen_acceptance_inventory_sha256": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+        "cell_producer_inventory_sha256": "b14975c77e8259bca4705a4d092e0f86429c6903ce52bd3628d70855bd18fa93",
+        "reference_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowAppendOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (fresh run 1; exit 0)",
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowAppendOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (fresh run 2; exit 0)"
+      ],
+      "oracle_interventions": "Two fresh DOSBox-X sessions compile and run the original TextWindowDraw and TextWindowDrawLine routines. The staged VIDEO.PAS uses a deterministic framebuffer and output capture only; the reconstructed TXTWIND.PAS rendering semantics are not modified. Production uses the actual zoo_window_draw_text/zoo_window_draw_line routines and a bounded allocator. No RNG, clock, gameplay semantics, or hardware output is substituted.",
+      "blocker_closure_credit": false
     }
   ]
 }
