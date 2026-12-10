@@ -5574,6 +5574,97 @@
       "published_parent": "86d41a0f51706ecc5ce3e7df02d654f138e4af3e",
       "published_checkpoint_verified": true,
       "published_file_read_verified": true
+    },
+    {
+      "id": "2026-12-09-e2-08-player-tick-sound-producers",
+      "date": "2026-12-09",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC003",
+      "routine": "ELEMENTS.PAS::ElementPlayerTick (torch-expiry and energizer-warning SoundQueue producers)",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_compiled_pascal_production_differential",
+      "acceptance_case_status_changed": false,
+      "source_revision": "42422785119e397375431c21f031e9f4f91f4b25",
+      "source_tree_sha": "49fe62dc4697e3f786947dad16c32c21c230a4b7",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 3661,
+      "direct_pascal_raw_output_sha256": "4FCC13DA1B6B8AAA8ADACD4A908631507BDD05066B57531DBF067D261B26066A",
+      "oracle_capture": {
+        "path": "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.out",
+        "bytes": 3661,
+        "sha256": "4FCC13DA1B6B8AAA8ADACD4A908631507BDD05066B57531DBF067D261B26066A",
+        "line_count": 168,
+        "line_endings": "DOS CRLF",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true
+      },
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 48,
+      "fields_total": 48,
+      "active_sound_bytes_matched": 20,
+      "active_sound_bytes_total": 20,
+      "metrics_are_per_run": true,
+      "new_route_cases_matched": 2,
+      "new_route_cases_total": 2,
+      "new_route_fields_matched": 48,
+      "new_route_fields_total": 48,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "4FC3BE8BA61447F89C7215A6C92BE865EE9FA8A22A4026877F7A85CC1F38C4A4",
+      "summary": "E2-08 AC003: two direct Pascal runs and two D/DP comparisons match ElementPlayerTick torch-expiry and energizer-warning sound routes (2/2 cases, 48/48 normalized fields and 20/20 active bytes per run); runtime suite passes twice. AC003 remains partial; no new case, integrated fixture, clean-suite, or blocker-closure credit.",
+      "detail": "The routes exercise the real ElementPlayerTick callback with TorchTicks=1 and EnergizerTicks=11. Torch expiry queues priority 3 bytes [48,1,32,1,16,1]; energizer warning queues priority 9 bytes [32,3,26,3,23,3,22,3,21,3,19,3,16,3] after decrement to 10. The source SoundUninstall restores the prior DOS INT 1Ch vector for a stable immediate snapshot. The C harness stubs video/sidebar output, runs the shared zoo_e_player_tick, and normalizes its zero-based buffer_pos by +1. Only active logical queue bytes are compared.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 297627,
+        "sha256": "2811A5E9678012F179FA465686151963321819294339A0B256C24527192C1141"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+        "third_party/libzoo/src/libzoo/zoo_elements.c": "507F742C07739DB55C8A81AB4B151DD85BBBE828BD7CF16F62740E19F43E9AAC",
+        "tools/pascal-compat/DRAWPRB.PAS": "0644A43072CEEF058E61E333561E1600B864A0745DD2E762B8689A73350C2BA6",
+        "tools/pascal-compat/compare-element-draw.js": "E5FD021FB05771B6AAC0C18D87E5A2E59E8E378DDC11C4DC363719362A108B4F",
+        "tools/runtime-compat/oop_movement.c": "0088782F3E9FE58D5F53928956F51261E6BF7FC2FFB444B3AEAD5BC6AF805E12",
+        "tools/pascal-compat/verify.ps1": "2B40CCAD96FDD49756434A15F0FB5AA2DB777EAE7453930355C03B5CF93258ED",
+        "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538",
+        "tools/compatibility/acceptance_inventory.json_sha256_at_test_time": "4FC3BE8BA61447F89C7215A6C92BE865EE9FA8A22A4026877F7A85CC1F38C4A4"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ElementDrawOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (run twice; both exit 0)"
+      ],
+      "oracle_interventions": "The original Pascal gameplay source is unmodified. SoundUninstall restores the prior DOS INT 1Ch vector before the immediate queue snapshot. The established VideoWriteText capture hook remains in place. Production uses test_video_write and test_sidebar_update output stubs only. No clock, RNG, allocator history, gameplay semantics, or sound hardware is substituted.",
+      "blocker_closure_credit": false,
+      "differential_comparisons_passed": 2,
+      "verification_exit_code": 0,
+      "published_source_commit": "84a0b555aad2b5e7ad0e8b0df11580c1e49089bf",
+      "published_source_tree_sha": "49fe62dc4697e3f786947dad16c32c21c230a4b7",
+      "published_parent": "519269374ce31228c1f93e6b79a80fd64c17c25f",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true
     }
   ]
 }

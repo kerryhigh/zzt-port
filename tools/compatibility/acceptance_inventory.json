@@ -8601,7 +8601,8 @@
         "tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.md",
         "tools/compatibility/evidence/2026-12-01-e2-08-pusher-duplicator-sound-complete.md",
         "tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.md",
-        "tools/compatibility/evidence/2026-12-02-e2-08-scroll-touch-sound.md"
+        "tools/compatibility/evidence/2026-12-02-e2-08-scroll-touch-sound.md",
+        "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.out"
       ],
       "supplemental_bomb_tick_differential": {
         "date": "2026-11-29",
@@ -9057,6 +9058,49 @@
         "acceptance_case_closure": false,
         "release_blocker_closure": false,
         "remaining_limitation": "AC003 still lacks complete gameplay-wide sound producer ordering and broader timer/stop interaction coverage; no integrated key/Scroll pickup fixture was added."
+      },
+      "player_tick_sound_producer_differential": {
+        "date": "2026-12-09",
+        "result": "passed_supplemental_direct_compiled_pascal_production_differential",
+        "evidence_class": "D+DP",
+        "source_locations": [
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementPlayerTick, torch-expiry SoundQueue at line 1463",
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementPlayerTick, energizer-warning SoundQueue at line 1474"
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerSoundTick",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/pascal-compat/compare-element-draw.js"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.out",
+          "bytes": 3661,
+          "sha256": "4FCC13DA1B6B8AAA8ADACD4A908631507BDD05066B57531DBF067D261B26066A",
+          "line_count": 168,
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "direct_pascal_sessions": "2/2",
+        "direct_differential_comparisons": "2/2",
+        "cases_matched_per_run": "2/2",
+        "normalized_fields_matched_per_run": "48/48",
+        "active_sound_bytes_matched_per_run": "20/20",
+        "runtime_suite_runs": "2/2, exit codes 0 and 0",
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+          "bytes": 297627,
+          "sha256": "2811A5E9678012F179FA465686151963321819294339A0B256C24527192C1141",
+          "retained": false
+        },
+        "cursor_normalization": "LibZoo buffer_pos is zero-based; comparison uses buffer_pos + 1 for Pascal SoundBufferPos.",
+        "limitation": "Only active logical queue bytes are compared; inactive tail bytes and hardware sound output are not compared. Other PlayerTick producers and full gameplay ordering remain open.",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.md",
+        "acceptance_case_status_changed": false,
+        "acceptance_case_closure": false,
+        "integrated_fixture_credit": false,
+        "clean_suite_credit": false,
+        "release_blocker_closure": false
       }
     },
     {
@@ -37821,7 +37865,7 @@
         },
         "verification_result": "passed: a solid blocked destination while sound is enabled and idle emits Sound(110), followed by NoSound; all captured player and board fields match production."
       },
-            {
+      {
         "id": "E2-04-BR-ELEMENTS-1407",
         "blocker": "E2-04",
         "kind": "pascal_branch_site",
