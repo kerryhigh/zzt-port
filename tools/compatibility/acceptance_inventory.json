@@ -8602,7 +8602,9 @@
         "tools/compatibility/evidence/2026-12-01-e2-08-pusher-duplicator-sound-complete.md",
         "tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.md",
         "tools/compatibility/evidence/2026-12-02-e2-08-scroll-touch-sound.md",
-        "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.out"
+        "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.out",
+        "tools/compatibility/evidence/2026-12-09-e2-08-player-countdown-sound.md",
+        "tools/compatibility/evidence/2026-12-09-e2-08-player-countdown-sound.out"
       ],
       "supplemental_bomb_tick_differential": {
         "date": "2026-11-29",
@@ -9096,6 +9098,52 @@
         "cursor_normalization": "LibZoo buffer_pos is zero-based; comparison uses buffer_pos + 1 for Pascal SoundBufferPos.",
         "limitation": "Only active logical queue bytes are compared; inactive tail bytes and hardware sound output are not compared. Other PlayerTick producers and full gameplay ordering remain open.",
         "evidence": "tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.md",
+        "acceptance_case_status_changed": false,
+        "acceptance_case_closure": false,
+        "integrated_fixture_credit": false,
+        "clean_suite_credit": false,
+        "release_blocker_closure": false
+      },
+      "player_countdown_sound_producer_differential": {
+        "date": "2026-12-09",
+        "result": "passed_supplemental_direct_compiled_pascal_production_differential",
+        "evidence_class": "D+DP",
+        "source_locations": [
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementPlayerTick time-limit warning at line 1487",
+          "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS::SoundHasTimeElapsed"
+        ],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_has_hsecs_elapsed"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerCountdownSoundTick",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/pascal-compat/compare-element-draw.js"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-09-e2-08-player-countdown-sound.out",
+          "bytes": 3877,
+          "sha256": "F90F96C76ED59415C7DBF858A138E975EDBDD544C194595241ABA6916673842C",
+          "line_count": 170,
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "direct_pascal_sessions": "3/3",
+        "direct_differential_comparisons": "3/3",
+        "cases_matched_per_run": "2/2",
+        "normalized_fields_matched_per_run": "54/54",
+        "active_sound_bytes_matched_per_run": "14/14",
+        "runtime_suite_runs": "3/3, exit codes 0, 0, and 0",
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+          "bytes": 298710,
+          "sha256": "6A6421930D11EF21D79759CAF718512991EC41C62B096D19224598F02D9A8A19",
+          "retained": false
+        },
+        "controlled_clock": "Pascal TimerTicks 16/17 yields 96/102 hundredths with UseSystemTimeForElapsed=false and SoundTimeCheckCounter=0; production fixed logical clock is 96/102 hundredths.",
+        "limitation": "Only the below-threshold control and ten-seconds-remaining warning are compared. Other countdown cycles, deadline damage, queue contention, stop/timer interleavings, and integrated gameplay ordering remain open.",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-08-player-countdown-sound.md",
         "acceptance_case_status_changed": false,
         "acceptance_case_closure": false,
         "integrated_fixture_credit": false,
