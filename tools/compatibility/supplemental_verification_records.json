@@ -6760,6 +6760,134 @@
         "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -CentipedeTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (1 fresh run; exit 0)"
       ],
       "oracle_interventions": "The Pascal probe enables its capture-only QuietWrite logger only around the original Head/Segment TickProc calls. The production logger captures VideoWriteText events while invoking the real shared callbacks. No Pascal gameplay routines were modified."
+    },
+    {
+      "id": "2026-12-10-e2-08-blink-wall-cell-writes-current-source",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0825",
+        "E2-08-DRAW-ELEMENTS-0861"
+      ],
+      "routine": "ElementBlinkWallTick matching-ray clear and ray-growth BoardDrawTile writes",
+      "evidence_class": "D+DP",
+      "result": "passed_corrected_current_source_direct_Pascal_production_differential; AC002 remains partial; AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "576f071297ea0996e6e83e92217b00feacedc9be",
+      "source_tree_sha": "bf916d28163bc9d2b0f6fff2264af2788605d01d",
+      "local_source_commit": "576f071297ea0996e6e83e92217b00feacedc9be",
+      "local_source_tree_sha": "bf916d28163bc9d2b0f6fff2264af2788605d01d",
+      "published_revision": "b4aaeeed723684f7260792d8aef3472ff3054f49",
+      "published_parent": "d62de0b45acb065922a299fac2ae39b7465372aa",
+      "published_tree_sha": "bf916d28163bc9d2b0f6fff2264af2788605d01d",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": false,
+      "direct_pascal_capture_bytes": 39645,
+      "direct_pascal_capture_files": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
+          "git_blob_sha": "33163ba6238f36abc98d4a187e1ace03aa758386"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out",
+          "bytes": 38065,
+          "sha256": "6ABB0B4DA59504441531114F9201AD683F885B45579E15909A6CFBD87FA1D46D",
+          "git_blob_sha": "15aa223cdaf58392d654ed399917f30ca85bea2b"
+        }
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out",
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "33163ba6238f36abc98d4a187e1ace03aa758386",
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        1,
+        0
+      ],
+      "cases_matched": 15,
+      "cases_total": 15,
+      "fields_matched": 600,
+      "fields_total": 600,
+      "ordered_cell_writes_matched": 3082,
+      "ordered_cell_writes_total": 3082,
+      "event_fields_matched": 12328,
+      "event_fields_total": 12328,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 300829,
+      "production_wasm_sha256": "FF2A0D7F9B901F4170B0005913B01E8269D816F32864B9AA8AE74ADB38B11EF5",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 1,
+      "initial_diagnostic": "The first differential run matched all 600 state fields, then reported a player glyph byte mismatch because the manually zeroed production fixture skipped zoo_state_init's player_character=2 initialization; its 128-event buffer also overflowed on two 1530-write fatal-damage redraws. The test fixture now initializes the source-defined glyph and captures 2048 events per route. The corrected differential passed; no production gameplay source changed.",
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md",
+      "summary": "Two direct Pascal probe sessions completed. The first D/DP comparison exposed and documented a harness-only player-glyph initialization and event-capacity problem; the corrected comparison passed all 15 routes and 600 state fields plus 3082 ordered writes and 12328 event tuple fields. Runtime suite passed twice. AC002 remains partial, AC005 remains pending; no acceptance case, integrated fixture, clean-suite, or blocker closure was added.",
+      "detail": "The two frozen BoardDrawTile sites at ELEMENTS.PAS:825 and :861 are exercised by matching-color ray clearing and ray extension. Routes 10 and 13 each emit 1530 writes during fatal-damage redraw. The state matrix and cell events are captured separately. Capture repeatability across fresh sessions was not checked.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 300829,
+        "sha256": "FF2A0D7F9B901F4170B0005913B01E8269D816F32864B9AA8AE74ADB38B11EF5"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "third_party/libzoo/src/libzoo/zoo_elements.c": "507F742C07739DB55C8A81AB4B151DD85BBBE828BD7CF16F62740E19F43E9AAC",
+        "third_party/libzoo/src/libzoo/zoo_game.c": "C7015A92DE656529F82463128C7E611660578E9E308709E55F03279EB4AF5606",
+        "tools/pascal-compat/BLINKPRB.PAS": "5D53A6C124F1959A264B31FE9F87181AAB7E25BF13009CE38F03C8296D87D866",
+        "tools/pascal-compat/compare-blink-wall-tick.js": "CE9AA039630776C237466769F6A38BF0BF2BE91ED99C72B9F4328EE6E80BC2D5",
+        "tools/pascal-compat/verify.ps1": "60088A78D6F638AED5C3EABF813F64CE3A8DC0D7AAB09C3580E02462C193C604",
+        "tools/runtime-compat/oop_movement.c": "D76429D3DCCC410D9199EB9008A93A0190700CA4529CC59B1089A87706E901B2",
+        "tools/runtime-compat/verify.ps1": "DDF7E3C8F7875440301871927B0D0CBEC74D25414B8C1073D822B0A9A944BF9A",
+        "tools/compatibility/acceptance_inventory.json": "1E4A67FB2B9292ADCF7F17DABC30CE6ECAF6AA7625D75089D32A5DB15CFB3067",
+        "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+      },
+      "verification_commands": [
+        {
+          "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BlinkWallTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+          "exit_code": 1,
+          "disposition": "explained fixture/capture diagnostic; no unresolved production mismatch"
+        },
+        {
+          "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BlinkWallTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+          "exit_code": 0,
+          "disposition": "corrected D/DP comparison and focused runtime suite passed"
+        }
+      ],
+      "oracle_interventions": "The Pascal fixture controls the board, player, wall, phase, direction, and target tiles, then executes the untouched ElementDefs[E_BLINK_WALL].TickProc. The callback captures emitted cells; it does not replace gameplay routines. The production capture uses the actual shared tick and zoo_board_draw_tile. No clock, RNG, allocation history, or hardware output was substituted.",
+      "blocker_closure_credit": false
     }
   ]
 }

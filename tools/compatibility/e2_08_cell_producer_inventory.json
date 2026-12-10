@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 38,
-    "partial_direct_evidence": 42,
+    "verified_direct_D_DP": 40,
+    "partial_direct_evidence": 40,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -36,9 +36,12 @@
         "tools/pascal-compat/BORDRPR.PAS",
         "tools/pascal-compat/CONVPRB.PAS",
         "tools/pascal-compat/CENTIPR.PAS",
+        "tools/pascal-compat/BLINKPRB.PAS",
         "tools/pascal-compat/compare-board-border-output.js",
         "tools/pascal-compat/compare-conveyor-tick.js",
         "tools/pascal-compat/compare-centipede-tick.js",
+        "tools/pascal-compat/compare-blink-wall-tick.js",
+        "tools/pascal-compat/verify.ps1",
         "tools/runtime-compat/oop_movement.c",
         "tools/compatibility/integrated_replay_fixture_manifest.json"
       ],
@@ -47,6 +50,9 @@
         "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"
       ],
       "evidence": [
@@ -55,10 +61,11 @@
         "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. The four BoardDrawBorder call sites have focused 680-event D/DP coverage including duplicate corners; current-source callback captures verify the two conveyor tick calls with 53 writes and the Centipede head call with 36 writes. The remaining caller/branch event matrix is still open."
+      "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 ordered writes), two Conveyor tick calls (53 writes), and the Centipede head tick call (36 writes). The remaining caller/branch event matrix is still open."
     },
     "editor_board_draw_calls": {
       "scope": "presentation_adapter",
@@ -2622,8 +2629,28 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md",
+        "verification_result": "The corrected current-source direct Pascal/production run matched all 15 BlinkWall tick routes, 600/600 callback state fields, and 3082/3082 ordered display-cell writes (12328/12328 tuple fields). The frozen source sites at ELEMENTS.PAS:825 and :861 are exercised by matching-ray clear and ray-growth routes. The fixture also captures downstream player movement and fatal-damage redraws. An initial test-harness-only glyph/capacity issue was corrected and documented; no production gameplay code changed. No integrated, clean-suite, or blocker closure credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0861",
@@ -2637,8 +2664,28 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md",
+        "verification_result": "The corrected current-source direct Pascal/production run matched all 15 BlinkWall tick routes, 600/600 callback state fields, and 3082/3082 ordered display-cell writes (12328/12328 tuple fields). The frozen source sites at ELEMENTS.PAS:825 and :861 are exercised by matching-ray clear and ray-growth routes. The fixture also captures downstream player movement and fatal-damage redraws. An initial test-harness-only glyph/capacity issue was corrected and documented; no production gameplay code changed. No integrated, clean-suite, or blocker closure credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0888",
