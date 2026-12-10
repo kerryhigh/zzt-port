@@ -286,6 +286,15 @@ static int blink_wall_tick_cell_event_count;
 static int blink_wall_tick_cell_event_overflow;
 static bool blink_wall_tick_cell_capture_enabled;
 static int16_t scroll_tick_outputs[256 * 2];
+#define SCROLL_TICK_CELL_CASE_COUNT 256
+#define SCROLL_TICK_CELL_MAX_EVENTS 4
+#define SCROLL_TICK_CELL_EVENT_FIELDS 4
+#define SCROLL_TICK_CELL_OUTPUT_STRIDE (3 + SCROLL_TICK_CELL_MAX_EVENTS * SCROLL_TICK_CELL_EVENT_FIELDS)
+static int16_t scroll_tick_cell_outputs[SCROLL_TICK_CELL_CASE_COUNT * SCROLL_TICK_CELL_OUTPUT_STRIDE];
+static int scroll_tick_cell_case_index;
+static int scroll_tick_cell_event_count;
+static int scroll_tick_cell_event_overflow;
+static bool scroll_tick_cell_capture_enabled;
 static int16_t scroll_touch_outputs[2 * 416];
 #define OOP_BIND_ALIAS_REUSE_DATA_BYTES 27
 #define OOP_BIND_ALIAS_REUSE_STAT_FIELDS 14
@@ -714,6 +723,22 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 		door_touch_cell_event_count++;
 		door_touch_cell_outputs[offset + 1] = (int16_t) door_touch_cell_event_count;
 		door_touch_cell_outputs[offset + 2] = (int16_t) door_touch_cell_event_overflow;
+	}
+	/* BoardDrawTile(10, 10) emits the Scroll tile at screen coordinate (9, 9). */
+	if (scroll_tick_cell_capture_enabled && x == 9 && y == 9) {
+		int offset = scroll_tick_cell_case_index * SCROLL_TICK_CELL_OUTPUT_STRIDE;
+		if (scroll_tick_cell_event_count < SCROLL_TICK_CELL_MAX_EVENTS) {
+			int event_offset = offset + 3 + scroll_tick_cell_event_count * SCROLL_TICK_CELL_EVENT_FIELDS;
+			scroll_tick_cell_outputs[event_offset] = x;
+			scroll_tick_cell_outputs[event_offset + 1] = y;
+			scroll_tick_cell_outputs[event_offset + 2] = color;
+			scroll_tick_cell_outputs[event_offset + 3] = character;
+		} else {
+			scroll_tick_cell_event_overflow = 1;
+		}
+		scroll_tick_cell_event_count++;
+		scroll_tick_cell_outputs[offset + 1] = (int16_t) scroll_tick_cell_event_count;
+		scroll_tick_cell_outputs[offset + 2] = (int16_t) scroll_tick_cell_event_overflow;
 	}
 	if (spinning_gun_cell_capture_enabled
 		&& x == spinning_gun_cell_target_x && y == spinning_gun_cell_target_y) {
@@ -4868,6 +4893,7 @@ int32_t run_scroll_tick_capture_checks(void) {
 	int16_t color;
 	int16_t *out = scroll_tick_outputs;
 
+	memset(scroll_tick_cell_outputs, 0, sizeof(scroll_tick_cell_outputs));
 	memset(&state, 0, sizeof(state));
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
@@ -4882,8 +4908,17 @@ int32_t run_scroll_tick_capture_checks(void) {
 	state.current_stat_tick = 1;
 
 	for (color = 0; color < 256; color++) {
+		int offset = color * SCROLL_TICK_CELL_OUTPUT_STRIDE;
 		state.board.tiles[10][10].color = (uint8_t) color;
+		scroll_tick_cell_case_index = color;
+		scroll_tick_cell_event_count = 0;
+		scroll_tick_cell_event_overflow = 0;
+		scroll_tick_cell_outputs[offset] = (int16_t) (color + 1);
+		scroll_tick_cell_capture_enabled = true;
 		zoo_element_defs[ZOO_E_SCROLL].tick_func(&state, 1);
+		scroll_tick_cell_capture_enabled = false;
+		scroll_tick_cell_outputs[offset + 1] = (int16_t) scroll_tick_cell_event_count;
+		scroll_tick_cell_outputs[offset + 2] = (int16_t) scroll_tick_cell_event_overflow;
 		*out++ = color;
 		*out++ = state.board.tiles[10][10].color;
 	}
@@ -4892,6 +4927,10 @@ int32_t run_scroll_tick_capture_checks(void) {
 
 uint32_t scroll_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) scroll_tick_outputs;
+}
+
+uint32_t scroll_tick_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) scroll_tick_cell_outputs;
 }
 
 int32_t run_scroll_touch_capture_checks(void) {

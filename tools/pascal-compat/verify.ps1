@@ -69,6 +69,7 @@ param(
 	[switch]$TorchTouchOnly,
 	[switch]$EnergizerTouchOnly,
 	[switch]$TerrainTouchOnly,
+    [switch]$ScrollTickOnly,
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
     [switch]$TextWindowAppendOnly,
@@ -327,6 +328,7 @@ if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
 if ($TigerTickOnly) { $stageName = 'pascal-compat-tiger-tick' }
 if ($SlimeTickOnly) { $stageName = 'pascal-compat-slime-tick' }
+if ($ScrollTickOnly) { $stageName = 'pascal-compat-scroll-tick' }
 if ($TransitionCellsOnly) { $stageName = 'pascal-compat-transition-cells' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
@@ -7699,6 +7701,85 @@ if ($BoardBorderOnly) {
     }
     Write-Host 'All 680 ordered direct Pascal BoardDrawBorder events repeated and matched production D/DP.'
     return
+}
+
+if ($ScrollTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SCROLLTK.PAS') -Destination (Join-Path $stageRoot 'SCROLLTK.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SCRLCEL.PAS') -Destination (Join-Path $stageRoot 'SCRLCEL.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Scroll tick cell probe.'
+	Invoke-DosboxSession 'SCROLL-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling the unchanged Scroll state probe and isolated direct cell-output probe.'
+	Invoke-DosboxSession 'SCROLL-COMPILE' @(
+		'TPC.EXE /B /EBIN /UBIN SCROLLTK.PAS > SCROLTK.LOG',
+		'TPC.EXE /B /EBIN /UBIN SCRLCEL.PAS > SCRLCEL.LOG'
+	) 'max'
+	foreach ($compileName in @('SCROLTK.LOG', 'SCRLCEL.LOG')) {
+		$compilePath = Join-Path $stageRoot $compileName
+		if (-not (Test-Path -LiteralPath $compilePath -PathType Leaf) -or
+		    [IO.File]::ReadAllText($compilePath) -match 'Error\s+\d+:') {
+			throw "Turbo Pascal Scroll probe compilation failed. See $compilePath."
+		}
+	}
+	Write-Host 'Running the unchanged direct Pascal Scroll color-transition probe.'
+	Invoke-DosboxSession 'SCROLL-STATE' @('BIN\SCROLLTK.EXE') '5000'
+	$scrollStateOutput = Join-Path $stageRoot 'SCROLLTK.OUT'
+	$scrollStateFirstOutput = Join-Path $stageRoot 'SCROLLTK-BASE.OUT'
+	if (-not (Test-Path -LiteralPath $scrollStateOutput -PathType Leaf)) {
+		throw "Direct Pascal Scroll state probe did not write SCROLLTK.OUT. See $stageRoot\SCROLL-STATE.LOG."
+	}
+	Copy-Item -LiteralPath $scrollStateOutput -Destination $scrollStateFirstOutput
+	$baselineScrollState = [IO.File]::ReadAllBytes($scrollStateFirstOutput)
+	$scrollCellOutput = Join-Path $stageRoot 'SCRLCE.OUT'
+	$scrollCellFirstOutput = Join-Path $stageRoot 'SCRLCE-FIRST.OUT'
+	$scrollCellCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('SCROLL-CELL-A', 'SCROLL-CELL-B')) {
+		foreach ($outputPath in @($scrollStateOutput, $scrollCellOutput)) {
+			if (Test-Path -LiteralPath $outputPath -PathType Leaf) {
+				Remove-Item -LiteralPath $outputPath -Force
+			}
+		}
+		Invoke-DosboxSession $runName @('BIN\SCRLCEL.EXE') '5000'
+		foreach ($outputName in @('SCROLLTK.OUT', 'SCRLCE.OUT')) {
+			if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $outputName) -PathType Leaf)) {
+				throw "Direct Pascal Scroll cell session $runName did not write $outputName. See $stageRoot\$runName.LOG."
+			}
+		}
+		$sessionState = [IO.File]::ReadAllBytes($scrollStateOutput)
+		if ([Convert]::ToBase64String($sessionState) -cne [Convert]::ToBase64String($baselineScrollState)) {
+			throw "The isolated Scroll cell capture changed SCROLLTK.OUT versus the unchanged baseline in $runName."
+		}
+		$scrollCellCaptures.Add([IO.File]::ReadAllBytes($scrollCellOutput))
+		if ($runName -eq 'SCROLL-CELL-A') {
+			Copy-Item -LiteralPath $scrollCellOutput -Destination $scrollCellFirstOutput
+		}
+	}
+	if ([Convert]::ToBase64String($scrollCellCaptures[0]) -cne [Convert]::ToBase64String($scrollCellCaptures[1])) {
+		throw 'Direct Pascal Scroll cell captures differ across two fresh DOSBox-X sessions.'
+	}
+	$scrollCellHash = (Get-FileHash -LiteralPath $scrollCellFirstOutput -Algorithm SHA256).Hash
+	Write-Host "All 256 direct Scroll cell routes repeated byte-for-byte (SHA-256 $scrollCellHash); the cell-only probe preserved the legacy state output exactly."
+
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-scroll-tick.js' `
+			$scrollStateFirstOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Scroll tick state comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-scroll-tick-cells.js' `
+			$scrollCellFirstOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Scroll tick cell comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Scroll tick state and ordered cell-write comparisons passed.'
+	return
 }
 
 if ($ScrollTouchOnly) {

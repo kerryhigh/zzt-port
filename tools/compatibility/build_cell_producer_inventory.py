@@ -781,6 +781,35 @@ DOOR_TOUCH_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+SCROLL_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_scroll_tick_capture_checks",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/SCROLLTK.PAS",
+        "tools/pascal-compat/SCRLCEL.PAS",
+        "tools/pascal-compat/compare-scroll-tick.js",
+        "tools/pascal-compat/compare-scroll-tick-cells.js",
+        "tools/pascal-compat/verify.ps1 -ScrollTickOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-scroll-tick-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-scroll-tick-cell-writes.md",
+    "verification_result": (
+        "Two fresh direct Pascal/DOSBox-X cell-probe sessions repeated the 5274-byte SCRLCE.OUT capture "
+        "byte-for-byte, and its SCROLLTK.OUT state output matched the unchanged legacy probe byte-for-byte. "
+        "One current D/DP comparison matched all 256 Scroll color routes and ordered cell writes, including "
+        "1792/1792 route/header and cell values. Every callback writes exactly one CP437 byte at screen (9,9); "
+        "the displayed attribute follows the increment, $0F-to-$09 reset, and $FF-to-$00 wrap. The legacy "
+        "256-color state differential and shared runtime suite also passed. This verifies ELEMENTS.PAS:1017 "
+        "for all input color bytes, while AC002 remains partial and AC005 remains pending."
+    ),
+}
+
 BOMB_TOUCH_CELL_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -863,6 +892,7 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 747): SLIME_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 762): SLIME_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1105): DOOR_TOUCH_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1017): SCROLL_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 656): TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
