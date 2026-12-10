@@ -8414,6 +8414,146 @@
       "initial_diagnostic": null,
       "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
       "cell_producer_inventory_sha256_at_test_time": "1c9387b54159a40394f9a216abf9b57d603d7d14bad979262aa79e365ce86eb8"
+    },
+    {
+      "id": "2026-12-10-e2-08-slime-tick-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "ElementSlimeTick BoardDrawTile calls at ELEMENTS.PAS:747 and :762",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "c0d8fc07dbf1b9e3101b93b88251445acf5c8bdb",
+      "source_tree_sha": "6f2e44911bc4e518655f61c20c914d4313993e3b",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 230,
+      "direct_pascal_raw_output_sha256": "de9ede81e2ee8505715154a1c6bed9d74c459b5c2500c70b21ab95bd92970680",
+      "direct_pascal_state_output_bytes": 557,
+      "direct_pascal_state_output_sha256": "ec6ce0fac5793ea8605ec23e57baa7387e7e896534cdd950a0ecdc21c52440de",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-slime-tick-cell-events.out",
+      "direct_differential_comparisons": 3,
+      "direct_differential_comparisons_passed": 3,
+      "differential_comparisons_passed": 3,
+      "direct_differential_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "cases_matched": 6,
+      "cases_total": 6,
+      "fields_matched": 78,
+      "fields_total": 78,
+      "state_comparison_cases_matched": 5,
+      "state_comparison_cases_total": 5,
+      "state_comparison_fields_matched": 200,
+      "state_comparison_fields_total": 200,
+      "route_header_fields_matched": 18,
+      "route_header_fields_total": 18,
+      "ordered_cell_writes_matched": 15,
+      "ordered_cell_writes_total": 15,
+      "event_fields_matched": 60,
+      "event_fields_total": 60,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 307521,
+      "production_wasm_sha256": "5e24a0826f39363bb9ad8608f408bbb606730046cb11f072e59b25b8cf4faa6d",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-slime-tick-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 64,
+      "cell_producer_inventory_partial": 16,
+      "cell_producer_inventory_source_only": 184,
+      "cell_producer_inventory_pending": 0,
+      "summary": "Two focused -SlimeTickOnly runs each passed with two fresh compiled-Pascal/DOSBox-X sessions; captures repeated byte-for-byte within each pair. Both full runs passed the five-route state differential, the six-route cell differential, and the shared runtime suite. A third D/DP invocation rechecked the pinned capture. The cell comparator matches six routes, 15 ordered writes, and 78/78 values per run; no unique route was added by rechecking. This verifies E2-08-DRAW-ELEMENTS-0747 and -0762 on the recorded paths, with no acceptance, integrated replay, clean-suite, or blocker-closure credit.",
+      "detail": "Routes 2, 3, and 5 exercise the explicit :747 Breakable redraw at screen (9,9), attribute $2A, CP437 $B1. The trapped route emits RemoveStat's empty-cell redraw ($0F/$20) before the explicit :762 Breakable redraw ($2A/$B1). All six routes and 15 ordered writes match production.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 307521,
+        "sha256": "5e24a0826f39363bb9ad8608f408bbb606730046cb11f072e59b25b8cf4faa6d"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "0581ab76747e433fc602a49ae495395bac64669a6100de155e0e4b7e563a4613",
+        "comparator_sha256": "aa63559c8d8a9a5ae2f893f047d81d90bef34626fa146a93f6c8df794f1260b3",
+        "pascal_state_comparator_sha256": "aacb9fd0142230fd3f3d7f1b1ef414aedfe875884dc9f1ccd3764351d3745ba8",
+        "pascal_verifier_sha256": "b6a27ee923001c9ecaef3722bc306707795319c41588d2144cccbdee6c131ecb",
+        "production_capture_harness_sha256": "fc754eff117e9231ccd84f0fde000e658fbecff746cbb140f994b575e60aa771",
+        "runtime_verifier_sha256": "6fbae7c4e06a2e6a23f5dffe1d3d2370b5a8554423d250b747ac248e7225d9ca3",
+        "cell_inventory_builder_sha256": "e6d3cd6d39c9d155500530863c581c164afe7418737baa289492c70026a2cdee",
+        "cell_inventory_sha256_at_test_time": "cb98392d206066bd548f2c03edc3f8ca63e4d72d5f452322d9bd5679a3de8ffe",
+        "cell_inventory_after_verification_sha256": "dba6e2686d2aa2832142d726820d88812a4c1e3e899878d70b95bdaa2814d392",
+        "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SlimeTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (run twice; each exit 0, two fresh Pascal sessions, full shared runtime suite, and state/cell D/DP comparisons)",
+        "node tools/pascal-compat/compare-slime-tick.js build/pascal-compat-slime-tick/SLIMEPRB.OUT build/runtime-compatibility/oop_movement.wasm (exit 0; retained-capture state recheck)",
+        "node tools/pascal-compat/compare-slime-tick-cells.js tools/compatibility/evidence/2026-12-10-e2-08-slime-tick-cell-events.out build/runtime-compatibility/oop_movement.wasm (exit 0; retained-capture cell-write recheck)",
+        "py tools/compatibility/build_cell_producer_inventory.py --check (exit 0; 264 frozen source locations: 64 verified, 16 partial, 184 presentation/source-derived, 0 pending)"
+      ],
+      "oracle_interventions": "SLIMEPRB.PAS prepares six controlled Board states and directly invokes the original ElementDefs[E_SLIME].TickProc. Its QuietWrite callback captures the original VideoWriteText arguments only while each tick capture is enabled; it suppresses physical text output and does not replace Pascal gameplay semantics. The production harness calls the shared zoo_e_slime_tick path, zoo_stat_remove, zoo_board_draw_tile, and the actual test video callback. No game-loop behavior, clock, RNG, allocator result, pointer value, sound event, or gameplay state transition is substituted.",
+      "blocker_closure_credit": false,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0747",
+        "E2-08-DRAW-ELEMENTS-0762"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-slime-tick/SLIMEPRB.OUT",
+        "build/pascal-compat-slime-tick/SLIMCE.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-slime-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "f47c8936e66a50e0a6837e6baf1514b799e55d65",
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "source_tree_sha": "6f2e44911bc4e518655f61c20c914d4313993e3b",
+      "local_source_commit": "c0d8fc07dbf1b9e3101b93b88251445acf5c8bdb",
+      "local_source_tree_sha": "6f2e44911bc4e518655f61c20c914d4313993e3b",
+      "published_source_commit": "6690e8594ec4c30f95ab92dbe8cf865b41c27c7c",
+      "published_revision": "6690e8594ec4c30f95ab92dbe8cf865b41c27c7c",
+      "published_parent": "ebba57829be4aca4a9cba4eff46f4d4f2e8baa68",
+      "published_tree_sha": "6f2e44911bc4e518655f61c20c914d4313993e3b",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "explained_test_harness_diagnostic_failures": 0,
+      "initial_diagnostic": null,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "cb98392d206066bd548f2c03edc3f8ca63e4d72d5f452322d9bd5679a3de8ffe"
     }
   ]
 }
