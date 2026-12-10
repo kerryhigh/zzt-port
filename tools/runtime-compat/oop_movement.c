@@ -21,7 +21,7 @@ static int board_close_oom_test_fail_next_malloc;
 static int board_close_oom_test_malloc_calls;
 static size_t board_close_oom_test_last_malloc_size;
 static int16_t oop_put_push_outputs[2 * 71];
-static int16_t oop_entry_push_outputs[4 * 25];
+static int16_t oop_entry_push_outputs[6 * 25];
 static zoo_video_driver video;
 static int video_write_count;
 static int sidebar_update_count;
@@ -13120,14 +13120,16 @@ uint32_t oop_entry_push_output_ptr(void) {
 }
 
 int32_t run_oop_entry_push_capture_checks(void) {
-	static char scripts[4][32] = {
+	static char scripts[6][32] = {
 		"/EAST\r#END\r",
 		"?EAST\r#END\r",
 		"/EAST\r#END\r",
-		"?EAST\r#END\r"
+		"?EAST\r#END\r",
+		"#TRY EAST\r#END\r",
+		"#TRY EAST #CYCLE 5\r"
 	};
 	int case_index;
-	for (case_index = 0; case_index < 4; case_index++) {
+	for (case_index = 0; case_index < 6; case_index++) {
 		int16_t position = 0;
 		int output_index = case_index * 25;
 		int x;
@@ -13159,11 +13161,11 @@ int32_t run_oop_entry_push_capture_checks(void) {
 		state.board.tiles[11][10].color = 0x2A;
 		state.board.tiles[12][10].color = 0x17;
 		state.board.tiles[13][10].color = 0x19;
-		if (case_index >= 2) {
+		if (case_index == 2 || case_index == 3 || case_index == 5) {
 			state.board.tiles[12][10].element = ZOO_E_SOLID;
 			state.board.tiles[12][10].color = 0x0F;
 		}
-		zoo_oop_execute(&state, 1, &position, "Directional push entry probe");
+		zoo_oop_execute(&state, 1, &position, "Directional and TRY push probe");
 		oop_entry_push_outputs[output_index++] = (int16_t) (case_index + 1);
 		oop_entry_push_outputs[output_index++] = position;
 		oop_entry_push_outputs[output_index++] = state.board.stat_count;

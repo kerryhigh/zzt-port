@@ -4129,7 +4129,9 @@ if ($OopScriptEntryPushOnly) {
         'BIN\OOPBENT.EXE 1',
         'BIN\OOPBENT.EXE 2',
         'BIN\OOPBENT.EXE 3',
-        'BIN\OOPBENT.EXE 4'
+        'BIN\OOPBENT.EXE 4',
+        'BIN\OOPBENT.EXE 5',
+        'BIN\OOPBENT.EXE 6'
     ) '10000'
     foreach ($logName in @('ENGINE.LOG', 'OOPBENT.LOG')) {
         $logPath = Join-Path $stageRoot $logName
@@ -4141,7 +4143,7 @@ if ($OopScriptEntryPushOnly) {
         }
     }
     $oopEntryPushRows = [Collections.Generic.List[string]]::new()
-    for ($caseId = 1; $caseId -le 4; $caseId++) {
+    for ($caseId = 1; $caseId -le 6; $caseId++) {
         $caseOutputPath = Join-Path $stageRoot ('OOPBE{0}T.OUT' -f $caseId)
         if (-not (Test-Path -LiteralPath $caseOutputPath -PathType Leaf)) {
             throw "Turbo Pascal OOP entry-push case $caseId did not create its output file."

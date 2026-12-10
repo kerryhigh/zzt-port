@@ -24,7 +24,7 @@ end;
 
 begin
 	Val(ParamStr(1), caseId, errorCode);
-	if (errorCode <> 0) or (caseId < 1) or (caseId > 4) then
+	if (errorCode <> 0) or (caseId < 1) or (caseId > 6) then
 		Halt(1);
 	VideoWriteText := QuietWrite;
 	TickSpeed := 4;
@@ -55,7 +55,7 @@ begin
 	Board.Tiles[11][10].Color := $2A;
 	Board.Tiles[12][10].Color := $17;
 	Board.Tiles[13][10].Color := $19;
-	if caseId >= 3 then begin
+	if (caseId = 3) or (caseId = 4) or (caseId = 6) then begin
 		Board.Tiles[12][10].Element := E_SOLID;
 		Board.Tiles[12][10].Color := $0F;
 	end;
@@ -64,6 +64,8 @@ begin
 		2: script := '?EAST' + #13 + '#END' + #13;
 		3: script := '/EAST' + #13 + '#END' + #13;
 		4: script := '?EAST' + #13 + '#END' + #13;
+		5: script := '#TRY EAST' + #13 + '#END' + #13;
+		6: script := '#TRY EAST #CYCLE 5' + #13;
 	end;
 	GetMem(Board.Stats[1].Data, Length(script));
 	Move(script[1], Board.Stats[1].Data^, Length(script));

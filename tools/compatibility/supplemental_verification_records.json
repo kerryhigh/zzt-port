@@ -5425,6 +5425,73 @@
       "published_parent": "d11d7b6c7fc3e8af87d2f5dcf6e564baa93cd822",
       "published_checkpoint_verified": true,
       "published_file_read_verified": true
+    },
+    {
+      "id": "2026-12-09-e2-05-oop-try-push",
+      "date": "2026-12-09",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC002",
+      "routine": "OopExecute #TRY Boulder push and blocked same-line command continuation",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "0fb11ce42020f3236dffe5ac260bf64dce4348ca",
+      "source_tree_sha": "685ef285b5c4aa818ad03f068dd8073e73ea5868",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 395,
+      "direct_pascal_raw_output_sha256": "E8264CD992D2494C749451C93F632142AEAFF71DB8D9FEEBF7B78B2AD64EF1F2",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-05-oop-try-push.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "cases_matched": 6,
+      "cases_total": 6,
+      "fields_matched": 150,
+      "fields_total": 150,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-05-oop-try-push.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Supplemental E2-05 AC002 #TRY push differential: two fresh Pascal captures repeat byte-identically; two D+DP comparisons match six snapshots and 150 state fields per run; runtime suite passes 2/2. Covers an open Boulder push and a blocked push followed by same-line #CYCLE. No new acceptance ID, integrated fixture, clean-suite, or blocker-closure credit; AC002 remains partial.",
+      "detail": "Both passing focused runs compare all six cases and 150/150 fields per run. The initial development attempt failed only an auxiliary test assertion with incorrect field offsets after all Pascal/production fields had matched; two subsequent runs passed after correcting the assertion. Captured case 5 moves Object to x=11 and Boulder to x=12. Case 6 leaves Object/Boulder/Solid in place, sets Cycle=5, and finishes at DataPos=-1.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 296660,
+        "sha256": "D0146999170F85A0EFEEF96973A36EE91B8A2FF19D9D6B328616A043B7F14293"
+      },
+      "source_hashes": {
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "production_harness_oop_movement_c_sha256": "A083E9A424C84836A2E10804098D0C2F9FBEBB6C6245155CC5690D56AA8059E1",
+        "pascal_fixture_oopbent_sha256": "C071CD825EC45E040D4391D5DDC39D56CA1A7B4AA9817C35707A17B6A66A2417",
+        "differential_comparator_sha256": "81A1EA029C20DDAA61EAA1038CEC4F6A594AFAE24E61D661874707532B639396",
+        "frozen_acceptance_inventory_sha256": "4FC3BE8BA61447F89C7215A6C92BE865EE9FA8A22A4026877F7A85CC1F38C4A4"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopScriptEntryPushOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe (two successful focused runs; exit 0)"
+      ],
+      "oracle_interventions": "Direct Pascal fixture setup initializes the board row, Object and Boulder stats, and OOP script bytes; VideoWriteText is replaced by a no-op to suppress display output. The reconstructed OOP.PAS routine is not patched. The production comparator calls the shared OOP interpreter and movement/push routines. No RNG, clock, allocator history, or hardware output is substituted.",
+      "published_source_commit": null,
+      "differential_comparisons_passed": 2
     }
   ]
 }

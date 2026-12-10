@@ -10,6 +10,8 @@ const labels = [
   'question entry pushes Boulder into open tile and moves object',
   'blocked slash entry retains object position and rewinds cursor',
   'blocked question entry retains object position and advances cursor',
+  '#TRY pushes Boulder and moves object',
+  'blocked #TRY push continues into same-line #CYCLE',
 ];
 const fieldNames = [
   'case id', 'instruction cursor', 'stat count', 'object x', 'object y',
@@ -22,7 +24,7 @@ const fieldNames = [
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
   .map((line) => line.trim().split(/\s+/).map(Number));
 if (rows.length !== labels.length || rows.some((row, index) => row.length !== fieldNames.length || row[0] !== index + 1)) {
-  throw new Error(`Expected four ${fieldNames.length}-field direct Pascal snapshots; found ${rows.length} rows.`);
+  throw new Error(`Expected ${labels.length} ${fieldNames.length}-field direct Pascal snapshots; found ${rows.length} rows.`);
 }
 
 (async () => {
@@ -68,7 +70,18 @@ if (rows.length !== labels.length || rows.some((row, index) => row.length !== fi
     throw new Error('Blocked slash/query cursor distinction was not preserved.');
   }
 
-  console.log(`OOP directional entry push: ${labels.length}/${labels.length} direct compiled-Pascal cases match production across ${comparisons}/${comparisons} fields.`);
+  const tryPush = 4 * fieldNames.length;
+  if (production[tryPush + 3] !== 11 || production[tryPush + 17] !== 12
+      || production[tryPush + 11] !== 36 || production[tryPush + 13] !== openTileBoulder) {
+    throw new Error(`${labels[4]} did not move the object and Boulder east: ${Array.from(production.subarray(tryPush, tryPush + fieldNames.length)).join(' ')}`);
+  }
+  const blockedTryPush = 5 * fieldNames.length;
+  if (production[blockedTryPush + 3] !== 10 || production[blockedTryPush + 17] !== 11
+      || production[blockedTryPush + 13] !== blockedTileSolid || production[blockedTryPush + 6] !== 5) {
+    throw new Error(`${labels[5]} failed blocked board or same-line continuation: ${Array.from(production.subarray(blockedTryPush, blockedTryPush + fieldNames.length)).join(' ')}`);
+  }
+
+  console.log(`OOP directional entry and #TRY push: ${labels.length}/${labels.length} direct compiled-Pascal cases match production across ${comparisons}/${comparisons} fields.`);
   labels.forEach((label, index) => {
     const start = index * fieldNames.length;
     console.log(`  ${index + 1}. ${label}: ${Array.from(production.subarray(start, start + fieldNames.length)).join(' ')}`);
