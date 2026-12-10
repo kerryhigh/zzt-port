@@ -7875,7 +7875,7 @@ if ($BoardTileOnly) {
     } finally {
         Pop-Location
     }
-    Write-Host 'All 71 direct Pascal BoardDrawTile cases repeated and matched production D/DP.'
+    Write-Host 'All 13,841 direct Pascal BoardDrawTile cases repeated and matched production D/DP.'
     return
 }
 

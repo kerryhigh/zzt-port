@@ -39,6 +39,10 @@ One current differential recheck used the retained two-session Pascal capture an
 
 ## Verification
 
+## Later status note
+
+The 71-case result and its “cross-product remains open” statement above describe the initial leaf probe only. The complete tile-color byte cross-product is now documented in [the supplemental matrix record](2026-12-10-e2-08-board-draw-tile-color-crossproduct.md). The AC005-pending wording in the earlier differential paragraph is historical; AC005 was closed by the later frozen producer inventory. AC002 remains partial.
+
 Command, from the repository root:
 
 ```powershell

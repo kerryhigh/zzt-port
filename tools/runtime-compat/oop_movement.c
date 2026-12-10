@@ -250,7 +250,7 @@ static int pushable_touch_cell_event_overflow;
 #define PLAYER_TICK_SOUND_CASE_COUNT 2
 #define PLAYER_TICK_SOUND_OUTPUT_STRIDE 24
 static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (PLAYER_TICK_SOUND_CASE_COUNT * PLAYER_TICK_SOUND_OUTPUT_STRIDE) + (4 * 2) + (6 * 2) + (7 * 2) + (16 * 2) + (9 * 3) + (16 * 2) + 1 + (24 * 2 * 2)];
-#define BOARD_TILE_DRAW_CASE_COUNT 71
+#define BOARD_TILE_DRAW_CASE_COUNT (((ZOO_MAX_ELEMENT + 1) * 256) + 17)
 #define BOARD_TILE_DRAW_OUTPUT_STRIDE 9
 static int16_t board_tile_draw_outputs[BOARD_TILE_DRAW_CASE_COUNT * BOARD_TILE_DRAW_OUTPUT_STRIDE];
 static int board_tile_draw_write_count;
@@ -4159,27 +4159,29 @@ static int16_t capture_board_tile_case(int16_t case_id, int16_t x, int16_t y,
 }
 
 int32_t run_board_tile_draw_capture_checks(void) {
-	int16_t case_id = 0, element;
+	int16_t case_id = 0, element, color;
 	int16_t status = 0;
 	for (element = 0; element <= ZOO_MAX_ELEMENT; element++) {
-		status |= capture_board_tile_case(case_id, 10, 10, (uint8_t) element, 0xA6,
-			false, 0, 1, 1, false, false, 7, 5, 1, -1);
-		case_id++;
+		for (color = 0; color <= 0xFF; color++) {
+			status |= capture_board_tile_case(case_id, 10, 10, (uint8_t) element,
+				(uint8_t) color, false, 0, 1, 1, false, false, 7, 5, 1, -1);
+			case_id++;
+		}
 	}
 	for (element = ZOO_E_TEXT_BLUE; element <= ZOO_E_TEXT_WHITE; element++) {
-		status |= capture_board_tile_case((int16_t) (54 + element - ZOO_E_TEXT_BLUE),
+		status |= capture_board_tile_case((int16_t) (((ZOO_MAX_ELEMENT + 1) * 256) + element - ZOO_E_TEXT_BLUE),
 			10, 10, (uint8_t) element, 0xA6, false, 0, 1, 1, false, true, 7, 5, 1, -1);
 	}
-	status |= capture_board_tile_case(61, 12, 12, ZOO_E_NORMAL, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(62, 12, 12, ZOO_E_PLAYER, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(63, 12, 12, ZOO_E_PASSAGE, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(64, 12, 12, ZOO_E_TORCH, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(65, 14, 10, ZOO_E_NORMAL, 0xA6, true, 1, 10, 10, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(66, 10, 15, ZOO_E_NORMAL, 0xA6, true, 1, 10, 10, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(67, 14, 10, ZOO_E_NORMAL, 0xA6, true, 0, 10, 10, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(68, 14, 10, ZOO_E_NORMAL, 0xA6, true, 0, 10, 10, true, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(69, 0, 0, ZOO_E_NORMAL, 0xD4, false, 0, 10, 10, false, false, 7, 5, 1, -1);
-	status |= capture_board_tile_case(70, ZOO_BOARD_WIDTH + 1, ZOO_BOARD_HEIGHT + 1,
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 7, 12, 12, ZOO_E_NORMAL, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 8, 12, 12, ZOO_E_PLAYER, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 9, 12, 12, ZOO_E_PASSAGE, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 10, 12, 12, ZOO_E_TORCH, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 11, 14, 10, ZOO_E_NORMAL, 0xA6, true, 1, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 12, 10, 15, ZOO_E_NORMAL, 0xA6, true, 1, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 13, 14, 10, ZOO_E_NORMAL, 0xA6, true, 0, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 14, 14, 10, ZOO_E_NORMAL, 0xA6, true, 0, 10, 10, true, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 15, 0, 0, ZOO_E_NORMAL, 0xD4, false, 0, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case((ZOO_MAX_ELEMENT + 1) * 256 + 16, ZOO_BOARD_WIDTH + 1, ZOO_BOARD_HEIGHT + 1,
 		ZOO_E_NORMAL, 0xD4, false, 0, 10, 10, false, false, 7, 5, 1, -1);
 	return status;
 }

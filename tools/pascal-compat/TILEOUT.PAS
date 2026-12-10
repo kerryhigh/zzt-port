@@ -3,7 +3,7 @@ uses Crt, Video, GameVars, Elements, Game, Sounds;
 var
 	output: text;
 	writeCount, lastWriteX, lastWriteY, lastWriteColor, lastWriteChar, lastWriteLength: integer;
-	i, element: integer;
+	i, element, tileColor: integer;
 {$F+}
 procedure CaptureWrite(x, y, color: byte; text: TVideoLine);
 begin
@@ -68,28 +68,30 @@ begin
 	Assign(output, 'TILEOUT.OUT');
 	Rewrite(output);
 
-	{ One direct BoardDrawTile observation for every defined element ID. }
+	{ Exercise the full serialized tile color byte for every defined element ID. }
 	for element := 0 to MAX_ELEMENT do
-		CaptureTile(element, 10, 10, element, $A6, 0, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+		for tileColor := 0 to $FF do
+			CaptureTile((element * 256) + tileColor, 10, 10, element,
+				tileColor, 0, 0, 1, 1, 0, 0, 7, 5, 1, -1);
 
 	{ Colored text cells use a different foreground attribute in monochrome mode. }
 	for element := E_TEXT_BLUE to E_TEXT_WHITE do
-		CaptureTile(54 + (element - E_TEXT_BLUE), 10, 10, element, $A6,
+		CaptureTile(((MAX_ELEMENT + 1) * 256) + (element - E_TEXT_BLUE), 10, 10, element, $A6,
 			0, 0, 1, 1, 0, 1, 7, 5, 1, -1);
 
 	{ Darkness, visible elements, torch radius boundary, and ForceDarknessOff. }
-	CaptureTile(61, 12, 12, E_NORMAL, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(62, 12, 12, E_PLAYER, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(63, 12, 12, E_PASSAGE, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(64, 12, 12, E_TORCH, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(65, 14, 10, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(66, 10, 15, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(67, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(68, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 1, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 7, 12, 12, E_NORMAL, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 8, 12, 12, E_PLAYER, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 9, 12, 12, E_PASSAGE, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 10, 12, 12, E_TORCH, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 11, 14, 10, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 12, 10, 15, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 13, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 14, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 1, 0, 7, 5, 1, -1);
 
 	{ Pascal's tile array includes the outer fringe; byte coordinates wrap at zero. }
-	CaptureTile(69, 0, 0, E_NORMAL, $D4, 0, 0, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(70, BOARD_WIDTH + 1, BOARD_HEIGHT + 1, E_NORMAL, $D4,
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 15, 0, 0, E_NORMAL, $D4, 0, 0, 10, 10, 0, 0, 7, 5, 1, -1);
+	CaptureTile(((MAX_ELEMENT + 1) * 256) + 16, BOARD_WIDTH + 1, BOARD_HEIGHT + 1, E_NORMAL, $D4,
 		0, 0, 10, 10, 0, 0, 7, 5, 1, -1);
 
 	Close(output);
