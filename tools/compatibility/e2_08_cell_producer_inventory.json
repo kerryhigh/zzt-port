@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 18,
-    "partial_direct_evidence": 62,
+    "verified_direct_D_DP": 25,
+    "partial_direct_evidence": 55,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -3964,7 +3964,29 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+          "tools/runtime-compat/window_close.c::run_window_open_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNOPEN.PAS",
+          "tools/pascal-compat/compare-window-open.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+          "tools/runtime-compat/window_close.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+        "verification_result": "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, 2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0105",
@@ -3979,7 +4001,29 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+          "tools/runtime-compat/window_close.c::run_window_open_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNOPEN.PAS",
+          "tools/pascal-compat/compare-window-open.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+          "tools/runtime-compat/window_close.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+        "verification_result": "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, 2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0117",
@@ -3994,7 +4038,29 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+          "tools/runtime-compat/window_close.c::run_window_open_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNOPEN.PAS",
+          "tools/pascal-compat/compare-window-open.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+          "tools/runtime-compat/window_close.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+        "verification_result": "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, 2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0118",
@@ -4009,7 +4075,29 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+          "tools/runtime-compat/window_close.c::run_window_open_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNOPEN.PAS",
+          "tools/pascal-compat/compare-window-open.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+          "tools/runtime-compat/window_close.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+        "verification_result": "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, 2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0119",
@@ -4024,7 +4112,29 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+          "tools/runtime-compat/window_close.c::run_window_open_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNOPEN.PAS",
+          "tools/pascal-compat/compare-window-open.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+          "tools/runtime-compat/window_close.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+        "verification_result": "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, 2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0120",
@@ -4039,7 +4149,29 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+          "tools/runtime-compat/window_close.c::run_window_open_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNOPEN.PAS",
+          "tools/pascal-compat/compare-window-open.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+          "tools/runtime-compat/window_close.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+        "verification_result": "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, 2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0124",
@@ -4054,7 +4186,29 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+          "tools/runtime-compat/window_close.c::run_window_open_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNOPEN.PAS",
+          "tools/pascal-compat/compare-window-open.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+          "tools/runtime-compat/window_close.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+        "verification_result": "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, 2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0136",

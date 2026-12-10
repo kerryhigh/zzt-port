@@ -249,6 +249,35 @@ DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION = {
         "This is caller-slice evidence only and provides no integrated-fixture or AC005 completion credit."
     ),
 }
+TEXT_WINDOW_OPEN_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open_finish",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+        "tools/runtime-compat/window_close.c::run_window_open_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/WNOPEN.PAS",
+        "tools/pascal-compat/compare-window-open.js",
+        "tools/pascal-compat/verify.ps1 -TextWindowOpenOnly",
+        "tools/runtime-compat/window_close.c",
+    ],
+    "oracle_output": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out",
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-call-sites.md",
+    "verification_result": (
+        "Two fresh direct compiled-Pascal sessions repeated byte-identical captures; three current D/DP comparator invocations passed: 10/10 animation frames, "
+        "2066/2066 ordered cell writes and 8264/8264 event fields, 40000/40000 replayed per-frame screen bytes, "
+        "and 4000/4000 final screen bytes matched. The focused production runtime suite passed 2/2 runs. The seven "
+        "TextWindowDrawTitle/TextWindowDrawOpen writes at TXTWIND.PAS:104-105, 117-120, and 124 are verified; "
+        "AC002 remains partial and AC005 remains pending."
+    ),
+}
+
 TEXT_WINDOW_CLOSE_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -294,6 +323,13 @@ DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 396): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1291): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1298): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 104): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 105): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 117): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 118): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 119): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 120): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 124): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 136): TEXT_WINDOW_CLOSE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 137): TEXT_WINDOW_CLOSE_DIRECT_VERIFICATION,
 }
