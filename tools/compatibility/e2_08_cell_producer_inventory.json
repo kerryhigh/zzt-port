@@ -17,8 +17,8 @@
     "video_write_text_callsites": 206,
     "verified_direct_D_DP": 1,
     "partial_direct_evidence": 77,
-    "presentation_only_S": 180,
-    "pending": 6,
+    "presentation_only_S": 184,
+    "pending": 2,
     "AC005_complete": false
   },
   "groups": {
@@ -160,22 +160,25 @@
       ],
       "verification_result": "Direct Pascal/production text-window captures cover selected title, line, open, and close/restore routes. Other callers and modal policies remain outside those focused cases."
     },
-    "text_window_delete": {
-      "scope": "pending_text_window_output",
-      "status": "pending",
+    "text_window_edit_presentation": {
+      "scope": "presentation_adapter",
+      "status": "presentation_only",
       "evidence_class": "S",
       "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line"
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key",
+        "frontend-owned text-editor cursor and insert-mode presentation"
       ],
       "test_fixture": [
-        "tools/pascal-compat/SCROLLTH.PAS"
+        "tools/pascal-compat/EDTBRCH.PAS::CaptureTextWindowEditKeyCheckpoints",
+        "tools/pascal-compat/compare-text-window-edit-limits.js"
       ],
       "oracle_output": null,
       "evidence": [
         "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-key-checkpoints.md",
+        "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "DeleteCurrLine emits cell writes during text-window editing. Existing per-key editor coverage compares document/cursor state but does not directly compare this ordered cell-write route."
+      "verification_result": "The four VideoWriteText callsites render the Insert indicator and current cursor. They occur in TextWindowEdit after its nested DeleteCurrLine helper ends; shared zoo_window_edit_key changes document/cursor state without video writes, leaving cell presentation to the frontend."
     },
     "sidebar_adapter": {
       "scope": "presentation_adapter",
@@ -4004,67 +4007,63 @@
       "id": "E2-08-CELL-TXTWIND-0406",
       "source_kind": "VideoWriteText",
       "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:406",
-      "routine": "DeleteCurrLine",
+      "routine": "TextWindowEdit",
       "source_text": "VideoWriteText(77, 14, $1E, 'on ')",
       "acceptance_case_ids": [
-        "E2-08-AC002",
         "E2-08-AC005"
       ],
-      "evidence_group": "text_window_delete",
-      "scope": "pending_text_window_output",
+      "evidence_group": "text_window_edit_presentation",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-TXTWIND-0408",
       "source_kind": "VideoWriteText",
       "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:408",
-      "routine": "DeleteCurrLine",
+      "routine": "TextWindowEdit",
       "source_text": "VideoWriteText(77, 14, $1E, 'off');",
       "acceptance_case_ids": [
-        "E2-08-AC002",
         "E2-08-AC005"
       ],
-      "evidence_group": "text_window_delete",
-      "scope": "pending_text_window_output",
+      "evidence_group": "text_window_edit_presentation",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-TXTWIND-0412",
       "source_kind": "VideoWriteText",
       "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:412",
-      "routine": "DeleteCurrLine",
+      "routine": "TextWindowEdit",
       "source_text": "VideoWriteText(charPos + TextWindowX + 3,",
       "acceptance_case_ids": [
-        "E2-08-AC002",
         "E2-08-AC005"
       ],
-      "evidence_group": "text_window_delete",
-      "scope": "pending_text_window_output",
+      "evidence_group": "text_window_edit_presentation",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-TXTWIND-0416",
       "source_kind": "VideoWriteText",
       "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:416",
-      "routine": "DeleteCurrLine",
+      "routine": "TextWindowEdit",
       "source_text": "VideoWriteText(charPos + TextWindowX + 3,",
       "acceptance_case_ids": [
-        "E2-08-AC002",
         "E2-08-AC005"
       ],
-      "evidence_group": "text_window_delete",
-      "scope": "pending_text_window_output",
+      "evidence_group": "text_window_edit_presentation",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     }
   ],
   "limitations": [
     "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
     "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-    "The remaining pending transition and text-window rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
+    "The remaining pending gameplay-transition rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
     "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals."
   ]
 }

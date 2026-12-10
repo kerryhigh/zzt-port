@@ -78,12 +78,12 @@ GROUPS = {
         "Direct Pascal/production text-window captures cover selected title, line, open, and close/restore routes. Other callers and modal policies remain outside those focused cases.",
         ["tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md"],
     ),
-    "text_window_delete": group(
-        "pending_text_window_output", "pending", "S",
-        ["third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line"],
-        ["tools/pascal-compat/SCROLLTH.PAS"],
-        ["tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-key-checkpoints.md", SOURCE_AUDIT],
-        "DeleteCurrLine emits cell writes during text-window editing. Existing per-key editor coverage compares document/cursor state but does not directly compare this ordered cell-write route.",
+    "text_window_edit_presentation": group(
+        "presentation_adapter", "presentation_only", "S",
+        ["third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key", "frontend-owned text-editor cursor and insert-mode presentation"],
+        ["tools/pascal-compat/EDTBRCH.PAS::CaptureTextWindowEditKeyCheckpoints", "tools/pascal-compat/compare-text-window-edit-limits.js"],
+        ["tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-key-checkpoints.md", "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md", SOURCE_AUDIT],
+        "The four VideoWriteText callsites render the Insert indicator and current cursor. They occur in TextWindowEdit after its nested DeleteCurrLine helper ends; shared zoo_window_edit_key changes document/cursor state without video writes, leaving cell presentation to the frontend.",
     ),
     "sidebar_adapter": group(
         "presentation_adapter", "presentation_only", "S",
@@ -137,7 +137,7 @@ VIDEO_GROUPS = {
     ("TXTWIND.PAS", "TextWindowDrawOpen"): "text_window_draw",
     ("TXTWIND.PAS", "TextWindowDrawClose"): "text_window_draw",
     ("TXTWIND.PAS", "TextWindowDrawLine"): "text_window_draw",
-    ("TXTWIND.PAS", "DeleteCurrLine"): "text_window_delete",
+    ("TXTWIND.PAS", "TextWindowEdit"): "text_window_edit_presentation",
     ("GAME.PAS", "TransitionDrawToFill"): "transition_fill_output",
     ("GAME.PAS", "GamePrintRegisterMessage"): "shutdown_message",
     ("EDITOR.PAS", "EditorDrawSidebar"): "sidebar_adapter",
@@ -158,6 +158,16 @@ VIDEO_GROUPS = {
     ("GAME.PAS", "PopupPromptString"): "prompt_adapter",
     ("GAME.PAS", "GameUpdateSidebar"): "sidebar_adapter",
     ("GAME.PAS", "GameDrawSidebar"): "sidebar_adapter",
+}
+
+# TextWindowEdit declares a nested DeleteCurrLine helper. Its closing `end;`
+# returns to the outer TextWindowEdit body; these following draw calls are
+# consequently not part of the nested helper.
+ROUTINE_OVERRIDES = {
+    ("TXTWIND.PAS", 406): "TextWindowEdit",
+    ("TXTWIND.PAS", 408): "TextWindowEdit",
+    ("TXTWIND.PAS", 412): "TextWindowEdit",
+    ("TXTWIND.PAS", 416): "TextWindowEdit",
 }
 
 
@@ -193,8 +203,11 @@ def collect_callsites() -> tuple[list[dict], dict[str, str]]:
                     continue
                 key = (module, routine)
                 if call_name == "VideoWriteText":
+                    effective_routine = ROUTINE_OVERRIDES.get((module, line_number), routine)
+                    key = (module, effective_routine)
                     group_id = VIDEO_GROUPS.get(key)
                 else:
+                    effective_routine = routine
                     group_id = DRAW_GROUPS.get(key, "shared_board_draw_calls")
                 if group_id is None:
                     raise ValueError(f"Unmapped {call_name} call: {module}:{line_number} in {routine}")
@@ -206,7 +219,7 @@ def collect_callsites() -> tuple[list[dict], dict[str, str]]:
                     "id": f"E2-08-{prefix}-{module[:-4]}-{line_number:04d}",
                     "source_kind": call_name,
                     "source_location": f"third_party/reconstruction-of-zzt/SRC/{module}:{line_number}",
-                    "routine": routine,
+                    "routine": effective_routine,
                     "source_text": line.strip(),
                     "acceptance_case_ids": acceptance_ids,
                     "evidence_group": group_id,
@@ -243,7 +256,7 @@ def build_inventory() -> dict:
         "limitations": [
             "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
             "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-            "The remaining pending transition and text-window rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
+            "The remaining pending gameplay-transition rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
             "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals.",
         ],
     }

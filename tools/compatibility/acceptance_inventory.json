@@ -9273,7 +9273,7 @@
         "tools/compatibility/build_cell_producer_inventory.py"
       ],
       "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output.",
-      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 1 directly verified site and 77 partial D/DP sites; 180 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes separated from shared editor state mutations; 6 gameplay-transition/text-window sites remain pending for direct ordered-cell comparison or stronger source proof. E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit.",
+      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 1 directly verified site and 77 partial D/DP sites; 184 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes and four TextWindowEdit cursor/insert-mode writes separated from shared editor/text state; 2 gameplay-transition sites remain pending for direct ordered-cell comparison or stronger source proof. E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit.",
       "required_evidence_classes": [
         "D",
         "S",
