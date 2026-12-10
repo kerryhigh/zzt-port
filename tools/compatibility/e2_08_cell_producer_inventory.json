@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 60,
-    "partial_direct_evidence": 20,
+    "verified_direct_D_DP": 61,
+    "partial_direct_evidence": 19,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -2528,8 +2528,27 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_spinning_gun_cell_capture_checks",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/pascal-compat/verify.ps1 -SpinningGunTickOnly",
+          "tools/runtime-compat/spinning_gun.c",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-spinning-gun-tick-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-spinning-gun-tick-cell-writes.md",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions repeated the complete 719-byte SPINGUN.OUT state capture and 224-byte first-cell-write capture byte-for-byte. One current D/DP comparison matches all seven existing Spinning Gun trace rows (84/84 state fields) and all seven source-call redraws at ELEMENTS.PAS:420 (35/35 ordered event fields): screen (11,9), attribute $FF, CP437 $18 for five routes, and screen (9,11), attribute $FF, CP437 $18 for the two same-row routes. The focused runtime suite passes. AC002 remains partial, AC005 remains pending, and no integrated replay or blocker-closure credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0494",

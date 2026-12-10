@@ -1,8 +1,21 @@
 program SpinningGunProbe;
 uses Crt, Video, GameVars, Elements, Game;
 {$F+}
-procedure QuietWrite(x, y, color: byte; text: TVideoLine);
+var
+	cells: text;
+	cellCase: string;
+	cellCaptured: boolean;
+procedure CaptureWrite(x, y, color: byte; text: TVideoLine);
+var
+	i: integer;
 begin
+	if not cellCaptured then begin
+		Write(cells, cellCase, ' ', x, ' ', y, ' ', color, ' ', Length(text));
+		for i := 1 to Length(text) do
+			Write(cells, ' ', Ord(text[i]));
+		WriteLn(cells);
+		cellCaptured := true;
+	end;
 end;
 {$F-}
 var
@@ -12,6 +25,8 @@ var
 	projectileId: integer;
 begin
 	BoardCreate;
+	cellCase := labelText;
+	cellCaptured := false;
 	Board.StatCount := 1;
 	Board.Stats[0].X := playerX;
 	Board.Stats[0].Y := playerY;
@@ -42,12 +57,14 @@ begin
 	WriteLn(output);
 end;
 begin
-	VideoWriteText := QuietWrite;
+	VideoWriteText := CaptureWrite;
 	TickSpeed := 4;
 	New(IoTmpBuf);
 	WorldCreate;
 	Assign(output, 'SPINGUN.OUT');
 	Rewrite(output);
+	Assign(cells, 'SPINCE.OUT');
+	Rewrite(cells);
 	RunCase('aimed-vertical-bullet', 10, 20, 12, 10, 8, 1, 0);
 	RunCase('aimed-same-row-bullet', 20, 10, 10, 12, 8, 1, 0);
 	RunCase('aimed-no-axis', 30, 20, 12, 10, 8, 1, 0);
@@ -55,5 +72,6 @@ begin
 	RunCase('same-row-bullet', 20, 10, 10, 12, 0, 1, 0);
 	RunCase('vertical-star', 10, 20, 12, 10, 0, 129, 0);
 	RunCase('fire-rate-zero', 10, 20, 12, 10, 0, 0, 0);
+	Close(cells);
 	Close(output);
 end.

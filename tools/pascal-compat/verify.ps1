@@ -5667,13 +5667,36 @@ if ($SpinningGunTickOnly) {
 	if (-not (Test-Path -LiteralPath $spinningGunOutput -PathType Leaf)) {
 		throw "Focused Spinning Gun tick probe did not write SPINGUN.OUT. See $stageRoot\SPINGUN-ONLY.LOG."
 	}
+	$spinningGunCellOutput = Join-Path $stageRoot 'SPINCE.OUT'
+	if (-not (Test-Path -LiteralPath $spinningGunCellOutput -PathType Leaf)) {
+		throw "Focused Spinning Gun tick probe did not write SPINCE.OUT. See $stageRoot\SPINGUN.LOG."
+	}
+	$firstTracePath = Join-Path $stageRoot 'SPINGUN-FIRST.OUT'
+	$firstCellTracePath = Join-Path $stageRoot 'SPINCE-FIRST.OUT'
+	Copy-Item -LiteralPath $spinningGunOutput -Destination $firstTracePath -Force
+	Copy-Item -LiteralPath $spinningGunCellOutput -Destination $firstCellTracePath -Force
+	Write-Host 'Repeating the compiled Spinning Gun probe in a fresh DOSBox-X session to check deterministic output.'
+	Invoke-DosboxSession 'SPINGUN-RERUN' @('BIN\SPINGUN.EXE') '5000'
+	foreach ($capture in @(
+		@{ First = $firstTracePath; Second = $spinningGunOutput; Label = 'SPINGUN.OUT' },
+		@{ First = $firstCellTracePath; Second = $spinningGunCellOutput; Label = 'SPINCE.OUT' }
+	)) {
+		$firstHash = (Get-FileHash -LiteralPath $capture.First -Algorithm SHA256).Hash
+		$secondHash = (Get-FileHash -LiteralPath $capture.Second -Algorithm SHA256).Hash
+		if ($firstHash -ne $secondHash) {
+			throw "Fresh Spinning Gun Pascal sessions produced different $($capture.Label) captures: $firstHash versus $secondHash."
+		}
+	}
+	Write-Host 'Two fresh direct Pascal runs produced byte-identical state and first-cell-write captures.'
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
 		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
 		& node 'tools/pascal-compat/compare-spinning-gun.js' `
 			$spinningGunOutput `
-			(Join-Path $repoRoot 'build\runtime-compatibility\spinning_gun.wasm')
+			$spinningGunCellOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\spinning_gun.wasm') `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Spinning Gun tick comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location

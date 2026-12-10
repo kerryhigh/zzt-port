@@ -1,0 +1,7 @@
+aimed-vertical-bullet stats 2 player 10 20 gun 12 10 rng 134775814 projectile 18 12 11 step 0 1 p1 1 p2 100 under 0 0
+aimed-same-row-bullet stats 2 player 20 10 gun 10 12 rng 134775814 projectile 18 11 12 step 1 0 p1 1 p2 100 under 0 0
+aimed-no-axis stats 1 player 30 20 gun 12 10 rng 134775814 no-projectile
+vertical-bullet stats 2 player 10 20 gun 12 10 rng -596792289 projectile 18 13 10 step 1 0 p1 1 p2 100 under 0 0
+same-row-bullet stats 2 player 20 10 gun 10 12 rng -596792289 projectile 18 11 12 step 1 0 p1 1 p2 100 under 0 0
+vertical-star stats 2 player 10 20 gun 12 10 rng -596792289 projectile 15 13 10 step 1 0 p1 1 p2 100 under 0 0
+fire-rate-zero stats 1 player 10 20 gun 12 10 rng 1 no-projectile

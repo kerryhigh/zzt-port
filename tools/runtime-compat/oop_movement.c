@@ -89,6 +89,14 @@ static bool energizer_touch_cell_capture_enabled;
 static int energizer_touch_cell_case_index;
 static int energizer_touch_cell_event_count;
 static int energizer_touch_cell_event_overflow;
+#define SPINNING_GUN_CELL_CASE_COUNT 7
+static int16_t spinning_gun_cell_outputs[SPINNING_GUN_CELL_CASE_COUNT * 5];
+static bool spinning_gun_cell_capture_enabled;
+static int16_t spinning_gun_cell_target_x;
+static int16_t spinning_gun_cell_target_y;
+static int spinning_gun_cell_case_index;
+static int spinning_gun_cell_event_count;
+static int spinning_gun_cell_event_overflow;
 static int16_t terrain_touch_outputs[70];
 static int16_t terrain_touch_cell_outputs[3 * 5];
 static bool terrain_touch_cell_capture_enabled;
@@ -658,6 +666,19 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (spinning_gun_cell_capture_enabled
+		&& x == spinning_gun_cell_target_x && y == spinning_gun_cell_target_y) {
+		int offset = spinning_gun_cell_case_index * 5;
+		if (spinning_gun_cell_event_count == 0) {
+			spinning_gun_cell_outputs[offset + 1] = x;
+			spinning_gun_cell_outputs[offset + 2] = y;
+			spinning_gun_cell_outputs[offset + 3] = color;
+			spinning_gun_cell_outputs[offset + 4] = character;
+		} else {
+			spinning_gun_cell_event_overflow = 1;
+		}
+		spinning_gun_cell_event_count++;
+	}
 	if (bomb_touch_cell_capture_enabled && x == 9 && y == 9) {
 		if (bomb_touch_cell_event_count == 0) {
 			bomb_touch_cell_outputs[1] = x;
@@ -13979,4 +14000,59 @@ uint32_t element_move_output_ptr(void) {
 
 int32_t element_move_output_count(void) {
 	return ELEMENT_MOVE_CASE_COUNT * ELEMENT_MOVE_OUTPUT_STRIDE;
+}
+
+int32_t run_spinning_gun_cell_capture_checks(void) {
+	static const int16_t cases[SPINNING_GUN_CELL_CASE_COUNT][6] = {
+		{10, 20, 12, 10, 8, 1},
+		{20, 10, 10, 12, 8, 1},
+		{30, 20, 12, 10, 8, 1},
+		{10, 20, 12, 10, 0, 1},
+		{20, 10, 10, 12, 0, 1},
+		{10, 20, 12, 10, 0, 129},
+		{10, 20, 12, 10, 0, 0},
+	};
+	int case_index;
+	for (case_index = 0; case_index < SPINNING_GUN_CELL_CASE_COUNT; case_index++) {
+		int16_t player_x = cases[case_index][0];
+		int16_t player_y = cases[case_index][1];
+		int16_t gun_x = cases[case_index][2];
+		int16_t gun_y = cases[case_index][3];
+		int offset = case_index * 5;
+		reset_movement_state("");
+		state.func_random = integrated_gameplay_random;
+		state.random_seed = 0;
+		state.board.stat_count = 1;
+		state.board.stats[0].x = player_x;
+		state.board.stats[0].y = player_y;
+		state.board.stats[0].cycle = 1;
+		state.board.stats[0].under.element = ZOO_E_EMPTY;
+		state.board.stats[0].under.color = 0x70;
+		state.board.tiles[player_x][player_y].element = ZOO_E_PLAYER;
+		state.board.tiles[player_x][player_y].color = zoo_element_defs[ZOO_E_PLAYER].color;
+		memset(&state.board.stats[1], 0, sizeof(state.board.stats[1]));
+		state.board.stats[1].x = gun_x;
+		state.board.stats[1].y = gun_y;
+		state.board.stats[1].p1 = cases[case_index][4];
+		state.board.stats[1].p2 = cases[case_index][5];
+		state.board.stats[1].under.element = ZOO_E_EMPTY;
+		state.board.stats[1].under.color = 0x70;
+		state.board.tiles[gun_x][gun_y].element = ZOO_E_SPINNING_GUN;
+		state.board.tiles[gun_x][gun_y].color = zoo_element_defs[ZOO_E_SPINNING_GUN].color;
+		spinning_gun_cell_case_index = case_index;
+		spinning_gun_cell_target_x = gun_x - 1;
+		spinning_gun_cell_target_y = gun_y - 1;
+		spinning_gun_cell_event_count = 0;
+		spinning_gun_cell_event_overflow = 0;
+		spinning_gun_cell_capture_enabled = true;
+		zoo_e_spinning_gun_tick(&state, 1);
+		spinning_gun_cell_capture_enabled = false;
+		spinning_gun_cell_outputs[offset] = (int16_t) spinning_gun_cell_event_count;
+		if (spinning_gun_cell_event_count != 1 || spinning_gun_cell_event_overflow) return 100 + case_index;
+	}
+	return 0;
+}
+
+uint32_t spinning_gun_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) spinning_gun_cell_outputs;
 }
