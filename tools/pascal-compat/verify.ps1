@@ -71,6 +71,7 @@ param(
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
     [switch]$TextWindowAppendOnly,
+    [switch]$TextWindowLineBranchesOnly,
     [switch]$TextWindowOpenOnly,
     [switch]$TextWindowCloseOnly,
     [switch]$BindReuseOnly,
@@ -271,7 +272,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPromptOnly) { 'pascal-compat-debug-prompt' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowOpenOnly) { 'pascal-compat-window-open' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
+$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPromptOnly) { 'pascal-compat-debug-prompt' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowLineBranchesOnly) { 'pascal-compat-window-line-branches' } elseif ($TextWindowOpenOnly) { 'pascal-compat-window-open' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
 if ($PauseOnErrorOnly) { $stageName = 'pascal-compat-pause-on-error' }
 if ($BoardTileOnly) { $stageName = 'pascal-compat-board-tile' }
@@ -7529,6 +7530,38 @@ if ($ScrollTouchOnly) {
         Pop-Location
     }
     Write-Host 'Focused Scroll direct Pascal, runtime, and D/DP comparison passed.'
+    return
+}
+
+if ($TextWindowLineBranchesOnly) {
+    Set-ScrollPascalUnitHooks
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WNLINE.PAS') -Destination (Join-Path $stageRoot 'WNLINE.PAS')
+    Write-Host 'Compiling and running the focused direct Turbo Pascal text-window line-branch probe.'
+    Invoke-DosboxSession 'WNLINE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC WNLINE.PAS > WNLINE.LOG',
+        'BIN\WNLINE.EXE'
+    ) '3000'
+
+    foreach ($outputName in @('WNLINE.OUT', 'WNLICE.OUT', 'WNLISC.OUT')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $outputName) -PathType Leaf)) {
+            throw "Focused text-window line-branch probe did not write $outputName. See $stageRoot\WNLINE.LOG."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-window-line.js' `
+            (Join-Path $stageRoot 'WNLINE.OUT') `
+            (Join-Path $stageRoot 'WNLICE.OUT') `
+            (Join-Path $stageRoot 'WNLISC.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_append.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production text-window line-branch comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused text-window line-branch direct Pascal and D/DP comparison passed.'
     return
 }
 

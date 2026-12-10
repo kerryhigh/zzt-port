@@ -129,8 +129,8 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 	char *str = NULL;
 	char *tmp = NULL;
 
-	line_y = (window_y + line_pos - window->line_pos) + (window_height >> 1) + 1;
-	same_line = line_pos == window->line_pos;
+	line_y = (window_y + line_pos - window->line_pos) + (window_height >> 1);
+	same_line = line_pos == (window->line_pos + 1);
 	for (i = 0; i < (window_width - 5); i++) {
 		uint8_t character = ' ';
 		if (same_line && i == 0) character = '\xAF';
@@ -142,8 +142,10 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 	text_color = 0x1E;
 	text_x = 0;
 
-	str = zoo_window_line_at(window, line_pos);
-	if (str != NULL) line_length = zoo_window_line_length_at(window, line_pos);
+	if ((line_pos > 0) && (line_pos <= window->line_count)) {
+		str = zoo_window_line_at(window, line_pos - 1);
+		if (str != NULL) line_length = zoo_window_line_length_at(window, line_pos - 1);
+	}
 	if (str != NULL && !no_formatting) {
 		if (line_length > 0) switch ((uint8_t) str[0]) {
 			case '!':
@@ -195,7 +197,7 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 			state->d_video->func_write(state->d_video, window_x + 4 + text_x + i,
 				line_y, text_color, (uint8_t) str[i]);
 	} else if (!draw_view_hint) {
-		is_boundary = line_pos == -1 || line_pos == window->line_count;
+		is_boundary = line_pos == 0 || line_pos == (window->line_count + 1);
 		if (is_boundary) {
 			for (i = 0; i < (window_width - 5); i++) {
 				state->d_video->func_write(state->d_video, window_x + 2 + i, line_y, text_color,
@@ -209,7 +211,7 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 static void zoo_window_draw_text(zoo_text_window *window, zoo_state *state, bool no_formatting) {
 	int i;
 	for (i = 0; i < window_height - 4; i++) {
-		zoo_window_draw_line(window, state, window->line_pos - (window_height >> 1) + i + 2, no_formatting);
+		zoo_window_draw_line(window, state, window->line_pos - (window_height >> 1) + i + 3, no_formatting);
 	}
 	zoo_window_draw_title(window, state, 0x1E, window->title);
 }

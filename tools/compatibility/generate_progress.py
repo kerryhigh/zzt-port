@@ -1983,7 +1983,43 @@ def main() -> None:
             f"- Integrated sound-order evidence: **{integrated_sound.get('completed_fixtures', 0)}/{integrated_sound.get('required_fixtures', 0)}** frozen gameplay fixtures; **{integrated_sound.get('logical_sound_events', 0)}** ordered logical sound events and **{integrated_sound.get('logical_sound_event_differences', 0)}** event differences across per-cycle/state-transition checkpoints. Physical speaker output remains environment-dependent and excluded.",
             f"- E2-08-AC003 acceptance status: **{acceptance_status_by_id.get('E2-08-AC003', 'unclassified')}** (D/DP producer matrix plus I replay support). E2-08 remains open; this acceptance closure does not change the **{closed}/11** release-blocker count.",
         ])
-    cell_source_summary = cell_producer_inventory.get("summary", {})
+    stored_cell_source_summary = cell_producer_inventory.get("summary", {})
+    cell_source_sites = cell_producer_inventory.get("callsites", [])
+    if cell_source_sites:
+        cell_source_summary = {
+            "source_callsites_total": len(cell_source_sites),
+            "board_draw_tile_callsites": sum(item.get("source_kind") == "BoardDrawTile" for item in cell_source_sites),
+            "video_write_text_callsites": sum(item.get("source_kind") == "VideoWriteText" for item in cell_source_sites),
+            "verified_direct_D_DP": sum(
+                item.get("status") == "verified"
+                and "D" in item.get("evidence_class", "").split("+")
+                and "DP" in item.get("evidence_class", "").split("+")
+                for item in cell_source_sites
+            ),
+            "partial_direct_evidence": sum(
+                item.get("status") == "partial" and "D" in item.get("evidence_class", "").split("+")
+                for item in cell_source_sites
+            ),
+            "presentation_only_S": sum(
+                item.get("status") == "presentation_only" and item.get("evidence_class") == "S"
+                for item in cell_source_sites
+            ),
+            "pending": sum(item.get("status") == "pending" for item in cell_source_sites),
+        }
+        for key, value in cell_source_summary.items():
+            if stored_cell_source_summary.get(key) != value:
+                raise ValueError(
+                    f"E2-08 cell inventory summary {key}={stored_cell_source_summary.get(key)!r} "
+                    f"does not match the {value} case records"
+                )
+        accounted = sum(
+            cell_source_summary[key]
+            for key in ("verified_direct_D_DP", "partial_direct_evidence", "presentation_only_S", "pending")
+        )
+        if accounted != len(cell_source_sites):
+            raise ValueError(f"E2-08 cell inventory has {len(cell_source_sites) - accounted} unclassified call sites")
+    else:
+        cell_source_summary = stored_cell_source_summary
     if cell_source_summary:
         lines.extend([
             "",

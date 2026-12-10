@@ -35,7 +35,7 @@ Each run compiles/executes `WNAPPEND.PAS`, runs `tools/runtime-compat/verify.ps1
 
 The reconstructed text-window drawing and formatting semantics are unchanged. The staged `VIDEO.PAS` uses the deterministic framebuffer hook, and the comparator consumes the actual original Pascal write stream. Production uses LibZoo's actual `zoo_window_draw_text` and `zoo_window_draw_line` code with its bounded deterministic test allocator.
 
-This evidence does not cover `TextWindowDrawLine`'s no-formatting source write at line 160, the `!` branch at 169, the `:` branch at 175, or file-view hint writes at 192–196. It also does not complete all window callers or the wider gameplay cell-output inventory; those remain open under AC002/AC005.
+This append-specific evidence does not cover `TextWindowDrawLine`'s no-formatting source write at line 160, the `!` branch at 169, the `:` branch at 175, or file-view hint writes at 192–196. A supplemental direct Pascal/production probe now covers source output sites 160, 169, and 192–196, and exercises the `:` parser path; see [the line-branch evidence](2026-12-10-e2-08-text-window-line-branches.md). Other window callers and the wider gameplay cell-output inventory remain open under AC002/AC005.
 
 ## Preserved raw Pascal outputs
 

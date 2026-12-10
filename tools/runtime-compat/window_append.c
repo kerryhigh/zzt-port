@@ -275,6 +275,60 @@ int run_window_append_checks(void) {
     return run_append_sort_metadata_check();
 }
 
+static int run_window_line_case(int case_index) {
+    zoo_text_window window;
+    zoo_state state;
+    int x, y, offset, base = case_index * 5;
+
+    arena_used = 0;
+    allocation_count = 0;
+    memset(&window, 0, sizeof(window));
+    memset(&state, 0, sizeof(state));
+    memset(&append_video, 0, sizeof(append_video));
+    append_video.func_write = append_video_write;
+    state.d_video = &append_video;
+    strncpy(window.title, "Line test", sizeof(window.title) - 1);
+    zoo_window_set_position(5, 3, 50, 19);
+    zoo_window_append(&window, "!Open;Leave");
+    zoo_window_append(&window, ":Topic;Explanation");
+    window.line_pos = 0;
+    window.viewing_file = case_index == 2;
+
+    append_event_counts[case_index] = 0;
+    for (y = 0; y < 25; y++) {
+        for (x = 0; x < 80; x++) {
+            offset = (y * 80 + x) * 2;
+            append_screens[case_index][offset] = (uint8_t) ((x * 17 + y * 7) & 255);
+            append_screens[case_index][offset + 1] = (uint8_t) ((x * 3 + y * 5) & 255);
+        }
+    }
+
+    append_capture_case = (int16_t) case_index;
+    zoo_window_draw_text(&window, &state, case_index == 0);
+    append_capture_case = -1;
+    if (append_event_counts[case_index] >= APPEND_EVENT_CAPACITY) {
+        zoo_window_close(&window);
+        return 1;
+    }
+
+    append_results[base] = window.line_count;
+    append_results[base + 1] = window.line_pos;
+    append_results[base + 2] = case_index == 0 ? 1 : 0;
+    append_results[base + 3] = case_index == 2 ? 1 : 0;
+    append_results[base + 4] = append_event_counts[case_index];
+    zoo_window_close(&window);
+    return 0;
+}
+
+int run_window_line_checks(void) {
+    int i;
+    for (i = 0; i < 3; i++) {
+        int status = run_window_line_case(i);
+        if (status != 0) return status;
+    }
+    return 0;
+}
+
 int16_t *window_append_results_ptr(void) { return append_results; }
 int16_t *window_append_events_ptr(void) { return &append_events[0][0]; }
 uint8_t *window_append_screens_ptr(void) { return &append_screens[0][0]; }

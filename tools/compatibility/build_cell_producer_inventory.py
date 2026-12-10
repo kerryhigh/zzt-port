@@ -73,11 +73,11 @@ GROUPS = {
     ),
     "text_window_draw": group(
         "shared_engine_output", "partial", "D+DP",
-        ["third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_close"],
-        ["tools/pascal-compat/WNAPPEND.PAS", "tools/pascal-compat/WNCLOSE.PAS", "tools/pascal-compat/SCROLLTH.PAS", "tools/pascal-compat/SCROLLTK.PAS"],
-        ["tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md", SOURCE_AUDIT],
-        "Direct Pascal/production text-window captures cover selected title, line, open, and close/restore routes. Other callers and modal policies remain outside those focused cases.",
-        ["tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md"],
+        ["third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_close"],
+        ["tools/pascal-compat/WNAPPEND.PAS", "tools/pascal-compat/WNLINE.PAS", "tools/pascal-compat/WNCLOSE.PAS", "tools/pascal-compat/SCROLLTH.PAS", "tools/pascal-compat/SCROLLTK.PAS", "tools/pascal-compat/compare-window-line.js", "tools/pascal-compat/verify.ps1", "tools/runtime-compat/window_append.c", "tools/runtime-compat/window_file_hints.c"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches.md", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-call-sites.md", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-call-sites.md", SOURCE_AUDIT],
+        "Direct Pascal/production text-window captures cover selected title, line, open, and close/restore routes. A supplemental three-case line probe matched 2592 ordered writes and 12000 final screen bytes in two identical captures, including no-formatting text, ! and : prefixes, and both file-view hint rows. Other callers and modal policies remain outside those focused cases.",
+        ["tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches-result.out", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches-screens.out", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-result.out", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-open-screen.out", "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-frames.out"],
     ),
     "text_window_edit_presentation": group(
         "presentation_adapter", "presentation_only", "S",
@@ -272,8 +272,38 @@ TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION = {
         "Two fresh direct Pascal sessions repeated byte-identical four-case captures; two current D/DP comparisons passed: "
         "4/4 cases, 3403/3403 ordered cell writes, 13612/13612 event fields, and 16000/16000 final screen bytes matched. "
         "The runtime compatibility suite passed 2/2 runs. These cases verify the selected-row, unselected-row, "
-        "formatted text, and boundary-separator writes at TXTWIND.PAS:155, 157, 185, and 190; other formatting, "
-        "no-formatting, and file-view hint branches remain open. AC002 remains partial and AC005 remains pending."
+        "formatted text, and boundary-separator writes at TXTWIND.PAS:155, 157, 185, and 190. Supplemental direct "
+        "Pascal/D/DP evidence covers the no-formatting, ! arrow, and file-view hint sites at lines 160, 169, and 192-196. "
+        "AC002 remains partial and AC005 remains pending."
+    ),
+}
+
+TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text",
+        "tools/runtime-compat/window_append.c::run_window_line_case",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/WNLINE.PAS",
+        "tools/pascal-compat/compare-window-line.js",
+        "tools/pascal-compat/verify.ps1",
+        "tools/runtime-compat/window_append.c",
+        "tools/runtime-compat/window_file_hints.c",
+    ],
+    "oracle_output": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches-result.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches-screens.out",
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-branches.md",
+    "verification_result": (
+        "Two independent direct Turbo Pascal/DOSBox-X sessions produced byte-identical captures. Both D/DP comparisons "
+        "passed 3/3 cases per run: 2592/2592 ordered cell writes, 10368/10368 event fields, and 12000/12000 final "
+        "screen bytes matched. The cases cover no-formatting text, the ! arrow, the : parser route, and file-view hint "
+        "writes at TXTWIND.PAS:160, 169, and 192-196. The viewer rows now match Pascal at rows 8 and 9. Runtime suite "
+        "passed 2/2 runs; AC002 remains partial and AC005 remains pending."
     ),
 }
 
@@ -353,6 +383,12 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 1298): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 155): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 157): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 160): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 169): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 192): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 193): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 195): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 196): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 185): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 190): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 104): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,

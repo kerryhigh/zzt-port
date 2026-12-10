@@ -128,7 +128,7 @@ $windowAppendArgs = @(
     '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
-    '-Wl,--no-entry', '-Wl,--export=run_window_append_checks',
+    '-Wl,--no-entry', '-Wl,--export=run_window_append_checks', '-Wl,--export=run_window_line_checks',
     '-Wl,--export=window_append_results_ptr', '-Wl,--export=window_append_events_ptr',
     '-Wl,--export=window_append_screens_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
