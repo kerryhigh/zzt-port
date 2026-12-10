@@ -35,10 +35,10 @@ GROUPS = {
     "shared_board_draw_calls": group(
         "shared_engine_output", "partial", "D+DP+I",
         ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "tools/runtime-compat/oop_movement.c::test_video_write"],
-        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/compare-board-border-output.js", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
-        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", SOURCE_AUDIT],
-        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. The four BoardDrawBorder call sites now have focused 680-event D/DP coverage including duplicate corners; the remaining caller/branch event matrix is still open.",
-        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/CONVPRB.PAS", "tools/pascal-compat/compare-board-border-output.js", "tools/pascal-compat/compare-conveyor-tick.js", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", SOURCE_AUDIT],
+        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. The four BoardDrawBorder call sites have focused 680-event D/DP coverage including duplicate corners; the two conveyor tick call sites reuse the seven-route direct D/DP matrix with 53 ordered writes. The remaining caller/branch event matrix is still open.",
+        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"],
     ),
     "editor_board_draw_calls": group(
         "presentation_adapter", "presentation_only", "S",
@@ -222,6 +222,31 @@ BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION = {
         "This verifies these leaf call sites only; AC002 remains partial and AC005 remains pending."
     ),
 }
+CONVEYOR_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/CONVPRB.PAS",
+        "tools/pascal-compat/compare-conveyor-tick.js",
+        "tools/pascal-compat/verify.ps1 -ConveyorTickOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/pascal-compat/CONV-TICK.EXPECTED",
+    "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md",
+    "verification_result": (
+        "The existing direct compiled-Pascal/production matrix exercises ElementConveyorCWTick's "
+        "BoardDrawTile call at ELEMENTS.PAS:524 in routes 1 and 3-7, and ElementConveyorCCWTick's "
+        "call at line 541 in route 2. The seven complete callback captures match 53/53 ordered "
+        "VideoWriteText events and 265/265 event tuple fields, including coordinates, color, "
+        "length, CP437 byte, and ordering. This reuses E2-04 evidence and earns no integrated "
+        "fixture or E2-04 acceptance closure; the broader E2-08 caller matrix remains open."
+    ),
+}
 DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -381,6 +406,8 @@ DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 396): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1291): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1298): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 524): CONVEYOR_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 541): CONVEYOR_TICK_CELL_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 155): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 157): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 160): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
