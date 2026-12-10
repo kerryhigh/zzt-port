@@ -515,7 +515,8 @@ typedef enum {
 
 typedef enum {
 	ZOO_GAME_ACTION_NONE,
-	ZOO_GAME_ACTION_SAVE_WORLD
+	ZOO_GAME_ACTION_SAVE_WORLD,
+	ZOO_GAME_ACTION_DEBUG_PROMPT
 } zoo_game_action;
 
 typedef struct s_zoo_state {
@@ -674,6 +675,8 @@ void zoo_board_enter(zoo_state *state);
 void zoo_board_passage_teleport(zoo_state *state, int16_t x, int16_t y);
 
 void zoo_game_debug_command(zoo_state *state, const char *cmd);
+/* Complete a pending '?' action with the command entered by the frontend. */
+void zoo_game_resolve_debug_prompt(zoo_state *state, const char *cmd);
 
 void zoo_game_start(zoo_state *state, zoo_game_state game_state);
 void zoo_game_resolve_action(zoo_state *state);

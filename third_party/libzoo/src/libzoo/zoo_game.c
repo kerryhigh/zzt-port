@@ -1115,6 +1115,13 @@ void zoo_game_resolve_action(zoo_state *state) {
 	state->game_action_requested = ZOO_GAME_ACTION_NONE;
 }
 
+void zoo_game_resolve_debug_prompt(zoo_state *state, const char *cmd) {
+	if (state->game_action_requested != ZOO_GAME_ACTION_DEBUG_PROMPT) return;
+	zoo_game_debug_command(state, cmd != NULL ? cmd : "");
+	state->input.key_pressed = 0;
+	state->game_action_requested = ZOO_GAME_ACTION_NONE;
+}
+
 void zoo_game_resolve_end_play(zoo_state *state, bool accepted, bool was_paused) {
 	/* Pascal's GamePromptEndPlay consumes the prompt key, records the Yes/No
 	   result, and leaves the pause state that existed before the prompt intact. */

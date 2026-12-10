@@ -223,6 +223,9 @@ $reloadArgs = @(
     '-Wl,--export=game_debug_command_output_ptr',
     '-Wl,--export=game_debug_command_case_count',
     '-Wl,--export=game_debug_command_fields_per_case',
+    '-Wl,--export=run_player_debug_prompt_check',
+    '-Wl,--export=player_debug_prompt_output_ptr',
+    '-Wl,--export=player_debug_prompt_output_count',
     '-Wl,--export=run_world_play_missing_reload_capture', '-Wl,--export=world_reload_missing_output_ptr',
     '-Wl,--export=world_reload_missing_output_count',
     '-Wl,--export=world_create_editor_settings_output_ptr',
@@ -235,9 +238,11 @@ $reloadArgs = @(
     '-Wl,--allow-undefined',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $reloadSource, $zooGameSource,
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_callstack.c'),
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_oop.c'),
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_sound.c'),
-    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_editor.c'), '-o', $reloadWasm
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_editor.c'),
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_elements.c'), '-o', $reloadWasm
 )
 & $clang @reloadArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM world-reload harness compilation failed with exit code $LASTEXITCODE." }

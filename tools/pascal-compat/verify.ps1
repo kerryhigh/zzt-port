@@ -5143,6 +5143,7 @@ if ($SoundShootOnly) {
 if ($DebugPromptOnly) {
 	Set-GameDebugPromptInputHook
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DEBUGPR.PAS') -Destination (Join-Path $stageRoot 'DEBUGPR.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERQ.PAS') -Destination (Join-Path $stageRoot 'PLAYERQ.PAS')
 	Invoke-DosboxSession 'DEBUGPR-COMPILE' @(
 		'TPC.EXE /B /EBIN /ISRC /USRC DEBUGPR.PAS > DEBUGPR.LOG'
 	) 'max'
@@ -5182,6 +5183,45 @@ if ($DebugPromptOnly) {
 	if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$normalizedDebugCaptureBytes, [byte[]]$pinnedDebugBytes)) {
 		throw 'Direct GameDebugPrompt capture differs from the pinned Pascal oracle.'
 	}
+	Invoke-DosboxSession 'PLAYERQ-COMPILE' @(
+		'TPC.EXE /B /EBIN /ISRC /USRC PLAYERQ.PAS > PLAYERQ.LOG'
+	) 'max'
+	$playerQCompileLog = Join-Path $stageRoot 'PLAYERQ.LOG'
+	$playerQExe = Join-Path $stageBin 'PLAYERQ.EXE'
+	if (-not (Test-Path -LiteralPath $playerQExe -PathType Leaf) -or
+		[IO.File]::ReadAllText($playerQCompileLog) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal ElementPlayerTick '?' probe compilation failed. See $playerQCompileLog."
+	}
+	$playerQOutput = Join-Path $stageRoot 'PLAYERQ.OUT'
+	$firstPlayerQCapture = $null
+	foreach ($runName in @('PLAYERQ-RUN-A', 'PLAYERQ-RUN-B')) {
+		if (Test-Path -LiteralPath $playerQOutput) { Remove-Item -LiteralPath $playerQOutput -Force }
+		Invoke-DosboxSession $runName @('BIN\PLAYERQ.EXE') 'max'
+		if (-not (Test-Path -LiteralPath $playerQOutput -PathType Leaf)) {
+			throw "ElementPlayerTick '?' probe did not write PLAYERQ.OUT in $runName."
+		}
+		$capture = [IO.File]::ReadAllBytes($playerQOutput)
+		if ($null -eq $firstPlayerQCapture) {
+			$firstPlayerQCapture = $capture
+		} elseif (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstPlayerQCapture, [byte[]]$capture)) {
+			throw "Direct ElementPlayerTick '?' captures differ between fresh DOSBox-X sessions."
+		}
+	}
+	$pinnedPlayerQOutput = Join-Path $PSScriptRoot 'oracle-outputs\PLAYERQ.OUT'
+	if (-not (Test-Path -LiteralPath $pinnedPlayerQOutput -PathType Leaf)) {
+		throw "Pinned direct-Pascal ElementPlayerTick '?' oracle is missing: $pinnedPlayerQOutput."
+	}
+	$normalizedPlayerQCapture = [Text.Encoding]::ASCII.GetString([byte[]]$firstPlayerQCapture).Replace("`r`n", "`n")
+	$normalizedPlayerQCaptureBytes = [Text.Encoding]::ASCII.GetBytes($normalizedPlayerQCapture)
+	$pinnedPlayerQBytes = [IO.File]::ReadAllBytes($pinnedPlayerQOutput)
+	$playerQOracleHasher = [Security.Cryptography.SHA256]::Create()
+	$playerQOracleHash = [BitConverter]::ToString($playerQOracleHasher.ComputeHash([byte[]]$pinnedPlayerQBytes)).Replace('-', '')
+	if ($playerQOracleHash -ne '5942CED8D72FF3EC696BF1C09916CD0D2DAED69D7A21A9F7578A9E340ACBB0CF') {
+		throw "Pinned direct-Pascal ElementPlayerTick '?' oracle hash changed: $playerQOracleHash."
+	}
+	if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$normalizedPlayerQCaptureBytes, [byte[]]$pinnedPlayerQBytes)) {
+		throw "Direct ElementPlayerTick '?' capture differs from the pinned Pascal oracle."
+	}
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
@@ -5190,10 +5230,14 @@ if ($DebugPromptOnly) {
 			$debugOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GameDebugPrompt comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-debug-prompt.js' `
+			$playerQOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementPlayerTick '?' comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
-	Write-Host 'Focused GameDebugPrompt direct Pascal and D/DP comparison passed.'
+	Write-Host "Focused GameDebugPrompt and ElementPlayerTick '?' direct Pascal and D/DP comparisons passed."
 	return
 }
 

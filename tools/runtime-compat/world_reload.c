@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <zoo.h>
 #include <zoo_editor.h>
 #include <string.h>
@@ -8,6 +9,8 @@
 #include "zoo_pascal_string_helpers.inc"
 
 static zoo_state state;
+static zoo_call player_debug_prompt_call_pool[8];
+static uint8_t player_debug_prompt_call_pool_used[8];
 static zoo_io_driver driver;
 static char opened_name[33];
 static uint8_t fake_file;
@@ -24,6 +27,13 @@ static int16_t world_create_string_tails_output[WORLD_CREATE_STRING_TAILS_OUTPUT
 #define GAME_DEBUG_CASE_COUNT 16
 #define GAME_DEBUG_FIELDS_PER_CASE 250
 static int16_t game_debug_command_output[GAME_DEBUG_CASE_COUNT * GAME_DEBUG_FIELDS_PER_CASE];
+#define PLAYER_DEBUG_PROMPT_FIELDS 24
+static int16_t player_debug_prompt_output[PLAYER_DEBUG_PROMPT_FIELDS];
+
+static void player_debug_prompt_sidebar(zoo_state *s, uint16_t flags) {
+    (void) s;
+    (void) flags;
+}
 
 void *memcpy(void *dest, const void *src, size_t count) {
     uint8_t *d = (uint8_t *) dest;
@@ -38,6 +48,30 @@ void *memset(void *dest, int value, size_t count) {
     size_t i;
     for (i = 0; i < count; i++) d[i] = (uint8_t) value;
     return dest;
+}
+
+/* Controlled allocation for the real LibZoo continuation nodes in this module. */
+void *malloc(size_t size) {
+    size_t i;
+    if (size > sizeof(zoo_call)) return NULL;
+    for (i = 0; i < sizeof(player_debug_prompt_call_pool_used); i++) {
+        if (!player_debug_prompt_call_pool_used[i]) {
+            player_debug_prompt_call_pool_used[i] = 1;
+            memset(&player_debug_prompt_call_pool[i], 0, sizeof(zoo_call));
+            return &player_debug_prompt_call_pool[i];
+        }
+    }
+    return NULL;
+}
+
+void free(void *ptr) {
+    size_t i;
+    for (i = 0; i < sizeof(player_debug_prompt_call_pool_used); i++) {
+        if (ptr == &player_debug_prompt_call_pool[i]) {
+            player_debug_prompt_call_pool_used[i] = 0;
+            return;
+        }
+    }
 }
 
 size_t strlen(const char *str) {
@@ -489,4 +523,97 @@ int32_t game_debug_command_case_count(void) {
 
 int32_t game_debug_command_fields_per_case(void) {
     return GAME_DEBUG_FIELDS_PER_CASE;
+}
+
+int32_t run_player_debug_prompt_check(void) {
+    int i;
+    int16_t *out = player_debug_prompt_output;
+
+    zoo_state_init(&state);
+    state.board.stat_count = 0;
+    state.board.stats[0].x = 30;
+    state.board.stats[0].y = 12;
+    state.board.stats[0].under.element = ZOO_E_EMPTY;
+    state.board.stats[0].under.color = 0;
+    state.board.tiles[30][12].element = ZOO_E_PLAYER;
+    state.board.tiles[30][12].color = zoo_element_defs[ZOO_E_PLAYER].color;
+    state.board.info.max_shots = 2;
+    state.board.info.time_limit_sec = 0;
+    state.board.info.is_dark = false;
+    state.world.info.health = 100;
+    state.world.info.ammo = 11;
+    state.world.info.gems = 9;
+    state.world.info.torches = 2;
+    state.world.info.torch_ticks = 2;
+    state.world.info.energizer_ticks = 4;
+    state.world.info.board_time_sec = 123;
+    state.world.info.board_time_hsec = 45;
+    state.current_tick = 0;
+    state.tick_speed = 4;
+    state.tick_duration = 4;
+    state.game_state = GS_NONE;
+    state.game_paused = false;
+    state.debug_enabled = false;
+    state.player_character = '\x02';
+    state.input.delta_x = 0;
+    state.input.delta_y = 0;
+    state.input.key_pressed = '?';
+    state.func_draw_sidebar = player_debug_prompt_sidebar;
+    state.sound.enabled = false;
+    state.sound.current_priority = -1;
+    state.sound.block_queueing = false;
+    state.sound.is_playing = false;
+    state.sound.buffer_len = 0;
+    state.sound.buffer_pos = 0;
+
+    zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+    if (state.game_action_requested != ZOO_GAME_ACTION_DEBUG_PROMPT) {
+        player_debug_prompt_output[0] = state.game_action_requested;
+        player_debug_prompt_output[1] = state.input.key_pressed;
+        return 1;
+    }
+    if (state.call_stack.call == NULL) return 2;
+
+    zoo_game_resolve_debug_prompt(&state, "HEALTH");
+    if (state.game_action_requested != ZOO_GAME_ACTION_NONE
+            || state.input.key_pressed != 0
+            || state.call_stack.call == NULL) return 3;
+
+    (void) zoo_tick(&state);
+    if (state.call_stack.call != NULL) return 4;
+
+    *out++ = state.world.info.health;
+    *out++ = state.world.info.ammo;
+    *out++ = state.world.info.gems;
+    *out++ = state.world.info.torches;
+    *out++ = state.world.info.torch_ticks;
+    *out++ = state.world.info.energizer_ticks;
+    *out++ = state.world.info.board_time_sec;
+    *out++ = state.world.info.board_time_hsec;
+    *out++ = state.debug_enabled ? 1 : 0;
+    *out++ = state.board.info.is_dark ? 1 : 0;
+    *out++ = state.world.info.current_board;
+    *out++ = state.world.info.is_save ? 1 : 0;
+    *out++ = state.board.stat_count;
+    *out++ = state.board.stats[0].x;
+    *out++ = state.board.stats[0].y;
+    *out++ = state.input.key_pressed;
+    *out++ = state.sound.current_priority;
+    *out++ = state.sound.enabled ? 1 : 0;
+    *out++ = state.sound.block_queueing ? 1 : 0;
+    *out++ = state.sound.is_playing ? 1 : 0;
+    *out++ = state.sound.buffer_len;
+    *out++ = state.sound.buffer_pos + 1;
+    for (i = 0; i < 2; i++) {
+        *out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+    }
+    return (out - player_debug_prompt_output == PLAYER_DEBUG_PROMPT_FIELDS) ? 0 : 5;
+}
+
+uint32_t player_debug_prompt_output_ptr(void) {
+    return (uint32_t) (uintptr_t) player_debug_prompt_output;
+}
+
+int32_t player_debug_prompt_output_count(void) {
+    return PLAYER_DEBUG_PROMPT_FIELDS;
 }

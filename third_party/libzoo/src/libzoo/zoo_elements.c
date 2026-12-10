@@ -1609,6 +1609,13 @@ PlayerTickState1:
 			call->args.tick.stat_id = stat_id;
 			state->game_action_requested = ZOO_GAME_ACTION_SAVE_WORLD;
 			return;
+		case '?':
+			call = zoo_call_push(&(state->call_stack), TICK_FUNC, 2);
+			CALL_OOM_CHECK(state, call);
+			call->args.tick.func = zoo_e_player_tick;
+			call->args.tick.stat_id = stat_id;
+			state->game_action_requested = ZOO_GAME_ACTION_DEBUG_PROMPT;
+			return;
 	}
 
 PlayerTickAfterSave:

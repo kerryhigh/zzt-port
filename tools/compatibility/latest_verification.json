@@ -27290,6 +27290,95 @@
         "evidence_class": "D+DP+P+S",
         "differential_comparisons_passed": 2,
         "detail": "D 4/4 fresh Pascal sessions repeat both raw captures; DP 2/2 comparisons match 111/111 fields; P runtime suite 1/1 passed; zero unexplained mismatches. Existing WorldSave file differential reused. No acceptance case, integrated fixture, clean suite, or blocker closes."
+      },
+      {
+        "id": "2026-12-09-e2-04-player-debug-prompt-dispatch",
+        "date": "2026-12-09",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC001",
+        "routine": "ElementPlayerTick '?' debug-prompt dispatch and continuation",
+        "source_revision": "d957e8d790a7d711d15e46522cbe075708fbd5a7",
+        "source_tree_sha": "56bb71984e873b1307b80b7f71de68467ce157a8",
+        "production_engine_revision": "d957e8d790a7d711d15e46522cbe075708fbd5a7",
+        "result": "passed_supplemental_direct_Pascal_production_differential; prompt UI remains unverified",
+        "acceptance_case_status": "partial",
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 24,
+        "fields_total": 24,
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_differential_comparisons": 1,
+        "direct_differential_comparisons_passed": 1,
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-debug-prompt.md",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2026.10.01",
+          "dosbox_x_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "production_wasm": "Android NDK 27.2.12479018 / Clang 18.0.3 targeting wasm32-unknown-unknown",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "pascal_verify_shell": "Windows PowerShell 5.1"
+        },
+        "evidence_class": "D+DP+S",
+        "differential_comparisons_passed": 1,
+        "detail": "Two fresh direct-Pascal sessions repeat the ?/HEALTH PlayerTick result byte-identically; production matches 24/24 state fields and all action/key/continuation invariants. The focused runtime suite passes. Prompt editing, visible UI, H/F routes, key-slot actions, and physical sound remain open; no acceptance case, integrated fixture, clean-suite credit, or blocker closure.",
+        "worktree_changes_included_in_checkpoint": true,
+        "oracle_intervention": "A one-shot staged GAME.PAS hook supplies HEALTH at the PromptString boundary. PromptString input editing and drawing are bypassed; GameDebugPrompt, ElementPlayerTick, timer, and sound gameplay semantics remain original. The production WASM harness links the actual zoo_callstack.c and uses a deterministic eight-node allocator for continuation nodes.",
+        "production_capture": {
+          "path": "build/runtime-compatibility/world_reload.wasm",
+          "bytes": 77146,
+          "sha256": "62F5C83707EF805B3BE57F7A235007F3D564E847F6B53514C7754505D0DD4853"
+        },
+        "source_hashes": {
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/libzoo/include/zoo.h": "1F2E3BA0EC1D442A8B153454A014C91F567FBFA8305E6117EFAE0433DEAE47BE",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "507F742C07739DB55C8A81AB4B151DD85BBBE828BD7CF16F62740E19F43E9AAC",
+          "third_party/libzoo/src/libzoo/zoo_game.c": "C7015A92DE656529F82463128C7E611660578E9E308709E55F03279EB4AF5606",
+          "third_party/libzoo/src/libzoo/zoo_callstack.c": "B4B6BCE17D8798E257D9EE002D19B1E0DCB61288D7650630A6404A639604873A",
+          "tools/pascal-compat/PLAYERQ.PAS": "67E2A180AEDE07BA836FD175F96FB64C94C98DFFF6D593195EB177EC6B1CAFF1",
+          "tools/pascal-compat/compare-player-debug-prompt.js": "A279008CC7D0271971206DEC77106A1AC8C8D51C79B2B82A587CFAB985FD7DA6",
+          "tools/pascal-compat/verify.ps1": "34843C2CC936C75C47278D994A2ADD262D1DE18CF2729EC16FA77E33A7B7DB92",
+          "tools/runtime-compat/world_reload.c": "FA43CCC37D787A3F4FB8E0484D9271EA02BF307F00479C680A4A37A1BCCB7800",
+          "tools/runtime-compat/verify.ps1": "CD891A2AD3144DF81E03EE46205372892EE1315007A648C369C68B26F770368B"
+        },
+        "verification_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DebugPromptOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <DOSBox-X executable>",
+        "new_acceptance_cases": 0,
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "blocker_closure_credit": 0,
+        "platform_build_checks": {
+          "windows": {
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory build/windows-e2-04-playerq",
+            "result": "passed",
+            "exit_code": 0,
+            "target": "x64 Release",
+            "compiler": "MSVC 19.44.35215.0",
+            "ctest_passed": 3,
+            "ctest_total": 3,
+            "executable": "build/windows-e2-04-playerq/Release/ZZT.exe",
+            "executable_bytes": 147456,
+            "executable_sha256": "AD9B029B7A2CCC4656C5BF97D52BD0F9D4B12DD9E70B5EB9C1DD006E8E938B7F"
+          },
+          "android": {
+            "command": "gradlew.bat --offline assembleDebug",
+            "result": "passed",
+            "exit_code": 0,
+            "gradle": "8.11.1",
+            "apk": "app/build/outputs/apk/debug/app-debug.apk",
+            "apk_bytes": 1124510,
+            "apk_sha256": "EC51A060AAD559AA07180EAAC5CF137C42AAD3A1EEF14ADAB7727DA2F1D33F3F",
+            "device_or_emulator_smoke": false,
+            "non_fatal_build_notes": [
+              "Android metrics settings were not writable",
+              "SDK XML v4 produced a tooling-version warning"
+            ]
+          }
+        }
       }
     ],
     "e2_09_editor_set_copy": {
