@@ -936,10 +936,10 @@ function New-DosboxConfig([string]$Name, [string[]]$Commands, [string]$Cycles = 
     return (Resolve-Path -LiteralPath $configPath).Path
 }
 
-function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycles = '3000', [string]$MountRoot = $stageRoot) {
+function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycles = '3000', [string]$MountRoot = $stageRoot, [int]$TimeoutMs = 30000) {
     $configPath = New-DosboxConfig $Name $Commands $Cycles $MountRoot
     $process = Start-Process -FilePath $DosboxExecutable -ArgumentList @('-conf', ('"{0}"' -f $configPath)) -WindowStyle Hidden -PassThru
-    if (-not $process.WaitForExit(30000)) {
+    if (-not $process.WaitForExit($TimeoutMs)) {
         Stop-Process -Id $process.Id -Force
         throw "DOSBox-X timed out in the $Name session. Review $stageRoot\$Name.LOG."
     }
@@ -4008,6 +4008,7 @@ if ($OopPutPushOnly) {
 if ($OopPlaceTileOnly) {
     Add-OopPlaceTileProbeHook
     Write-Host 'Compiling the reconstructed Pascal engine and direct OopPlaceTile color/branch probe.'
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPCLL.PAS') -Destination (Join-Path $stageRoot 'OOPCLL.PAS')
     Invoke-DosboxSession 'OOPPLC-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
     Invoke-DosboxSession 'OOPPLC-COMPILE-RUN' @(
         'TPC.EXE /B /EBIN /UBIN OOPPLC.PAS > OOPPLC.LOG',
@@ -4035,6 +4036,36 @@ if ($OopPlaceTileOnly) {
             throw "Unexpected Turbo Pascal OopPlaceTile case $($row + 1) output: $($oopPlaceTileRows[$row])"
         }
     }
+    foreach ($sessionIndex in 1..2) {
+        $cellOutputPath = Join-Path $stageRoot 'OOPCLL.OUT'
+        if (Test-Path -LiteralPath $cellOutputPath -PathType Leaf) { Remove-Item -LiteralPath $cellOutputPath -Force }
+        Invoke-DosboxSession "OOPCELL-$sessionIndex" @(
+            'TPC.EXE /B /EBIN /UBIN OOPCLL.PAS > OOPCLL.LOG',
+            'BIN\OOPCLL.EXE'
+        ) 'max' $stageRoot 120000
+        $cellCompileLog = Join-Path $stageRoot 'OOPCLL.LOG'
+        if (-not (Test-Path -LiteralPath $cellCompileLog -PathType Leaf) -or
+            [IO.File]::ReadAllText($cellCompileLog) -match 'Error\s+\d+:') {
+            throw "Direct Turbo Pascal OopPlaceTile cell probe compilation failed in session $sessionIndex. See $cellCompileLog."
+        }
+        if (-not (Test-Path -LiteralPath $cellOutputPath -PathType Leaf)) {
+            throw "Direct Turbo Pascal OopPlaceTile cell session $sessionIndex did not write OOPCLL.OUT."
+        }
+        Copy-Item -LiteralPath $cellOutputPath -Destination (Join-Path $stageRoot "OOPCLL$sessionIndex.OUT") -Force
+    }
+    $oopPlaceTileCellFirst = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'OOPCLL1.OUT'))
+    $oopPlaceTileCellSecond = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'OOPCLL2.OUT'))
+    if ($oopPlaceTileCellFirst.Length -ne $oopPlaceTileCellSecond.Length -or
+        [Convert]::ToBase64String($oopPlaceTileCellFirst) -cne [Convert]::ToBase64String($oopPlaceTileCellSecond)) {
+        throw 'Fresh direct Turbo Pascal OopPlaceTile cell captures differ.'
+    }
+    $oopPlaceTileCellOracle = Join-Path $PSScriptRoot 'oracle-outputs\OOPCLL.OUT'
+    $oopPlaceTileCellOracleHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oopPlaceTileCellOracle).Hash
+    if ($oopPlaceTileCellOracleHash -cne '53F282A15C57FFAFE8F249A7C97F3835625216C69EAAA9C149121C2F741161D4' -or
+        $oopPlaceTileCellFirst.Length -ne 8620 -or
+        [Convert]::ToBase64String($oopPlaceTileCellFirst) -cne [Convert]::ToBase64String([IO.File]::ReadAllBytes($oopPlaceTileCellOracle))) {
+        throw 'Fresh direct Turbo Pascal OopPlaceTile cell capture differs from the pinned OOPCLL.OUT oracle.'
+    }
     Push-Location $repoRoot
     try {
         & '.\tools\runtime-compat\verify.ps1'
@@ -4043,10 +4074,14 @@ if ($OopPlaceTileOnly) {
             $oopPlaceTileOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OopPlaceTile comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-place-tile-cells.js' `
+            (Join-Path $stageRoot 'OOPCLL1.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_place_tile_cell.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OopPlaceTile cell comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
-    Write-Host 'Focused OopPlaceTile direct Pascal and D/DP comparison passed.'
+    Write-Host 'Focused OopPlaceTile state and cell-write direct Pascal and D/DP comparisons passed.'
     return
 }
 

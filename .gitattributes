@@ -180,3 +180,4 @@ tools/compatibility/evidence/2026-12-10-e2-08-transporter-tick-cell-events.out -
 tools/compatibility/evidence/2026-12-10-e2-08-slime-tick-cell-events.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-08-door-touch-cell-events.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-08-scroll-tick-cell-events.out -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/OOPCLL.OUT -text whitespace=cr-at-eol

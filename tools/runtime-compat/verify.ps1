@@ -27,6 +27,7 @@ $soundTickWasm = Join-Path $buildDir 'sound_tick.wasm'
 $gameClockWasm = Join-Path $buildDir 'game_clock.wasm'
 $soundPcmWasm = Join-Path $buildDir 'sound_pcm.wasm'
 $oopWasm = Join-Path $buildDir 'oop_label.wasm'
+$oopPlaceTileCellWasm = Join-Path $buildDir 'oop_place_tile_cell.wasm'
 $oopErrorsWasm = Join-Path $buildDir 'oop_errors.wasm'
 $rngWasm = Join-Path $buildDir 'rng.wasm'
 $playerInputWasm = Join-Path $buildDir 'player_input.wasm'
@@ -71,6 +72,8 @@ $soundTickSource = Join-Path $PSScriptRoot 'sound_tick.c'
 $gameClockSource = Join-Path $PSScriptRoot 'game_clock.c'
 $soundPcmSource = Join-Path $PSScriptRoot 'sound_pcm.c'
 $oopSource = Join-Path $PSScriptRoot 'oop_label.c'
+$oopPlaceTileCellSource = Join-Path $PSScriptRoot 'oop_place_tile_cell.c'
+$zooElementsSource = Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_elements.c'
 $oopErrorsSource = Join-Path $PSScriptRoot 'oop_errors.c'
 $rngSource = Join-Path $PSScriptRoot 'rng.c'
 $playerInputSource = Join-Path $PSScriptRoot 'player_input.c'
@@ -373,6 +376,22 @@ $oopArgs = @(
 )
 & $clang @oopArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM OOP-label harness compilation failed with exit code $LASTEXITCODE." }
+$oopPlaceTileCellArgs = @(
+	'--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_USE_DOUBLE_FOR_MS', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+	'-ffunction-sections', '-fdata-sections',
+	'-I', (Join-Path $PSScriptRoot 'include'),
+	'-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
+	'-I', $buildDir,
+	'-Wl,--no-entry', '-Wl,--export=run_oop_place_tile_cell_capture_checks', '-Wl,--export=oop_place_tile_cell_output_ptr',
+	'-Wl,--allow-undefined', '-Wl,--export-memory', '-Wl,--gc-sections',
+	'-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+	$oopPlaceTileCellSource, $zooGameSource, $zooElementsSource, '-o', $oopPlaceTileCellWasm
+)
+& $clang @oopPlaceTileCellArgs
+if ($LASTEXITCODE -ne 0) { throw "WASM OopPlaceTile cell-capture harness compilation failed with exit code $LASTEXITCODE." }
 $oopErrorsArgs = @(
 	'--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
 	'-ffunction-sections', '-fdata-sections',
