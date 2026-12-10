@@ -24,6 +24,12 @@ const expectedRows = caseNames.map((name) => {
   }
   return values;
 });
+const cellLine = lines.find((line) => line.startsWith('bomb-start-cell '));
+if (!cellLine) throw new Error('Turbo Pascal Bomb output is missing the bomb-start-cell row');
+const expectedCell = cellLine.trim().split(/\s+/).slice(1).map(Number);
+if (expectedCell.length !== 5 || expectedCell.some((value) => !Number.isInteger(value))) {
+  throw new Error('Malformed Turbo Pascal bomb-start-cell row: ' + cellLine);
+}
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
@@ -46,9 +52,19 @@ const expectedRows = caseNames.map((name) => {
       matchingFields++;
     }
   }
+  const cellPointer = instance.exports.bomb_touch_cell_output_ptr();
+  const actualCell = new Int16Array(instance.exports.memory.buffer, cellPointer, 5);
+  const cellNames = ['matching-coordinate write count', 'video x', 'video y', 'DOS color attribute', 'CP437 character'];
+  for (let i = 0; i < expectedCell.length; i++) {
+    if (actualCell[i] !== expectedCell[i]) {
+      throw new Error('Bomb-touch bomb-start ' + cellNames[i]
+        + ' differs: production=' + actualCell[i] + ', Turbo Pascal=' + expectedCell[i]);
+    }
+  }
   console.log('Turbo Pascal versus production ElementBombTouch: ' + caseNames.length + '/'
     + caseNames.length + ' cases and ' + matchingFields + '/' + matchingFields
-    + ' fields match across activation, push, and blocked routes.');
+    + ' state fields match across activation, push, and blocked routes; the activation route also matches '
+    + '1/1 ordered BoardDrawTile writes and 5/5 event fields.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

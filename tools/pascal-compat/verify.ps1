@@ -6065,16 +6065,26 @@ if ($BombTouchOnly) {
 	if ($engineLogText -match 'Error\s+\d+:') {
 		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
 	}
-	Write-Host 'Compiling and running the focused direct Turbo Pascal Bomb-touch probe.'
-	Invoke-DosboxSession 'BOMBTCH' @(
-		'TPC.EXE /B /EBIN /UBIN BOMBPRB.PAS > BOMB.LOG',
-		'BIN\BOMBPRB.EXE'
-	) '5000'
-
+	Write-Host 'Compiling the focused direct Turbo Pascal Bomb-touch probe.'
+	Invoke-DosboxSession 'BOMB-COMPILE' @('TPC.EXE /B /EBIN /UBIN BOMBPRB.PAS > BOMB-COMPILE.LOG')
 	$bombOutput = Join-Path $stageRoot 'BOMB.OUT'
-	if (-not (Test-Path -LiteralPath $bombOutput -PathType Leaf)) {
-		throw "Focused Bomb-touch probe did not write BOMB.OUT. See $stageRoot\BOMB.LOG."
+	$bombCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('BOMB-RUN-A', 'BOMB-RUN-B')) {
+		if (Test-Path -LiteralPath $bombOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $bombOutput -Force
+		}
+		Write-Host "Running direct Turbo Pascal Bomb-touch capture in fresh session $runName."
+		Invoke-DosboxSession $runName @('BIN\BOMBPRB.EXE') '5000'
+		if (-not (Test-Path -LiteralPath $bombOutput -PathType Leaf)) {
+			throw "Focused Bomb-touch probe did not write BOMB.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$bombCaptures.Add([IO.File]::ReadAllBytes($bombOutput))
 	}
+	if ([Convert]::ToBase64String($bombCaptures[0]) -cne [Convert]::ToBase64String($bombCaptures[1])) {
+		throw 'Direct Turbo Pascal Bomb-touch captures differ across two fresh DOSBox-X sessions.'
+	}
+
+	Write-Host 'Direct Turbo Pascal Bomb-touch capture repeated byte-identically in two fresh DOSBox-X sessions.'
 
 	Push-Location $repoRoot
 	try {

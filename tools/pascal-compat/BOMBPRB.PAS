@@ -1,8 +1,24 @@
 program BombTouchProbe;
 uses Crt, Video, GameVars, Elements, Sounds, Game;
+var
+	captureCell: boolean;
+	capturedCellCount: integer;
+	capturedCellX, capturedCellY, capturedCellColor, capturedCellCharacter: byte;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
+	if captureCell and (x = 9) and (y = 9) then begin
+		capturedCellCount := capturedCellCount + 1;
+		if capturedCellCount = 1 then begin
+			capturedCellX := x;
+			capturedCellY := y;
+			capturedCellColor := color;
+			if Length(text) > 0 then
+				capturedCellCharacter := Ord(text[1])
+			else
+				capturedCellCharacter := 0;
+		end;
+	end;
 end;
 {$F-}
 var
@@ -151,8 +167,12 @@ begin
 	deltaX := 1;
 	deltaY := 0;
 	Mark('before-touch');
+	capturedCellCount := 0;
+	captureCell := true;
 	ElementDefs[E_BOMB].TouchProc(10, 10, 0, deltaX, deltaY);
+	captureCell := false;
 	Mark('after-touch');
+	if capturedCellCount <> 1 then Halt(22);
 	if Board.Stats[1].P1 <> 9 then Halt(1);
 	Mark('p1-ok');
 	if Board.Tiles[10][10].Element <> E_BOMB then Halt(2);
@@ -175,6 +195,8 @@ begin
 		or (Ord(SoundBuffer[9]) <> 80) or (Ord(SoundBuffer[10]) <> 1) then Halt(8);
 	Mark('sound-data-ok');
 	WriteBombTouchState('bomb-start');
+	WriteLn(output, 'bomb-start-cell ', capturedCellCount, ' ', capturedCellX, ' ',
+		capturedCellY, ' ', capturedCellColor, ' ', capturedCellCharacter);
 	Flush(output);
 
 	BoardCreate;
