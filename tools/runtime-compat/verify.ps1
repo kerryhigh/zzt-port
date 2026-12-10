@@ -481,6 +481,7 @@ $oopMovementArgs = @(
     '-Wl,--no-entry', '-Wl,--export=run_oop_production_movement_checks',
     '-Wl,--export=run_player_tick_capture_checks',
 	'-Wl,--export=run_player_transporter_capture_checks', '-Wl,--export=player_transporter_output_ptr',
+	'-Wl,--export=run_player_torch_mod40_capture_checks', '-Wl,--export=player_torch_mod40_output_ptr',
 	'-Wl,--export=__heap_base',
 	'-Wl,--export=run_player_movement_sound_capture_checks', '-Wl,--export=player_movement_sound_output_ptr',
     '-Wl,--export=run_player_branch_capture_checks', '-Wl,--export=player_branch_output_ptr',

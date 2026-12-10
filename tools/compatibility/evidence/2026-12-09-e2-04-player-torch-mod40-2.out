@@ -1,0 +1,2 @@
+torch-mod40-update player 10 10 delta 0 0 dir 0 0 torch 40 2 health 100 tile 4 31 paused 0 sidebar 1 sound -1 0
+torch-mod40-no-update player 10 10 delta 0 0 dir 0 0 torch 41 2 health 100 tile 4 31 paused 0 sidebar 0 sound -1 0

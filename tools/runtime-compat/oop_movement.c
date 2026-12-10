@@ -240,6 +240,7 @@ static int scroll_window_case_index;
 static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
 static int16_t player_transporter_outputs[23];
+static int16_t player_torch_mod40_outputs[2 * 15];
 #define OOP_STAT_REMOVE_OUTPUT_FIELDS 95
 static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
 #define OOP_BIND_REMOVE_SCRIPT_BYTES 22
@@ -7526,6 +7527,60 @@ static int check_player_transporter_tick(void) {
 	return 0;
 }
 
+static void capture_player_torch_mod40_state(int case_index) {
+	int16_t *out = &player_torch_mod40_outputs[case_index * 15];
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.input.delta_x;
+	*out++ = state.input.delta_y;
+	*out++ = state.player_dir_x;
+	*out++ = state.player_dir_y;
+	*out++ = state.world.info.torch_ticks;
+	*out++ = state.world.info.torches;
+	*out++ = state.world.info.health;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.game_paused;
+	*out++ = sidebar_update_count > 0;
+	*out++ = state.sound.current_priority;
+	*out = state.sound.buffer_len;
+}
+
+static int check_player_torch_mod40_tick(void) {
+	static const int16_t initial_torch_ticks[2] = {41, 42};
+	int case_index;
+	for (case_index = 0; case_index < 2; case_index++) {
+		int result;
+		reset_player_shoot_state();
+		state.world.info.torches = 2;
+		state.world.info.torch_ticks = initial_torch_ticks[case_index];
+		state.board.info.time_limit_sec = 0;
+		state.current_tick = 0;
+		state.player_character = '\x02';
+		state.board.tiles[10][10].color = 0x1F;
+		state.sound.enabled = false;
+		state.sound.is_playing = false;
+		state.sound.current_priority = -1;
+		state.sound.buffer_len = 0;
+		sidebar_update_count = 0;
+		sidebar_update_flags = 0;
+		zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+		capture_player_torch_mod40_state(case_index);
+		if (state.world.info.torch_ticks != initial_torch_ticks[case_index] - 1
+			|| state.world.info.torches != 2 || state.world.info.health != 100
+			|| state.board.stats[0].x != 10 || state.board.stats[0].y != 10
+			|| state.input.delta_x != 0 || state.input.delta_y != 0
+			|| state.player_dir_x != 0 || state.player_dir_y != 0) return 1 + 10 * case_index;
+		if (sidebar_update_count != (case_index == 0 ? 1 : 0)) return 2 + 10 * case_index;
+		if (case_index == 0 && sidebar_update_flags != ZOO_SIDEBAR_UPDATE_TORCHES) return 3;
+		if (case_index == 1 && sidebar_update_flags != 0) return 13;
+		if (state.board.tiles[10][10].element != ZOO_E_PLAYER
+			|| state.board.tiles[10][10].color != 0x1F || state.game_paused
+			|| state.sound.current_priority != -1 || state.sound.buffer_len != 0) return 4 + 10 * case_index;
+	}
+	return 0;
+}
+
 static int check_player_movement_sound_tick(void) {
 	int case_index;
 	for (case_index = 0; case_index < PLAYER_MOVEMENT_SOUND_CASE_COUNT; case_index++) {
@@ -10401,6 +10456,11 @@ int32_t run_player_transporter_capture_checks(void) {
 	return check_player_transporter_tick();
 }
 
+int32_t run_player_torch_mod40_capture_checks(void) {
+	memset(player_torch_mod40_outputs, 0, sizeof(player_torch_mod40_outputs));
+	return check_player_torch_mod40_tick();
+}
+
 uint32_t player_movement_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_movement_outputs;
 }
@@ -10411,6 +10471,10 @@ uint32_t player_movement_sound_output_ptr(void) {
 
 uint32_t player_transporter_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_transporter_outputs;
+}
+
+uint32_t player_torch_mod40_output_ptr(void) {
+	return (uint32_t) (uintptr_t) player_torch_mod40_outputs;
 }
 
 uint32_t player_shoot_output_ptr(void) {

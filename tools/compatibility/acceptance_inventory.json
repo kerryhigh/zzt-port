@@ -37612,9 +37612,22 @@
         "test_fixture": [
           "tools/pascal-compat/DARKIN.PAS",
           "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
-          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+        "tools/pascal-compat/PLAYERTH.PAS",
+        "tools/pascal-compat/compare-player-torch-mod40.js",
+        "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+        "tools/runtime-compat/oop_movement.c::check_player_torch_mod40_tick",
+        "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40.md"
         ],
-        "verification_result": "partial: integrated countdown crosses mod-40 sidebar update and non-update cycles (I); the direct PlayerTick branch is not separately varied around every modulo boundary."
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_player_tick Torch countdown -> func_draw_sidebar(ZOO_SIDEBAR_UPDATE_TORCHES)",
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-1.out",
+        "bytes": 229,
+        "sha256": "cd477dff5c5bdada31f9f5814f66310b3218a6580ccbcc0ad8f2c14e6ee300fe",
+        "repeat_path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-2.out",
+        "repeat_sha256": "cd477dff5c5bdada31f9f5814f66310b3218a6580ccbcc0ad8f2c14e6ee300fe"
+      },
+      "verification_result": "direct Pascal and production differential passed both sides of the existing modulo-40 branch: initial TorchTicks=41 decrements to 40 and updates the sidebar; 42 decrements to 41 without a sidebar update. Two runs matched 2/2 routes and 30/30 captured fields each; existing integrated timer evidence remains. E2-04-AC001 remains partial."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1470",

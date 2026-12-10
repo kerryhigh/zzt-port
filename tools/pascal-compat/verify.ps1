@@ -5098,6 +5098,7 @@ if ($PlayerBranchesOnly) {
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERBR.PAS') -Destination (Join-Path $stageRoot 'PLAYERBR.PAS')
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERDE.PAS') -Destination (Join-Path $stageRoot 'PLAYERDE.PAS')
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERTR.PAS') -Destination (Join-Path $stageRoot 'PLAYERTR.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERTH.PAS') -Destination (Join-Path $stageRoot 'PLAYERTH.PAS')
 	Write-Host 'Compiling the reconstructed Pascal engine units for focused PlayerTick branch probes.'
 	Invoke-DosboxSession 'PLAYERBR-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
 	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
@@ -5132,6 +5133,15 @@ if ($PlayerBranchesOnly) {
 	if (-not (Test-Path -LiteralPath $playerTransporterOutput -PathType Leaf)) {
 		throw "Focused PlayerTick transporter probe did not write PLAYERTR.OUT. See $stageRoot\PLAYERTR-ONLY.LOG."
 	}
+	Write-Host 'Compiling and running the direct Turbo Pascal PLAYERTH Torch modulo-40 probe.'
+	Invoke-DosboxSession 'PLAYERTH-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN PLAYERTH.PAS > PLAYERTH.LOG',
+		'BIN\PLAYERTH.EXE'
+	) '5000'
+	$playerTorchOutput = Join-Path $stageRoot 'PLAYERTH.OUT'
+	if (-not (Test-Path -LiteralPath $playerTorchOutput -PathType Leaf)) {
+		throw "Focused PlayerTick Torch modulo probe did not write PLAYERTH.OUT. See $stageRoot\PLAYERTH-ONLY.LOG."
+	}
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
@@ -5148,10 +5158,14 @@ if ($PlayerBranchesOnly) {
 			$playerTransporterOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick transporter comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-torch-mod40.js' `
+			$playerTorchOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick Torch modulo comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
-	Write-Host 'Focused PlayerTick message, bullet-count, death, and transporter direct Pascal and D/DP comparisons passed.'
+	Write-Host 'Focused PlayerTick message, bullet-count, death, transporter, and Torch modulo direct Pascal and D/DP comparisons passed.'
 	return
 }
 
