@@ -8676,6 +8676,137 @@
       "initial_diagnostic": "An initial in-place extension of DOORPRB.PAS changed a direct key-touch SoundIsPlaying observation after adding capture globals and a text file; the unmodified HEAD source reproduced the prior expected value. The capture was isolated into DOORCEL.PAS, leaving DOORPRB unchanged; both final focused runs passed all legacy sound/message comparators. This was a probe-layout perturbation, not a production mismatch.",
       "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
       "cell_producer_inventory_sha256_at_test_time": "cb98392d206066bd548f2c03edc3f8ca63e4d72d5f452322d9bd5679a3de8ffe"
+    },
+    {
+      "id": "2026-12-10-e2-08-scroll-tick-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "ElementScrollTick BoardDrawTile call at ELEMENTS.PAS:1017",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "fcf2dd4dde56f6b1112306798bddb487b81529c2",
+      "source_tree_sha": "d6fb78ffe6fa82faf74f471a3ae3e57b140c16a2",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 3,
+      "direct_pascal_sessions_passed": 3,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 5274,
+      "direct_pascal_raw_output_sha256": "11831f278327a102f9f611cc8e5b74623cc31f55882f7a8c87eae625d2d92977",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-scroll-tick-cell-events.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "direct_differential_exit_codes": [
+        0,
+        0
+      ],
+      "cases_matched": 256,
+      "cases_total": 256,
+      "fields_matched": 1792,
+      "fields_total": 1792,
+      "state_comparison_cases_matched": 256,
+      "state_comparison_cases_total": 256,
+      "state_comparison_fields_matched": 512,
+      "state_comparison_fields_total": 512,
+      "route_header_fields_matched": 768,
+      "route_header_fields_total": 768,
+      "ordered_cell_writes_matched": 256,
+      "ordered_cell_writes_total": 256,
+      "event_fields_matched": 1024,
+      "event_fields_total": 1024,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 308334,
+      "production_wasm_sha256": "b42d9512cb3453bf91d61abaaf815bae9271f1cdf3ea646eb25dab24d2064c18",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-scroll-tick-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 66,
+      "cell_producer_inventory_partial": 14,
+      "cell_producer_inventory_source_only": 184,
+      "cell_producer_inventory_pending": 0,
+      "summary": "One focused -ScrollTickOnly run passed with three fresh direct compiled-Pascal sessions (one unchanged state baseline and two isolated cell captures). The two 5,274-byte cell captures repeated byte-for-byte; both state and cell D/DP comparisons passed, matching 256/256 color routes and 1,792/1,792 cell-route fields. The shared runtime suite passed. No acceptance, integrated replay, clean-suite, or blocker-closure credit.",
+      "detail": "ElementScrollTick increments each possible color byte, resets post-increment values above $0F to $09, then redraws one CP437 $E8 byte at screen (9,9). All 256 routes match production, including $0F-to-$09 reset and $FF-to-$00 wrap. This verifies ELEMENTS.PAS:1017 only; AC002 remains partial and AC005 pending.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 308334,
+        "sha256": "b42d9512cb3453bf91d61abaaf815bae9271f1cdf3ea646eb25dab24d2064c18"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "legacy_state_probe_sha256": "4a001ec950d6b9bcf3198f5e61bceab9f9a25a4b5069d93d2ad524b61f31e1d3",
+        "pascal_cell_probe_sha256": "7fd5b5d412b6efbd577c83b95720c57d2566546e7d98ee9ec2718686221ff398",
+        "state_comparator_sha256": "43e9fd378aa2b7410140a5b76e4d4b34ab3724911ade22d40e548acb1ecedfaa",
+        "cell_comparator_sha256": "2c133d5db745bcb88764f57fc5e50b89de2ab3538cc7e1002a150a81561a2bf1",
+        "pascal_verifier_sha256": "6ff145deb8e8536dab6411ef2bdaf9f9e98689b27860b667ee42efd1ea2c22bb",
+        "production_capture_harness_sha256": "9550a77ec561fb9a03e0ddaf4fb3bd2a1db92300583ce3760eb1b0a2bf4c5c13",
+        "runtime_verifier_sha256": "cc11e35627c5fc1eefa18025608ce6dd208524651fa5b75f33a3701c6b59db42",
+        "cell_inventory_builder_sha256": "35bc8d363694f8b522eccfb524c5ffda74b8f356fc01826af4f52b5a460c3887",
+        "cell_inventory_after_verification_sha256": "f15ab0b63ec49d892aff2b8c4f19cdf14568e7b7c7a6c578a9f0522cd9b5cf50",
+        "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067"
+      },
+      "verification_commands": [
+        "pwsh -NoProfile -File tools/pascal-compat/verify.ps1 -ScrollTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; one unchanged state baseline session, two isolated cell-capture sessions; two D/DP comparisons; shared runtime suite)",
+        "py tools/compatibility/build_cell_producer_inventory.py --check (exit 0; frozen 264 source locations: 66 verified, 14 partial, 184 presentation/source-derived, 0 pending)"
+      ],
+      "oracle_interventions": "SCRLCEL.PAS initializes the board with WorldCreate and BoardCreate, places one Scroll stat at (10,10), assigns a capture-only VideoWriteText callback, and calls the original ElementDefs[E_SCROLL].TickProc once for each possible byte color. It records only screen coordinate (9,9) and writes a state file for comparison with unchanged SCROLLTK.PAS; physical video output is suppressed. Production calls the shared zoo_e_scroll_tick and zoo_board_draw_tile through the production video callback, capturing the same screen coordinate. No gameplay semantics, RNG, timer, allocator, sound device, or serializer is substituted.",
+      "blocker_closure_credit": 0,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-1017"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-scroll-tick/SCROLLTK-BASE.OUT",
+        "build/pascal-compat-scroll-tick/SCRLCE-FIRST.OUT",
+        "build/pascal-compat-scroll-tick/SCRLCE.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-scroll-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "593e3bf10de4133557d20b9066a1ee3f8ec6b13f",
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "local_source_commit": "fcf2dd4dde56f6b1112306798bddb487b81529c2",
+      "local_source_tree_sha": "d6fb78ffe6fa82faf74f471a3ae3e57b140c16a2",
+      "published_source_commit": "0b2696412602888bfdccb7baa46af8c43f3102ed",
+      "published_revision": "0b2696412602888bfdccb7baa46af8c43f3102ed",
+      "published_parent": "8e5e9ed03a8f0a143a3671dcd6d7e3c2ee2d1c7a",
+      "published_tree_sha": "d6fb78ffe6fa82faf74f471a3ae3e57b140c16a2",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "explained_test_harness_diagnostic_failures": 1,
+      "initial_diagnostic": "The initial focused run misclassified a successful Turbo Pascal compile because it looked for long redirected log names; DOSBox-X exposed the DOS 8.3 names SCROLLTK.LOG and SCRLCEL-.LOG instead. The verifier now uses SCROLTK.LOG and SCRLCEL.LOG; the corrected full focused run passed. This was a log-path issue only, with no oracle or production mismatch.",
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "c83152542fe683a6bf442949e277e8b90fa4a32500c57d4130c5ea261d4409dd",
+      "direct_pascal_state_output_bytes": 1688,
+      "direct_pascal_state_output_sha256": "3e358870c78658965791dc57f5acdff3a98abf96a87f61381a9661ad31c7d8be"
     }
   ]
 }
