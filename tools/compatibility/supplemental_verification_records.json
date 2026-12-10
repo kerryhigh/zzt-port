@@ -5893,6 +5893,93 @@
       "published_checkpoint_verified": true,
       "published_file_read_verified": true,
       "published_revision": "fb593b300690c0318eaa5a437b69c83a21be0f1b"
+    },
+    {
+      "id": "2026-12-10-e2-08-draw-surroundings-call-sites",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "routine": "DrawPlayerSurroundings BoardDrawTile source call sites 1291 and 1298",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial; AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "68f6e583c719c0029692c0b477bbe63a72556390",
+      "source_tree_sha": "34b2474066b1b4c9ddcfc9dc2fd62543df8216f3",
+      "local_source_commit": "52db0382a8b6f2b9f51b5b37ad0a3985ec277ee2",
+      "published_revision": "4fe3273513f81b198f5a7207b5d288e4603b80e8",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 22271,
+      "direct_pascal_raw_output_sha256": {
+        "DRAWRNG.OUT": "67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005",
+        "DRAWCEL.OUT": "ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d"
+      },
+      "oracle_capture": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-rng.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-cells.out"
+      ],
+      "oracle_git_blob_sha": [
+        "3e1a2e57d668be699b182cf528777896566d1ee3",
+        "c594365e90b32db5fc7390230fc89b37851b80fb"
+      ],
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 7,
+      "cases_total": 7,
+      "fields_matched": 7035,
+      "fields_total": 7035,
+      "cell_events_matched": 1736,
+      "cell_event_fields_matched": 6958,
+      "rng_and_final_tile_fields_matched": 77,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "verification_exit_code": 0,
+      "production_wasm_bytes": 300479,
+      "production_wasm_sha256": "e36d90fa8f010b0ef8a02ffc89aa95cacd39fef8e7bd5bf77b1e96656a5ac3a4",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-call-sites.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "summary": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions repeated the 22,271-byte DrawPlayerSurroundings capture; direct Pascal/production comparison matched 7/7 cases and 7,035/7,035 combined fields. The 1,736 ordered cell events matched across 6,958 fields, and separate RNG/final-tile state matched 77/77. Runtime compatibility suite passed. ELEMENTS.PAS draw sites 1291 and 1298 are directly verified; AC002 remains partial and AC005 remains pending. No E2-10, clean-suite, acceptance-closure, or blocker-closure credit.",
+      "detail": "DRAWRNG.PAS sets the player at (30,12), one Empty tile at (31,12), and all other tiles Solid, then calls DrawPlayerSurroundings(30,12,1) with seeds 0,1,2,3,4,5,7. Source mapping identifies the conditional Empty-to-Breakable BoardDrawTile at ELEMENTS.PAS:1291 and the unconditional loop BoardDrawTile at ELEMENTS.PAS:1298. VideoWriteText events capture ordered coordinates, DOS attributes, and CP437 bytes. The output capture does not tag call sites; attribution follows source control flow and fixture state. This does not establish broader routine, integrated caller, text-window, or authentic executable parity.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909 (external proprietary toolchain)",
+        "dosbox_x": "DOSBox-X 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6 (external)",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "third_party/libzoo/src/libzoo/zoo_elements.c": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "tools/pascal-compat/DRAWRNG.PAS": "79f9d87c75e657e05df16f740cf51b75d44b046024b6abe3bc6ad971289dbb79",
+        "tools/pascal-compat/compare-draw-surroundings-rng.js": "1b1ef1d824759380796e05b7495539341a78e44c62f01b5592ec4b8b74328af9",
+        "tools/pascal-compat/verify.ps1": "0b4a10abe9da0400238f395a5db1a294fef8bf6968abee3e815d13bebea4e446",
+        "tools/runtime-compat/oop_movement.c": "a8cb8509069d607abdf57f86a954effbb84cb5035c870dbaeb8241e17f7a325f",
+        "tools/runtime-compat/verify.ps1": "ceb5eb3e483bdd33b53c5b69bc0ca64dc9885455cabff75a8c53984ae29d59a3",
+        "tools/compatibility/acceptance_inventory.json": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067"
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DrawSurroundingsRngOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+      "reproduction": "Focused runner compiled the reconstructed Pascal units and DRAWRNG.PAS, ran two fresh DOSBox-X capture sessions, checked byte-identical outputs, ran tools/runtime-compat/verify.ps1, then compared the current oop_movement.wasm. Exit code 0."
     }
   ]
 }
