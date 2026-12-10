@@ -27,8 +27,160 @@ static int16_t world_create_string_tails_output[WORLD_CREATE_STRING_TAILS_OUTPUT
 #define GAME_DEBUG_CASE_COUNT 16
 #define GAME_DEBUG_FIELDS_PER_CASE 250
 static int16_t game_debug_command_output[GAME_DEBUG_CASE_COUNT * GAME_DEBUG_FIELDS_PER_CASE];
+#define GAME_DEBUG_CELL_EVENT_COUNT 16
+#define GAME_DEBUG_CELL_OUTPUT_FIELDS (2 + GAME_DEBUG_CELL_EVENT_COUNT * 4)
+static int16_t game_debug_cell_output[GAME_DEBUG_CELL_OUTPUT_FIELDS];
+static zoo_video_driver game_debug_cell_video;
+static int game_debug_cell_capture_enabled;
+static int game_debug_cell_event_count;
+static int game_debug_cell_event_overflow;
 #define PLAYER_DEBUG_PROMPT_FIELDS 24
 static int16_t player_debug_prompt_output[PLAYER_DEBUG_PROMPT_FIELDS];
+
+static void game_debug_cell_write(zoo_video_driver *drv, int16_t x, int16_t y,
+    uint8_t color, uint8_t character) {
+    int offset;
+    (void) drv;
+    if (!game_debug_cell_capture_enabled) return;
+    if (game_debug_cell_event_count >= GAME_DEBUG_CELL_EVENT_COUNT) {
+        game_debug_cell_event_overflow = 1;
+        game_debug_cell_event_count++;
+        return;
+    }
+    offset = 2 + game_debug_cell_event_count * 4;
+    game_debug_cell_output[offset] = x;
+    game_debug_cell_output[offset + 1] = y;
+    game_debug_cell_output[offset + 2] = color;
+    game_debug_cell_output[offset + 3] = character;
+    game_debug_cell_event_count++;
+}
+
+int32_t run_game_debug_cell_capture_checks(void) {
+    static const int16_t neighbor_x[4] = { 30, 30, 29, 31 };
+    static const int16_t neighbor_y[4] = { 11, 13, 12, 12 };
+    static const uint8_t neighbor_elements[4] = {
+        ZOO_E_SOLID, ZOO_E_BREAKABLE, ZOO_E_WATER, ZOO_E_NORMAL
+    };
+    static const uint8_t neighbor_colors[4] = { 0x1E, 0x2D, 0x3C, 0x4B };
+    int i;
+
+    zoo_state_init(&state);
+    memset(&game_debug_cell_video, 0, sizeof(game_debug_cell_video));
+    game_debug_cell_video.func_write = game_debug_cell_write;
+    state.d_video = &game_debug_cell_video;
+    state.board.stats[0].x = 30;
+    state.board.stats[0].y = 12;
+    state.board.tiles[30][12].element = ZOO_E_PLAYER;
+    state.board.tiles[30][12].color = zoo_element_defs[ZOO_E_PLAYER].color;
+    state.board.info.is_dark = false;
+    state.world.info.health = 100;
+    state.world.info.ammo = 11;
+    state.world.info.gems = 9;
+    state.world.info.torches = 2;
+    state.world.info.torch_ticks = 3;
+    state.world.info.energizer_ticks = 4;
+    state.world.info.board_time_sec = 123;
+    state.world.info.board_time_hsec = 45;
+    for (i = 0; i < 4; i++) {
+        state.board.tiles[neighbor_x[i]][neighbor_y[i]].element = neighbor_elements[i];
+        state.board.tiles[neighbor_x[i]][neighbor_y[i]].color = neighbor_colors[i];
+    }
+
+    game_debug_cell_event_count = 0;
+    game_debug_cell_event_overflow = 0;
+    game_debug_cell_capture_enabled = 1;
+    zoo_game_debug_command(&state, "ZAP");
+    game_debug_cell_capture_enabled = 0;
+
+    game_debug_cell_output[0] = (int16_t) game_debug_cell_event_count;
+    game_debug_cell_output[1] = (int16_t) game_debug_cell_event_overflow;
+    if (game_debug_cell_event_count != 8
+        || game_debug_cell_event_overflow) return 1;
+    for (i = 0; i < 4; i++) {
+        if (state.board.tiles[neighbor_x[i]][neighbor_y[i]].element != ZOO_E_EMPTY) return 2 + i;
+    }
+    return 0;
+}
+
+uint32_t game_debug_cell_output_ptr(void) {
+    return (uint32_t) (uintptr_t) game_debug_cell_output;
+}
+
+#define POPUP_PROMPT_RESTORE_WIDTH 51
+#define POPUP_PROMPT_RESTORE_HEIGHT 6
+#define POPUP_PROMPT_RESTORE_EVENTS (POPUP_PROMPT_RESTORE_WIDTH * POPUP_PROMPT_RESTORE_HEIGHT)
+#define POPUP_PROMPT_CELL_OUTPUT_FIELDS (2 + POPUP_PROMPT_RESTORE_EVENTS * 4)
+static int16_t popup_prompt_cell_output[POPUP_PROMPT_CELL_OUTPUT_FIELDS];
+static zoo_video_driver popup_prompt_cell_video;
+static int popup_prompt_cell_capture_enabled;
+static int popup_prompt_cell_event_count;
+static int popup_prompt_cell_event_overflow;
+
+static void popup_prompt_cell_write(zoo_video_driver *drv, int16_t x, int16_t y,
+    uint8_t color, uint8_t character) {
+    int offset;
+    (void) drv;
+    if (!popup_prompt_cell_capture_enabled) return;
+    if (popup_prompt_cell_event_count >= POPUP_PROMPT_RESTORE_EVENTS) {
+        popup_prompt_cell_event_overflow = 1;
+        popup_prompt_cell_event_count++;
+        return;
+    }
+    offset = 2 + popup_prompt_cell_event_count * 4;
+    popup_prompt_cell_output[offset] = x;
+    popup_prompt_cell_output[offset + 1] = y;
+    popup_prompt_cell_output[offset + 2] = color;
+    popup_prompt_cell_output[offset + 3] = character;
+    popup_prompt_cell_event_count++;
+}
+
+int32_t run_popup_prompt_cell_capture_checks(void) {
+    int16_t x, y;
+    int kind;
+
+    zoo_state_init(&state);
+    memset(&popup_prompt_cell_video, 0, sizeof(popup_prompt_cell_video));
+    popup_prompt_cell_video.func_write = popup_prompt_cell_write;
+    popup_prompt_cell_video.monochrome = false;
+    state.d_video = &popup_prompt_cell_video;
+    state.board.info.is_dark = false;
+    for (y = 19; y <= 24; y++) {
+        for (x = 4; x <= 54; x++) {
+            kind = (x + y) % 4;
+            if (kind == 0) {
+                state.board.tiles[x][y].element = ZOO_E_EMPTY;
+                state.board.tiles[x][y].color = 0x62;
+            } else if (kind == 1) {
+                state.board.tiles[x][y].element = ZOO_E_NORMAL;
+                state.board.tiles[x][y].color = 0x4E;
+            } else if (kind == 2) {
+                state.board.tiles[x][y].element = ZOO_E_TEXT_RED;
+                state.board.tiles[x][y].color = (uint8_t) ('A' + (x % 26));
+            } else {
+                state.board.tiles[x][y].element = ZOO_E_TEXT_WHITE;
+                state.board.tiles[x][y].color = (uint8_t) ('a' + (y % 26));
+            }
+        }
+    }
+
+    popup_prompt_cell_event_count = 0;
+    popup_prompt_cell_event_overflow = 0;
+    popup_prompt_cell_capture_enabled = 1;
+    for (y = 19; y <= 24; y++)
+        for (x = 4; x <= 54; x++)
+            zoo_board_draw_tile(&state, x, y);
+    popup_prompt_cell_capture_enabled = 0;
+
+    popup_prompt_cell_output[0] = (int16_t) popup_prompt_cell_event_count;
+    popup_prompt_cell_output[1] = (int16_t) popup_prompt_cell_event_overflow;
+    if (popup_prompt_cell_event_count != POPUP_PROMPT_RESTORE_EVENTS
+        || popup_prompt_cell_event_overflow) return 1;
+    return 0;
+}
+
+uint32_t popup_prompt_cell_output_ptr(void) {
+    return (uint32_t) (uintptr_t) popup_prompt_cell_output;
+}
 
 static void player_debug_prompt_sidebar(zoo_state *s, uint16_t flags) {
     (void) s;

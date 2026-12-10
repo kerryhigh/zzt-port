@@ -2021,12 +2021,27 @@ def main() -> None:
     else:
         cell_source_summary = stored_cell_source_summary
     if cell_source_summary:
+        ac005_status = acceptance_status_by_id.get("E2-08-AC005", "unclassified")
+        if ac005_status == "complete":
+            ac005_summary = (
+                f"E2-08-AC005 is complete: {cell_source_summary.get('verified_direct_D_DP', 0)} direct D/DP cell rows, "
+                f"{cell_source_summary.get('presentation_only_S', 0)} S presentation-only rows, "
+                f"{cell_source_summary.get('partial_direct_evidence', 0)} partial, and {cell_source_summary.get('pending', 0)} pending; "
+                f"{sound_source_summary.get('all_source_callsites_verified_D_DP', 0)}/{sound_source_summary.get('source_callsites_total', 0)} "
+                "sound producers have direct D/DP evidence. Static source counts add no duplicate probe or integrated-fixture credit."
+            )
+        else:
+            ac005_summary = (
+                f"E2-08-AC005 remains {ac005_status}: partial and pending cell producer rows must be resolved, "
+                f"and all {sound_source_summary.get('source_callsites_total', 0)} sound producers must be directly covered. "
+                "Static source counts add no duplicate probe or integrated-fixture credit."
+            )
         lines.extend([
             "",
             "### Current E2-08 cell-output source inventory",
             "",
             f"- Frozen source-call inventory: **{cell_source_summary.get('source_callsites_total', 0)}** logical cell-output sites (**{cell_source_summary.get('board_draw_tile_callsites', 0)}** `BoardDrawTile` requests; **{cell_source_summary.get('video_write_text_callsites', 0)}** direct `VideoWriteText` leaves). Status: **{cell_source_summary.get('verified_direct_D_DP', 0)}** directly verified; **{cell_source_summary.get('partial_direct_evidence', 0)}** partial D/DP; **{cell_source_summary.get('presentation_only_S', 0)}** source-classified presentation-only; **{cell_source_summary.get('pending', 0)}** pending. S classifications and call-site counts are not test totals: [`e2_08_cell_producer_inventory.json`](tools/compatibility/e2_08_cell_producer_inventory.json).",
-            f"- E2-08-AC002 remains **{acceptance_status_by_id.get('E2-08-AC002', 'unclassified')}** for broader cell-write coverage; E2-08-AC005 remains **{acceptance_status_by_id.get('E2-08-AC005', 'unclassified')}** until pending and partial producers are resolved. No probe or integrated-fixture credit is added by this static source audit.",
+            f"- E2-08-AC002 remains **{acceptance_status_by_id.get('E2-08-AC002', 'unclassified')}** for broader cell-write coverage; {ac005_summary}",
         ])
     lines.extend([
         "",

@@ -9234,8 +9234,8 @@
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
       "requirement": "every source-level engine cell/sound producer is inventoried and has direct coverage or is proved presentation-only; all direct captures match byte/event-for-byte with zero unexplained differences.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:357",
-      "status": "pending",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:359",
+      "status": "complete",
       "evidence_class": "S+D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
@@ -9255,7 +9255,8 @@
         "DOS VideoWriteText transition animation; no shared ordered-transition producer mapping identified.",
         "DOS resource-message output after VideoUninstall and SoundUninstall.",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
-        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
+        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks",
+        "tools/runtime-compat/world_reload.c::run_popup_prompt_cell_capture_checks"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
@@ -9277,10 +9278,14 @@
         "tools/pascal-compat/compare-board-tile-output.js",
         "tools/pascal-compat/BORDRPR.PAS",
         "tools/pascal-compat/compare-board-border-output.js",
-        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
+        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks",
+        "tools/pascal-compat/POPCEL.PAS",
+        "tools/pascal-compat/compare-popup-prompt-cells.js",
+        "tools/pascal-compat/verify.ps1",
+        "tools/runtime-compat/world_reload.c"
       ],
-      "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output. Direct BoardDrawTile oracle: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out (2,215 bytes; SHA-256 4aba12ec69bf1df9f5eda821cd73c3c2a90ca9fa84641786957fd56d4c222068); Direct BoardDrawBorder event capture: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out (23,105 bytes; SHA-256 48407309e1ade6612082a906096d1bb85aca0a238da2f4b4e9afd47f25e9221a)",
-      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 3 directly verified sites and 77 partial D/DP sites; 184 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes and four TextWindowEdit cursor/insert-mode writes separated from shared editor/text state; the two transition producer routes now have direct ordered-cell comparisons (3,170 writes matched). E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit. A new direct D/DP leaf probe matches 71/71 BoardDrawTile cases and 639/639 emitted/state fields across element IDs 0..53, monochrome text, darkness and torch boundaries, and fringe coordinates; complete caller/event coverage and the all-colors cross-product remain open. AC005 stays pending. A separate four-pass direct BoardDrawBorder capture matched 680/680 ordered events and 6120/6120 fields across the four existing source call sites, including duplicate corners, strict torch-boundary darkness, ForceDarknessOff, and color/monochrome text; two fresh Pascal sessions repeated byte-identically and the production runtime suite passed. The other shared callers and branches remain open, so AC005 remains pending.",
+      "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output. Direct BoardDrawTile oracle: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out (2,215 bytes; SHA-256 4aba12ec69bf1df9f5eda821cd73c3c2a90ca9fa84641786957fd56d4c222068); Direct BoardDrawBorder event capture: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out (23,105 bytes; SHA-256 48407309e1ade6612082a906096d1bb85aca0a238da2f4b4e9afd47f25e9221a); final PopupPromptString direct Pascal oracle: tools/pascal-compat/oracle-outputs/POPCEL.OUT (7,695 normalized bytes; SHA-256 F85824447F94BE97C58969BE3CFB13F2625226CC0F09F603B4EBD5593FC22ED3)",
+      "verification_result": "The frozen source audit maps all 264 cell-output call sites: 80 directly verified D/DP, 184 source-classified presentation-only S, zero partial, and zero pending. The separate frozen sound inventory maps 42/42 sound producers with direct D/DP comparisons. The final partial cell route, PopupPromptString restoration at GAME.PAS:1070, matched 306/306 ordered writes and 1,224/1,224 coordinate/attribute/CP437 fields across two byte-identical fresh Pascal captures and the pinned oracle; the focused production runtime suite passed. GameDebugPrompt ZAP at GAME.PAS:1401 also directly matches its 8 ordered events. Site-level outputs and classifications remain in e2_08_cell_producer_inventory.json and e2_08_sound_producer_inventory.json. AC005 is complete. AC002 remains partial for broader 80x25 coordinate, attribute, draw, text-window, and restoration coverage. Static call-site counts are not probe totals and add no integrated-fixture or clean E2-11 credit.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -9309,7 +9314,9 @@
         "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
-        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-popup-prompt-cell-writes.md",
+        "tools/pascal-compat/oracle-outputs/POPCEL.OUT"
       ],
       "source_cell_callsite_inventory": "tools/compatibility/e2_08_cell_producer_inventory.json",
       "source_sound_callsite_inventory": "tools/compatibility/e2_08_sound_producer_inventory.json"

@@ -15,11 +15,16 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 78,
-    "partial_direct_evidence": 2,
+    "verified_direct_D_DP": 80,
+    "partial_direct_evidence": 0,
     "presentation_only_S": 184,
     "pending": 0,
-    "AC005_complete": false
+    "AC005_cell_scope_complete": true,
+    "AC005_sound_scope_complete": true,
+    "AC005_sound_source_callsites_total": 42,
+    "AC005_sound_verified_direct_D_DP": 42,
+    "AC005_sound_pending": 0,
+    "AC005_complete": true
   },
   "groups": {
     "shared_board_draw_calls": {
@@ -1410,8 +1415,24 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/world_reload.c::run_popup_prompt_cell_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/POPCEL.PAS::PopupPromptString restore cell capture",
+          "tools/pascal-compat/compare-popup-prompt-cells.js",
+          "tools/pascal-compat/verify.ps1 -DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/POPCEL.OUT",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-popup-prompt-cell-writes.md",
+        "verification_result": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 7,696-byte raw captures; the normalized 7,695-byte output is pinned. Direct production comparison matched all 306 ordered restored BoardDrawTile events and 1,224 coordinate/attribute/CP437 fields. This verifies the GAME.PAS:1070 restoration callsite for this controlled PopupPromptString route. Together with the frozen inventory's 79 other D/DP cell rows, 184 source-classified presentation-only rows, and 42/42 directly compared sound producers, this accounts for every AC005 cell/sound source row. AC002 remains partial; no integrated fixture or clean-suite credit is claimed."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-1098",
@@ -1701,8 +1722,26 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/world_reload.c::run_game_debug_cell_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGCE.PAS::GameDebugPrompt ZAP cell capture",
+          "tools/pascal-compat/compare-game-debug-cells.js",
+          "tools/pascal-compat/verify.ps1 -DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/DEBUGCE.OUT",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-game-debug-zap-cell-writes.md",
+        "verification_result": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 106-byte raw captures; the normalized 105-byte output is pinned. A direct production comparison matched all 8 ordered cell events and 32/32 coordinate, attribute, and CP437 fields. The eight events include the BoardDamageTile redraw followed by the explicit BoardDrawTile redraw for each of four neighbors. The shared runtime suite passed. This verifies the GAME.PAS:1401 callsite for this controlled ZAP route only. AC002 remains partial; this focused probe adds no integrated-fixture or clean-suite credit."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-1426",
@@ -5564,7 +5603,8 @@
   "limitations": [
     "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
     "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-    "Both gameplay-transition producer callsites have direct ordered cell-event comparisons; E2-08-AC002 and AC005 remain open because the remaining shared leaf and caller branch matrix is partial.",
+    "Partial source rows remain explicit even when related leaf behavior is tested; AC002 remains open while any in-scope caller branch row is partial.",
+    "AC005 closes only when every frozen cell row is direct D/DP or S presentation-only and the sound inventory reports all source producers directly compared.",
     "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals."
   ]
 }

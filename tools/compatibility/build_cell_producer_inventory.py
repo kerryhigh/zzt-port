@@ -1060,6 +1060,59 @@ PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION = {
 }
 
 
+GAME_DEBUG_PROMPT_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/world_reload.c::run_game_debug_cell_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/DEBUGCE.PAS::GameDebugPrompt ZAP cell capture",
+        "tools/pascal-compat/compare-game-debug-cells.js",
+        "tools/pascal-compat/verify.ps1 -DebugPromptOnly",
+        "tools/runtime-compat/world_reload.c",
+    ],
+    "oracle_output": "tools/pascal-compat/oracle-outputs/DEBUGCE.OUT",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-game-debug-zap-cell-writes.md",
+    "verification_result": (
+        "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 106-byte raw captures; "
+        "the normalized 105-byte output is pinned. A direct production comparison matched all 8 ordered "
+        "cell events and 32/32 coordinate, attribute, and CP437 fields. The eight events include the "
+        "BoardDamageTile redraw followed by the explicit BoardDrawTile redraw for each of four neighbors. "
+        "The shared runtime suite passed. This verifies the GAME.PAS:1401 callsite for this controlled "
+        "ZAP route only. AC002 remains partial; this focused probe adds no integrated-fixture or clean-suite credit."
+    ),
+}
+
+
+POPUP_PROMPT_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/world_reload.c::run_popup_prompt_cell_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/POPCEL.PAS::PopupPromptString restore cell capture",
+        "tools/pascal-compat/compare-popup-prompt-cells.js",
+        "tools/pascal-compat/verify.ps1 -DebugPromptOnly",
+        "tools/runtime-compat/world_reload.c",
+    ],
+    "oracle_output": "tools/pascal-compat/oracle-outputs/POPCEL.OUT",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-popup-prompt-cell-writes.md",
+    "verification_result": (
+        "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 7,696-byte raw captures; "
+        "the normalized 7,695-byte output is pinned. Direct production comparison matched all 306 ordered "
+        "restored BoardDrawTile events and 1,224 coordinate/attribute/CP437 fields. This verifies the "
+        "GAME.PAS:1070 restoration callsite for this controlled PopupPromptString route. Together with "
+        "the frozen inventory's 79 other D/DP cell rows, 184 source-classified presentation-only rows, "
+        "and 42/42 directly compared sound producers, this accounts for every AC005 cell/sound source row. "
+        "AC002 remains partial; no integrated fixture or clean-suite credit is claimed."
+    ),
+}
+
+
 DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 888): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 890): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
@@ -1084,6 +1137,8 @@ DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 1530): PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1551): PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1556): PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1401): GAME_DEBUG_PROMPT_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1070): POPUP_PROMPT_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1333): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1337): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1477): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
@@ -1200,6 +1255,24 @@ def build_inventory() -> dict:
     sites, source_hashes = collect_callsites()
     status_counts = Counter(site["status"] for site in sites)
     kind_counts = Counter(site["source_kind"] for site in sites)
+    sound_inventory = json.loads((ROOT / "tools/compatibility/e2_08_sound_producer_inventory.json").read_text(encoding="utf-8"))
+    sound_summary = sound_inventory.get("summary", {})
+    sound_sites = sound_inventory.get("callsites", [])
+    sound_verified_direct = sum(
+        site.get("status") == "verified"
+        and "D" in site.get("evidence_class", "").split("+")
+        and "DP" in site.get("evidence_class", "").split("+")
+        for site in sound_sites
+    )
+    sound_pending = sum(site.get("status") == "pending" for site in sound_sites)
+    if len(sound_sites) != sound_summary.get("source_callsites_total"):
+        raise ValueError("Sound producer rows do not match the frozen source-call denominator")
+    if sound_verified_direct != sound_summary.get("all_source_callsites_verified_D_DP"):
+        raise ValueError("Sound producer D/DP rows do not match the sound inventory summary")
+    if sound_pending != sound_summary.get("pending_callsites"):
+        raise ValueError("Sound producer pending rows do not match the sound inventory summary")
+    cell_scope_complete = status_counts["pending"] == 0 and status_counts["partial"] == 0
+    sound_scope_complete = bool(sound_sites) and sound_pending == 0 and sound_verified_direct == len(sound_sites)
     return {
         "schema_version": 1,
         "inventory_id": "E2-08-CELL-PRODUCER-CALLSITES-V1",
@@ -1215,14 +1288,20 @@ def build_inventory() -> dict:
             "partial_direct_evidence": status_counts["partial"],
             "presentation_only_S": status_counts["presentation_only"],
             "pending": status_counts["pending"],
-            "AC005_complete": status_counts["pending"] == 0 and status_counts["partial"] == 0,
+            "AC005_cell_scope_complete": cell_scope_complete,
+            "AC005_sound_scope_complete": sound_scope_complete,
+            "AC005_sound_source_callsites_total": len(sound_sites),
+            "AC005_sound_verified_direct_D_DP": sound_verified_direct,
+            "AC005_sound_pending": sound_pending,
+            "AC005_complete": cell_scope_complete and sound_scope_complete,
         },
         "groups": GROUPS,
         "callsites": sites,
         "limitations": [
             "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
             "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-            "Both gameplay-transition producer callsites have direct ordered cell-event comparisons; E2-08-AC002 and AC005 remain open because the remaining shared leaf and caller branch matrix is partial.",
+            "Partial source rows remain explicit even when related leaf behavior is tested; AC002 remains open while any in-scope caller branch row is partial.",
+            "AC005 closes only when every frozen cell row is direct D/DP or S presentation-only and the sound inventory reports all source producers directly compared.",
             "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals.",
         ],
     }
@@ -1266,14 +1345,17 @@ def audit(inventory: dict) -> None:
         errors.append("VideoWriteText call-site count changed; review and freeze the new denominator")
     if len({site["id"] for site in inventory["callsites"]}) != len(inventory["callsites"]):
         errors.append("duplicate stable cell-output call-site IDs")
+    if inventory["summary"]["AC005_sound_source_callsites_total"] != 42:
+        errors.append("expected 42 frozen sound producer call sites for AC005")
     unclassified = [site for site in inventory["callsites"] if site["evidence_group"] not in inventory["groups"]]
     if unclassified:
         errors.append(f"unclassified source call sites: {[site['id'] for site in unclassified]}")
     acceptance_path = ROOT / "tools/compatibility/acceptance_inventory.json"
     acceptance_inventory = json.loads(acceptance_path.read_text(encoding="utf-8"))
     ac005 = next((item for item in acceptance_inventory["acceptance_cases"] if item.get("id") == "E2-08-AC005"), None)
-    if not ac005 or ac005.get("status") != "pending":
-        errors.append("AC005 must remain pending until all output producer gaps are resolved")
+    expected_ac005_status = "complete" if inventory["summary"]["AC005_complete"] else "pending"
+    if not ac005 or ac005.get("status") != expected_ac005_status:
+        errors.append(f"AC005 status must be {expected_ac005_status} based on the frozen cell and sound inventories")
     if errors:
         raise ValueError("\n".join(errors))
 
@@ -1286,7 +1368,7 @@ def main() -> int:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != output:
             print("Cell producer inventory is stale; run python tools/compatibility/build_cell_producer_inventory.py")
             return 1
-        print("Cell producer inventory audit passed: 264 source locations (58 BoardDrawTile, 206 VideoWriteText); remaining output routes are classified as partial or presentation-only.")
+        print(f"Cell producer inventory audit passed: 264 source locations (58 BoardDrawTile, 206 VideoWriteText); {inventory['summary']['verified_direct_D_DP']} directly verified, {inventory['summary']['partial_direct_evidence']} partial, {inventory['summary']['presentation_only_S']} presentation-only.")
         return 0
     OUT.write_text(output, encoding="utf-8")
     summary = inventory["summary"]

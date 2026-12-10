@@ -181,6 +181,22 @@ function pascalSoundParse(input) {
     throw new Error('Game debug-command capture dimensions changed from the frozen 16 x 250 matrix');
   }
   console.log('Game debug commands: 16 controlled Pascal-state cases are ready for direct differential comparison');
+  const debugCellResult = reloadInstance.exports.run_game_debug_cell_capture_checks();
+  if (debugCellResult !== 0) throw new Error(`Game debug ZAP cell capture returned ${debugCellResult}`);
+  const debugCellState = new Int16Array(reloadInstance.exports.memory.buffer,
+    reloadInstance.exports.game_debug_cell_output_ptr(), 66);
+  if (debugCellState[0] !== 8 || debugCellState[1] !== 0) {
+    throw new Error(`Game debug ZAP cell capture dimensions differ: count=${debugCellState[0]}, overflow=${debugCellState[1]}`);
+  }
+  console.log('Game debug ZAP cell capture: eight ordered production BoardDamageTile/BoardDrawTile writes are ready for Pascal comparison');
+  const popupCellResult = reloadInstance.exports.run_popup_prompt_cell_capture_checks();
+  if (popupCellResult !== 0) throw new Error(`PopupPromptString cell restore capture returned ${popupCellResult}`);
+  const popupCellState = new Int16Array(reloadInstance.exports.memory.buffer,
+    reloadInstance.exports.popup_prompt_cell_output_ptr(), 2 + 306 * 4);
+  if (popupCellState[0] !== 306 || popupCellState[1] !== 0) {
+    throw new Error(`PopupPromptString cell restore dimensions differ: count=${popupCellState[0]}, overflow=${popupCellState[1]}`);
+  }
+  console.log('PopupPromptString restore capture: 306 ordered production BoardDrawTile writes are ready for Pascal comparison');
 
   const soundModule = await WebAssembly.compile(fs.readFileSync(process.argv[5]));
   const soundInstance = await WebAssembly.instantiate(soundModule, {});

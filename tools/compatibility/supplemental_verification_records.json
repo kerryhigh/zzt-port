@@ -9418,6 +9418,121 @@
       "published_revision": "919b48a878fd9f862a143d706bbb0c1b4ba1baa7",
       "published_parent": "6f149c3dab2361cd7ad5e8372735733003237581",
       "published_tree_sha": "be9fe5afbbf53f00a83c09ebe4ec76e834c08bd4"
+    },
+    {
+      "id": "2026-12-10-e2-08-popup-prompt-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC005",
+      "routine": "PopupPromptString restore loop at GAME.PAS:1070; shared zoo_board_draw_tile output",
+      "evidence_class": "D+DP",
+      "result": "passed_final_frozen_cell_and_sound_producer_accounting; E2-08-AC005 complete; E2-08-AC002 remains partial",
+      "acceptance_case_status": "complete",
+      "source_revision": "c41bee52e46e6ca13281a416f2b43c0508c9f505",
+      "source_tree_sha": "d0dd66c9b4cdf74ff38200f87ad1fc0ec977d687",
+      "local_source_commit": "c41bee52e46e6ca13281a416f2b43c0508c9f505",
+      "local_source_tree_sha": "d0dd66c9b4cdf74ff38200f87ad1fc0ec977d687",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_output_matches_pin": true,
+      "direct_pascal_raw_output_bytes": 7696,
+      "direct_pascal_raw_output_sha256": "B1D5BA59A37AFDF1C5FE17141DDA15E225999665E45C652AAF9D3FC241176E96",
+      "direct_pascal_normalized_output_bytes": 7695,
+      "direct_pascal_normalized_output_sha256": "F85824447F94BE97C58969BE3CFB13F2625226CC0F09F603B4EBD5593FC22ED3",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-debug-prompt/POPCEL.OUT (ignored generated artifact; fresh session A and B)"
+      ],
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/POPCEL.OUT",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "cases_matched": 306,
+      "cases_total": 306,
+      "fields_matched": 1224,
+      "fields_total": 1224,
+      "ordered_cell_writes_matched": 306,
+      "ordered_cell_writes_total": 306,
+      "event_fields_matched": 1224,
+      "event_fields_total": 1224,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 78808,
+      "production_wasm_sha256": "5AD1841139106EE8D22A8F666B7BFBE7375CA6ADE85BD270283DC4D61DB23E57",
+      "production_capture": {
+        "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+        "bytes": 78808,
+        "sha256": "5AD1841139106EE8D22A8F666B7BFBE7375CA6ADE85BD270283DC4D61DB23E57"
+      },
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified_before_verification": 79,
+      "cell_producer_inventory_partial_before_verification": 1,
+      "cell_producer_inventory_source_only_before_verification": 184,
+      "cell_producer_inventory_pending_before_verification": 0,
+      "cell_producer_inventory_sha256_before_verification": "AB4DA3CBD1247E97678CC4927BA7EDD9A42A6B36272FDFD1A1783C700970F6F6",
+      "cell_producer_inventory_verified_after_verification": 80,
+      "cell_producer_inventory_partial_after_verification": 0,
+      "cell_producer_inventory_source_only_after_verification": 184,
+      "cell_producer_inventory_pending_after_verification": 0,
+      "cell_producer_inventory_sha256_after_verification": "2B445ADFBB309F857C9C8B24081A9AEAE7BDCFEC3C526C5E231FE1D6AB7D0CE1",
+      "sound_producer_inventory_total": 42,
+      "sound_producer_inventory_verified_D_DP": 42,
+      "sound_producer_inventory_pending": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-popup-prompt-cell-writes.md",
+      "source_callsite_ids": [
+        "E2-08-DRAW-GAME-1070"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions repeated a 7,696-byte PopupPromptString cell trace and matched the pinned normalized oracle. The D/DP comparator matched 306/306 ordered restored cells and 1,224/1,224 tuple fields; the shared runtime compatibility suite passed (exit 0). This verified the last partial cell row GAME.PAS:1070. The regenerated frozen inventories now report 80/264 cell rows direct D/DP, 184 S, zero partial/pending, and 42/42 sound producers direct D/DP. E2-08-AC005 is complete; AC002 remains partial. No integrated-fixture, clean-suite, or E2-08 blocker closure credit.",
+      "detail": "The original PopupPromptString is invoked after deterministic setup of the 51x6 underlying board region with Empty, Normal, TextRed, and TextWhite cells. The Pascal trace contains 620 total playfield events; the comparator checks the final 306 original BoardDrawTile restore events at the frozen GAME.PAS:1070 callsite. Production runs the real zoo_board_draw_tile route. Popup/window prompt writes are not claimed as complete AC002 coverage.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_probe_sha256": "7B1CEC8CB55311E653530110D47D82D70E894AF74DB037CEFFCA7A1F3A92648B",
+        "comparator_sha256": "7BA79F058B2559810F057BB336DDE9BF1E2D015B3ADE0CA00D076D791752FCF2",
+        "pascal_verifier_sha256": "03233333473F87B8270E61E692A5AC894EB0B3B83AD823724AF0F6B994580DDF",
+        "production_capture_harness_sha256": "CB73F81C07510F0251906E70AFD1E6EF36A68ABCDDE5042E791A29407A6461F6",
+        "production_zoo_game_sha256": "C7015A92DE656529F82463128C7E611660578E9E308709E55F03279EB4AF5606",
+        "cell_inventory_builder_sha256": "0634AE0E24226BF3BDAD27FFC60D983DE9771CF8A50AF25F8FD67E086D6CAC92"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DebugPromptOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (exit 0; two fresh Pascal sessions, pin, all focused D/DP comparisons, shared runtime suite)",
+        "python tools/compatibility/build_cell_producer_inventory.py (exit 0; regenerated 264-row frozen inventory: 80 D/DP, 184 S, zero partial/pending)",
+        "python tools/compatibility/build_cell_producer_inventory.py --check (exit 0; source and acceptance audit passed)"
+      ],
+      "oracle_interventions": "The direct probe compiles original reconstructed units in a disposable staging copy. POPCEL.PAS sets a deterministic board tile pattern, sets capture state, allocates IoTmpBuf required by WorldCreate, assigns a video-output-only capture callback, and calls the original TextWindowInit and PopupPromptString routines. The existing one-shot staged input hook supplies the prompt response. No Pascal gameplay semantics or expected output were changed. Production performs the same controlled setup and calls real zoo_board_draw_tile. The comparison checks only ordered restored-cell coordinates, attributes, and CP437 bytes; no hardware audio, pointer values, or UI pixels are used.",
+      "explained_test_harness_diagnostic_failures": 1,
+      "initial_diagnostic": "An initial standalone POPCEL harness attempt lacked explicit capture flag/count and IoTmpBuf initialization and timed out. TextWindowInit was already present. The harness was corrected, after which two fresh direct Pascal sessions, pinned output, production differential, and the shared runtime suite passed; no compatibility mismatch was observed.",
+      "direct_pascal_output_line_endings_normalized": true,
+      "published_checkpoint_verified": false,
+      "publication_status": "pending_GitHub_integration_checkpoint",
+      "differential_comparisons_passed": 1
     }
   ]
 }

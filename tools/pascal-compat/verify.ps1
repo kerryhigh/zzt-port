@@ -5418,6 +5418,8 @@ if ($SoundShootOnly) {
 if ($DebugPromptOnly) {
 	Set-GameDebugPromptInputHook
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DEBUGPR.PAS') -Destination (Join-Path $stageRoot 'DEBUGPR.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DEBUGCE.PAS') -Destination (Join-Path $stageRoot 'DEBUGCE.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'POPCEL.PAS') -Destination (Join-Path $stageRoot 'POPCEL.PAS')
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERQ.PAS') -Destination (Join-Path $stageRoot 'PLAYERQ.PAS')
 	Invoke-DosboxSession 'DEBUGPR-COMPILE' @(
 		'TPC.EXE /B /EBIN /ISRC /USRC DEBUGPR.PAS > DEBUGPR.LOG'
@@ -5457,6 +5459,84 @@ if ($DebugPromptOnly) {
 	}
 	if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$normalizedDebugCaptureBytes, [byte[]]$pinnedDebugBytes)) {
 		throw 'Direct GameDebugPrompt capture differs from the pinned Pascal oracle.'
+	}
+	Invoke-DosboxSession 'DEBUGCE-COMPILE' @(
+		'TPC.EXE /B /EBIN /ISRC /USRC DEBUGCE.PAS > DEBUGCE.LOG'
+	) 'max'
+	$debugCellCompileLog = Join-Path $stageRoot 'DEBUGCE.LOG'
+	$debugCellExe = Join-Path $stageBin 'DEBUGCE.EXE'
+	if (-not (Test-Path -LiteralPath $debugCellExe -PathType Leaf) -or
+		[IO.File]::ReadAllText($debugCellCompileLog) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal GameDebugPrompt cell probe compilation failed. See $debugCellCompileLog."
+	}
+	$debugCellOutput = Join-Path $stageRoot 'DEBUGCE.OUT'
+	$firstCellCapture = $null
+	foreach ($runName in @('DEBUGCE-RUN-A', 'DEBUGCE-RUN-B')) {
+		if (Test-Path -LiteralPath $debugCellOutput) { Remove-Item -LiteralPath $debugCellOutput -Force }
+		Invoke-DosboxSession $runName @('BIN\DEBUGCE.EXE') 'max'
+		if (-not (Test-Path -LiteralPath $debugCellOutput -PathType Leaf)) {
+			throw "GameDebugPrompt cell probe did not write DEBUGCE.OUT in $runName."
+		}
+		$capture = [IO.File]::ReadAllBytes($debugCellOutput)
+		if ($null -eq $firstCellCapture) {
+			$firstCellCapture = $capture
+		} elseif (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstCellCapture, [byte[]]$capture)) {
+			throw 'Direct GameDebugPrompt cell captures differ between fresh DOSBox-X sessions.'
+		}
+	}
+	$pinnedDebugCellOutput = Join-Path $PSScriptRoot 'oracle-outputs\DEBUGCE.OUT'
+	if (-not (Test-Path -LiteralPath $pinnedDebugCellOutput -PathType Leaf)) {
+		throw "Pinned direct-Pascal GameDebugPrompt ZAP cell oracle is missing: $pinnedDebugCellOutput."
+	}
+	$normalizedCellCapture = [Text.Encoding]::ASCII.GetString([byte[]]$firstCellCapture).Replace("`r`n", "`n")
+	$normalizedCellCaptureBytes = [Text.Encoding]::ASCII.GetBytes($normalizedCellCapture)
+	$pinnedDebugCellBytes = [IO.File]::ReadAllBytes($pinnedDebugCellOutput)
+	$debugCellOracleHasher = [Security.Cryptography.SHA256]::Create()
+	$debugCellOracleHash = [BitConverter]::ToString($debugCellOracleHasher.ComputeHash([byte[]]$pinnedDebugCellBytes)).Replace('-', '')
+	if ($debugCellOracleHash -ne '6818654E0215E505FAE72ACFE3C1675D4F7CDE872E3B9F96973D10B8B2781FA2') {
+		throw "Pinned direct-Pascal GameDebugPrompt ZAP cell oracle hash changed: $debugCellOracleHash."
+	}
+	if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$normalizedCellCaptureBytes, [byte[]]$pinnedDebugCellBytes)) {
+		throw 'Direct GameDebugPrompt ZAP cell capture differs from the pinned Pascal oracle.'
+	}
+	Invoke-DosboxSession 'POPCEL-COMPILE' @(
+		'TPC.EXE /B /EBIN /ISRC /USRC POPCEL.PAS > POPCEL.LOG'
+	) 'max'
+	$popupCellCompileLog = Join-Path $stageRoot 'POPCEL.LOG'
+	$popupCellExe = Join-Path $stageBin 'POPCEL.EXE'
+	if (-not (Test-Path -LiteralPath $popupCellExe -PathType Leaf) -or
+		[IO.File]::ReadAllText($popupCellCompileLog) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal PopupPromptString cell probe compilation failed. See $popupCellCompileLog."
+	}
+	$popupCellOutput = Join-Path $stageRoot 'POPCEL.OUT'
+	$firstPopupCellCapture = $null
+	foreach ($runName in @('POPCEL-RUN-A', 'POPCEL-RUN-B')) {
+		if (Test-Path -LiteralPath $popupCellOutput) { Remove-Item -LiteralPath $popupCellOutput -Force }
+		Invoke-DosboxSession $runName @('BIN\POPCEL.EXE') 'max'
+		if (-not (Test-Path -LiteralPath $popupCellOutput -PathType Leaf)) {
+			throw "PopupPromptString cell probe did not write POPCEL.OUT in $runName."
+		}
+		$capture = [IO.File]::ReadAllBytes($popupCellOutput)
+		if ($null -eq $firstPopupCellCapture) {
+			$firstPopupCellCapture = $capture
+		} elseif (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstPopupCellCapture, [byte[]]$capture)) {
+			throw 'Direct PopupPromptString cell captures differ between fresh DOSBox-X sessions.'
+		}
+	}
+	$pinnedPopupCellOutput = Join-Path $PSScriptRoot 'oracle-outputs\POPCEL.OUT'
+	if (-not (Test-Path -LiteralPath $pinnedPopupCellOutput -PathType Leaf)) {
+		throw "Pinned direct-Pascal PopupPromptString cell oracle is missing: $pinnedPopupCellOutput."
+	}
+	$normalizedPopupCellCapture = [Text.Encoding]::ASCII.GetString([byte[]]$firstPopupCellCapture).Replace("`r`n", "`n")
+	$normalizedPopupCellCaptureBytes = [Text.Encoding]::ASCII.GetBytes($normalizedPopupCellCapture)
+	$pinnedPopupCellBytes = [IO.File]::ReadAllBytes($pinnedPopupCellOutput)
+	$popupCellOracleHasher = [Security.Cryptography.SHA256]::Create()
+	$popupCellOracleHash = [BitConverter]::ToString($popupCellOracleHasher.ComputeHash([byte[]]$pinnedPopupCellBytes)).Replace('-', '')
+	if ($popupCellOracleHash -ne 'F85824447F94BE97C58969BE3CFB13F2625226CC0F09F603B4EBD5593FC22ED3') {
+		throw "Pinned direct-Pascal PopupPromptString cell oracle hash changed: $popupCellOracleHash."
+	}
+	if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$normalizedPopupCellCaptureBytes, [byte[]]$pinnedPopupCellBytes)) {
+		throw 'Direct PopupPromptString cell capture differs from the pinned Pascal oracle.'
 	}
 	Invoke-DosboxSession 'PLAYERQ-COMPILE' @(
 		'TPC.EXE /B /EBIN /ISRC /USRC PLAYERQ.PAS > PLAYERQ.LOG'
@@ -5505,6 +5585,14 @@ if ($DebugPromptOnly) {
 			$debugOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GameDebugPrompt comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-game-debug-cells.js' `
+			$debugCellOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GameDebugPrompt ZAP cell comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-popup-prompt-cells.js' `
+			$popupCellOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PopupPromptString cell comparison failed with exit code $LASTEXITCODE." }
 		& node 'tools/pascal-compat/compare-player-debug-prompt.js' `
 			$playerQOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
@@ -5512,7 +5600,7 @@ if ($DebugPromptOnly) {
 	} finally {
 		Pop-Location
 	}
-	Write-Host "Focused GameDebugPrompt and ElementPlayerTick '?' direct Pascal and D/DP comparisons passed."
+	Write-Host "Focused GameDebugPrompt, PopupPromptString cell, and ElementPlayerTick '?' direct Pascal and D/DP comparisons passed."
 	return
 }
 
