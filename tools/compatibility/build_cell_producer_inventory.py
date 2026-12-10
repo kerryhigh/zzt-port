@@ -648,6 +648,31 @@ BOMB_TOUCH_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+BOMB_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/BOMBPRB.PAS",
+        "tools/pascal-compat/compare-bomb-tick.js",
+        "tools/pascal-compat/verify.ps1 -BombTouchOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-writes.md",
+    "verification_result": (
+        "Two fresh TP 5.5/DOSBox-X sessions repeat the complete BOMB.OUT capture byte-for-byte. One current "
+        "D/DP comparison matches six BombTick cases across 138/138 existing state fields plus one fuse-4 "
+        "BoardDrawTile write (5/5 event fields, 143/143 fields total) at screen coordinate (9,9), attribute "
+        "$28, CP437 character $33. The focused runtime suite and BombTouch comparison pass. This verifies "
+        "ELEMENTS.PAS:562 for the fuse-4 decrement route only; AC002 remains partial, AC005 remains pending, "
+        "and no integrated replay or blocker closure credit is claimed."
+    ),
+}
+
 
 DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
@@ -657,6 +682,7 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 1186): TERRAIN_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1196): TERRAIN_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 587): BOMB_TOUCH_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 562): BOMB_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 494): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 498): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1034): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,

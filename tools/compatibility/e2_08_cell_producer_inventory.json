@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 56,
-    "partial_direct_evidence": 24,
+    "verified_direct_D_DP": 57,
+    "partial_direct_evidence": 23,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -2673,8 +2673,25 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS",
+          "tools/pascal-compat/compare-bomb-tick.js",
+          "tools/pascal-compat/verify.ps1 -BombTouchOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-writes.md",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions repeat the complete BOMB.OUT capture byte-for-byte. One current D/DP comparison matches six BombTick cases across 138/138 existing state fields plus one fuse-4 BoardDrawTile write (5/5 event fields, 143/143 fields total) at screen coordinate (9,9), attribute $28, CP437 character $33. The focused runtime suite and BombTouch comparison pass. This verifies ELEMENTS.PAS:562 for the fuse-4 decrement route only; AC002 remains partial, AC005 remains pending, and no integrated replay or blocker closure credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0587",

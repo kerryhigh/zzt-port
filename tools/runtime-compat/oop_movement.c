@@ -60,6 +60,10 @@ static int16_t bomb_touch_cell_outputs[5];
 static bool bomb_touch_cell_capture_enabled;
 static int bomb_touch_cell_event_count;
 static int bomb_touch_cell_event_overflow;
+static int16_t bomb_tick_cell_outputs[5];
+static bool bomb_tick_cell_capture_enabled;
+static int bomb_tick_cell_event_count;
+static int bomb_tick_cell_event_overflow;
 static int16_t torch_touch_message_outputs[19];
 static int16_t torch_touch_repeat_outputs[16];
 static int16_t torch_touch_cell_outputs[2 * 5];
@@ -647,6 +651,17 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 			bomb_touch_cell_event_overflow = 1;
 		}
 		bomb_touch_cell_event_count++;
+	}
+	if (bomb_tick_cell_capture_enabled && x == 9 && y == 9) {
+		if (bomb_tick_cell_event_count == 0) {
+			bomb_tick_cell_outputs[1] = x;
+			bomb_tick_cell_outputs[2] = y;
+			bomb_tick_cell_outputs[3] = color;
+			bomb_tick_cell_outputs[4] = character;
+		} else {
+			bomb_tick_cell_event_overflow = 1;
+		}
+		bomb_tick_cell_event_count++;
 	}
 	if (torch_touch_cell_capture_enabled && x == 9 && y == 9) {
 		int offset = torch_touch_cell_case_index * 5;
@@ -2752,7 +2767,13 @@ int32_t run_bomb_tick_capture_checks(void) {
 	capture_bomb_tick_state(1);
 
 	reset_bomb_tick_capture_state(4);
+	bomb_tick_cell_event_count = 0;
+	bomb_tick_cell_event_overflow = 0;
+	bomb_tick_cell_capture_enabled = true;
 	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
+	bomb_tick_cell_capture_enabled = false;
+	bomb_tick_cell_outputs[0] = bomb_tick_cell_event_count;
+	if (bomb_tick_cell_event_count != 1 || bomb_tick_cell_event_overflow) return 80;
 	capture_bomb_tick_state(2);
 
 	reset_bomb_tick_capture_state(3);
@@ -2776,6 +2797,10 @@ int32_t run_bomb_tick_capture_checks(void) {
 
 uint32_t bomb_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) bomb_tick_outputs;
+}
+
+uint32_t bomb_tick_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) bomb_tick_cell_outputs;
 }
 
 static void capture_bomb_touch_state(int row, int16_t dx, int16_t dy) {

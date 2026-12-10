@@ -26,6 +26,13 @@ for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
   }
   pascalValues.push(...values);
 }
+const cellLine = fs.readFileSync(pascalPath, 'ascii').split(/\r?\n/)
+  .find((row) => row.startsWith('bomb-tick-cell '));
+if (!cellLine) throw new Error('Turbo Pascal Bomb tick output is missing the bomb-tick-cell row');
+const expectedCell = cellLine.trim().split(/\s+/).slice(1).map(Number);
+if (expectedCell.length !== 5 || expectedCell.some((value) => !Number.isInteger(value))) {
+  throw new Error('Malformed Turbo Pascal bomb-tick-cell row: ' + cellLine);
+}
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
@@ -45,5 +52,17 @@ for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
     }
   }
 
-  console.log('Turbo Pascal versus production Bomb tick: idle fuse, odd/even countdown beeps, exact warning melody [96,1,80,1,64,1,48,1,32,1,16,1], detonation/removal, and negative byte input wrapping to 254 with the even-count beep match across six cases.');
+  const cellPointer = instance.exports.bomb_tick_cell_output_ptr();
+  const actualCell = new Int16Array(instance.exports.memory.buffer, cellPointer, 5);
+  const cellNames = ['matching-coordinate write count', 'video x', 'video y', 'DOS color attribute', 'CP437 character'];
+  for (let i = 0; i < expectedCell.length; i++) {
+    if (actualCell[i] !== expectedCell[i]) {
+      throw new Error('Bomb tick fuse-4 ' + cellNames[i]
+        + ' differs: production=' + actualCell[i] + ', Turbo Pascal=' + expectedCell[i]);
+    }
+  }
+
+  console.log('Turbo Pascal versus production Bomb tick: six cases match across ' + pascalValues.length
+    + '/' + pascalValues.length + ' state fields, including fuse, warning melody, detonation, and byte wrapping; '
+    + 'fuse-4 redraw matches 1/1 ordered cell writes and 5/5 event fields.');
 })();

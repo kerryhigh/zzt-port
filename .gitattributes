@@ -168,3 +168,5 @@ tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out -text wh
 tools/compatibility/evidence/2026-12-10-e2-08-torch-touch-cell-events.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-events.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-08-bomb-touch-cell-events.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-events.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-events.out -text whitespace=cr-at-eol

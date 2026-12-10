@@ -7717,6 +7717,117 @@
       "initial_diagnostic": null,
       "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
       "cell_producer_inventory_sha256_at_test_time": "a33311ffb1180285096bb917094d19efade6a1e1c0893ef7d9528d129fc33237"
+    },
+    {
+      "id": "2026-12-10-e2-08-bomb-tick-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "ElementBombTick BoardDrawTile call at ELEMENTS.PAS:562",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "72c1b5a4c18acd79799618c490ec5e4b9871c6df plus recorded uncommitted BombTick probe and harness changes",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 354,
+      "direct_pascal_raw_output_sha256": "063952f7c1efc705dc3e151ea8f86e784af4417e3738a2a48be55420950dad28",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-events.out",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 6,
+      "cases_total": 6,
+      "fields_matched": 143,
+      "fields_total": 143,
+      "ordered_cell_writes_matched": 1,
+      "ordered_cell_writes_total": 1,
+      "event_fields_matched": 5,
+      "event_fields_total": 5,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 304238,
+      "production_wasm_sha256": "1ecb52f76a80a57d1ef50946d9c21c49609d8fc292fd1b376b8b8f93476da83f",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "ElementBombTick fuse-4 countdown now compares its direct Pascal BoardDrawTile output at ELEMENTS.PAS:562. Two fresh Turbo Pascal/DOSBox-X runs repeated the 776-byte capture byte-for-byte; the direct differential matched six tick routes and 143/143 combined state/event fields, including the exact displayed fuse digit. The focused runtime suite and BombTouch comparison passed. AC002 remains partial, AC005 pending; no acceptance, integrated replay, clean-suite, or blocker-closure credit.",
+      "detail": "Fuse-4 countdown becomes P1=3 and emits one video event at (9,9), DOS attribute $28, CP437 character $33. Six existing state routes match 138/138 fields; including event count/x/y/attribute/character gives 143/143 combined fields.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "ndk_clang": "27.2.12479018 / Clang 18.0.3",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 304238,
+        "sha256": "1ecb52f76a80a57d1ef50946d9c21c49609d8fc292fd1b376b8b8f93476da83f"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "fee9508815ba2878b25994b47deaa58210a07a8d0e388976d26d6a472eba73d4",
+        "comparator_sha256": "47dc0d4edbbe8da7f2b412b65df367ae8869b3d6b5d01848ef2ed8f5ebd8f8c3",
+        "pascal_verifier_sha256": "80a44fadbc0a133382cbffcfaae83b4b43061161b81b72c561c78dd68dfa4be7",
+        "production_capture_harness_sha256": "c4b5bcf7a59ba31d40028e52c67269f7dc8f1fc4e1d9c4568b4f3e7ce95da5b8",
+        "runtime_verifier_sha256": "f19239ca24f66a9da80872c878211ee2dbaabb63d27bf83b0b7b8caac71e7d1a"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BombTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh BOMB.OUT captures byte-identical; runtime suite; BombTouch and BombTick direct comparisons pass)",
+        "python tools/compatibility/build_cell_producer_inventory.py (exit 0; frozen 264 source sites: 57 verified, 23 partial, 184 S-only, 0 pending)"
+      ],
+      "oracle_interventions": "BOMBPRB.PAS sets the original bomb board, stat, fuse, and sound state, assigns a capture-only VideoWriteText callback, then calls the untouched ElementDefs[E_BOMB].TickProc. For fuse 4 only, the callback records video coordinate (9,9) and suppresses physical output. Production enables the corresponding callback capture only for the same fuse-4 route and invokes the real zoo_e_bomb_tick and zoo_board_draw_tile. No gameplay semantics, RNG, timer, allocator outcome, pointer value, physical audio output, or host framebuffer is substituted.",
+      "blocker_closure_credit": false,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0562"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_bytes": 776,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-bomb-touch/BOMB.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-bomb-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "5313a89db2d531cc2abea3c26ea983ea6f590ceb",
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "source_tree_sha": "ce78179405b4835f431e5db71382b166b6c39ba3",
+      "local_source_commit": "72c1b5a4c18acd79799618c490ec5e4b9871c6df",
+      "local_source_tree_sha": "ce78179405b4835f431e5db71382b166b6c39ba3",
+      "published_source_commit": null,
+      "published_revision": null,
+      "published_parent": null,
+      "published_tree_sha": null,
+      "published_checkpoint_verified": null,
+      "published_file_read_verified": null,
+      "explained_test_harness_diagnostic_failures": 0,
+      "initial_diagnostic": null,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "b38f8e3f0fa56686d5b67931a9af798b5653f4adc687a3f15011b38ddaded83d"
     }
   ]
 }

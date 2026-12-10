@@ -102,6 +102,12 @@ begin
 	WriteLn(output);
 end;
 
+procedure WriteBombTickCell;
+begin
+	WriteLn(output, 'bomb-tick-cell ', capturedCellCount, ' ', capturedCellX, ' ',
+		capturedCellY, ' ', capturedCellColor, ' ', capturedCellCharacter);
+end;
+
 procedure WriteBombTouchState(caseName: string);
 var
 	i: integer;
@@ -269,9 +275,14 @@ begin
 	WriteBombTick(1);
 
 	SetupBombTick(4);
+	capturedCellCount := 0;
+	captureCell := true;
 	ElementDefs[E_BOMB].TickProc(1);
+	captureCell := false;
+	if capturedCellCount <> 1 then Halt(23);
 	Write(output, 'bomb-tick ');
 	WriteBombTick(2);
+	WriteBombTickCell;
 
 	SetupBombTick(3);
 	ElementDefs[E_BOMB].TickProc(1);
