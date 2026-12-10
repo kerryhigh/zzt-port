@@ -197,5 +197,19 @@ begin
 	  label entry must retain its cursor while the sender continues locally. }
 	RunIfSendCase(true, 'R');
 	RunIfSendCase(false, 'F');
+
+	{ A self-send to a label duplicated within the same object uses the first matching label. }
+	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
+	Board.StatCount := 1;
+	senderScript := '#SEND GO' + #13 + '#CYCLE 13' + #13 + '#END' + #13 +
+		':GO' + #13 + '#CYCLE 17' + #13 + '#END' + #13 +
+		':GO' + #13 + '#CYCLE 23' + #13 + '#END' + #13;
+	InstallScript(1, senderScript);
+	sent := OopSend(1, 'GO', false);
+	WriteLn(output, 'U ', Ord(sent), ' ', Board.Stats[1].DataPos, ' ', Board.Stats[1].DataLen);
+	Board.Stats[1].DataPos := 0;
+	OopExecute(1, Board.Stats[1].DataPos, 'Duplicate self labels');
+	WriteLn(output, 'V ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ', Board.StatCount);
 	Close(output);
 end.

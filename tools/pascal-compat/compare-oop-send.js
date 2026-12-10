@@ -21,6 +21,8 @@ function parseRows() {
     ['N', 12],
     ['R', 20],
     ['F', 20],
+    ['U', 3],
+    ['V', 5],
   ];
   if (lines.length !== layouts.length) {
     throw new Error(`Expected ${layouts.length} Pascal OOP SEND rows, found ${lines.length}`);
@@ -49,9 +51,9 @@ function readSigned16(bytes, offset) {
   if (result !== 0) throw new Error(`Production OOP SEND capture returned ${result}`);
 
   const pointer = exports.oop_send_capture_output_ptr();
-  const actual = new Uint8Array(exports.memory.buffer, pointer, 238);
+  const actual = new Uint8Array(exports.memory.buffer, pointer, 254);
   let outputIndex = 0;
-  const production = [4, 4, 5, 4, 11, 4, 4, 8, 11, 12, 12, 20, 20].map((count) => {
+  const production = [4, 4, 5, 4, 11, 4, 4, 8, 11, 12, 12, 20, 20, 3, 5].map((count) => {
     const row = [];
     for (let field = 0; field < count; field++) {
       row.push(readSigned16(actual, outputIndex));
@@ -74,6 +76,8 @@ function readSigned16(bytes, offset) {
     [7, -1, 29, 0, 0, 0, 0, 30, 0, 0, 0, 30], // Missing :HELLO on duplicate VILLAIN objects is ignored; sender reaches #CYCLE 7 and #END.
     [3, 0, 41, 0, 4, 0, 27, 0, 1, 5, -1, 41, 0, 8, -1, 9, 27, 0, 2, 91], // True #IF executes a cross-object #SEND and the target label.
     [3, 0, 41, 0, 4, 0, 27, 0, 0, 5, -1, 41, 0, 0, 0, 4, 27, 0, 2, 91], // False #IF skips #SEND while the sender continues on the next line.
+    [1, 23, 62], // Direct OopSend selects the first matching same-object label.
+    [17, -1, 62, 0, 1], // Parsed self-send executes that first label and terminates there.
   ];
 
   for (let row = 0; row < expected.length; row++) {
@@ -85,7 +89,7 @@ function readSigned16(bytes, offset) {
       }
     }
   }
-  console.log('Turbo Pascal versus production OOP SEND: 11 existing rows plus true/false conditional #IF/#SEND interactions match across 119 state fields.');
+  console.log('Turbo Pascal versus production OOP SEND: 13 prior rows plus duplicate-label direct/parsed routes match across 127 state fields.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
