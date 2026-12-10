@@ -1,12 +1,14 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath] = process.argv.slice(2);
+const [pascalPath, wasmPath, pascalCellPath] = process.argv.slice(2);
 if (!pascalPath || !wasmPath) {
-  throw new Error('Usage: node compare-blink-wall-tick.js BLINKPRB.OUT oop_movement.wasm');
+  throw new Error('Usage: node compare-blink-wall-tick.js BLINKPRB.OUT oop_movement.wasm [BLINKCEL.OUT]');
 }
 
 const CASE_COUNT = 15;
 const STRIDE = 40;
+const CELL_EVENT_CAPACITY = 2048;
+const CELL_STRIDE = 2 + (CELL_EVENT_CAPACITY * 4);
 const fieldNames = [
   'case id', 'player x', 'player y', 'health', 'stat count', 'current stat tick',
   'message timer p2', 'message length', 'message byte 1', 'message byte 2',
@@ -66,10 +68,53 @@ for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
     }
   }
 
+  let totalCellWrites = 0;
+  if (pascalCellPath) {
+    const cellRows = fs.readFileSync(pascalCellPath, 'ascii').trim().split(/\r?\n/);
+    if (cellRows.length !== CASE_COUNT) {
+      throw new Error(`Turbo Pascal Blink Wall cell output should contain ${CASE_COUNT} routes; got ${cellRows.length}`);
+    }
+    const cellPointer = instance.exports.blink_wall_tick_cell_output_ptr();
+    const productionCells = new Int16Array(instance.exports.memory.buffer, cellPointer, CASE_COUNT * CELL_STRIDE);
+    for (let route = 0; route < CASE_COUNT; route++) {
+      const tokens = cellRows[route].trim().split(/\s+/);
+      const values = tokens.slice(1).map(Number);
+      if (tokens[0] !== 'blink-cell' || values.some((value) => !Number.isInteger(value))
+        || values[0] !== route + 1) {
+        throw new Error(`Malformed Turbo Pascal Blink Wall cell route ${route + 1}: ${cellRows[route]}`);
+      }
+      const [caseId, eventCount, overflow] = values;
+      if (eventCount < 0 || eventCount > CELL_EVENT_CAPACITY || overflow !== 0
+        || values.length !== 3 + (eventCount * 4)) {
+        throw new Error(`Invalid ordered cell-write capture for ${caseNames[route]}: count=${eventCount}, overflow=${overflow}`);
+      }
+      const base = route * CELL_STRIDE;
+      if (productionCells[base] !== eventCount || productionCells[base + 1] !== overflow) {
+        throw new Error(
+          `Blink Wall ${caseNames[route]} cell event count/overflow differs: ` +
+          `production ${productionCells[base]}/${productionCells[base + 1]}, Pascal ${eventCount}/${overflow}`
+        );
+      }
+      for (let event = 0; event < eventCount; event++) {
+        const expected = values.slice(3 + (event * 4), 7 + (event * 4));
+        const offset = base + 2 + (event * 4);
+        const actual = Array.from(productionCells.slice(offset, offset + 4));
+        if (actual.some((value, index) => value !== expected[index])) {
+          throw new Error(
+            `Blink Wall ${caseNames[route]} cell write ${event + 1}/${eventCount} differs: ` +
+            `production [${actual.join(', ')}], Turbo Pascal [${expected.join(', ')}]`
+          );
+        }
+      }
+      totalCellWrites += eventCount;
+    }
+  }
+
   console.log(
     `Turbo Pascal versus production Blink Wall tick: ${CASE_COUNT} cases and ${pascalValues.length} fields match, ` +
     'including countdown, ray clearing/growth, destructible targets, both player-push orientations, trapped-player damage, ' +
-    'and the left-check/right-move quirk.'
+    'and the left-check/right-move quirk.' +
+    (pascalCellPath ? ` Ordered cell writes also match: ${totalCellWrites} events (${totalCellWrites * 4} tuple fields).` : '')
   );
 })().catch((error) => {
   console.error(error);

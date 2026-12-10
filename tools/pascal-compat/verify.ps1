@@ -5605,13 +5605,18 @@ if ($BlinkWallTickOnly) {
 	if (-not (Test-Path -LiteralPath $blinkWallOutput -PathType Leaf)) {
 		throw "Focused Blink Wall tick probe did not write BLINKPRB.OUT. See $stageRoot\BLINKWALL-ONLY.LOG."
 	}
+	$blinkWallCellOutput = Join-Path $stageRoot 'BLINKCEL.OUT'
+	if (-not (Test-Path -LiteralPath $blinkWallCellOutput -PathType Leaf)) {
+		throw "Focused Blink Wall tick probe did not write BLINKCEL.OUT. See $stageRoot\BLINKWALL-ONLY.LOG."
+	}
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
 		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
 		& node 'tools/pascal-compat/compare-blink-wall-tick.js' `
 			$blinkWallOutput `
-			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
+			$blinkWallCellOutput
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Blink Wall tick comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location

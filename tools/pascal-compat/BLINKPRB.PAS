@@ -1,13 +1,36 @@
 program BlinkWallProbe;
 uses Crt, Video, GameVars, Elements, Game;
+const
+	CellEventCapacity = 2048;
+type
+	TCellEvent = record
+		X, Y, Color, Character: integer;
+	end;
+var
+	output, cellOutput: text;
+	caseId: integer;
+	cellWriteEvents: array[1 .. CellEventCapacity] of TCellEvent;
+	cellWriteCount: integer;
+	cellWriteOverflow: boolean;
+	cellCaptureEnabled: boolean;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
+var
+	charIndex: integer;
 begin
+	if not cellCaptureEnabled then Exit;
+	for charIndex := 1 to Length(text) do begin
+		cellWriteCount := cellWriteCount + 1;
+		if cellWriteCount <= CellEventCapacity then begin
+			cellWriteEvents[cellWriteCount].X := x + charIndex - 1;
+			cellWriteEvents[cellWriteCount].Y := y;
+			cellWriteEvents[cellWriteCount].Color := color;
+			cellWriteEvents[cellWriteCount].Character := Ord(text[charIndex]);
+		end else
+			cellWriteOverflow := true;
+	end;
 end;
 {$F-}
-var
-	output: text;
-	caseId: integer;
 
 procedure WriteField(value: integer);
 begin
@@ -142,7 +165,17 @@ begin
 		end;
 	end;
 
+	cellWriteCount := 0;
+	cellWriteOverflow := false;
+	cellCaptureEnabled := true;
 	ElementDefs[E_BLINK_WALL].TickProc(1);
+	cellCaptureEnabled := false;
+	Write(cellOutput, 'blink-cell ', caseId, ' ', cellWriteCount, ' ', Ord(cellWriteOverflow));
+	for i := 1 to CellEventCapacity do
+		if i <= cellWriteCount then
+			Write(cellOutput, ' ', cellWriteEvents[i].X, ' ', cellWriteEvents[i].Y,
+				' ', cellWriteEvents[i].Color, ' ', cellWriteEvents[i].Character);
+	WriteLn(cellOutput);
 	timerStatId := GetStatIdAt(0, 0);
 	WriteField(caseId);
 	WriteField(Board.Stats[0].X);
@@ -193,10 +226,14 @@ begin
 	VideoWriteText := QuietWrite;
 	TickSpeed := 4;
 	TickTimeDuration := TickSpeed * 2;
+	cellCaptureEnabled := false;
 	WorldCreate;
 	Assign(output, 'BLINKPRB.OUT');
 	Rewrite(output);
+	Assign(cellOutput, 'BLINKCEL.OUT');
+	Rewrite(cellOutput);
 	for caseId := 1 to 15 do
 		RunCase(caseId);
 	Close(output);
+	Close(cellOutput);
 end.

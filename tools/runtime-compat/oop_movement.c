@@ -209,6 +209,13 @@ static bool message_row_event_capture_enabled;
 #define BLINK_WALL_TICK_CASE_COUNT 15
 #define BLINK_WALL_TICK_OUTPUT_STRIDE 40
 static int16_t blink_wall_tick_outputs[BLINK_WALL_TICK_CASE_COUNT * BLINK_WALL_TICK_OUTPUT_STRIDE];
+#define BLINK_WALL_TICK_CELL_EVENT_CAPACITY 2048
+#define BLINK_WALL_TICK_CELL_OUTPUT_STRIDE (2 + (BLINK_WALL_TICK_CELL_EVENT_CAPACITY * 4))
+static int16_t blink_wall_tick_cell_outputs[BLINK_WALL_TICK_CASE_COUNT * BLINK_WALL_TICK_CELL_OUTPUT_STRIDE];
+static int blink_wall_tick_cell_case_index;
+static int blink_wall_tick_cell_event_count;
+static int blink_wall_tick_cell_event_overflow;
+static bool blink_wall_tick_cell_capture_enabled;
 static int16_t scroll_tick_outputs[256 * 2];
 static int16_t scroll_touch_outputs[2 * 416];
 #define OOP_BIND_ALIAS_REUSE_DATA_BYTES 27
@@ -603,6 +610,19 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (blink_wall_tick_cell_capture_enabled) {
+		int case_base = blink_wall_tick_cell_case_index * BLINK_WALL_TICK_CELL_OUTPUT_STRIDE;
+		if (blink_wall_tick_cell_event_count < BLINK_WALL_TICK_CELL_EVENT_CAPACITY) {
+			int offset = case_base + 2 + (blink_wall_tick_cell_event_count * 4);
+			blink_wall_tick_cell_outputs[offset] = x;
+			blink_wall_tick_cell_outputs[offset + 1] = y;
+			blink_wall_tick_cell_outputs[offset + 2] = color;
+			blink_wall_tick_cell_outputs[offset + 3] = character;
+		} else {
+			blink_wall_tick_cell_event_overflow = 1;
+		}
+		blink_wall_tick_cell_event_count++;
+	}
 	if (transition_cell_capture_enabled) {
 		if (transition_cell_case_index >= 0 && transition_cell_case_index < TRANSITION_CELL_CASE_COUNT
 			&& transition_cell_event_count < TRANSITION_CELL_EVENT_CAPACITY) {
@@ -4361,6 +4381,8 @@ static void reset_blink_wall_tick_state(int16_t case_id) {
 	state.tick_duration = 8;
 	zoo_world_create(&state);
 	zoo_board_create(&state);
+	/* The Pascal element definitions begin each WorldCreate with player glyph 2. */
+	state.player_character = 2;
 	state.world.info.health = 100;
 	state.world.info.board_time_sec = 0;
 	state.board.stat_count = 1;
@@ -4499,9 +4521,19 @@ static void capture_blink_wall_tick_state(int16_t case_id) {
 
 int32_t run_blink_wall_tick_capture_checks(void) {
 	int16_t case_id;
+	memset(blink_wall_tick_cell_outputs, 0, sizeof(blink_wall_tick_cell_outputs));
 	for (case_id = 1; case_id <= BLINK_WALL_TICK_CASE_COUNT; case_id++) {
 		reset_blink_wall_tick_state(case_id);
+		blink_wall_tick_cell_case_index = case_id - 1;
+		blink_wall_tick_cell_event_count = 0;
+		blink_wall_tick_cell_event_overflow = 0;
+		blink_wall_tick_cell_capture_enabled = true;
 		zoo_element_defs[ZOO_E_BLINK_WALL].tick_func(&state, 1);
+		blink_wall_tick_cell_capture_enabled = false;
+		blink_wall_tick_cell_outputs[(case_id - 1) * BLINK_WALL_TICK_CELL_OUTPUT_STRIDE] =
+			blink_wall_tick_cell_event_count;
+		blink_wall_tick_cell_outputs[(case_id - 1) * BLINK_WALL_TICK_CELL_OUTPUT_STRIDE + 1] =
+			blink_wall_tick_cell_event_overflow;
 		capture_blink_wall_tick_state(case_id);
 	}
 	return 0;
@@ -4509,6 +4541,10 @@ int32_t run_blink_wall_tick_capture_checks(void) {
 
 uint32_t blink_wall_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) blink_wall_tick_outputs;
+}
+
+uint32_t blink_wall_tick_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) blink_wall_tick_cell_outputs;
 }
 
 int32_t run_scroll_tick_capture_checks(void) {

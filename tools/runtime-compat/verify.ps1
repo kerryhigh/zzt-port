@@ -561,7 +561,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_default_element_callback_capture_checks', '-Wl,--export=default_element_callback_output_ptr',
 	'-Wl,--export=run_oop_object_touch_capture_checks', '-Wl,--export=object_touch_output_ptr',
 	'-Wl,--export=run_message_timer_capture_checks', '-Wl,--export=message_timer_output_ptr', '-Wl,--export=message_timer_cell_output_ptr',
-	'-Wl,--export=run_blink_wall_tick_capture_checks', '-Wl,--export=blink_wall_tick_output_ptr',
+	'-Wl,--export=run_blink_wall_tick_capture_checks', '-Wl,--export=blink_wall_tick_output_ptr', '-Wl,--export=blink_wall_tick_cell_output_ptr',
 	'-Wl,--export=run_scroll_tick_capture_checks', '-Wl,--export=scroll_tick_output_ptr',
 	'-Wl,--export=run_scroll_touch_capture_checks', '-Wl,--export=scroll_touch_output_ptr',
 	'-Wl,--export=scroll_window_cell_output_ptr', '-Wl,--export=scroll_window_screen_output_ptr',
