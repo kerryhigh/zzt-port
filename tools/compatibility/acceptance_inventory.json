@@ -37463,7 +37463,7 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1438",
         "source_text": "if World.Info.Health > 0 then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S+P",
         "test_fixture": [
           "tools/pascal-compat/PLAYERMV.PAS",
           "tools/pascal-compat/PLAYERST.PAS",
@@ -37472,9 +37472,69 @@
           "tools/pascal-compat/PAUSEMV.PAS",
           "tools/pascal-compat/compare-player-tick.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/compare-player-death.js",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/runtime-compat/oop_movement.c::check_player_death_tick",
+          "tools/runtime-compat/verify.ps1::export run_player_death_capture_checks",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-dead-pause.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-1.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-2.out"
         ],
-        "verification_result": "partial: positive-health P key pauses are compared directly; P while dead is not a separately captured case."
+        "verification_result": "passed for positive-health pause and dead-player no-pause outcomes (D/DP); predicate route mapping is source-derived from the controlled P-key and Health states. Other PlayerTick keys and interactions remain open under E2-04.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PLAYERDE.PAS::ElementDefs[E_PLAYER].TickProc",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-dead-pause.md",
+        "last_evidence_date": "2026-12-09",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "pause-key"
+          ],
+          "false_case_names": [
+            "dead-pause-key"
+          ],
+          "not_reached_case_names": [
+            "sound-key",
+            "dead-space",
+            "dead-existing-stat"
+          ],
+          "route_names_by_case_id": {
+            "pause-key": "pause-key",
+            "dead-pause-key": "dead-pause-key",
+            "sound-key": "sound-key",
+            "dead-space": "dead-space",
+            "dead-existing-stat": "dead-existing-stat"
+          },
+          "mapping_basis": "S: the direct PlayerKEY route sets positive Health before P; PLAYERDE sets Health to zero and delivers lowercase p. Pascal UpCase dispatches both to the P case; captured GamePaused is true only for the positive-health route. Other keys do not reach the nested Health predicate."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-1.out",
+              "bytes": 445,
+              "sha256": "D9B0C8CE8CC8786A48D8B6847C18AE3A546436A7897D834AAAA683836F099453"
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-2.out",
+              "bytes": 445,
+              "sha256": "D9B0C8CE8CC8786A48D8B6847C18AE3A546436A7897D834AAAA683836F099453"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 3,
+          "cases_total": 3,
+          "state_fields_matched": 57,
+          "state_fields_total": 57,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 293596,
+            "sha256": "462D91B2D644E5BAD31452F72D1409521A09730CB75C7CB987CADFF543B9E832"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-dead-pause.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1459",

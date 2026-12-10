@@ -5096,7 +5096,8 @@ if ($SoundShootOnly) {
 
 if ($PlayerBranchesOnly) {
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERBR.PAS') -Destination (Join-Path $stageRoot 'PLAYERBR.PAS')
-	Write-Host 'Compiling the reconstructed Pascal engine units for the focused PlayerTick message-branch probe.'
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERDE.PAS') -Destination (Join-Path $stageRoot 'PLAYERDE.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for focused PlayerTick branch probes.'
 	Invoke-DosboxSession 'PLAYERBR-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
 	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
 	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
@@ -5112,6 +5113,15 @@ if ($PlayerBranchesOnly) {
 	if (-not (Test-Path -LiteralPath $playerBranchOutput -PathType Leaf)) {
 		throw "Focused PlayerTick message-branch probe did not write PLAYERBR.OUT. See $stageRoot\PLAYERBR-ONLY.LOG."
 	}
+	Write-Host 'Compiling and running the direct Turbo Pascal PLAYERDE probe.'
+	Invoke-DosboxSession 'PLAYERDE-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN PLAYERDE.PAS > PLAYERDE.LOG',
+		'BIN\PLAYERDE.EXE'
+	) '5000'
+	$playerDeathOutput = Join-Path $stageRoot 'PLAYERDE.OUT'
+	if (-not (Test-Path -LiteralPath $playerDeathOutput -PathType Leaf)) {
+		throw "Focused PlayerTick death probe did not write PLAYERDE.OUT. See $stageRoot\PLAYERDE-ONLY.LOG."
+	}
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
@@ -5120,10 +5130,14 @@ if ($PlayerBranchesOnly) {
 			$playerBranchOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick branch comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-death.js' `
+			$playerDeathOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick death comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
-	Write-Host 'Focused PlayerTick message-branch direct Pascal and D/DP comparison passed.'
+	Write-Host 'Focused PlayerTick message, bullet-count, and death-branch direct Pascal and D/DP comparisons passed.'
 	return
 }
 
@@ -9756,8 +9770,9 @@ $expectedOutputs = [ordered]@{
         'pause-blocked player 10 10 old 4 31 tile 21 95 under 0 23 delta 1 0 paused 1 save 0 exit 1 key 54 health 0'
     )
     'PLAYERDE.OUT' = @(
-        'dead-space player 10 10 health 0 ammo 1 input 0 0 shift FALSE dir 1 0 stats 2 tick 0 block TRUE sound -1 0 tile0 2 0 p2 0 shot 18',
-        'dead-existing-stat player 10 10 health 0 ammo 2 input 0 0 shift FALSE dir 0 0 stats 1 tick 0 block TRUE sound -1 0 tile0 36 255 p2 0 shot 0'
+        'dead-space player 10 10 health 0 ammo 1 input 0 0 shift FALSE dir 1 0 stats 2 tick 0 block TRUE sound -1 0 tile0 2 0 p2 0 shot 18 paused FALSE',
+        'dead-existing-stat player 10 10 health 0 ammo 2 input 0 0 shift FALSE dir 0 0 stats 1 tick 0 block TRUE sound -1 0 tile0 36 255 p2 0 shot 0 paused FALSE',
+        'dead-pause-key player 10 10 health 0 ammo 2 input 0 0 shift FALSE dir 0 0 stats 1 tick 0 block TRUE sound -1 0 tile0 2 0 p2 0 shot 0 paused FALSE'
     )
     'TIMLIM.OUT' = @(
         'below-99 0 0 100 10 10 4 31 0 0 "" -1 0 0 4 0',

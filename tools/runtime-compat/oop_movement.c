@@ -305,7 +305,7 @@ static zoo_sound_driver player_movement_sound_driver = {
 static int16_t player_shoot_outputs[5 * 24];
 static int16_t player_branch_outputs[11 * 82];
 static int16_t player_key_outputs[2 * 12];
-static int16_t player_death_outputs[2 * 18];
+static int16_t player_death_outputs[3 * 19];
 static int16_t player_paused_move_output[3 * 14];
 #define PLAYER_TIME_LIMIT_CASE_COUNT 16
 #define PLAYER_TIME_LIMIT_STRIDE 99
@@ -7220,6 +7220,15 @@ static int check_player_death_tick(void) {
 		|| !state.sound.block_queueing || state.board.tiles[0][0].element != ZOO_E_OBJECT
 		|| state.board.tiles[11][10].element != ZOO_E_EMPTY
 		|| state.sound.current_priority != -1 || state.sound.buffer_len != 0) return 5;
+
+	reset_player_shoot_state();
+	state.world.info.health = 0;
+	state.input.key_pressed = 'p';
+	state.game_paused = false;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_death_state(2);
+	if (state.world.info.health != 0 || state.game_paused
+		|| state.input.key_pressed != 'p' || state.tick_duration != 0) return 6;
 	return 0;
 }
 
@@ -7343,7 +7352,7 @@ static void capture_player_key_state(int case_index, bool include_sound_bytes) {
 }
 
 static void capture_player_death_state(int case_index) {
-	int16_t *out = &player_death_outputs[case_index * 18];
+	int16_t *out = &player_death_outputs[case_index * 19];
 	*out++ = state.board.stats[0].x;
 	*out++ = state.board.stats[0].y;
 	*out++ = state.world.info.health;
@@ -7361,7 +7370,8 @@ static void capture_player_death_state(int case_index) {
 	*out++ = state.board.tiles[0][0].element;
 	*out++ = state.board.tiles[0][0].color;
 	*out++ = state.board.stats[1].p2;
-	*out = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].element;
+	*out = state.game_paused;
 }
 
 static void reset_player_movement_state(void) {
@@ -10344,6 +10354,11 @@ uint32_t player_key_output_ptr(void) {
 
 uint32_t player_death_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_death_outputs;
+}
+
+int run_player_death_capture_checks(void) {
+	memset(player_death_outputs, 0, sizeof(player_death_outputs));
+	return check_player_death_tick();
 }
 
 uint32_t player_paused_move_output_ptr(void) {

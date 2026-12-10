@@ -1,0 +1,3 @@
+dead-space player 10 10 health 0 ammo 1 input 0 0 shift FALSE dir 1 0 stats 2 tick 0 block TRUE sound -1 0 tile0 2 0 p2 0 shot 18 paused FALSE
+dead-existing-stat player 10 10 health 0 ammo 2 input 0 0 shift FALSE dir 0 0 stats 1 tick 0 block TRUE sound -1 0 tile0 36 255 p2 0 shot 0 paused FALSE
+dead-pause-key player 10 10 health 0 ammo 2 input 0 0 shift FALSE dir 0 0 stats 1 tick 0 block TRUE sound -1 0 tile0 2 0 p2 0 shot 0 paused FALSE

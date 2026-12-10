@@ -175,9 +175,9 @@ function compareTimedBoardProbe(instance) {
     },
     {
       filename: 'PLAYERDE.OUT',
-      labels: ['dead-space', 'dead-existing-stat'],
-      fieldCounts: [18, 18],
-      stride: 18,
+      labels: ['dead-space', 'dead-existing-stat', 'dead-pause-key'],
+      fieldCounts: [19, 19, 19],
+      stride: 19,
       pointer: 'player_death_output_ptr'
     },
     {

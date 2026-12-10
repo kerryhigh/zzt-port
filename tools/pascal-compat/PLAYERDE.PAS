@@ -35,6 +35,7 @@ begin
 	InputKeyPressed := #0;
 	PlayerDirX := 0;
 	PlayerDirY := 0;
+	GamePaused := false;
 	SoundEnabled := false;
 	SoundCurrentPriority := -1;
 	SoundIsPlaying := false;
@@ -56,7 +57,8 @@ begin
 		' sound ', SoundCurrentPriority, ' ', Length(SoundBuffer),
 		' tile0 ', Board.Tiles[0][0].Element, ' ', Board.Tiles[0][0].Color,
 		' p2 ', Board.Stats[1].P2,
-		' shot ', Board.Tiles[11][10].Element);
+		' shot ', Board.Tiles[11][10].Element,
+		' paused ', GamePaused);
 	Flush(output);
 end;
 
@@ -82,6 +84,12 @@ begin
 	InputDeltaX := 1;
 	ElementDefs[E_PLAYER].TickProc(0);
 	PrintDeath('dead-existing-stat');
+
+	SetupPlayer;
+	World.Info.Health := 0;
+	InputKeyPressed := 'p';
+	ElementDefs[E_PLAYER].TickProc(0);
+	PrintDeath('dead-pause-key');
 
 	Close(output);
 	WorldUnload;

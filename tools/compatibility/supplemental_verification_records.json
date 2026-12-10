@@ -4829,6 +4829,83 @@
       "oracle_interventions": "Direct Pascal setup uses BoardShoot to create controlled enemy-source and player-source Bullet stats with known order, fixes MaxShots=1 and player input, and replaces VideoWriteText with a no-op capture callback only. ElementPlayerTick, BoardShoot, and source semantics are unchanged. Internal loop counter, bulletCount, and branch values are not instrumented; loop/predicate assignments are S-derived from setup plus Pascal source order. Production calls zoo_e_player_tick through the shared runtime harness. No clock, RNG, allocator history, or hardware output is substituted.",
       "summary": "Two fresh TP 5.5 direct captures repeat byte-identically; two D/DP invocations match all 11/11 PlayerTick routes and 902/902 fields each; focused runtime suite passes 2/2. Enemy-source Bullet is excluded; a player-source Bullet in the final inclusive StatCount slot counts and blocks another shot at MaxShots=1. Four existing branch rows gain source mapping. E2-04 remains partial; no new acceptance, integrated fixture, or clean-suite credit.",
       "detail": "The existing nine PLAYERBR routes remain unchanged. Enemy-only setup begins at StatCount=1 and has two inclusive iterations, then fires successfully. The mixed setup begins at StatCount=2 and has three inclusive iterations; its player-source Bullet at index StatCount is counted and the player shot is refused. Both 2,288-byte raw captures are identical. No production gameplay source changed."
+    },
+    {
+      "id": "2026-12-09-e2-04-player-dead-pause",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "routine": "ElementPlayerTick P-key health gate at ELEMENTS.PAS:1438",
+      "evidence_class": "D+DP+S+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "fdfc727d0a79be5eb781023e053fd9f63b4bad2b",
+      "source_tree_sha": "f2b51ff9d7151a9a09720b21cd45c108a28af433",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 445,
+      "direct_pascal_capture_sha256": "D9B0C8CE8CC8786A48D8B6847C18AE3A546436A7897D834AAAA683836F099453",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-1.out",
+      "repeat_capture": "tools/compatibility/evidence/2026-12-09-e2-04-player-death-pause-2.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 3,
+      "cases_total": 3,
+      "fields_matched": 57,
+      "fields_total": 57,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "branch_rows_updated": [
+        "E2-04-BR-ELEMENTS-1438"
+      ],
+      "production_routes_matched": 3,
+      "production_routes_total": 3,
+      "captured_fields_matched": 57,
+      "captured_fields_total": 57,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-dead-pause.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; DOSBox-X SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "ndk": "27.2.12479018",
+        "clang": "18.0.3"
+      },
+      "source_hashes": {
+        "ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "PLAYERDE.PAS": "E8FCCAB95F6B9F514F6ACADEC26AF8338C7EA004C63B9D0EB12F07B3DC9971AA",
+        "compare-player-death.js": "1BC7052E6E1079CFD29BE6204C5EB2D95743773457A8C88396D244C6BBDBC6FD",
+        "compare-player-tick.js": "46C51A377E16FC3B39BEC1EA7813FC45E707747E7CA414A98EB622FA841650D2",
+        "pascal_verify.ps1": "6612F260065390D7CD01A3C535DB6C96B711A87167C0A09E185E7BCA21F9C3ED",
+        "runtime_verify.ps1": "75C3A12BF0758256EB523465C9CBBDA4BDE0A74A7E1510F42F348A053511CCAF",
+        "oop_movement.c": "5AE26833BEEF954D3DDF988A9ED49E2A5CDCEE93202871778F22A8D8E6EBE987",
+        "zoo_elements.c": "09D754012504974AB46CA6349B94454EE3A8220D31C4B45A838B95C7268711E8"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 293596,
+        "sha256": "462D91B2D644E5BAD31452F72D1409521A09730CB75C7CB987CADFF543B9E832"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (run twice; both exit 0)"
+      ],
+      "oracle_interventions": "PLAYERDE setup fixes Health=0, key=p, GamePaused=false and captures the pause flag after the original ElementPlayerTick. The existing PlayerKEY route provides the positive-health P control. VideoWriteText is replaced with the existing no-op output hook only. The PlayerTick routine and Pascal source remain untouched; the branch predicate value is S-mapped from controlled inputs and captured outcome.",
+      "summary": "Two fresh TP 5.5 direct sessions repeat identically; both comparisons match 3/3 death routes and 57/57 fields per run, and the focused runtime suite passes 2/2. The new dead-pause route leaves GamePaused false; alongside the existing positive-health P route, both frozen health-gate outcomes are covered. AC001 remains partial; no new acceptance, E2-10, or clean-suite credit.",
+      "detail": "PLAYERDE retains dead-space and dead-existing-stat controls and appends GamePaused to each captured row. The third route starts with Health=0 and lowercase p; Pascal UpCase reaches the P key case, whose Health>0 body does not set GamePaused. Production captures the same state using the shared PlayerTick. No gameplay source changed."
     }
   ]
 }
