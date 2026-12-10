@@ -34,6 +34,7 @@ param(
 	[switch]$PushableTouchOnly,
 	[switch]$ElementDrawOnly,
 	[switch]$ElementDefinitionsOnly,
+    [switch]$TransitionCellsOnly,
 	[switch]$ElementMoveOnly,
 	[switch]$GamePromptEndPlayOnly,
 	[switch]$DrawSurroundingsStarOnly,
@@ -314,6 +315,7 @@ if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
 if ($TigerTickOnly) { $stageName = 'pascal-compat-tiger-tick' }
+if ($TransitionCellsOnly) { $stageName = 'pascal-compat-transition-cells' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -776,6 +778,7 @@ $probeFiles = @(
     @{ Source = 'CENTIPR.PAS'; DosName = 'CENTIPR.PAS'; Program = 'CENTIPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'CENTIRNG.PAS'; DosName = 'CENTIRNG.PAS'; Program = 'CENTIRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWRNG.PAS'; DosName = 'DRAWRNG.PAS'; Program = 'DRAWRNG'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'TRNDRAW.PAS'; DosName = 'TRNDRAW.PAS'; Program = 'TRNDRAW'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DRAWSTAR.PAS'; DosName = 'DRAWSTAR.PAS'; Program = 'DRAWSTAR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWBRK.PAS'; DosName = 'DRAWBRK.PAS'; Program = 'DRAWBRK'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWPH2.PAS'; DosName = 'DRAWPH2.PAS'; Program = 'DRAWPH2'; CompileFlags = '/B /EBIN /UBIN' },
@@ -7252,6 +7255,43 @@ if ($BoardPrepareOnly) {
     return
 }
 
+if ($TransitionCellsOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TRNDRAW.PAS') -Destination (Join-Path $stageRoot 'TRNDRAW.PAS')
+    Write-Host 'Compiling and running the direct Turbo Pascal transition cell event probe.'
+    Invoke-DosboxSession 'TRNDRAW-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TRNDRAW.PAS > TRNDRAW.LOG'
+    ) 'max'
+    $compileLog = Join-Path $stageRoot 'TRNDRAW.LOG'
+    if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'TRNDRAW.EXE') -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal transition cell probe compilation failed. See $compileLog."
+    }
+    Invoke-DosboxSession 'TRNDRAW-RUN-A' @('BIN\TRNDRAW.EXE') 'max'
+    $probeOutput = Join-Path $stageRoot 'TRNDRAW.OUT'
+    if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+        throw "Direct Turbo Pascal transition cell probe did not write TRNDRAW.OUT. See $stageRoot\TRNDRAW-RUN-A.LOG."
+    }
+    $firstCapture = [IO.File]::ReadAllBytes($probeOutput)
+    Invoke-DosboxSession 'TRNDRAW-RUN-B' @('BIN\TRNDRAW.EXE') 'max'
+    $secondCapture = [IO.File]::ReadAllBytes($probeOutput)
+    if ([Convert]::ToBase64String($firstCapture) -cne [Convert]::ToBase64String($secondCapture)) {
+        throw 'Direct Turbo Pascal transition cell capture differed across two fresh DOSBox-X sessions.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-transition-cells.js' $probeOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production transition cell comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Transition fill and board-change cells matched direct Turbo Pascal output and production D/DP.'
+    return
+}
+
 if ($ScrollTouchOnly) {
     Set-ScrollPascalUnitHooks
     Write-Host 'Compiling and running the focused direct Turbo Pascal Scroll text-window probe.'
@@ -10704,6 +10744,10 @@ try {
         (Join-Path $stageRoot 'TRNTBL.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GenerateTransitionTable comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-transition-cells.js' `
+        (Join-Path $stageRoot 'TRNDRAW.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production transition cell rendering comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-oop-parser.js' `
         (Join-Path $stageRoot 'OOPPARSE.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')

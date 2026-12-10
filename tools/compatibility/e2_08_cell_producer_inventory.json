@@ -15,10 +15,10 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 1,
+    "verified_direct_D_DP": 3,
     "partial_direct_evidence": 77,
     "presentation_only_S": 184,
-    "pending": 2,
+    "pending": 0,
     "AC005_complete": false
   },
   "groups": {
@@ -66,21 +66,28 @@
       "verification_result": "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile calls deliver presentation. Their tile/stat/flood-fill state operations are handled by shared engine APIs and inventoried separately; the per-action editor redraw sequence is frontend presentation."
     },
     "transition_board_draw": {
-      "scope": "pending_gameplay_output",
-      "status": "pending",
-      "evidence_class": "S",
+      "scope": "shared_engine_output",
+      "status": "verified",
+      "evidence_class": "D+DP",
       "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_transition",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_transition_cell_capture_checks"
       ],
       "test_fixture": [
-        "tools/pascal-compat/INTEGPRB.PAS",
-        "tools/compatibility/integrated_replay_fixture_manifest.json"
+        "tools/pascal-compat/TRNDRAW.PAS",
+        "tools/pascal-compat/compare-transition-cells.js",
+        "tools/runtime-compat/oop_movement.c"
       ],
-      "oracle_output": null,
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out"
+      ],
       "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "TransitionDrawToBoard changes the active board and requests tile output; its full ordered cell-event sequence has not been directly compared."
+      "verification_result": "Compiled Pascal and production matched all 3170 ordered board-change writes, including 1500 fill writes, 170 border writes, 1500 board-tile writes, and repeated corners."
     },
     "board_draw_tile_leaf": {
       "scope": "shared_engine_output",
@@ -249,20 +256,27 @@
       "verification_result": "EditorFloodFill tile redraws, EditorDrawRefresh board title, cursor blink, and element-palette text are presentation output. Shared flood-fill/tile state mutations are separate E2-09 engine behavior; the C editor implementation exposes no video-cell writes."
     },
     "transition_fill_output": {
-      "scope": "pending_gameplay_output",
-      "status": "pending",
-      "evidence_class": "S",
+      "scope": "shared_engine_output",
+      "status": "verified",
+      "evidence_class": "D+DP",
       "production_implementation": [
-        "DOS VideoWriteText transition animation; no shared ordered-transition producer mapping identified."
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_fill_transition",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_transition",
+        "tools/runtime-compat/oop_movement.c::run_transition_cell_capture_checks"
       ],
       "test_fixture": [
-        "tools/pascal-compat/INTEGPRB.PAS"
+        "tools/pascal-compat/TRNDRAW.PAS",
+        "tools/pascal-compat/compare-transition-cells.js",
+        "tools/runtime-compat/oop_movement.c"
       ],
-      "oracle_output": null,
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out"
+      ],
       "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "TransitionDrawToFill writes animated board cells. Transition RNG and board state are checked separately; ordered animation cell events remain unverified."
+      "verification_result": "Compiled Pascal and production matched all 1500 fill-load writes at color $44 and the $05 fill phase in the board-change capture. Transition ordering is pre-seeded to isolate cell output; GenerateTransitionTable has a separate D/DP comparison."
     },
     "shutdown_message": {
       "scope": "presentation_adapter",
@@ -308,9 +322,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "transition_fill_output",
-      "scope": "pending_gameplay_output",
-      "evidence_class": "S",
-      "status": "pending"
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "verified"
     },
     {
       "id": "E2-08-CELL-GAME-0379",
@@ -488,9 +502,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "transition_board_draw",
-      "scope": "pending_gameplay_output",
-      "evidence_class": "S",
-      "status": "pending"
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "verified"
     },
     {
       "id": "E2-08-CELL-GAME-0432",
@@ -4063,7 +4077,7 @@
   "limitations": [
     "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
     "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-    "The remaining pending gameplay-transition rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
+    "Both gameplay-transition producer callsites have direct ordered cell-event comparisons; E2-08-AC002 and AC005 remain open because the remaining shared leaf and caller branch matrix is partial.",
     "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals."
   ]
 }

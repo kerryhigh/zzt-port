@@ -48,11 +48,12 @@ GROUPS = {
         "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile calls deliver presentation. Their tile/stat/flood-fill state operations are handled by shared engine APIs and inventoried separately; the per-action editor redraw sequence is frontend presentation.",
     ),
     "transition_board_draw": group(
-        "pending_gameplay_output", "pending", "S",
-        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"],
-        ["tools/pascal-compat/INTEGPRB.PAS", "tools/compatibility/integrated_replay_fixture_manifest.json"],
-        [SOURCE_AUDIT],
-        "TransitionDrawToBoard changes the active board and requests tile output; its full ordered cell-event sequence has not been directly compared.",
+        "shared_engine_output", "verified", "D+DP",
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_transition", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "tools/runtime-compat/oop_movement.c::run_transition_cell_capture_checks"],
+        ["tools/pascal-compat/TRNDRAW.PAS", "tools/pascal-compat/compare-transition-cells.js", "tools/runtime-compat/oop_movement.c"],
+        ["tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.md", SOURCE_AUDIT],
+        "Compiled Pascal and production matched all 3170 ordered board-change writes, including 1500 fill writes, 170 border writes, 1500 board-tile writes, and repeated corners.",
+        ["tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out"],
     ),
     "board_draw_tile_leaf": group(
         "shared_engine_output", "partial", "D+DP",
@@ -114,11 +115,12 @@ GROUPS = {
         "EditorFloodFill tile redraws, EditorDrawRefresh board title, cursor blink, and element-palette text are presentation output. Shared flood-fill/tile state mutations are separate E2-09 engine behavior; the C editor implementation exposes no video-cell writes.",
     ),
     "transition_fill_output": group(
-        "pending_gameplay_output", "pending", "S",
-        ["DOS VideoWriteText transition animation; no shared ordered-transition producer mapping identified."],
-        ["tools/pascal-compat/INTEGPRB.PAS"],
-        [SOURCE_AUDIT],
-        "TransitionDrawToFill writes animated board cells. Transition RNG and board state are checked separately; ordered animation cell events remain unverified.",
+        "shared_engine_output", "verified", "D+DP",
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_fill_transition", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_transition", "tools/runtime-compat/oop_movement.c::run_transition_cell_capture_checks"],
+        ["tools/pascal-compat/TRNDRAW.PAS", "tools/pascal-compat/compare-transition-cells.js", "tools/runtime-compat/oop_movement.c"],
+        ["tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.md", SOURCE_AUDIT],
+        "Compiled Pascal and production matched all 1500 fill-load writes at color $44 and the $05 fill phase in the board-change capture. Transition ordering is pre-seeded to isolate cell output; GenerateTransitionTable has a separate D/DP comparison.",
+        ["tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out"],
     ),
     "shutdown_message": group(
         "presentation_adapter", "presentation_only", "S",
@@ -256,7 +258,7 @@ def build_inventory() -> dict:
         "limitations": [
             "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
             "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-            "The remaining pending gameplay-transition rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
+            "Both gameplay-transition producer callsites have direct ordered cell-event comparisons; E2-08-AC002 and AC005 remain open because the remaining shared leaf and caller branch matrix is partial.",
             "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals.",
         ],
     }
@@ -320,7 +322,7 @@ def main() -> int:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != output:
             print("Cell producer inventory is stale; run python tools/compatibility/build_cell_producer_inventory.py")
             return 1
-        print("Cell producer inventory audit passed: 264 source locations (58 BoardDrawTile, 206 VideoWriteText); pending output routes remain explicitly classified.")
+        print("Cell producer inventory audit passed: 264 source locations (58 BoardDrawTile, 206 VideoWriteText); remaining output routes are classified as partial or presentation-only.")
         return 0
     OUT.write_text(output, encoding="utf-8")
     summary = inventory["summary"]

@@ -24,6 +24,15 @@ static int16_t oop_put_push_outputs[2 * 71];
 static int16_t oop_entry_push_outputs[6 * 25];
 static zoo_video_driver video;
 static int video_write_count;
+#define TRANSITION_CELL_CASE_COUNT 2
+#define TRANSITION_CELL_EVENT_CAPACITY 3500
+static int transition_cell_capture_enabled;
+static int transition_cell_case_index;
+static int transition_cell_event_count;
+static int transition_cell_event_overflow;
+static int16_t transition_cell_events[TRANSITION_CELL_CASE_COUNT * TRANSITION_CELL_EVENT_CAPACITY * 4];
+static int16_t transition_cell_counts[TRANSITION_CELL_CASE_COUNT];
+static int16_t transition_cell_overflows[TRANSITION_CELL_CASE_COUNT];
 static int sidebar_update_count;
 static uint16_t sidebar_update_flags;
 static bool test_enable_production_callstack;
@@ -583,6 +592,20 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (transition_cell_capture_enabled) {
+		if (transition_cell_case_index >= 0 && transition_cell_case_index < TRANSITION_CELL_CASE_COUNT
+			&& transition_cell_event_count < TRANSITION_CELL_EVENT_CAPACITY) {
+			int offset = ((transition_cell_case_index * TRANSITION_CELL_EVENT_CAPACITY)
+				+ transition_cell_event_count) * 4;
+			transition_cell_events[offset] = x;
+			transition_cell_events[offset + 1] = y;
+			transition_cell_events[offset + 2] = color;
+			transition_cell_events[offset + 3] = character;
+		} else {
+			transition_cell_event_overflow = 1;
+		}
+		transition_cell_event_count++;
+	}
 	if (stat_move_cell_capture_enabled) {
 		if (stat_move_cell_event_count < OOP_STAT_MOVE_CELL_EVENT_CAPACITY) {
 			int offset = stat_move_cell_event_count * 4;
@@ -1324,6 +1347,69 @@ uint32_t integrated_player_save_action_filename_ptr(void) {
 }
 
 static uint16_t transition_table_outputs[2 * ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT + 2];
+
+uint32_t transition_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) transition_cell_events;
+}
+
+uint32_t transition_cell_counts_ptr(void) {
+	return (uint32_t) (uintptr_t) transition_cell_counts;
+}
+
+uint32_t transition_cell_overflows_ptr(void) {
+	return (uint32_t) (uintptr_t) transition_cell_overflows;
+}
+
+int32_t run_transition_cell_capture_checks(void) {
+	int16_t x, y, index;
+	uint16_t cell;
+	static const uint8_t elements[4] = {
+		ZOO_E_EMPTY, ZOO_E_NORMAL, ZOO_E_SOLID, ZOO_E_TEXT_WHITE
+	};
+
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	memset(transition_cell_events, 0, sizeof(transition_cell_events));
+	memset(transition_cell_counts, 0, sizeof(transition_cell_counts));
+	memset(transition_cell_overflows, 0, sizeof(transition_cell_overflows));
+	state.d_video = &video;
+	video.func_write = test_video_write;
+	video.monochrome = false;
+	zoo_world_create(&state);
+	zoo_board_create(&state);
+	state.board.info.is_dark = false;
+	state.world.info.torch_ticks = 0;
+	state.board.stats[0].x = 30;
+	state.board.stats[0].y = 12;
+	for (x = 1; x <= ZOO_BOARD_WIDTH; x++) {
+		for (y = 1; y <= ZOO_BOARD_HEIGHT; y++) {
+			zoo_tile *tile = &state.board.tiles[x][y];
+			tile->element = elements[(x * 7 + y * 13) % 4];
+			tile->color = (uint8_t) ((x * 3 + y * 5) & 0xFF);
+		}
+	}
+	for (index = 0; index < ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT; index++) {
+		cell = (uint16_t) ((index * 37) % (ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT));
+		state.transition_order[index] = cell;
+	}
+
+	transition_cell_capture_enabled = 1;
+	transition_cell_case_index = 0;
+	transition_cell_event_count = 0;
+	transition_cell_event_overflow = 0;
+	zoo_board_draw_fill_transition(&state, 0x44);
+	transition_cell_counts[0] = (int16_t) transition_cell_event_count;
+	transition_cell_overflows[0] = (int16_t) transition_cell_event_overflow;
+
+	transition_cell_case_index = 1;
+	transition_cell_event_count = 0;
+	transition_cell_event_overflow = 0;
+	zoo_board_draw_transition(&state);
+	transition_cell_counts[1] = (int16_t) transition_cell_event_count;
+	transition_cell_overflows[1] = (int16_t) transition_cell_event_overflow;
+	transition_cell_capture_enabled = 0;
+	return 0;
+}
 
 uint32_t transition_table_output_ptr(void) {
 	return (uint32_t) (uintptr_t) transition_table_outputs;
