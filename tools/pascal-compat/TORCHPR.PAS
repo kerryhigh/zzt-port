@@ -1,8 +1,24 @@
 program TorchTouchProbe;
 uses Crt, Video, GameVars, Elements, Sounds, Game;
+var
+	captureCell: boolean;
+	capturedCellCount: integer;
+	capturedCellX, capturedCellY, capturedCellColor, capturedCellCharacter: byte;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
+	if captureCell and (x = 9) and (y = 9) then begin
+		capturedCellCount := capturedCellCount + 1;
+		if capturedCellCount = 1 then begin
+			capturedCellX := x;
+			capturedCellY := y;
+			capturedCellColor := color;
+			if Length(text) > 0 then
+				capturedCellCharacter := Ord(text[1])
+			else
+				capturedCellCharacter := 0;
+		end;
+	end;
 end;
 {$F-}
 var
@@ -45,7 +61,10 @@ begin
 	Board.Tiles[10][10].Color := $2E;
 	deltaX := 2;
 	deltaY := -1;
+	captureCell := true;
+	capturedCellCount := 0;
 	ElementDefs[E_TORCH].TouchProc(10, 10, 0, deltaX, deltaY);
+	captureCell := false;
 	if World.Info.Torches <> -32768 then Halt(1);
 	if Board.Tiles[10][10].Element <> E_EMPTY then Halt(2);
 	if Board.Tiles[10][10].Color <> $2E then Halt(3);
@@ -66,6 +85,8 @@ begin
 		Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ',
 		Ord(SoundBuffer[3]), ' ', Ord(SoundBuffer[4]), ' ',
 		Ord(SoundBuffer[5]), ' ', Ord(SoundBuffer[6]), ' ', deltaX, ' ', deltaY);
+	WriteLn(output, 'torch-cell ', capturedCellCount, ' ', capturedCellX, ' ',
+		capturedCellY, ' ', capturedCellColor, ' ', capturedCellCharacter);
 
 	BoardCreate;
 	World.Info.Torches := 0;
@@ -77,7 +98,10 @@ begin
 	Board.Tiles[10][10].Color := $2E;
 	deltaX := 2;
 	deltaY := -1;
+	captureCell := true;
+	capturedCellCount := 0;
 	ElementDefs[E_TORCH].TouchProc(10, 10, 0, deltaX, deltaY);
+	captureCell := false;
 	if World.Info.Torches <> 1 then Halt(11);
 	if Board.Tiles[10][10].Element <> E_EMPTY then Halt(12);
 	if Board.Tiles[10][10].Color <> $2E then Halt(13);
@@ -92,6 +116,8 @@ begin
 		Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ',
 		Ord(SoundBuffer[3]), ' ', Ord(SoundBuffer[4]), ' ',
 		Ord(SoundBuffer[5]), ' ', Ord(SoundBuffer[6]), ' ', deltaX, ' ', deltaY);
+	WriteLn(output, 'torch-repeat-cell ', capturedCellCount, ' ', capturedCellX, ' ',
+		capturedCellY, ' ', capturedCellColor, ' ', capturedCellCharacter);
 	Close(output);
 	Dispose(IoTmpBuf);
 end.

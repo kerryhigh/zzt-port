@@ -58,6 +58,11 @@ static int16_t bullet_tick_outputs[11 * 32];
 static int16_t bomb_touch_outputs[3 * 28];
 static int16_t torch_touch_message_outputs[19];
 static int16_t torch_touch_repeat_outputs[16];
+static int16_t torch_touch_cell_outputs[2 * 5];
+static bool torch_touch_cell_capture_enabled;
+static int torch_touch_cell_case_index;
+static int torch_touch_cell_event_count;
+static int torch_touch_cell_event_overflow;
 static int16_t item_touch_outputs[4 * 19];
 static int16_t item_touch_message_state_outputs[4 * 25];
 static int16_t item_touch_message_text_outputs[4 * 60];
@@ -623,6 +628,18 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (torch_touch_cell_capture_enabled && x == 9 && y == 9) {
+		int offset = torch_touch_cell_case_index * 5;
+		if (torch_touch_cell_event_count == 0) {
+			torch_touch_cell_outputs[offset + 1] = x;
+			torch_touch_cell_outputs[offset + 2] = y;
+			torch_touch_cell_outputs[offset + 3] = color;
+			torch_touch_cell_outputs[offset + 4] = character;
+		} else {
+			torch_touch_cell_event_overflow = 1;
+		}
+		torch_touch_cell_event_count++;
+	}
 	if (duplicator_tick_cell_capture_enabled) {
 		int case_base = duplicator_tick_cell_case_index * DUPLICATOR_TICK_CELL_OUTPUT_STRIDE;
 		if (duplicator_tick_cell_event_count < DUPLICATOR_TICK_CELL_EVENT_CAPACITY) {
@@ -6026,8 +6043,8 @@ static int check_torch_touch(void) {
 	state.board.tiles[10][10].element = ZOO_E_EMPTY;
 	state.board.tiles[30][12].element = ZOO_E_PLAYER;
 	state.board.tiles[30][12].color = 0x1F;
-	state.board.tiles[11][10].element = ZOO_E_TORCH;
-	state.board.tiles[11][10].color = 0x2E;
+	state.board.tiles[10][10].element = ZOO_E_TORCH;
+	state.board.tiles[10][10].color = 0x2E;
 	state.world.info.torches = INT16_MAX;
 	state.game_state = GS_PLAY;
 	state.tick_duration = 4;
@@ -6037,10 +6054,17 @@ static int check_torch_touch(void) {
 	sidebar_update_count = 0;
 	sidebar_update_flags = 0;
 
-	zoo_element_defs[ZOO_E_TORCH].touch_func(&state, 11, 10, 0, &dx, &dy);
+	torch_touch_cell_case_index = 0;
+	torch_touch_cell_event_count = 0;
+	torch_touch_cell_event_overflow = 0;
+	torch_touch_cell_capture_enabled = true;
+	zoo_element_defs[ZOO_E_TORCH].touch_func(&state, 10, 10, 0, &dx, &dy);
+	torch_touch_cell_capture_enabled = false;
+	torch_touch_cell_outputs[0] = torch_touch_cell_event_count;
+	if (torch_touch_cell_event_count != 1 || torch_touch_cell_event_overflow) return 80;
 	if (state.world.info.torches != INT16_MIN) return 1;
-	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
-		|| state.board.tiles[11][10].color != 0x2E) return 2;
+	if (state.board.tiles[10][10].element != ZOO_E_EMPTY
+		|| state.board.tiles[10][10].color != 0x2E) return 2;
 	if (state.board.info.io_message_length != sizeof(expected_message) - 1)
 		return 100 + state.board.info.io_message_length;
 	for (i = 0; i < (int) sizeof(expected_message) - 1; i++) {
@@ -6059,8 +6083,8 @@ static int check_torch_touch(void) {
 	{
 		int16_t *out = torch_touch_message_outputs;
 		*out++ = state.world.info.torches;
-		*out++ = state.board.tiles[11][10].element;
-		*out++ = state.board.tiles[11][10].color;
+		*out++ = state.board.tiles[10][10].element;
+		*out++ = state.board.tiles[10][10].color;
 		*out++ = state.board.info.io_message_length;
 		*out++ = state.msg_flags.torch;
 		*out++ = state.board.stat_count;
@@ -6080,8 +6104,8 @@ static int check_torch_touch(void) {
 	state.board.stats[0].y = 12;
 	state.board.tiles[10][10].element = ZOO_E_EMPTY;
 	state.board.tiles[30][12].element = ZOO_E_PLAYER;
-	state.board.tiles[11][10].element = ZOO_E_TORCH;
-	state.board.tiles[11][10].color = 0x2E;
+	state.board.tiles[10][10].element = ZOO_E_TORCH;
+	state.board.tiles[10][10].color = 0x2E;
 	state.world.info.torches = 0;
 	state.game_state = GS_PLAY;
 	state.tick_duration = 4;
@@ -6093,9 +6117,16 @@ static int check_torch_touch(void) {
 	dx = 2;
 	dy = -1;
 
-	zoo_element_defs[ZOO_E_TORCH].touch_func(&state, 11, 10, 0, &dx, &dy);
-	if (state.world.info.torches != 1 || state.board.tiles[11][10].element != ZOO_E_EMPTY
-		|| state.board.tiles[11][10].color != 0x2E) return 30;
+	torch_touch_cell_case_index = 1;
+	torch_touch_cell_event_count = 0;
+	torch_touch_cell_event_overflow = 0;
+	torch_touch_cell_capture_enabled = true;
+	zoo_element_defs[ZOO_E_TORCH].touch_func(&state, 10, 10, 0, &dx, &dy);
+	torch_touch_cell_capture_enabled = false;
+	torch_touch_cell_outputs[5] = torch_touch_cell_event_count;
+	if (torch_touch_cell_event_count != 1 || torch_touch_cell_event_overflow) return 81;
+	if (state.world.info.torches != 1 || state.board.tiles[10][10].element != ZOO_E_EMPTY
+		|| state.board.tiles[10][10].color != 0x2E) return 30;
 	if (state.board.info.io_message_length != 0 || state.board.stat_count != 0
 		|| state.msg_flags.torch) return 31;
 	if (sidebar_update_count != 1 || sidebar_update_flags != ZOO_SIDEBAR_UPDATE_TORCHES) return 32;
@@ -6107,8 +6138,8 @@ static int check_torch_touch(void) {
 	{
 		int16_t *out = torch_touch_repeat_outputs;
 		*out++ = state.world.info.torches;
-		*out++ = state.board.tiles[11][10].element;
-		*out++ = state.board.tiles[11][10].color;
+		*out++ = state.board.tiles[10][10].element;
+		*out++ = state.board.tiles[10][10].color;
 		*out++ = state.board.info.io_message_length;
 		*out++ = state.msg_flags.torch;
 		*out++ = state.board.stat_count;
@@ -6131,6 +6162,10 @@ uint32_t torch_touch_message_output_ptr(void) {
 
 uint32_t torch_touch_repeat_output_ptr(void) {
 	return (uint32_t) (uintptr_t) torch_touch_repeat_outputs;
+}
+
+uint32_t torch_touch_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) torch_touch_cell_outputs;
 }
 
 static int capture_item_touch_case(int row, uint8_t element, int16_t ammo,

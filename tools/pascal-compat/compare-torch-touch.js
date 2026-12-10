@@ -17,6 +17,7 @@ function parseRow(label, fieldCount) {
 }
 
 const expected = [parseRow('torch-message', 19), parseRow('torch-silent', 16)];
+const expectedCells = [parseRow('torch-cell', 5), parseRow('torch-repeat-cell', 5)];
 const names = [
   [
     'torch count', 'tile element', 'tile color', 'message length', 'first-message flag',
@@ -52,7 +53,18 @@ const names = [
       totalFields++;
     }
   }
-  console.log(`Turbo Pascal versus production ElementTorchTouch: first-use and repeat state/sound match 2/2 cases and ${totalFields}/35 fields.`);
+  const cellPointer = instance.exports.torch_touch_cell_output_ptr();
+  const cellNames = ['matching-coordinate write count', 'video x', 'video y', 'DOS color attribute', 'CP437 character'];
+  for (let rowIndex = 0; rowIndex < expectedCells.length; rowIndex++) {
+    const actual = new Int16Array(instance.exports.memory.buffer, cellPointer + rowIndex * 5 * 2, 5);
+    for (let i = 0; i < 5; i++) {
+      if (actual[i] !== expectedCells[rowIndex][i]) {
+        throw new Error(`Torch-touch ${rowIndex === 0 ? 'first-use' : 'repeat'} cell ${cellNames[i]} differs: production=${actual[i]}, Turbo Pascal=${expectedCells[rowIndex][i]}`);
+      }
+      totalFields++;
+    }
+  }
+  console.log(`Turbo Pascal versus production ElementTorchTouch: first-use and repeat state/sound/cell output match 2/2 routes and ${totalFields}/45 fields, including two exact BoardDrawTile writes.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

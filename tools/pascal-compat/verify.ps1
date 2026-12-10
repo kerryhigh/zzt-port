@@ -6153,12 +6153,22 @@ if ($TorchTouchOnly) {
 	}
 	Write-Host 'Compiling and running the focused direct Turbo Pascal Torch-touch probe.'
 	Invoke-DosboxSession 'TORCH-COMPILE' @('TPC.EXE /B /EBIN /UBIN TORCHPR.PAS > TORCHPR.LOG') 'max'
-	Invoke-DosboxSession 'TORCH-RUN' @('BIN\TORCHPR.EXE') 'max'
-
 	$torchOutput = Join-Path $stageRoot 'TORCH.OUT'
-	if (-not (Test-Path -LiteralPath $torchOutput -PathType Leaf)) {
-		throw "Focused Torch-touch probe did not write TORCH.OUT. See $stageRoot\TORCH-RUN.LOG."
+	$torchCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('TORCH-RUN-A', 'TORCH-RUN-B')) {
+		if (Test-Path -LiteralPath $torchOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $torchOutput -Force
+		}
+		Invoke-DosboxSession $runName @('BIN\TORCHPR.EXE') 'max'
+		if (-not (Test-Path -LiteralPath $torchOutput -PathType Leaf)) {
+			throw "Focused Torch-touch probe did not write TORCH.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$torchCaptures.Add([IO.File]::ReadAllBytes($torchOutput))
 	}
+	if ([Convert]::ToBase64String($torchCaptures[0]) -cne [Convert]::ToBase64String($torchCaptures[1])) {
+		throw 'Direct Turbo Pascal Torch-touch captures differ across two fresh DOSBox-X sessions.'
+	}
+	Write-Host 'Direct Turbo Pascal Torch-touch capture repeated byte-identically in two fresh DOSBox-X sessions.'
 
 	Push-Location $repoRoot
 	try {

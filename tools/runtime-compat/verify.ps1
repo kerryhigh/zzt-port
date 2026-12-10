@@ -532,7 +532,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_door_touch_sound_capture_checks', '-Wl,--export=door_touch_sound_output_ptr', '-Wl,--export=door_touch_message_output_ptr',
 	'-Wl,--export=run_black_key_message_capture_checks', '-Wl,--export=black_key_message_output_ptr',
 	'-Wl,--export=run_key_touch_message_capture_checks', '-Wl,--export=key_touch_message_output_ptr',
-	'-Wl,--export=run_torch_touch_capture_checks', '-Wl,--export=torch_touch_message_output_ptr', '-Wl,--export=torch_touch_repeat_output_ptr',
+	'-Wl,--export=run_torch_touch_capture_checks', '-Wl,--export=torch_touch_message_output_ptr', '-Wl,--export=torch_touch_repeat_output_ptr', '-Wl,--export=torch_touch_cell_output_ptr',
 	'-Wl,--export=run_item_touch_capture_checks', '-Wl,--export=item_touch_output_ptr',
 	'-Wl,--export=run_item_touch_message_capture_checks', '-Wl,--export=item_touch_message_state_output_ptr', '-Wl,--export=item_touch_message_text_output_ptr',
 	'-Wl,--export=run_energizer_touch_capture_checks', '-Wl,--export=energizer_touch_state_output_ptr', '-Wl,--export=energizer_touch_message_output_ptr', '-Wl,--export=energizer_touch_sound_output_ptr',

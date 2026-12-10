@@ -571,11 +571,38 @@ BOARD_PREPARE_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+TORCH_TOUCH_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/TORCHPR.PAS",
+        "tools/pascal-compat/compare-torch-touch.js",
+        "tools/pascal-compat/verify.ps1 -TorchTouchOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-torch-touch-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-torch-touch-cell-writes.md",
+    "verification_result": (
+        "Two fresh TP 5.5/DOSBox-X sessions repeated the 184-byte TORCH capture byte-for-byte. "
+        "Two final current D/DP comparisons passed 2/2 routes and 45/45 fields each: first-use and repeat "
+        "state/sound fields plus one exact ordered cell write per route at (9,9), attribute $0F, CP437 space. "
+        "The focused runtime suite passed on all three invocations. One earlier comparison exposed a stale "
+        "test-harness state-field coordinate; it was corrected and is not an unexplained engine mismatch. "
+        "This verifies ELEMENTS.PAS:1171 for these two routes only; AC002 remains partial, AC005 remains "
+        "pending, and no integrated replay credit is claimed."
+    ),
+}
+
 
 DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1002): BOARD_PREPARE_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1171): TORCH_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 494): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 498): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1034): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,
