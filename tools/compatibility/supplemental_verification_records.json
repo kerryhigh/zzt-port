@@ -5490,8 +5490,12 @@
         "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopScriptEntryPushOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe (two successful focused runs; exit 0)"
       ],
       "oracle_interventions": "Direct Pascal fixture setup initializes the board row, Object and Boulder stats, and OOP script bytes; VideoWriteText is replaced by a no-op to suppress display output. The reconstructed OOP.PAS routine is not patched. The production comparator calls the shared OOP interpreter and movement/push routines. No RNG, clock, allocator history, or hardware output is substituted.",
-      "published_source_commit": null,
-      "differential_comparisons_passed": 2
+      "published_source_commit": "357bc86a21fa1b65bef28109fd90877cd837a579",
+      "differential_comparisons_passed": 2,
+      "published_source_tree_sha": "83e4a76f90063b2d594f5d28c50a1e4fd0479ead",
+      "published_parent": "a17c5a118c077d5601fc77679f431f3f8191e618",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true
     }
   ]
 }
