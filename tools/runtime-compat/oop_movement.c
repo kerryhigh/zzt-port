@@ -302,8 +302,13 @@ static int16_t element_move_outputs[ELEMENT_MOVE_CASE_COUNT * ELEMENT_MOVE_OUTPU
 #define OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY 4096
 static int16_t oop_stat_board_change_outputs[OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY];
 static int oop_stat_board_change_output_count_value;
-#define OOP_BOARD_PREPARE_OUTPUT_FIELDS 67
+#define OOP_BOARD_PREPARE_CELL_EVENT_CAPACITY 16
+#define OOP_BOARD_PREPARE_OUTPUT_FIELDS 100
 static int16_t oop_board_prepare_outputs[OOP_BOARD_PREPARE_OUTPUT_FIELDS];
+static int oop_board_prepare_cell_capture_enabled;
+static int oop_board_prepare_cell_event_count;
+static int oop_board_prepare_cell_event_overflow;
+static int16_t oop_board_prepare_cell_events[OOP_BOARD_PREPARE_CELL_EVENT_CAPACITY * 4];
 // 16 live shared-script fields followed by 26 fields from the valid world reloaded after WorldUnload.
 #define OOP_BIND_WORLD_UNLOAD_OUTPUT_FIELDS 42
 static int16_t oop_bind_world_unload_outputs[OOP_BIND_WORLD_UNLOAD_OUTPUT_FIELDS];
@@ -669,6 +674,18 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 			stat_move_cell_event_overflow = 1;
 		}
 		stat_move_cell_event_count++;
+	}
+	if (oop_board_prepare_cell_capture_enabled) {
+		if (oop_board_prepare_cell_event_count < OOP_BOARD_PREPARE_CELL_EVENT_CAPACITY) {
+			int offset = oop_board_prepare_cell_event_count * 4;
+			oop_board_prepare_cell_events[offset] = x;
+			oop_board_prepare_cell_events[offset + 1] = y;
+			oop_board_prepare_cell_events[offset + 2] = color;
+			oop_board_prepare_cell_events[offset + 3] = character;
+		} else {
+			oop_board_prepare_cell_event_overflow = 1;
+		}
+		oop_board_prepare_cell_event_count++;
 	}
 	if (conveyor_tick_write_capture_enabled) {
 		if (conveyor_tick_write_count < CONVEYOR_TICK_WRITE_CAPACITY) {
@@ -10042,6 +10059,7 @@ int32_t oop_stat_board_change_output_count(void) {
 
 static void capture_board_prepare_snapshot(int16_t **out, int16_t scenario_id,
 	bool modified, int16_t x, int16_t y) {
+	int event;
 	*(*out)++ = scenario_id;
 	*(*out)++ = modified ? 1 : 0;
 	*(*out)++ = state.board.stat_count;
@@ -10060,6 +10078,20 @@ static void capture_board_prepare_snapshot(int16_t **out, int16_t scenario_id,
 		*(*out)++ = -1;
 		*(*out)++ = -1;
 	}
+	*(*out)++ = (int16_t) oop_board_prepare_cell_event_count;
+	for (event = 0; event < oop_board_prepare_cell_event_count; ++event) {
+		int offset = event * 4;
+		*(*out)++ = oop_board_prepare_cell_events[offset];
+		*(*out)++ = oop_board_prepare_cell_events[offset + 1];
+		*(*out)++ = oop_board_prepare_cell_events[offset + 2];
+		*(*out)++ = oop_board_prepare_cell_events[offset + 3];
+	}
+}
+
+static void reset_board_prepare_cell_capture(void) {
+	oop_board_prepare_cell_capture_enabled = 0;
+	oop_board_prepare_cell_event_count = 0;
+	oop_board_prepare_cell_event_overflow = 0;
 }
 
 int32_t run_oop_board_prepare_capture_checks(void) {
@@ -10074,6 +10106,8 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 
 	/* Player/stat 0 is refused, but Pascal still redraws the original tile. */
 	reset_movement_state("");
+	/* zoo_state_init and Pascal InitElementDefs both start with player glyph 2. */
+	state.player_character = 2;
 	state.board.stat_count = 0;
 	x = 30;
 	y = 12;
@@ -10082,7 +10116,11 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 	state.board.tiles[x][y].element = ZOO_E_PLAYER;
 	state.board.tiles[x][y].color = zoo_element_defs[ZOO_E_PLAYER].color;
 	video_write_count = 0;
+	reset_board_prepare_cell_capture();
+	oop_board_prepare_cell_capture_enabled = 1;
 	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	oop_board_prepare_cell_capture_enabled = 0;
+	if (oop_board_prepare_cell_event_overflow) return 3;
 	capture_board_prepare_snapshot(&out, 1, modified, x, y);
 
 	/* Removing stat 1 restores its under-water tile and updates both links. */
@@ -10106,7 +10144,11 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 	state.board.tiles[22][10].color = 0x3C;
 	state.current_stat_tick = 2;
 	video_write_count = 0;
+	reset_board_prepare_cell_capture();
+	oop_board_prepare_cell_capture_enabled = 1;
 	modified = zoo_board_prepare_tile_for_placement(&state, 20, 10);
+	oop_board_prepare_cell_capture_enabled = 0;
+	if (oop_board_prepare_cell_event_overflow) return 3;
 	capture_board_prepare_snapshot(&out, 2, modified, 20, 10);
 
 	/* A non-stat solid is emptied while the Pascal color byte survives. */
@@ -10117,7 +10159,11 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 	state.board.tiles[x][y].element = ZOO_E_SOLID;
 	state.board.tiles[x][y].color = 0x4E;
 	video_write_count = 0;
+	reset_board_prepare_cell_capture();
+	oop_board_prepare_cell_capture_enabled = 1;
 	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	oop_board_prepare_cell_capture_enabled = 0;
+	if (oop_board_prepare_cell_event_overflow) return 3;
 	capture_board_prepare_snapshot(&out, 3, modified, x, y);
 
 	/* The source-defined PlaceableOnTop water tile remains intact. */
@@ -10128,7 +10174,11 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 	state.board.tiles[x][y].element = ZOO_E_WATER;
 	state.board.tiles[x][y].color = 0x2F;
 	video_write_count = 0;
+	reset_board_prepare_cell_capture();
+	oop_board_prepare_cell_capture_enabled = 1;
 	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	oop_board_prepare_cell_capture_enabled = 0;
+	if (oop_board_prepare_cell_event_overflow) return 3;
 	capture_board_prepare_snapshot(&out, 4, modified, x, y);
 
 	/* Removing a zero-length alias through the real caller preserves its script allocation. */
@@ -10148,9 +10198,13 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 		|| state.board.stats[2].data != original_data) return 2;
 	state.current_stat_tick = 2;
 	video_write_count = 0;
+	reset_board_prepare_cell_capture();
+	oop_board_prepare_cell_capture_enabled = 1;
 	x = 20;
 	y = 10;
 	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	oop_board_prepare_cell_capture_enabled = 0;
+	if (oop_board_prepare_cell_event_overflow) return 3;
 	*out++ = 5;
 	*out++ = modified ? 1 : 0;
 	*out++ = state.board.stat_count;
@@ -10163,6 +10217,17 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 	*out++ = state.board.stats[1].data_len;
 	*out++ = state.board.stats[1].data == original_data ? 1 : 0;
 	*out++ = state.board.stats[1].data != NULL ? (uint8_t) state.board.stats[1].data[0] : -1;
+	*out++ = (int16_t) oop_board_prepare_cell_event_count;
+	{
+		int event;
+		for (event = 0; event < oop_board_prepare_cell_event_count; ++event) {
+			int offset = event * 4;
+			*out++ = oop_board_prepare_cell_events[offset];
+			*out++ = oop_board_prepare_cell_events[offset + 1];
+			*out++ = oop_board_prepare_cell_events[offset + 2];
+			*out++ = oop_board_prepare_cell_events[offset + 3];
+		}
+	}
 
 	memset(&template_stat, 0, sizeof(template_stat));
 	template_stat.data = (char *) replacement_source;

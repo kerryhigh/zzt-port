@@ -35,10 +35,10 @@ GROUPS = {
     "shared_board_draw_calls": group(
         "shared_engine_output", "partial", "D+DP+I",
         ["third_party/libzoo/src/libzoo/zoo_stat_move", "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "tools/runtime-compat/oop_movement.c::test_video_write"],
-        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/STATMOVE.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/CONVPRB.PAS", "tools/pascal-compat/CENTIPR.PAS", "tools/pascal-compat/BLINKPRB.PAS", "tools/pascal-compat/compare-stat-move.js", "tools/pascal-compat/compare-board-border-output.js", "tools/pascal-compat/compare-conveyor-tick.js", "tools/pascal-compat/compare-centipede-tick.js", "tools/pascal-compat/compare-blink-wall-tick.js", "tools/pascal-compat/verify.ps1", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
-        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-add-remove-stat-cell-writes.md", SOURCE_AUDIT],
-        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 writes), the Conveyor callback matrix including nested ring-copy/source-clear calls and CW/CCW wrapper redraws (53 writes), the Centipede head tick call (36 writes), MoveStat's player redraw/torch-difference sites (164 ordered writes), and RemoveStat/AddStat restoration and reuse routes (six writes). The remaining caller/branch event matrix is still open.",
-        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out", "tools/pascal-compat/CONV-TICK.EXPECTED", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/STATMOVE.PAS", "tools/pascal-compat/STATPREP.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/CONVPRB.PAS", "tools/pascal-compat/CENTIPR.PAS", "tools/pascal-compat/BLINKPRB.PAS", "tools/pascal-compat/compare-stat-move.js", "tools/pascal-compat/compare-stat-prepare.js", "tools/pascal-compat/compare-board-border-output.js", "tools/pascal-compat/compare-conveyor-tick.js", "tools/pascal-compat/compare-centipede-tick.js", "tools/pascal-compat/compare-blink-wall-tick.js", "tools/pascal-compat/verify.ps1", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-add-remove-stat-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-writes.md", SOURCE_AUDIT],
+        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 writes), the Conveyor callback matrix including nested ring-copy/source-clear calls and CW/CCW wrapper redraws (53 writes), the Centipede head tick call (36 writes), MoveStat's player redraw/torch-difference sites (164 ordered writes), RemoveStat/AddStat restoration and reuse routes (six writes), and BoardPrepareTileForPlacement's five direct-Pascal calls (seven writes). The remaining caller/branch event matrix is still open.",
+        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-events.out", "tools/pascal-compat/CONV-TICK.EXPECTED", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out"],
     ),
     "editor_board_draw_calls": group(
         "presentation_adapter", "presentation_only", "S",
@@ -545,10 +545,37 @@ ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+BOARD_PREPARE_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_prepare_tile_for_placement",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_oop_board_prepare_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/STATPREP.PAS",
+        "tools/pascal-compat/compare-stat-prepare.js",
+        "tools/pascal-compat/verify.ps1 -BoardPrepareOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-writes.md",
+    "verification_result": (
+        "Two fresh compiled-Pascal sessions repeated the 262-byte STATPREP capture byte-for-byte. "
+        "One current D/DP comparison matched all 100 fields over five real BoardPrepareTileForPlacement "
+        "calls and seven ordered writes (28 x/y/DOS-attribute/CP437 fields). The routes cover player-stat "
+        "refusal, nested RemoveStat plus unconditional redraw, solid clearing, placeable water, and the "
+        "zero-length alias route. The focused runtime suite passed. This verifies GAME.PAS:1002 for these "
+        "routes only; AC002 remains partial, AC005 remains pending, and no integrated replay credit is claimed."
+    ),
+}
+
 
 DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1002): BOARD_PREPARE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 494): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 498): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1034): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,

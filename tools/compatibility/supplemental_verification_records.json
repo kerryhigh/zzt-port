@@ -7334,6 +7334,118 @@
       "blocker_closure_credit": false,
       "published_source_commit": "81c4439ad7e1fa9dc3ef7e64cb7672ce8dedc3e9",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-10-e2-08-board-prepare-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_callsite_ids": [
+        "E2-08-DRAW-GAME-1002"
+      ],
+      "routine": "BoardPrepareTileForPlacement unconditional tile redraw",
+      "evidence_class": "D+DP",
+      "result": "passed",
+      "acceptance_case_status": "partial",
+      "source_revision": "5e4dc7d1e802d2314cde940a1e9a69c6c4bbb8a1",
+      "source_tree_sha": "e30185ce5e07bb3c4e0bbb58328c5e9419d4171b",
+      "local_source_commit": "5e4dc7d1e802d2314cde940a1e9a69c6c4bbb8a1",
+      "local_source_tree_sha": "e30185ce5e07bb3c4e0bbb58328c5e9419d4171b",
+      "published_revision": "e52d92939086fdfed21f509bc13125bee48a14ef",
+      "published_parent": "81c4439ad7e1fa9dc3ef7e64cb7672ce8dedc3e9",
+      "published_tree_sha": "e30185ce5e07bb3c4e0bbb58328c5e9419d4171b",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": true,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "d9bc87d5c2b5cf33b40279dfa9acf6117fb7abe5f729ab42591ac946f5560567",
+      "direct_pascal_sessions": 8,
+      "direct_pascal_sessions_passed": 8,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 262,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-board-prepare/STATPREP1.OUT",
+        "build/pascal-compat-board-prepare/STATPREP2.OUT"
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-events.out",
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "dd6954882953a11cb4a4c80c0c85a51e38c229ca",
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 3,
+      "direct_differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        1,
+        1,
+        0
+      ],
+      "cases_matched": 5,
+      "cases_total": 5,
+      "fields_matched": 100,
+      "fields_total": 100,
+      "ordered_cell_writes_matched": 7,
+      "ordered_cell_writes_total": 7,
+      "event_fields_matched": 28,
+      "event_fields_total": 28,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 4,
+      "runtime_suite_runs_passed": 4,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 303107,
+      "production_wasm_sha256": "14b09edcda6a6ae2ab4811a03aedc7e3de474bd30368b2f0d97291c35e80d95e",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 2,
+      "initial_diagnostic": "One early invocation stopped before direct comparison because of a comparator syntax typo. Two direct Pascal/production attempts then found test-harness-only issues: the controlled player glyph was left at zero instead of zoo_state_init/Pascal default 2, and production alias-route events were appended after the replacement AddStat instead of at the BoardPrepare call boundary. The harness and comparator were corrected; the final direct comparison passed all 100 fields and seven writes.",
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-writes.md",
+      "summary": "After correcting two test-harness diagnostics and an earlier comparator syntax typo, the final direct compiled-Pascal/production run matched all 100 fields across five BoardPrepareTileForPlacement calls and seven ordered writes (28 event fields). Two fresh Pascal sessions repeated the 262-byte capture; the runtime suite passed on all four focused invocations. GAME.PAS:1002 now has D/DP cell-write evidence; AC002 remains partial, AC005 pending, with no acceptance, integrated-replay, clean-suite, or blocker-closure credit.",
+      "detail": "Observed writes in source order: player refusal (29,11,31,2); nested RemoveStat plus outer draw over water (19,9,31,176) twice; solid clearing (24,9,15,32); placeable water (25,9,47,176); zero-length alias removal plus outer draw (19,9,15,32) twice. The comparator requires write counts 1,2,1,1,2 and compares every coordinate, attribute, and CP437 byte.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "ndk_clang": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 303107,
+        "sha256": "14b09edcda6a6ae2ab4811a03aedc7e3de474bd30368b2f0d97291c35e80d95e"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "813a7be5847410b5c592453532a716d1203038851dca3e1df7ce3dd274453ebe",
+        "comparator_sha256": "d95c92fae0d50c5c712e5a63ba919fa9469d9ceacbeb9831906a9952e8853fd6",
+        "pascal_verifier_sha256": "7a58f6fdcc412afa9d62ccf5fef393f14d860ea7d2213fc08e4515d2eda49946",
+        "production_capture_harness_sha256": "bb62a48a79644aa72fb396a223f15580d7980a86378bbb2646d98451ac8ada30",
+        "runtime_verifier_sha256": "bbd78b8a4216bd7073c5de7d54929417a8c2f050a598f5a56f115d2c467de5de"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardPrepareOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (final exit 0)",
+        "node tools/pascal-compat/compare-stat-prepare.js STATPREP1.OUT STATPREP2.OUT oop_movement.wasm (final invocation exit 0; three invocations total)"
+      ],
+      "oracle_interventions": "STATPREP.PAS assigns an output-only VideoWriteText callback and captures ordered writes while five controlled calls to the unchanged BoardPrepareTileForPlacement routine execute. It sets deterministic tile/stat state and preserves the source-defined call order. Production invokes the actual shared board-preparation, stat-removal, tile-draw, and video callback routines. The production test harness initializes player_character to the original default value 2. No gameplay implementation, RNG, clock, allocator outcome, pointer equality, or hardware output was substituted.",
+      "blocker_closure_credit": false,
+      "published_source_commit": "e52d92939086fdfed21f509bc13125bee48a14ef",
+      "differential_comparisons_passed": 1
     }
   ]
 }
