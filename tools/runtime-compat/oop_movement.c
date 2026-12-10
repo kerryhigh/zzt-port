@@ -176,6 +176,11 @@ static int pushable_touch_cell_event_overflow;
 #define PLAYER_TICK_SOUND_CASE_COUNT 2
 #define PLAYER_TICK_SOUND_OUTPUT_STRIDE 24
 static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (PLAYER_TICK_SOUND_CASE_COUNT * PLAYER_TICK_SOUND_OUTPUT_STRIDE) + (4 * 2) + (6 * 2) + (7 * 2) + (16 * 2) + (9 * 3) + (16 * 2) + 1 + (24 * 2 * 2)];
+#define BOARD_TILE_DRAW_CASE_COUNT 71
+#define BOARD_TILE_DRAW_OUTPUT_STRIDE 9
+static int16_t board_tile_draw_outputs[BOARD_TILE_DRAW_CASE_COUNT * BOARD_TILE_DRAW_OUTPUT_STRIDE];
+static int board_tile_draw_write_count;
+static int16_t board_tile_draw_write_values[4];
 static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
@@ -3694,6 +3699,90 @@ static void capture_star_draws(uint8_t start_color, int16_t phases, int16_t offs
 		element_draw_outputs[offset + (phase * 2)] = ch;
 		element_draw_outputs[offset + (phase * 2) + 1] = state.board.tiles[10][10].color;
 	}
+}
+
+static void test_board_tile_draw_write(zoo_video_driver *driver, int16_t x, int16_t y,
+	uint8_t color, uint8_t character) {
+	(void) driver;
+	if (board_tile_draw_write_count == 0) {
+		board_tile_draw_write_values[0] = x;
+		board_tile_draw_write_values[1] = y;
+		board_tile_draw_write_values[2] = color;
+		board_tile_draw_write_values[3] = character;
+	}
+	board_tile_draw_write_count++;
+}
+
+static int16_t capture_board_tile_case(int16_t case_id, int16_t x, int16_t y,
+	uint8_t element, uint8_t color, bool is_dark, int16_t torch_ticks,
+	int16_t player_x, int16_t player_y, bool force_darkness_off, bool monochrome,
+	int16_t tick, int16_t p1, int16_t step_x, int16_t step_y) {
+	int offset = case_id * BOARD_TILE_DRAW_OUTPUT_STRIDE;
+	int field;
+	reset_movement_state("");
+	memset(state.board.tiles, 0, sizeof(state.board.tiles));
+	memset(state.board.stats, 0, sizeof(state.board.stats));
+	state.board.stat_count = 1;
+	state.board.stats[0].x = player_x;
+	state.board.stats[0].y = player_y;
+	state.board.stats[1].x = x;
+	state.board.stats[1].y = y;
+	state.board.stats[1].cycle = 1;
+	state.board.stats[1].p1 = p1;
+	state.board.stats[1].step_x = step_x;
+	state.board.stats[1].step_y = step_y;
+	state.board.stats[1].under.element = ZOO_E_EMPTY;
+	state.board.stats[1].under.color = 0x70;
+	state.board.tiles[x][y].element = element;
+	state.board.tiles[x][y].color = color;
+	state.board.info.is_dark = is_dark;
+	state.world.info.torch_ticks = torch_ticks;
+	state.force_darkness_off = force_darkness_off;
+	state.current_tick = tick;
+	state.player_character = 2;
+	video.monochrome = monochrome;
+	video.func_write = test_board_tile_draw_write;
+	board_tile_draw_write_count = 0;
+	for (field = 0; field < 4; field++) board_tile_draw_write_values[field] = -1;
+	zoo_board_draw_tile(&state, x, y);
+	board_tile_draw_outputs[offset++] = case_id;
+	board_tile_draw_outputs[offset++] = board_tile_draw_write_count;
+	board_tile_draw_outputs[offset++] = board_tile_draw_write_count == 0 ? 0 : 1;
+	for (field = 0; field < 4; field++)
+		board_tile_draw_outputs[offset++] = board_tile_draw_write_values[field];
+	board_tile_draw_outputs[offset++] = state.board.tiles[x][y].element;
+	board_tile_draw_outputs[offset++] = state.board.tiles[x][y].color;
+	return board_tile_draw_write_count == 1 ? 0 : 1;
+}
+
+int32_t run_board_tile_draw_capture_checks(void) {
+	int16_t case_id = 0, element;
+	int16_t status = 0;
+	for (element = 0; element <= ZOO_MAX_ELEMENT; element++) {
+		status |= capture_board_tile_case(case_id, 10, 10, (uint8_t) element, 0xA6,
+			false, 0, 1, 1, false, false, 7, 5, 1, -1);
+		case_id++;
+	}
+	for (element = ZOO_E_TEXT_BLUE; element <= ZOO_E_TEXT_WHITE; element++) {
+		status |= capture_board_tile_case((int16_t) (54 + element - ZOO_E_TEXT_BLUE),
+			10, 10, (uint8_t) element, 0xA6, false, 0, 1, 1, false, true, 7, 5, 1, -1);
+	}
+	status |= capture_board_tile_case(61, 12, 12, ZOO_E_NORMAL, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(62, 12, 12, ZOO_E_PLAYER, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(63, 12, 12, ZOO_E_PASSAGE, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(64, 12, 12, ZOO_E_TORCH, 0xA6, true, 0, 1, 1, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(65, 14, 10, ZOO_E_NORMAL, 0xA6, true, 1, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(66, 10, 15, ZOO_E_NORMAL, 0xA6, true, 1, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(67, 14, 10, ZOO_E_NORMAL, 0xA6, true, 0, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(68, 14, 10, ZOO_E_NORMAL, 0xA6, true, 0, 10, 10, true, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(69, 0, 0, ZOO_E_NORMAL, 0xD4, false, 0, 10, 10, false, false, 7, 5, 1, -1);
+	status |= capture_board_tile_case(70, ZOO_BOARD_WIDTH + 1, ZOO_BOARD_HEIGHT + 1,
+		ZOO_E_NORMAL, 0xD4, false, 0, 10, 10, false, false, 7, 5, 1, -1);
+	return status;
+}
+
+uint32_t board_tile_draw_output_ptr(void) {
+	return (uint32_t) (uintptr_t) board_tile_draw_outputs;
 }
 
 int32_t run_element_draw_capture_checks(void) {

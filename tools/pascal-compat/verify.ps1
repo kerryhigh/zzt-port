@@ -34,6 +34,7 @@ param(
 	[switch]$TransporterTouchOnly,
 	[switch]$PushableTouchOnly,
 	[switch]$ElementDrawOnly,
+	[switch]$BoardTileOnly,
 	[switch]$ElementDefinitionsOnly,
     [switch]$TransitionCellsOnly,
 	[switch]$ElementMoveOnly,
@@ -270,6 +271,7 @@ $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPromptOnly) { 'pascal-compat-debug-prompt' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
 if ($PauseOnErrorOnly) { $stageName = 'pascal-compat-pause-on-error' }
+if ($BoardTileOnly) { $stageName = 'pascal-compat-board-tile' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopScriptEntryPushOnly) { $stageName = 'pascal-compat-oop-script-entry-push' }
 if ($DrawSurroundingsPhaseTwoOnly) { $stageName = 'pascal-compat-draw-phase2-breakable' }
@@ -789,6 +791,7 @@ $probeFiles = @(
     @{ Source = 'DRUMRNG.PAS'; DosName = 'DRUMRNG.PAS'; Program = 'DRUMRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'REGMSG.PAS'; DosName = 'REGMSG.PAS'; Program = 'REGMSG'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DRAWPRB.PAS'; DosName = 'DRAWPRB.PAS'; Program = 'DRAWPRB'; CompileFlags = '/B /EBIN /ISRC /USRC' },
+    @{ Source = 'TILEOUT.PAS'; DosName = 'TILEOUT.PAS'; Program = 'TILEOUT'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'MSGTIK.PAS'; DosName = 'MSGTIK.PAS'; Program = 'MSGTIK'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'PUSHDUP.PAS'; DosName = 'PUSHDUP.PAS'; Program = 'PUSHDUP'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DOORPRB.PAS'; DosName = 'DOORPRB.PAS'; Program = 'DOORPRB'; CompileFlags = '/B /EBIN /UBIN' },
@@ -7350,6 +7353,52 @@ if ($TransitionCellsOnly) {
     return
 }
 
+if ($BoardTileOnly) {
+    Write-Host 'Compiling the reconstructed Pascal engine units for the focused BoardDrawTile probe.'
+    Invoke-DosboxSession 'BOARDTILE-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TILEOUT.PAS') -Destination (Join-Path $stageRoot 'TILEOUT.PAS')
+    Invoke-DosboxSession 'BOARDTILE-COMPILE' @(
+        'TPC.EXE /B /EBIN /UBIN /ISRC /USRC TILEOUT.PAS > TILEOUT.LOG'
+    ) 'max'
+    $compileLog = Join-Path $stageRoot 'TILEOUT.LOG'
+    if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'TILEOUT.EXE') -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BoardDrawTile probe compilation failed. See $compileLog."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BOARDTILE-RUN-$sessionIndex" @('BIN\TILEOUT.EXE') 'max'
+        $probeOutput = Join-Path $stageRoot 'TILEOUT.OUT'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Turbo Pascal BoardDrawTile session $sessionIndex did not write TILEOUT.OUT."
+        }
+        Copy-Item -LiteralPath $probeOutput -Destination (Join-Path $stageRoot "TILEOUT$sessionIndex.OUT") -Force
+    }
+    $firstCapture = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'TILEOUT1.OUT'))
+    $secondCapture = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'TILEOUT2.OUT'))
+    if ($firstCapture.Length -ne $secondCapture.Length -or
+        [Convert]::ToBase64String($firstCapture) -cne [Convert]::ToBase64String($secondCapture)) {
+        throw 'Direct Pascal BoardDrawTile capture differed across two fresh DOSBox-X sessions.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-board-tile-output.js' `
+            (Join-Path $stageRoot 'TILEOUT1.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardDrawTile comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'All 71 direct Pascal BoardDrawTile cases repeated and matched production D/DP.'
+    return
+}
+
 if ($ScrollTouchOnly) {
     Set-ScrollPascalUnitHooks
     Write-Host 'Compiling and running the focused direct Turbo Pascal Scroll text-window probe.'
@@ -7988,7 +8037,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'FWDNNIL', 'SELZERO', 'SELNNIL')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'TILEOUT', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'FWDNNIL', 'SELZERO', 'SELNNIL')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -8004,7 +8053,8 @@ foreach ($probe in $probeFiles) {
         # it opens the output file. PUSHDUP performs repeated board/stat
         # allocation and callback cycles, and BINDPROB checks #BIND pointer
         # alias state. SLIMEPRB rebuilds the board between five callback
-        # cases, and DRAWPRB repeatedly captures draw/tick output. MSGTIK
+        # cases, DRAWPRB repeatedly captures draw/tick output, and TILEOUT
+        # captures every BoardDrawTile element ID and darkness branch. MSGTIK
         # captures seven message-timer render/decrement cases. TORCHPR writes
         # no output when run in the compiler's allocation history; a fresh
         # runtime session produces both expected rows. HILODPRB creates a world
@@ -10932,6 +10982,10 @@ try {
         (Join-Path $stageRoot 'DRAWPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production element draw comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-board-tile-output.js' `
+        (Join-Path $stageRoot 'TILEOUT.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardDrawTile comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-message-timer.js' `
         (Join-Path $stageRoot 'MSGTIK.OUT') `
         (Join-Path $stageRoot 'MSGCEL.OUT') `

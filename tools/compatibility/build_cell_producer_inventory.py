@@ -57,11 +57,11 @@ GROUPS = {
     ),
     "board_draw_tile_leaf": group(
         "shared_engine_output", "partial", "D+DP",
-        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo.c::zoo_default_video_write"],
-        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/DRAWPRB.PAS", "tools/runtime-compat/oop_movement.c"],
-        ["tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md", "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md", SOURCE_AUDIT],
-        "Selected direct probes compare BoardDrawTile coordinates, attributes, CP437 glyphs, fringe behavior, and caller writes. All seven leaf VideoWriteText branches are inventoried; the complete element/terrain/color matrix is not yet established.",
-        ["tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out", "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.out", "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"],
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "tools/runtime-compat/oop_movement.c::run_board_tile_draw_capture_checks", "third_party/libzoo/src/libzoo/zoo.c::zoo_default_video_write"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/DRAWPRB.PAS", "tools/pascal-compat/TILEOUT.PAS", "tools/pascal-compat/compare-board-tile-output.js", "tools/runtime-compat/oop_movement.c"],
+        ["tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md", "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md", SOURCE_AUDIT],
+        "Direct Pascal and production matched all 71 BoardDrawTile outputs: IDs 0..53 (including default slot 46), monochrome text, darkness/torch boundary branches, and valid outer tile coordinates; 639/639 output fields matched. This confirms the leaf branches in the tested contexts, not the complete source caller/event matrix or cross-product of all element states and colors; those remain open.",
+        ["tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out", "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.out", "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out"],
     ),
     "message_timer": group(
         "shared_engine_output", "verified", "D+DP",

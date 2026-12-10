@@ -9270,10 +9270,12 @@
         "tools/runtime-compat/oop_movement.c::test_sidebar_update",
         "tools/pascal-compat/REGMSG.PAS",
         "tools/compatibility/e2_08_cell_producer_inventory.json",
-        "tools/compatibility/build_cell_producer_inventory.py"
+        "tools/compatibility/build_cell_producer_inventory.py",
+        "tools/pascal-compat/TILEOUT.PAS",
+        "tools/pascal-compat/compare-board-tile-output.js"
       ],
-      "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output.",
-      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 1 directly verified site and 77 partial D/DP sites; 184 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes and four TextWindowEdit cursor/insert-mode writes separated from shared editor/text state; 2 gameplay-transition sites remain pending for direct ordered-cell comparison or stronger source proof. E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit.",
+      "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output. Direct BoardDrawTile oracle: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out (2,215 bytes; SHA-256 4aba12ec69bf1df9f5eda821cd73c3c2a90ca9fa84641786957fd56d4c222068)",
+      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 3 directly verified sites and 77 partial D/DP sites; 184 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes and four TextWindowEdit cursor/insert-mode writes separated from shared editor/text state; the two transition producer routes now have direct ordered-cell comparisons (3,170 writes matched). E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit. A new direct D/DP leaf probe matches 71/71 BoardDrawTile cases and 639/639 emitted/state fields across element IDs 0..53, monochrome text, darkness and torch boundaries, and fringe coordinates; complete caller/event coverage and the all-colors cross-product remain open. AC005 stays pending.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -9298,7 +9300,9 @@
         "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-key-checkpoints.md",
         "tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md",
         "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md",
-        "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md"
+        "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out"
       ],
       "source_cell_callsite_inventory": "tools/compatibility/e2_08_cell_producer_inventory.json",
       "source_sound_callsite_inventory": "tools/compatibility/e2_08_sound_producer_inventory.json"
