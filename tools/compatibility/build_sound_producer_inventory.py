@@ -32,10 +32,11 @@ def evidence_group(group_id, producer, implementation, fixture, oracle, evidence
 GROUPS = {
     "pause_on_error": evidence_group(
         "E2-08-SG-PAUSE-ON-ERROR", "Editor saved-world refusal cue",
-        ["No shared production counterpart identified; original GAME.PAS::PauseOnError is called by EDITOR.PAS:746."],
-        ["third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:746"], [], [],
-        "Unverified D/DP. This editor-only path is outside gameplay producer criterion E2-08-AC003 and remains unresolved for E2-08-AC005.",
-        status="pending", evidence_class="S",
+        ["third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse_n", "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"],
+        ["tools/pascal-compat/PAUSERR.PAS", "tools/pascal-compat/compare-pause-on-error.js", "tools/runtime-compat/sound_tick.c::run_pause_on_error_sound_capture_checks", "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:746"],
+        ["tools/pascal-compat/oracle-outputs/PAUSERR.OUT"],
+        ["tools/compatibility/evidence/2026-12-10-e2-08-pause-on-error-sound.md"],
+        "The unchanged direct Pascal PauseOnError callsite captures the cue at priority 1 with its 18 parsed bytes. After an explicit SoundUninstall timer-vector intervention to prevent its real two-second delay from consuming the queue, two fresh DOSBox-X captures repeat byte-identically. The shared production SoundParse+SoundQueue operation matches all eight queue fields and all 18 bytes (26/26). This verifies the sound producer effect; editor refusal UI and delay flow are not claimed.",
     ),
     "damage_stat": evidence_group(
         "E2-08-SG-DAMAGE-STAT", "GAME.PAS::DamageStat",
@@ -400,7 +401,7 @@ def build_inventory() -> dict:
             ],
         },
         "remaining_limitations": [
-            "The single Editor.PAS caller of PauseOnError queues a refusal cue but has no direct production differential; it is outside E2-08-AC003 gameplay scope and remains pending for AC005.",
+            "The PauseOnError sound effect is directly compared through the shared SoundParse+SoundQueue APIs, but LibZoo has no equivalent editor refusal caller. This inventory does not verify the editor refusal screen or its two-second timing.",
             "This inventory covers logical SoundQueue calls only. Sound/NoSound device requests are adapter-level and are not counted in the AC003 queue-capture denominator.",
             "Sound-device waveform, PIT interrupt cadence, and audible output are environment-dependent and excluded; controlled logical timer ticks are directly compared in SOUNDTIK and TIMLIM probes.",
         ],
@@ -476,10 +477,10 @@ def main() -> int:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != output:
             print("Sound producer inventory is stale; run python tools/compatibility/build_sound_producer_inventory.py")
             return 1
-        print("Sound producer inventory audit passed: 41/41 gameplay call sites have D/DP evidence; 1 editor refusal call remains pending under AC005.")
+        print("Sound producer inventory audit passed: 41/41 gameplay call sites and 42/42 total call sites have D/DP evidence; the editor refusal sound call is verified through shared sound APIs.")
         return 0
     OUT.write_text(output, encoding="utf-8")
-    print(f"Wrote {OUT.relative_to(ROOT)}: {inventory['summary']['runtime_gameplay_callsites_verified_D_DP']}/{inventory['summary']['runtime_gameplay_callsites_total']} gameplay call sites verified; {inventory['summary']['pending_callsites']} editor-only callsite pending.")
+    print(f"Wrote {OUT.relative_to(ROOT)}: {inventory['summary']['runtime_gameplay_callsites_verified_D_DP']}/{inventory['summary']['runtime_gameplay_callsites_total']} gameplay call sites and {inventory['summary']['all_source_callsites_verified_D_DP']}/{inventory['summary']['source_callsites_total']} total call sites verified; {inventory['summary']['pending_callsites']} pending.")
     return 0
 
 

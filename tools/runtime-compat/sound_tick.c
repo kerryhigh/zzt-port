@@ -6,6 +6,7 @@
 
 static zoo_sound_driver sound_driver;
 static zoo_sound_state sound_state;
+static int32_t recorded_pause_on_error_sound_state[263];
 static int32_t recorded_sound_tick_state[10 * 5];
 static uint8_t recorded_sound_tick_count;
 static uint16_t recorded_pitch_freqs[72];
@@ -164,6 +165,36 @@ int run_sound_tick_checks(void) {
 
 uint32_t sound_tick_state_output_ptr(void) {
 	return (uint32_t) (uintptr_t) recorded_sound_tick_state;
+}
+
+int run_pause_on_error_sound_capture_checks(void) {
+	static const char input[] = "s004x114x9";
+	uint8_t parsed_pattern[255];
+	int16_t parsed_len;
+	int i;
+	int32_t *out = recorded_pause_on_error_sound_state;
+
+	parsed_len = zoo_sound_parse_n(input, (int16_t) (sizeof(input) - 1),
+		parsed_pattern, (int16_t) sizeof(parsed_pattern));
+	if (parsed_len < 0 || parsed_len > 255) return 1;
+	zoo_sound_state_init(&sound_state);
+	zoo_sound_queue(&sound_state, 1, parsed_pattern, parsed_len);
+	*out++ = sound_state.enabled ? 1 : 0;
+	*out++ = sound_state.block_queueing ? 1 : 0;
+	*out++ = sound_state.current_priority;
+	*out++ = sound_state.is_playing ? 1 : 0;
+	*out++ = (int32_t) sound_state.buffer_pos + 1;
+	*out++ = sound_state.duration_multiplier;
+	*out++ = sound_state.duration_counter;
+	*out++ = sound_state.buffer_len;
+	for (i = 0; i < 255; i++) {
+		*out++ = i < sound_state.buffer_len ? sound_state.buffer[i] : 0;
+	}
+	return 0;
+}
+
+uint32_t pause_on_error_sound_state_output_ptr(void) {
+	return (uint32_t) (uintptr_t) recorded_pause_on_error_sound_state;
 }
 
 int run_sound_pitch_table_checks(void) {

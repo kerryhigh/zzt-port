@@ -18,26 +18,34 @@
     "source_callsites_total": 42,
     "runtime_gameplay_callsites_total": 41,
     "runtime_gameplay_callsites_verified_D_DP": 41,
-    "all_source_callsites_verified_D_DP": 41,
-    "pending_callsites": 1,
+    "all_source_callsites_verified_D_DP": 42,
+    "pending_callsites": 0,
     "AC003_scope_complete": true,
-    "AC005_sound_scope_complete": false
+    "AC005_sound_scope_complete": true
   },
   "groups": {
     "pause_on_error": {
       "id": "E2-08-SG-PAUSE-ON-ERROR",
       "producer": "Editor saved-world refusal cue",
       "production_implementation": [
-        "No shared production counterpart identified; original GAME.PAS::PauseOnError is called by EDITOR.PAS:746."
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse_n",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
       ],
       "test_fixture": [
+        "tools/pascal-compat/PAUSERR.PAS",
+        "tools/pascal-compat/compare-pause-on-error.js",
+        "tools/runtime-compat/sound_tick.c::run_pause_on_error_sound_capture_checks",
         "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:746"
       ],
-      "oracle_output": [],
-      "evidence": [],
-      "evidence_class": "S",
-      "status": "pending",
-      "verification_result": "Unverified D/DP. This editor-only path is outside gameplay producer criterion E2-08-AC003 and remains unresolved for E2-08-AC005."
+      "oracle_output": [
+        "tools/pascal-compat/oracle-outputs/PAUSERR.OUT"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-pause-on-error-sound.md"
+      ],
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "verification_result": "The unchanged direct Pascal PauseOnError callsite captures the cue at priority 1 with its 18 parsed bytes. After an explicit SoundUninstall timer-vector intervention to prevent its real two-second delay from consuming the queue, two fresh DOSBox-X captures repeat byte-identically. The shared production SoundParse+SoundQueue operation matches all eight queue fields and all 18 bytes (26/26). This verifies the sound producer effect; editor refusal UI and delay flow are not claimed."
     },
     "damage_stat": {
       "id": "E2-08-SG-DAMAGE-STAT",
@@ -683,8 +691,8 @@
       "routine": "PauseOnError",
       "source_text": "SoundQueue(1, SoundParse('s004x114x9'));",
       "evidence_group": "pause_on_error",
-      "evidence_class": "S",
-      "status": "pending"
+      "evidence_class": "D+DP",
+      "status": "verified"
     },
     {
       "id": "E2-08-SP-GAME-1180",
@@ -1276,7 +1284,7 @@
     ]
   },
   "remaining_limitations": [
-    "The single Editor.PAS caller of PauseOnError queues a refusal cue but has no direct production differential; it is outside E2-08-AC003 gameplay scope and remains pending for AC005.",
+    "The PauseOnError sound effect is directly compared through the shared SoundParse+SoundQueue APIs, but LibZoo has no equivalent editor refusal caller. This inventory does not verify the editor refusal screen or its two-second timing.",
     "This inventory covers logical SoundQueue calls only. Sound/NoSound device requests are adapter-level and are not counted in the AC003 queue-capture denominator.",
     "Sound-device waveform, PIT interrupt cadence, and audible output are environment-dependent and excluded; controlled logical timer ticks are directly compared in SOUNDTIK and TIMLIM probes."
   ]

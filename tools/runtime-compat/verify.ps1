@@ -269,6 +269,7 @@ $soundTickArgs = @(
     '-Wl,--export=sound_pitch_output_ptr', '-Wl,--export=run_sound_drum_table_checks',
     '-Wl,--export=sound_drum_dispatch_output_ptr', '-Wl,--export=sound_drum_rng_output_ptr',
     '-Wl,--export=run_sound_queue_checks', '-Wl,--export=sound_queue_state_output_ptr',
+	'-Wl,--export=run_pause_on_error_sound_capture_checks', '-Wl,--export=pause_on_error_sound_state_output_ptr',
 	'-Wl,--export=run_sound_clear_queue_checks', '-Wl,--export=sound_clear_queue_state_output_ptr',
     '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',

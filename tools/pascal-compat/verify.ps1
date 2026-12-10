@@ -24,6 +24,7 @@ param(
     [switch]$OopTextWindowDispatchOnly,
     [switch]$OopDirectionsOnly,
     [switch]$OopParserOnly,
+    [switch]$PauseOnErrorOnly,
     [switch]$SoundQueueOnly,
     [switch]$SoundParseOnly,
     [switch]$SoundTickOnly,
@@ -268,6 +269,7 @@ $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPromptOnly) { 'pascal-compat-debug-prompt' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
+if ($PauseOnErrorOnly) { $stageName = 'pascal-compat-pause-on-error' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopScriptEntryPushOnly) { $stageName = 'pascal-compat-oop-script-entry-push' }
 if ($DrawSurroundingsPhaseTwoOnly) { $stageName = 'pascal-compat-draw-phase2-breakable' }
@@ -764,6 +766,7 @@ $probeFiles = @(
     @{ Source = 'PLAYERBR.PAS'; DosName = 'PLAYERBR.PAS'; Program = 'PLAYERBR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERMV.PAS'; DosName = 'PLAYERMV.PAS'; Program = 'PLAYERMV'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERKEY.PAS'; DosName = 'PLAYERKY.PAS'; Program = 'PLAYERKY'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'PAUSERR.PAS'; DosName = 'PAUSERR.PAS'; Program = 'PAUSERR'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'PAUSEMV.PAS'; DosName = 'PAUSEMV.PAS'; Program = 'PAUSEMV'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ZEROSPD.PAS'; DosName = 'ZEROSPD.PAS'; Program = 'ZEROSPD'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'PLAYERDE.PAS'; DosName = 'PLAYERDE.PAS'; Program = 'PLAYERDE'; CompileFlags = '/B /EBIN /UBIN' },
@@ -4476,6 +4479,61 @@ if ($SoundQueueOnly) {
         Pop-Location
     }
     Write-Host 'Focused SoundQueue direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($PauseOnErrorOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PAUSERR.PAS') -Destination (Join-Path $stageRoot 'PAUSERR.PAS')
+    $firstOutput = Join-Path $stageRoot 'PAUSERR-A.OUT'
+    $secondOutput = Join-Path $stageRoot 'PAUSERR-B.OUT'
+    $captureOutput = Join-Path $stageRoot 'PAUSERR.OUT'
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\PAUSERR.OUT'
+
+    Write-Host 'Compiling the direct Turbo Pascal PauseOnError call-site probe.'
+    Invoke-DosboxSession 'PAUSERR-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC PAUSERR.PAS > PAUSERR.LOG'
+    ) '3000'
+    if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'PAUSERR.EXE') -PathType Leaf)) {
+        throw "Turbo Pascal did not produce BIN\PAUSERR.EXE. See $stageRoot\PAUSERR.LOG."
+    }
+
+    foreach ($capture in @(@{ Name = 'PAUSERR-A'; Destination = $firstOutput }, @{ Name = 'PAUSERR-B'; Destination = $secondOutput })) {
+        if (Test-Path -LiteralPath $captureOutput -PathType Leaf) { Remove-Item -LiteralPath $captureOutput -Force }
+        Invoke-DosboxSession $capture.Name @('BIN\PAUSERR.EXE') '3000'
+        if (-not (Test-Path -LiteralPath $captureOutput -PathType Leaf)) {
+            throw "Direct Pascal PauseOnError run $($capture.Name) did not write PAUSERR.OUT."
+        }
+        Copy-Item -LiteralPath $captureOutput -Destination $capture.Destination -Force
+    }
+
+    $firstText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($firstOutput)).Replace("`r`n", "`n")
+    $secondText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($secondOutput)).Replace("`r`n", "`n")
+    if ($firstText -cne $secondText) {
+        throw 'PauseOnError queue state differed across two fresh DOSBox-X sessions.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        foreach ($pascalCapture in @($firstOutput, $secondOutput)) {
+            & node 'tools/pascal-compat/compare-pause-on-error.js' `
+                $pascalCapture `
+                (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
+            if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PauseOnError sound comparison failed for $pascalCapture with exit code $LASTEXITCODE." }
+        }
+    } finally {
+        Pop-Location
+    }
+
+    if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
+        throw "Pinned PauseOnError oracle output is missing: $pinnedOutput"
+    }
+    $expectedText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($pinnedOutput)).Replace("`r`n", "`n")
+    if ($secondText -cne $expectedText) {
+        throw 'Direct Pascal PauseOnError output differs from the pinned compiled-oracle capture.'
+    }
+    Write-Host 'PauseOnError direct Pascal capture repeated byte-identically and matched the pinned oracle output.'
     return
 }
 
@@ -10578,6 +10636,14 @@ try {
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "High-score compatibility suite failed with exit code $LASTEXITCODE." }
     & '.\tools\runtime-compat\verify.ps1'
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-pause-on-error.js' `
+        (Join-Path $stageRoot 'PAUSERR.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PauseOnError sound comparison failed with exit code $LASTEXITCODE." }
+    $pauseOnErrorOracleText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'oracle-outputs\PAUSERR.OUT'))).Replace("`r`n", "`n")
+    $pauseOnErrorActualText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes((Join-Path $stageRoot 'PAUSERR.OUT'))).Replace("`r`n", "`n")
+    if ($pauseOnErrorActualText -cne $pauseOnErrorOracleText) { throw 'Standard PauseOnError probe differs from the pinned compiled-Pascal oracle output.' }
+    Write-Host 'Standard PauseOnError probe matches the pinned Pascal output and shared production sound API.'
     Write-Host 'Comparing direct Turbo Pascal Randomize DOS-time seeds with the shared production conversion...'
     & node 'tools/pascal-compat/compare-randomize-time.js' `
         (Join-Path $stageRoot 'RNDMTIME.OUT') `

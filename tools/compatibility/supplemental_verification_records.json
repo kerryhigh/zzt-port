@@ -5665,6 +5665,79 @@
       "published_parent": "519269374ce31228c1f93e6b79a80fd64c17c25f",
       "published_checkpoint_verified": true,
       "published_file_read_verified": true
+    },
+    {
+      "id": "2026-12-10-e2-08-pause-on-error-sound",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC005",
+      "inventory_case": "E2-08-SP-GAME-0648",
+      "routine": "GAME.PAS::PauseOnError / EDITOR.PAS:746 sound producer",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; E2-08-AC005 remains pending",
+      "acceptance_case_status": "pending",
+      "source_revision": "55a6110eef2eb07c28aea8c96037311fd716d65a",
+      "source_tree_sha": "a7040b6304335ec28dc7ed23e35d70088fc7b83b",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 74,
+      "direct_pascal_capture_sha256": "3330119732ce7d874d130d93920d005986d25dfb2617cd80eed1ae7a118d10c0",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/PAUSERR.OUT (73 LF-normalized bytes; SHA-256 d66af1b414c540b436cf4e6407a72be8d7a7399c4d403b103a4b6d8000cf753b)",
+      "repeat_capture": "build/pascal-compat-pause-on-error/PAUSERR-B.OUT (ignored; raw output repeated identically)",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 26,
+      "fields_total": 26,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-pause-on-error-sound.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "a1821873fb9c7805d1e5ae1634e7a611e83dab7df24995fdb89fb159eb68ee67",
+      "summary": "E2-08 AC005 source row E2-08-SP-GAME-0648: two direct Pascal 5.5 runs repeat byte-identically; two production comparisons match the shared SoundParse+SoundQueue effect (1/1 event, 26/26 state/byte values per run); the focused runtime suite passes. The 42-callsite sound inventory is now fully D/DP verified. AC005 remains pending on cell producers; no acceptance IDs, integrated fixtures, or blocker closure are added.",
+      "detail": "The probe calls the unchanged GAME.PAS::PauseOnError, which queues priority 1 from SoundParse(\"s004x114x9\") and still executes its original Delay(2000). SoundUninstall restores the earlier DOS INT 1Ch vector before the call so asynchronous sound ticks do not consume the queue during capture. The production differential parses the same ten-byte source literal with zoo_sound_parse_n, queues it at priority 1 with zoo_sound_queue, and compares enabled/blocked flags, priority, playing state, one-based cursor, duration fields, byte length, and all active bytes. This verifies only the shared sound event. LibZoo has no editor refusal caller, and this run does not claim editor screen, control flow, delay timing, timer cadence, or physical sound parity.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909 (external proprietary toolchain)",
+        "dosbox_x": "DOSBox-X 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6 (external)",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "wasm_compiler": "Android NDK 27.2.12479018 / Clang 18.0.3"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/sound_tick.wasm (ignored generated artifact)",
+        "bytes": 11662,
+        "sha256": "883eea4b92154bbc4b06225ad9ed84ce68b16356a2a60576ed71b2c5b050efc9"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS": "9a24453f13ea86cf832719f204bef135b41a0fd6fed4c1d80657551516406378",
+        "third_party/libzoo/src/libzoo/zoo_sound.c": "46e45f98d94dd0e6d4d9147a1757dd65d95d7f338bb5fb5e717a4d372bc287e1",
+        "tools/pascal-compat/compare-pause-on-error.js": "674595b4c6ab8c0138ed30dbe1bf5f977d9eea25713bf36f5abc0ce6d1c96854",
+        "tools/pascal-compat/verify.ps1": "71475b7620056fa8923249aea17050fd90818a176807f18913f91e8770af6517",
+        "tools/runtime-compat/sound_tick.c": "7cc60edc0abcbedf1f7dd911cb93866f2a5667098fc0939999d82765fe41ecb5",
+        "tools/runtime-compat/verify.ps1": "7d852e57f8379a9ead7a65896ffe4992e8c7217a006aa6253f79556ca2ab7b23",
+        "tools/pascal-compat/PAUSERR.PAS": "9ec3689193539d2b4bf14abfff04ecc64f8b101d8fc7093e9aa0acfff5b8d618"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PauseOnErrorOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (exit 0; includes two Pascal sessions, runtime compatibility suite, and two direct D/DP comparisons)"
+      ],
+      "oracle_interventions": "Reconstructed Pascal gameplay/editor source is unmodified. The probe calls SoundUninstall before PauseOnError to restore the prior DOS INT 1Ch timer vector; this prevents sound timer ticks from advancing the queue while the original Delay(2000) runs. The production comparison invokes only shared zoo_sound_parse_n and zoo_sound_queue at the source callsite effect. No timer, clock, RNG, allocator, gameplay, editor UI, or audio hardware behavior is substituted.",
+      "blocker_closure_credit": false,
+      "verification_exit_code": 0,
+      "verification_status": "passed"
     }
   ]
 }
