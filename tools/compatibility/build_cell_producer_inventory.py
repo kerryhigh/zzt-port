@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Build and audit the frozen E2-08 cell-output call-site inventory."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "tools/compatibility/e2_08_cell_producer_inventory.json"
+PAS = ROOT / "third_party/reconstruction-of-zzt/SRC"
+SOURCE_MODULES = ("GAME.PAS", "ELEMENTS.PAS", "EDITOR.PAS", "OOP.PAS", "TXTWIND.PAS")
+CALL_NAMES = {"VideoWriteText": "CELL", "BoardDrawTile": "DRAW"}
+SOURCE_AUDIT = "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+
+
+def group(scope, status, evidence_class, implementations, fixtures, evidence, result, oracle_output=None):
+    return {
+        "scope": scope,
+        "status": status,
+        "evidence_class": evidence_class,
+        "production_implementation": implementations,
+        "test_fixture": fixtures,
+        "oracle_output": oracle_output,
+        "evidence": evidence,
+        "verification_result": result,
+    }
+
+
+GROUPS = {
+    "shared_board_draw_calls": group(
+        "shared_engine_output", "partial", "D+DP+I",
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "tools/runtime-compat/oop_movement.c::test_video_write"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", SOURCE_AUDIT],
+        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes; the complete caller/branch event matrix is still open.",
+        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"],
+    ),
+    "editor_board_draw_calls": group(
+        "pending_editor_output", "pending", "S",
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"],
+        ["tools/pascal-compat/INTEGPRB.PAS"],
+        [SOURCE_AUDIT],
+        "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile routes are inventoried but do not yet have a direct Pascal/production ordered-cell differential.",
+    ),
+    "transition_board_draw": group(
+        "pending_gameplay_output", "pending", "S",
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/compatibility/integrated_replay_fixture_manifest.json"],
+        [SOURCE_AUDIT],
+        "TransitionDrawToBoard changes the active board and requests tile output; its full ordered cell-event sequence has not been directly compared.",
+    ),
+    "board_draw_tile_leaf": group(
+        "shared_engine_output", "partial", "D+DP",
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo.c::zoo_default_video_write"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/DRAWPRB.PAS", "tools/runtime-compat/oop_movement.c"],
+        ["tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md", "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md", SOURCE_AUDIT],
+        "Selected direct probes compare BoardDrawTile coordinates, attributes, CP437 glyphs, fringe behavior, and caller writes. All seven leaf VideoWriteText branches are inventoried; the complete element/terrain/color matrix is not yet established.",
+        ["tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out", "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.out", "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"],
+    ),
+    "message_timer": group(
+        "shared_engine_output", "verified", "D+DP",
+        ["third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick", "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks"],
+        ["tools/pascal-compat/MSGTIK.PAS", "tools/pascal-compat/DRAWRNG.PAS", "tools/pascal-compat/compare-message-timer.js"],
+        ["tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md", SOURCE_AUDIT],
+        "The direct Pascal/production message-timer cell event comparison matches its seven configured routes, 157 ordered bottom-row writes, and 642 event fields.",
+        ["tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"],
+    ),
+    "text_window_draw": group(
+        "shared_engine_output", "partial", "D+DP",
+        ["third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title", "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_close"],
+        ["tools/pascal-compat/WNAPPEND.PAS", "tools/pascal-compat/WNCLOSE.PAS", "tools/pascal-compat/SCROLLTH.PAS", "tools/pascal-compat/SCROLLTK.PAS"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md", SOURCE_AUDIT],
+        "Direct Pascal/production text-window captures cover selected title, line, open, and close/restore routes. Other callers and modal policies remain outside those focused cases.",
+        ["tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md", "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md"],
+    ),
+    "text_window_delete": group(
+        "pending_text_window_output", "pending", "S",
+        ["third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line"],
+        ["tools/pascal-compat/SCROLLTH.PAS"],
+        ["tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-key-checkpoints.md", SOURCE_AUDIT],
+        "DeleteCurrLine emits cell writes during text-window editing. Existing per-key editor coverage compares document/cursor state but does not directly compare this ordered cell-write route.",
+    ),
+    "sidebar_adapter": group(
+        "presentation_adapter", "presentation_only", "S",
+        ["third_party/libzoo/include/zoo.h::func_draw_sidebar", "third_party/libzoo/src/libzoo/zoo.c::zoo_default_draw_sidebar"],
+        ["tools/runtime-compat/oop_movement.c::test_sidebar_update"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md", "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md", SOURCE_AUDIT],
+        "The listed Game/Editor sidebar routines write the 20-column presentation area. Shared production reports semantic sidebar updates; the portable cell-event stream is the 60x25 playfield.",
+    ),
+    "prompt_adapter": group(
+        "presentation_adapter", "presentation_only", "S",
+        ["DOS text-cell prompt output; shared APIs carry prompt results and normalized input state."],
+        [],
+        ["tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md", SOURCE_AUDIT],
+        "Sidebar prompts, loading text, save progress, and popup prompt glyphs are front-end output. Their shared state and input results remain governed by the corresponding engine acceptance cases.",
+    ),
+    "editor_help_adapter": group(
+        "presentation_adapter", "presentation_only", "S",
+        ["DOS editor help/menu cell output; shared editor mutations are tracked separately under E2-09."],
+        [],
+        ["tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md", SOURCE_AUDIT],
+        "Editor sidebar settings and text-editor help rows are menu presentation. Their engine mutations and script bytes are tested separately; physical display-cell delivery is excluded.",
+    ),
+    "editor_canvas_output": group(
+        "pending_editor_output", "pending", "S",
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"],
+        ["tools/pascal-compat/INTEGPRB.PAS"],
+        [SOURCE_AUDIT],
+        "EditorFloodFill playfield writes and EditorDrawRefresh board-title writes are not proven presentation-only and do not yet have ordered D/DP output captures.",
+    ),
+    "transition_fill_output": group(
+        "pending_gameplay_output", "pending", "S",
+        ["DOS VideoWriteText transition animation; no shared ordered-transition producer mapping identified."],
+        ["tools/pascal-compat/INTEGPRB.PAS"],
+        [SOURCE_AUDIT],
+        "TransitionDrawToFill writes animated board cells. Transition RNG and board state are checked separately; ordered animation cell events remain unverified.",
+    ),
+    "shutdown_message": group(
+        "presentation_adapter", "presentation_only", "S",
+        ["DOS resource-message output after VideoUninstall and SoundUninstall."],
+        ["tools/pascal-compat/REGMSG.PAS"],
+        ["tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md", SOURCE_AUDIT],
+        "GamePrintRegisterMessage runs after display/audio adapters are uninstalled. Its Random(4) state transition remains directly verified under E2-07; resource text, DOS output, and physical key wait are adapter scope.",
+    ),
+}
+
+
+VIDEO_GROUPS = {
+    ("GAME.PAS", "BoardDrawTile"): "board_draw_tile_leaf",
+    ("ELEMENTS.PAS", "ElementMessageTimerTick"): "message_timer",
+    ("TXTWIND.PAS", "TextWindowDrawTitle"): "text_window_draw",
+    ("TXTWIND.PAS", "TextWindowDrawOpen"): "text_window_draw",
+    ("TXTWIND.PAS", "TextWindowDrawClose"): "text_window_draw",
+    ("TXTWIND.PAS", "TextWindowDrawLine"): "text_window_draw",
+    ("TXTWIND.PAS", "DeleteCurrLine"): "text_window_delete",
+    ("GAME.PAS", "TransitionDrawToFill"): "transition_fill_output",
+    ("GAME.PAS", "GamePrintRegisterMessage"): "shutdown_message",
+    ("EDITOR.PAS", "EditorDrawSidebar"): "sidebar_adapter",
+    ("EDITOR.PAS", "EditorUpdateSidebar"): "sidebar_adapter",
+    ("EDITOR.PAS", "EditorDrawRefresh"): "editor_canvas_output",
+    ("EDITOR.PAS", "EditorEditStatSettings"): "editor_help_adapter",
+    ("EDITOR.PAS", "EditorFloodFill"): "editor_canvas_output",
+    ("EDITOR.PAS", "EditorOpenEditTextWindow"): "editor_help_adapter",
+    ("GAME.PAS", "SidebarClearLine"): "sidebar_adapter",
+    ("GAME.PAS", "SidebarPromptCharacter"): "prompt_adapter",
+    ("GAME.PAS", "SidebarPromptSlider"): "prompt_adapter",
+    ("GAME.PAS", "SidebarPromptChoice"): "prompt_adapter",
+    ("GAME.PAS", "PromptString"): "prompt_adapter",
+    ("GAME.PAS", "SidebarPromptYesNo"): "prompt_adapter",
+    ("GAME.PAS", "SidebarPromptString"): "prompt_adapter",
+    ("GAME.PAS", "SidebarAnimateLoading"): "prompt_adapter",
+    ("GAME.PAS", "WorldSave"): "prompt_adapter",
+    ("GAME.PAS", "PopupPromptString"): "prompt_adapter",
+    ("GAME.PAS", "GameUpdateSidebar"): "sidebar_adapter",
+    ("GAME.PAS", "GameDrawSidebar"): "sidebar_adapter",
+}
+
+
+DRAW_GROUPS = {
+    ("EDITOR.PAS", "EditorDrawTileAndNeighborsAt"): "editor_board_draw_calls",
+    ("EDITOR.PAS", "EditorEditStatSettings"): "editor_board_draw_calls",
+    ("EDITOR.PAS", "EditorFloodFill"): "editor_board_draw_calls",
+    ("GAME.PAS", "TransitionDrawToBoard"): "transition_board_draw",
+}
+
+
+def collect_callsites() -> tuple[list[dict], dict[str, str]]:
+    sites = []
+    source_hashes = {}
+    declarations = re.compile(r"^\s*(?:procedure|function)\s+([A-Za-z0-9_]+)", re.IGNORECASE)
+    for module in SOURCE_MODULES:
+        path = PAS / module
+        source = path.read_text(encoding="cp437")
+        source_hashes[f"third_party/reconstruction-of-zzt/SRC/{module}"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        routine = ""
+        for line_number, line in enumerate(source.splitlines(), 1):
+            match = declarations.match(line)
+            if match:
+                routine = match.group(1)
+            stripped = line.lstrip()
+            if stripped.startswith(("//", "{", "(*")):
+                continue
+            for call_name, prefix in CALL_NAMES.items():
+                invocation = re.compile(r"\b" + call_name + r"\s*\(", re.IGNORECASE)
+                if not invocation.search(line):
+                    continue
+                if re.match(r"^\s*(?:procedure|function)\s+" + call_name + r"\b", line, re.IGNORECASE):
+                    continue
+                key = (module, routine)
+                if call_name == "VideoWriteText":
+                    group_id = VIDEO_GROUPS.get(key)
+                else:
+                    group_id = DRAW_GROUPS.get(key, "shared_board_draw_calls")
+                if group_id is None:
+                    raise ValueError(f"Unmapped {call_name} call: {module}:{line_number} in {routine}")
+                record = GROUPS[group_id]
+                acceptance_ids = ["E2-08-AC005"]
+                if record["scope"] == "shared_engine_output" or record["scope"] in ("pending_gameplay_output", "pending_text_window_output"):
+                    acceptance_ids.insert(0, "E2-08-AC002")
+                sites.append({
+                    "id": f"E2-08-{prefix}-{module[:-4]}-{line_number:04d}",
+                    "source_kind": call_name,
+                    "source_location": f"third_party/reconstruction-of-zzt/SRC/{module}:{line_number}",
+                    "routine": routine,
+                    "source_text": line.strip(),
+                    "acceptance_case_ids": acceptance_ids,
+                    "evidence_group": group_id,
+                    "scope": record["scope"],
+                    "evidence_class": record["evidence_class"],
+                    "status": record["status"],
+                })
+    return sites, source_hashes
+
+
+def build_inventory() -> dict:
+    sites, source_hashes = collect_callsites()
+    status_counts = Counter(site["status"] for site in sites)
+    kind_counts = Counter(site["source_kind"] for site in sites)
+    return {
+        "schema_version": 1,
+        "inventory_id": "E2-08-CELL-PRODUCER-CALLSITES-V1",
+        "frozen_date": "2026-12-10",
+        "acceptance_scope": "Existing E2-08-AC002/AC005 source-output requirements; subordinate call-site inventory only, with no added acceptance cases.",
+        "reference_source_revision": "tools/compatibility/reference_source_hashes.sha256",
+        "source_hashes": source_hashes,
+        "summary": {
+            "source_callsites_total": len(sites),
+            "board_draw_tile_callsites": kind_counts["BoardDrawTile"],
+            "video_write_text_callsites": kind_counts["VideoWriteText"],
+            "verified_direct_D_DP": status_counts["verified"],
+            "partial_direct_evidence": status_counts["partial"],
+            "presentation_only_S": status_counts["presentation_only"],
+            "pending": status_counts["pending"],
+            "AC005_complete": status_counts["pending"] == 0 and status_counts["partial"] == 0,
+        },
+        "groups": GROUPS,
+        "callsites": sites,
+        "limitations": [
+            "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
+            "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
+            "The pending Editor and transition rows require direct logical cell-event comparison or stronger source evidence before AC005 can close.",
+            "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals.",
+        ],
+    }
+
+
+def audit(inventory: dict) -> None:
+    errors = []
+
+    def base_artifact_path(value: str) -> str:
+        value = re.sub(r"\s*\(.*$", "", value)
+        value = value.split("::", 1)[0]
+        value = re.sub(r":\d+$", "", value)
+        return value
+
+    for group_id, record in inventory["groups"].items():
+        for relative in record["test_fixture"] + record["evidence"]:
+            if not (ROOT / base_artifact_path(relative)).exists():
+                errors.append(f"missing {group_id} artifact: {relative}")
+        for relative in record["oracle_output"] or []:
+            if not (ROOT / base_artifact_path(relative)).exists():
+                errors.append(f"missing {group_id} oracle output: {relative}")
+        for implementation in record["production_implementation"]:
+            if not implementation.startswith("third_party/libzoo/") or "::" not in implementation:
+                continue
+            source_path, symbol = implementation.split("::", 1)
+            source_file = ROOT / source_path
+            if not source_file.exists() or symbol not in source_file.read_text(encoding="utf-8"):
+                errors.append(f"production symbol not found: {implementation}")
+    pinned_hashes = {}
+    for line in (ROOT / "tools/compatibility/reference_source_hashes.sha256").read_text(encoding="utf-8").splitlines():
+        digest, relative = line.split("  ", 1)
+        pinned_hashes[relative] = digest
+    for relative, digest in inventory["source_hashes"].items():
+        if pinned_hashes.get(relative) != digest:
+            errors.append(f"reference source hash mismatch: {relative}")
+    if inventory["summary"]["source_callsites_total"] != 264:
+        errors.append(f"expected 264 source cell-output call sites; found {inventory['summary']['source_callsites_total']}")
+    if inventory["summary"]["board_draw_tile_callsites"] != 58:
+        errors.append("BoardDrawTile call-site count changed; review and freeze the new denominator")
+    if inventory["summary"]["video_write_text_callsites"] != 206:
+        errors.append("VideoWriteText call-site count changed; review and freeze the new denominator")
+    if len({site["id"] for site in inventory["callsites"]}) != len(inventory["callsites"]):
+        errors.append("duplicate stable cell-output call-site IDs")
+    unclassified = [site for site in inventory["callsites"] if site["evidence_group"] not in inventory["groups"]]
+    if unclassified:
+        errors.append(f"unclassified source call sites: {[site['id'] for site in unclassified]}")
+    acceptance_path = ROOT / "tools/compatibility/acceptance_inventory.json"
+    acceptance_inventory = json.loads(acceptance_path.read_text(encoding="utf-8"))
+    ac005 = next((item for item in acceptance_inventory["acceptance_cases"] if item.get("id") == "E2-08-AC005"), None)
+    if not ac005 or ac005.get("status") != "pending":
+        errors.append("AC005 must remain pending until all output producer gaps are resolved")
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
+def main() -> int:
+    inventory = build_inventory()
+    audit(inventory)
+    output = json.dumps(inventory, indent=2, ensure_ascii=False) + "\n"
+    if len(sys.argv) > 1 and sys.argv[1] == "--check":
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != output:
+            print("Cell producer inventory is stale; run python tools/compatibility/build_cell_producer_inventory.py")
+            return 1
+        print("Cell producer inventory audit passed: 264 source locations (58 BoardDrawTile, 206 VideoWriteText); pending output routes remain explicitly classified.")
+        return 0
+    OUT.write_text(output, encoding="utf-8")
+    summary = inventory["summary"]
+    print(f"Wrote {OUT.relative_to(ROOT)}: {summary['source_callsites_total']} call sites; {summary['verified_direct_D_DP']} verified, {summary['partial_direct_evidence']} partial, {summary['presentation_only_S']} source-classified presentation, {summary['pending']} pending.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Passing/complete: **27**; partial: **21**; pending: **10**; failing: **0**.
 - Required evidence classes mapped: **58/58**; D: 46, S: 16, P: 15, DP: 52, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **10**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **9**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **653**; explicitly excluded adapter/presentation entries: **112**.
 - Frozen Pascal routine map: **179/223** records have a shared mapping or explicit scope decision; **44** still require one; **27** mapped records are partial according to the current inventory. Latest source audit matched **326/326** declaration sites. This is source-inventory evidence, not behavioral verification.
 - Frozen serialized-field source map: **87/87** field rows mapped; **55** rows link to compiled-Pascal sample files and direct byte comparisons, while 31 runtime-only rows and 1 pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).
@@ -631,6 +631,11 @@ Total unclassified source inventory entries: **653**; explicitly excluded: **112
 - Frozen source-call inventory: **41/41** runtime `SoundQueue` call sites have mapped direct compiled-Pascal and production differential evidence; **1** editor-only call site remains pending under E2-08-AC005. The subordinate inventory adds no acceptance IDs or duplicate probe totals: [`e2_08_sound_producer_inventory.json`](tools/compatibility/e2_08_sound_producer_inventory.json).
 - Integrated sound-order evidence: **10/10** frozen gameplay fixtures; **17** ordered logical sound events and **0** event differences across per-cycle/state-transition checkpoints. Physical speaker output remains environment-dependent and excluded.
 - E2-08-AC003 acceptance status: **complete** (D/DP producer matrix plus I replay support). E2-08 remains open; this acceptance closure does not change the **2/11** release-blocker count.
+
+### Current E2-08 cell-output source inventory
+
+- Frozen source-call inventory: **264** logical cell-output sites (**58** `BoardDrawTile` requests; **206** direct `VideoWriteText` leaves). Status: **1** directly verified; **77** partial D/DP; **159** source-classified presentation-only; **27** pending. S classifications and call-site counts are not test totals: [`e2_08_cell_producer_inventory.json`](tools/compatibility/e2_08_cell_producer_inventory.json).
+- E2-08-AC002 remains **partial** for broader cell-write coverage; E2-08-AC005 remains **pending** until pending and partial producers are resolved. No probe or integrated-fixture credit is added by this static source audit.
 
 ## Recent progress (latest 8 recorded entries)
 

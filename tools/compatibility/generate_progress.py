@@ -17,6 +17,7 @@ SERIALIZATION_FIELD_AUDIT = ROOT / "tools/compatibility/serialization_field_audi
 INTEGRATED_FIXTURE_MANIFEST = ROOT / "tools/compatibility/integrated_replay_fixture_manifest.json"
 SUPPLEMENTAL_RUNS = ROOT / "tools/compatibility/supplemental_verification_records.json"
 SOUND_PRODUCER_INVENTORY = ROOT / "tools/compatibility/e2_08_sound_producer_inventory.json"
+CELL_PRODUCER_INVENTORY = ROOT / "tools/compatibility/e2_08_cell_producer_inventory.json"
 OUT = ROOT / "COMPATIBILITY_PROGRESS.md"
 
 # Later source review clarified that OopReadValue accepts digits only; preserve
@@ -64,6 +65,11 @@ def main() -> None:
     sound_producer_inventory = (
         json.loads(SOUND_PRODUCER_INVENTORY.read_text(encoding="utf-8"))
         if SOUND_PRODUCER_INVENTORY.exists()
+        else {}
+    )
+    cell_producer_inventory = (
+        json.loads(CELL_PRODUCER_INVENTORY.read_text(encoding="utf-8"))
+        if CELL_PRODUCER_INVENTORY.exists()
         else {}
     )
     integrated_fixtures = integrated_fixture_manifest.get("fixtures", [])
@@ -1976,6 +1982,15 @@ def main() -> None:
             f"- Frozen source-call inventory: **{sound_source_summary.get('runtime_gameplay_callsites_verified_D_DP', 0)}/{sound_source_summary.get('runtime_gameplay_callsites_total', 0)}** runtime `SoundQueue` call sites have mapped direct compiled-Pascal and production differential evidence; **{sound_source_summary.get('pending_callsites', 0)}** editor-only call site remains pending under E2-08-AC005. The subordinate inventory adds no acceptance IDs or duplicate probe totals: [`e2_08_sound_producer_inventory.json`](tools/compatibility/e2_08_sound_producer_inventory.json).",
             f"- Integrated sound-order evidence: **{integrated_sound.get('completed_fixtures', 0)}/{integrated_sound.get('required_fixtures', 0)}** frozen gameplay fixtures; **{integrated_sound.get('logical_sound_events', 0)}** ordered logical sound events and **{integrated_sound.get('logical_sound_event_differences', 0)}** event differences across per-cycle/state-transition checkpoints. Physical speaker output remains environment-dependent and excluded.",
             f"- E2-08-AC003 acceptance status: **{acceptance_status_by_id.get('E2-08-AC003', 'unclassified')}** (D/DP producer matrix plus I replay support). E2-08 remains open; this acceptance closure does not change the **{closed}/11** release-blocker count.",
+        ])
+    cell_source_summary = cell_producer_inventory.get("summary", {})
+    if cell_source_summary:
+        lines.extend([
+            "",
+            "### Current E2-08 cell-output source inventory",
+            "",
+            f"- Frozen source-call inventory: **{cell_source_summary.get('source_callsites_total', 0)}** logical cell-output sites (**{cell_source_summary.get('board_draw_tile_callsites', 0)}** `BoardDrawTile` requests; **{cell_source_summary.get('video_write_text_callsites', 0)}** direct `VideoWriteText` leaves). Status: **{cell_source_summary.get('verified_direct_D_DP', 0)}** directly verified; **{cell_source_summary.get('partial_direct_evidence', 0)}** partial D/DP; **{cell_source_summary.get('presentation_only_S', 0)}** source-classified presentation-only; **{cell_source_summary.get('pending', 0)}** pending. S classifications and call-site counts are not test totals: [`e2_08_cell_producer_inventory.json`](tools/compatibility/e2_08_cell_producer_inventory.json).",
+            f"- E2-08-AC002 remains **{acceptance_status_by_id.get('E2-08-AC002', 'unclassified')}** for broader cell-write coverage; E2-08-AC005 remains **{acceptance_status_by_id.get('E2-08-AC005', 'unclassified')}** until pending and partial producers are resolved. No probe or integrated-fixture credit is added by this static source audit.",
         ])
     lines.extend([
         "",

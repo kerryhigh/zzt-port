@@ -1,0 +1,4066 @@
+{
+  "schema_version": 1,
+  "inventory_id": "E2-08-CELL-PRODUCER-CALLSITES-V1",
+  "frozen_date": "2026-12-10",
+  "acceptance_scope": "Existing E2-08-AC002/AC005 source-output requirements; subordinate call-site inventory only, with no added acceptance cases.",
+  "reference_source_revision": "tools/compatibility/reference_source_hashes.sha256",
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+    "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+    "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+    "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a"
+  },
+  "summary": {
+    "source_callsites_total": 264,
+    "board_draw_tile_callsites": 58,
+    "video_write_text_callsites": 206,
+    "verified_direct_D_DP": 1,
+    "partial_direct_evidence": 77,
+    "presentation_only_S": 159,
+    "pending": 27,
+    "AC005_complete": false
+  },
+  "groups": {
+    "shared_board_draw_calls": {
+      "scope": "shared_engine_output",
+      "status": "partial",
+      "evidence_class": "D+DP+I",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::test_video_write"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INTEGPRB.PAS",
+        "tools/runtime-compat/oop_movement.c",
+        "tools/compatibility/integrated_replay_fixture_manifest.json"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+        "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes; the complete caller/branch event matrix is still open."
+    },
+    "editor_board_draw_calls": {
+      "scope": "pending_editor_output",
+      "status": "pending",
+      "evidence_class": "S",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INTEGPRB.PAS"
+      ],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile routes are inventoried but do not yet have a direct Pascal/production ordered-cell differential."
+    },
+    "transition_board_draw": {
+      "scope": "pending_gameplay_output",
+      "status": "pending",
+      "evidence_class": "S",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INTEGPRB.PAS",
+        "tools/compatibility/integrated_replay_fixture_manifest.json"
+      ],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "TransitionDrawToBoard changes the active board and requests tile output; its full ordered cell-event sequence has not been directly compared."
+    },
+    "board_draw_tile_leaf": {
+      "scope": "shared_engine_output",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_default_video_write"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INTEGPRB.PAS",
+        "tools/pascal-compat/DRAWPRB.PAS",
+        "tools/runtime-compat/oop_movement.c"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.out",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md",
+        "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "Selected direct probes compare BoardDrawTile coordinates, attributes, CP437 glyphs, fringe behavior, and caller writes. All seven leaf VideoWriteText branches are inventoried; the complete element/terrain/color matrix is not yet established."
+    },
+    "message_timer": {
+      "scope": "shared_engine_output",
+      "status": "verified",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
+        "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/MSGTIK.PAS",
+        "tools/pascal-compat/DRAWRNG.PAS",
+        "tools/pascal-compat/compare-message-timer.js"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+        "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "The direct Pascal/production message-timer cell event comparison matches its seven configured routes, 157 ordered bottom-row writes, and 642 event fields."
+    },
+    "text_window_draw": {
+      "scope": "shared_engine_output",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_close"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/WNAPPEND.PAS",
+        "tools/pascal-compat/WNCLOSE.PAS",
+        "tools/pascal-compat/SCROLLTH.PAS",
+        "tools/pascal-compat/SCROLLTK.PAS"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md",
+        "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md",
+        "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md",
+        "tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md",
+        "tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md",
+        "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "Direct Pascal/production text-window captures cover selected title, line, open, and close/restore routes. Other callers and modal policies remain outside those focused cases."
+    },
+    "text_window_delete": {
+      "scope": "pending_text_window_output",
+      "status": "pending",
+      "evidence_class": "S",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/SCROLLTH.PAS"
+      ],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-key-checkpoints.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "DeleteCurrLine emits cell writes during text-window editing. Existing per-key editor coverage compares document/cursor state but does not directly compare this ordered cell-write route."
+    },
+    "sidebar_adapter": {
+      "scope": "presentation_adapter",
+      "status": "presentation_only",
+      "evidence_class": "S",
+      "production_implementation": [
+        "third_party/libzoo/include/zoo.h::func_draw_sidebar",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_default_draw_sidebar"
+      ],
+      "test_fixture": [
+        "tools/runtime-compat/oop_movement.c::test_sidebar_update"
+      ],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md",
+        "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "The listed Game/Editor sidebar routines write the 20-column presentation area. Shared production reports semantic sidebar updates; the portable cell-event stream is the 60x25 playfield."
+    },
+    "prompt_adapter": {
+      "scope": "presentation_adapter",
+      "status": "presentation_only",
+      "evidence_class": "S",
+      "production_implementation": [
+        "DOS text-cell prompt output; shared APIs carry prompt results and normalized input state."
+      ],
+      "test_fixture": [],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "Sidebar prompts, loading text, save progress, and popup prompt glyphs are front-end output. Their shared state and input results remain governed by the corresponding engine acceptance cases."
+    },
+    "editor_help_adapter": {
+      "scope": "presentation_adapter",
+      "status": "presentation_only",
+      "evidence_class": "S",
+      "production_implementation": [
+        "DOS editor help/menu cell output; shared editor mutations are tracked separately under E2-09."
+      ],
+      "test_fixture": [],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "Editor sidebar settings and text-editor help rows are menu presentation. Their engine mutations and script bytes are tested separately; physical display-cell delivery is excluded."
+    },
+    "editor_canvas_output": {
+      "scope": "pending_editor_output",
+      "status": "pending",
+      "evidence_class": "S",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INTEGPRB.PAS"
+      ],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "EditorFloodFill playfield writes and EditorDrawRefresh board-title writes are not proven presentation-only and do not yet have ordered D/DP output captures."
+    },
+    "transition_fill_output": {
+      "scope": "pending_gameplay_output",
+      "status": "pending",
+      "evidence_class": "S",
+      "production_implementation": [
+        "DOS VideoWriteText transition animation; no shared ordered-transition producer mapping identified."
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INTEGPRB.PAS"
+      ],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "TransitionDrawToFill writes animated board cells. Transition RNG and board state are checked separately; ordered animation cell events remain unverified."
+    },
+    "shutdown_message": {
+      "scope": "presentation_adapter",
+      "status": "presentation_only",
+      "evidence_class": "S",
+      "production_implementation": [
+        "DOS resource-message output after VideoUninstall and SoundUninstall."
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/REGMSG.PAS"
+      ],
+      "oracle_output": null,
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
+      ],
+      "verification_result": "GamePrintRegisterMessage runs after display/audio adapters are uninstalled. Its Random(4) state transition remains directly verified under E2-07; resource text, DOS output, and physical key wait are adapter scope."
+    }
+  },
+  "callsites": [
+    {
+      "id": "E2-08-CELL-GAME-0114",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:114",
+      "routine": "SidebarClearLine",
+      "source_text": "VideoWriteText(60, y, $11, #179'                   ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0363",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:363",
+      "routine": "TransitionDrawToFill",
+      "source_text": "VideoWriteText(TransitionTable[i].X - 1, TransitionTable[i].Y - 1, color, chr);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "transition_fill_output",
+      "scope": "pending_gameplay_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0379",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:379",
+      "routine": "BoardDrawTile",
+      "source_text": "VideoWriteText(x - 1, y - 1, $0F, ' ')",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "board_draw_tile_leaf",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0382",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:382",
+      "routine": "BoardDrawTile",
+      "source_text": "VideoWriteText(x - 1, y - 1, Color, Chr(ch));",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "board_draw_tile_leaf",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0384",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:384",
+      "routine": "BoardDrawTile",
+      "source_text": "VideoWriteText(x - 1, y - 1, Color, ElementDefs[Element].Character)",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "board_draw_tile_leaf",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0388",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:388",
+      "routine": "BoardDrawTile",
+      "source_text": "VideoWriteText(x - 1, y - 1, $0F, Chr(Board.Tiles[x][y].Color))",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "board_draw_tile_leaf",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0390",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:390",
+      "routine": "BoardDrawTile",
+      "source_text": "VideoWriteText(x - 1, y - 1, ((Element - E_TEXT_MIN) + 1) * 16, Chr(Board.Tiles[x][y].Color))",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "board_draw_tile_leaf",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0392",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:392",
+      "routine": "BoardDrawTile",
+      "source_text": "VideoWriteText(x - 1, y - 1, (((Element - E_TEXT_MIN) + 1) * 16) + $F, Chr(Board.Tiles[x][y].Color));",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "board_draw_tile_leaf",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0396",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:396",
+      "routine": "BoardDrawTile",
+      "source_text": "VideoWriteText(x - 1, y - 1, $07, #176);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "board_draw_tile_leaf",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-0406",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:406",
+      "routine": "BoardDrawBorder",
+      "source_text": "BoardDrawTile(ix, 1);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-0407",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:407",
+      "routine": "BoardDrawBorder",
+      "source_text": "BoardDrawTile(ix, BOARD_HEIGHT);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-0411",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:411",
+      "routine": "BoardDrawBorder",
+      "source_text": "BoardDrawTile(1, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-0412",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:412",
+      "routine": "BoardDrawBorder",
+      "source_text": "BoardDrawTile(BOARD_WIDTH, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-0424",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:424",
+      "routine": "TransitionDrawToBoard",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "transition_board_draw",
+      "scope": "pending_gameplay_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0432",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:432",
+      "routine": "SidebarPromptCharacter",
+      "source_text": "VideoWriteText(x, y, Integer(editable) + $1E, prompt);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0434",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:434",
+      "routine": "SidebarPromptCharacter",
+      "source_text": "VideoWriteText(x + 5, y + 1, $9F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0439",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:439",
+      "routine": "SidebarPromptCharacter",
+      "source_text": "VideoWriteText(((x + i) - value) + 5, y + 2, $1E, Chr((i + $100) mod $100));",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0455",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:455",
+      "routine": "SidebarPromptCharacter",
+      "source_text": "VideoWriteText(x + 5, y + 1, $1F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0473",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:473",
+      "routine": "SidebarPromptSlider",
+      "source_text": "VideoWriteText(x, y, Integer(editable) + $1E, prompt);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0476",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:476",
+      "routine": "SidebarPromptSlider",
+      "source_text": "VideoWriteText(x, y + 2, $1e, startChar + '....:....' + endChar);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0482",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:482",
+      "routine": "SidebarPromptSlider",
+      "source_text": "VideoWriteText(x + value + 1, y + 1, $9F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0498",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:498",
+      "routine": "SidebarPromptSlider",
+      "source_text": "VideoWriteText(x + value + 1, y + 1, $1F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0509",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:509",
+      "routine": "SidebarPromptChoice",
+      "source_text": "VideoWriteText(63, y, Integer(editable) + $1E, prompt);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0510",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:510",
+      "routine": "SidebarPromptChoice",
+      "source_text": "VideoWriteText(63, y + 2, $1E, choiceStr);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0527",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:527",
+      "routine": "SidebarPromptChoice",
+      "source_text": "VideoWriteText(62 + i, y + 1, $9F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0539",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:539",
+      "routine": "SidebarPromptChoice",
+      "source_text": "VideoWriteText(62 + i, y + 1, $1F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0570",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:570",
+      "routine": "PromptString",
+      "source_text": "VideoWriteText(x + i, y, color, ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0571",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:571",
+      "routine": "PromptString",
+      "source_text": "VideoWriteText(x + i, y - 1, arrowColor, ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0573",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:573",
+      "routine": "PromptString",
+      "source_text": "VideoWriteText(x + width, y - 1, arrowColor, ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0574",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:574",
+      "routine": "PromptString",
+      "source_text": "VideoWriteText(x + Length(buffer), y - 1, (arrowColor div $10) * 16 + $0F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0575",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:575",
+      "routine": "PromptString",
+      "source_text": "VideoWriteText(x, y, color, buffer);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0616",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:616",
+      "routine": "SidebarPromptYesNo",
+      "source_text": "VideoWriteText(63, 5, $1F, message);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0617",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:617",
+      "routine": "SidebarPromptYesNo",
+      "source_text": "VideoWriteText(63 + Length(message), 5, $9E, '_');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0636",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:636",
+      "routine": "SidebarPromptString",
+      "source_text": "VideoWriteText(75 - Length(prompt), 3, $1F, prompt);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0637",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:637",
+      "routine": "SidebarPromptString",
+      "source_text": "VideoWriteText(63, 5, $0F, '        ' + extension);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0699",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:699",
+      "routine": "SidebarAnimateLoading",
+      "source_text": "VideoWriteText(69, 5, ProgressAnimColors[loadProgress], ProgressAnimStrings[loadProgress]);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0709",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:709",
+      "routine": "SidebarAnimateLoading",
+      "source_text": "VideoWriteText(62, 5, $1F, 'Loading.....');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0725",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:725",
+      "routine": "SidebarAnimateLoading",
+      "source_text": "VideoWriteText(63, 5, $1E, 'You need a newer');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0726",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:726",
+      "routine": "SidebarAnimateLoading",
+      "source_text": "VideoWriteText(63, 6, $1E, ' version of ZZT!');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-0773",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:773",
+      "routine": "WorldSave",
+      "source_text": "VideoWriteText(63, 5, $1F, 'Saving...');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-0923",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:923",
+      "routine": "AddStat",
+      "source_text": "BoardDrawTile(tx, ty);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-0947",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:947",
+      "routine": "RemoveStat",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1002",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1002",
+      "routine": "BoardPrepareTileForPlacement",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1034",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1034",
+      "routine": "MoveStat",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1035",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1035",
+      "routine": "MoveStat",
+      "source_text": "BoardDrawTile(oldX, oldY);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1045",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1045",
+      "routine": "MoveStat",
+      "source_text": "BoardDrawTile(ix, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1059",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1059",
+      "routine": "PopupPromptString",
+      "source_text": "VideoWriteText(3, 18, $4F, TextWindowStrTop);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1060",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1060",
+      "routine": "PopupPromptString",
+      "source_text": "VideoWriteText(3, 19, $4F, TextWindowStrText);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1061",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1061",
+      "routine": "PopupPromptString",
+      "source_text": "VideoWriteText(3, 20, $4F, TextWindowStrSep);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1062",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1062",
+      "routine": "PopupPromptString",
+      "source_text": "VideoWriteText(3, 21, $4F, TextWindowStrText);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1063",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1063",
+      "routine": "PopupPromptString",
+      "source_text": "VideoWriteText(3, 22, $4F, TextWindowStrText);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1064",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1064",
+      "routine": "PopupPromptString",
+      "source_text": "VideoWriteText(3, 23, $4F, TextWindowStrBottom);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1065",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1065",
+      "routine": "PopupPromptString",
+      "source_text": "VideoWriteText(4 + (TextWindowWidth - Length(question)) div 2, 19, $4F, question);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "prompt_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1070",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1070",
+      "routine": "PopupPromptString",
+      "source_text": "BoardDrawTile(x + 1, y + 1);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1098",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1098",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(64, 6, $1E, '   Time:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1100",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1100",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(72, 6, $1E, numStr + ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1109",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1109",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(72, 7, $1E, numStr + ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1111",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1111",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(72, 8, $1E, numStr + '  ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1113",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1113",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(72, 9, $1E, numStr + ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1115",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1115",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(72, 10, $1E, numStr + ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1117",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1117",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(72, 11, $1E, numStr + ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1120",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1120",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(75, 9, $16, '    ')",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1124",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1124",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(73 + i, 9, $16, #177)",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1126",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1126",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(73 + i, 9, $16, #176);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1132",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1132",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(71 + i, 12, $18 + i, ElementDefs[E_KEY].Character)",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1134",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1134",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(71 + i, 12, $1F, ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1138",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1138",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(65, 15, $1F, ' Be quiet')",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1140",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1140",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(65, 15, $1F, ' Be noisy');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1144",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1144",
+      "routine": "GameUpdateSidebar",
+      "source_text": "VideoWriteText(69, 4, $1E, 'm' + numStr + ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1184",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1184",
+      "routine": "DamageStat",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1220",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1220",
+      "routine": "BoardDamageTile",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1401",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1401",
+      "routine": "GameDebugPrompt",
+      "source_text": "BoardDrawTile(Board.Stats[0].X + NeighborDeltaX[i], Board.Stats[0].Y + NeighborDeltaY[i]);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1426",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1426",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(61, 0, $1F, '    - - - - -      ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1427",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1427",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 1, $70, '      ZZT      ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1428",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1428",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(61, 2, $1F, '    - - - - -      ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1430",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1430",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(64, 7, $1E, ' Health:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1431",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1431",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(64, 8, $1E, '   Ammo:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1432",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1432",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(64, 9, $1E, 'Torches:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1433",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1433",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(64, 10, $1E, '   Gems:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1434",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1434",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(64, 11, $1E, '  Score:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1435",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1435",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(64, 12, $1E, '   Keys:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1436",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1436",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 7, $1F, ElementDefs[E_PLAYER].Character);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1437",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1437",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 8, $1B, ElementDefs[E_AMMO].Character);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1438",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1438",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 9, $16, ElementDefs[E_TORCH].Character);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1439",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1439",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 10, $1B, ElementDefs[E_GEM].Character);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1440",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1440",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 12, $1F, ElementDefs[E_KEY].Character);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1441",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1441",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 14, $70, ' T ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1442",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1442",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 14, $1F, ' Torch');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1443",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1443",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 15, $30, ' B ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1444",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1444",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 16, $70, ' H ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1445",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1445",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 16, $1F, ' Help');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1446",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1446",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(67, 18, $30, ' '#24#25#26#27' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1447",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1447",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(72, 18, $1F, ' Move');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1448",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1448",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(61, 19, $70, ' Shift '#24#25#26#27' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1449",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1449",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(72, 19, $1F, ' Shoot');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1450",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1450",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 21, $70, ' S ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1451",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1451",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 21, $1F, ' Save game');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1452",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1452",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 22, $30, ' P ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1453",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1453",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 22, $1F, ' Pause');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1454",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1454",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 23, $70, ' Q ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1455",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1455",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 23, $1F, ' Quit');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1458",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1458",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 21, $70, ' S ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1459",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1459",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 7, $30, ' W ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1460",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1460",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 7, $1E, ' World:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1463",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1463",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(69, 8, $1F, World.Info.Name)",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1465",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1465",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(69, 8, $1F, 'Untitled');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1467",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1467",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 11, $70, ' P ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1468",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1468",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 11, $1F, ' Play');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1469",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1469",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 12, $30, ' R ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1470",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1470",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 12, $1E, ' Restore game');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1471",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1471",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 13, $70, ' Q ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1472",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1472",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 13, $1E, ' Quit');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1473",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1473",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 16, $30, ' A ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1474",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1474",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 16, $1F, ' About ZZT!');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1475",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1475",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 17, $70, ' H ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1476",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1476",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 17, $1E, ' High Scores');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1479",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1479",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 18, $30, ' E ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1480",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1480",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(65, 18, $1E, ' Board Editor');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1492",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1492",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(69, 8, $1F, StartupWorldFileName);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1505",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1505",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(62, 5, $1B, 'Pick a command:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1524",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1524",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(Board.Stats[0].X - 1, Board.Stats[0].Y - 1,",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1528",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1528",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(Board.Stats[0].X - 1, Board.Stats[0].Y - 1, $0F, ' ')",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1530",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1530",
+      "routine": "GameDrawSidebar",
+      "source_text": "BoardDrawTile(Board.Stats[0].X, Board.Stats[0].Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1533",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1533",
+      "routine": "GameDrawSidebar",
+      "source_text": "VideoWriteText(64, 5, $1F, 'Pausing...');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1551",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1551",
+      "routine": "GameDrawSidebar",
+      "source_text": "BoardDrawTile(Board.Stats[0].X, Board.Stats[0].Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-GAME-1556",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1556",
+      "routine": "GameDrawSidebar",
+      "source_text": "BoardDrawTile(Board.Stats[0].X, Board.Stats[0].Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1718",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1718",
+      "routine": "GamePrintRegisterMessage",
+      "source_text": "VideoWriteText(0, iy, color, s)",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shutdown_message",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1726",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1726",
+      "routine": "GamePrintRegisterMessage",
+      "source_text": "VideoWriteText(28, 24, $1F, 'Press any key to exit...');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shutdown_message",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-GAME-1732",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1732",
+      "routine": "GamePrintRegisterMessage",
+      "source_text": "VideoWriteText(28, 24, $00, '                        ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shutdown_message",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-ELEMENTS-0067",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:67",
+      "routine": "ElementMessageTimerTick",
+      "source_text": "VideoWriteText((60 - Length(Board.Info.Message)) div 2, 24, 9 + (P2 mod 7), ' '+Board.Info.Message+' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "message_timer",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "verified"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0260",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:260",
+      "routine": "ElementCentipedeHeadTick",
+      "source_text": "BoardDrawTile(Board.Stats[Follower].X, Board.Stats[Follower].Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0420",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:420",
+      "routine": "ElementSpinningGunTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0494",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:494",
+      "routine": "ElementConveyorTick",
+      "source_text": "BoardDrawTile(ix, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0498",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:498",
+      "routine": "ElementConveyorTick",
+      "source_text": "BoardDrawTile(x + DiagonalDeltaX[i], y + DiagonalDeltaY[i]);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0524",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:524",
+      "routine": "ElementConveyorCWTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0541",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:541",
+      "routine": "ElementConveyorCCWTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0562",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:562",
+      "routine": "ElementBombTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0587",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:587",
+      "routine": "ElementBombTouch",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0656",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:656",
+      "routine": "ElementTransporterTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0697",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:697",
+      "routine": "ElementStarTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0713",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:713",
+      "routine": "ElementEnergizerTouch",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0747",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:747",
+      "routine": "ElementSlimeTick",
+      "source_text": "BoardDrawTile(startX, startY);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0762",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:762",
+      "routine": "ElementSlimeTick",
+      "source_text": "BoardDrawTile(startX, startY);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0776",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:776",
+      "routine": "ElementSlimeTouch",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0825",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:825",
+      "routine": "ElementBlinkWallTick",
+      "source_text": "BoardDrawTile(ix, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0861",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:861",
+      "routine": "ElementBlinkWallTick",
+      "source_text": "BoardDrawTile(ix, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0888",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:888",
+      "routine": "ElementMove",
+      "source_text": "BoardDrawTile(newX, newY);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0890",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:890",
+      "routine": "ElementMove",
+      "source_text": "BoardDrawTile(oldX, oldY);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0970",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:970",
+      "routine": "ElementDuplicatorTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0988",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:988",
+      "routine": "ElementDuplicatorTick",
+      "source_text": "BoardDrawTile(X - StepX, Y - StepY);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-0993",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:993",
+      "routine": "ElementDuplicatorTick",
+      "source_text": "BoardDrawTile(X - StepX, Y - StepY);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1003",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1003",
+      "routine": "ElementDuplicatorTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1017",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1017",
+      "routine": "ElementScrollTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1105",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1105",
+      "routine": "ElementDoorTouch",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1171",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1171",
+      "routine": "ElementTorchTouch",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1186",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1186",
+      "routine": "ElementInvisibleTouch",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1196",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1196",
+      "routine": "ElementForestTouch",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1291",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1291",
+      "routine": "DrawPlayerSurroundings",
+      "source_text": "BoardDrawTile(ix, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1298",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1298",
+      "routine": "DrawPlayerSurroundings",
+      "source_text": "BoardDrawTile(ix, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1333",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1333",
+      "routine": "ElementPlayerTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1337",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1337",
+      "routine": "ElementPlayerTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-ELEMENTS-1477",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1477",
+      "routine": "ElementPlayerTick",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0096",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:96",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 0, $1F, '     - - - -       ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0097",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:97",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(62, 1, $70, '  ZZT Editor   ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0098",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:98",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 2, $1F, '     - - - -       ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0099",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:99",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 4, $70, ' L ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0100",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:100",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(64, 4, $1F, ' Load');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0101",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:101",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 5, $30, ' S ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0102",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:102",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(64, 5, $1F, ' Save');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0103",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:103",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(70, 4, $70, ' H ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0104",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:104",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(73, 4, $1E, ' Help');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0105",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:105",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(70, 5, $30, ' Q ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0106",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:106",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(73, 5, $1F, ' Quit');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0107",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:107",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 7, $70, ' B ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0108",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:108",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(65, 7, $1F, ' Switch boards');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0109",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:109",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 8, $30, ' I ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0110",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:110",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(65, 8, $1F, ' Board Info');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0111",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:111",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 10, $70, '  f1   ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0112",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:112",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(68, 10, $1F, ' Item');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0113",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:113",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 11, $30, '  f2   ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0114",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:114",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(68, 11, $1F, ' Creature');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0115",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:115",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 12, $70, '  f3   ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0116",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:116",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(68, 12, $1F, ' Terrain');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0117",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:117",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 13, $30, '  f4   ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0118",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:118",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(68, 13, $1F, ' Enter text');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0119",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:119",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 15, $70, ' Space ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0120",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:120",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(68, 15, $1F, ' Plot');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0121",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:121",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 16, $30, '  Tab  ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0122",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:122",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(68, 16, $1F, ' Draw mode');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0123",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:123",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 18, $70, ' P ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0124",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:124",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(64, 18, $1F, ' Pattern');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0125",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:125",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 19, $30, ' C ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0126",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:126",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(64, 19, $1F, ' Color:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0130",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:130",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61 + i, 22, i, #219);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0134",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:134",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61 + i, 22, $0F, ElementDefs[EditorPatterns[i]].Character);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0140",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:140",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(62 + EditorPatternCount, 22, copiedTile.Color, Chr(copiedChr));",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0142",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:142",
+      "routine": "EditorDrawSidebar",
+      "source_text": "VideoWriteText(61, 24, $1F, ' Mode:');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-EDITOR-0149",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:149",
+      "routine": "EditorDrawTileAndNeighborsAt",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_board_draw_calls",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-DRAW-EDITOR-0154",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:154",
+      "routine": "EditorDrawTileAndNeighborsAt",
+      "source_text": "BoardDrawTile(ix, iy);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_board_draw_calls",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0161",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:161",
+      "routine": "EditorUpdateSidebar",
+      "source_text": "VideoWriteText(68, 24, $9E, 'Drawing on ')",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0163",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:163",
+      "routine": "EditorUpdateSidebar",
+      "source_text": "VideoWriteText(68, 24, $9E, 'Text entry ')",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0165",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:165",
+      "routine": "EditorUpdateSidebar",
+      "source_text": "VideoWriteText(68, 24, $1E, 'Drawing off');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0167",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:167",
+      "routine": "EditorUpdateSidebar",
+      "source_text": "VideoWriteText(72, 19, $1E, ColorNames[cursorColor - 8]);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0168",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:168",
+      "routine": "EditorUpdateSidebar",
+      "source_text": "VideoWriteText(61 + cursorPattern, 21, $1F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0169",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:169",
+      "routine": "EditorUpdateSidebar",
+      "source_text": "VideoWriteText(61 + cursorColor, 21, $1F, #31);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "sidebar_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0182",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:182",
+      "routine": "EditorDrawRefresh",
+      "source_text": "VideoWriteText((59 - Length(Board.Name)) div 2, 0, $70, ' ' + Board.Name + ' ')",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0184",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:184",
+      "routine": "EditorDrawRefresh",
+      "source_text": "VideoWriteText(26, 0, $70, ' Untitled ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-DRAW-EDITOR-0417",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:417",
+      "routine": "EditorEditStatSettings",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_board_draw_calls",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-DRAW-EDITOR-0419",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:419",
+      "routine": "EditorEditStatSettings",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_board_draw_calls",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0490",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:490",
+      "routine": "EditorEditStatSettings",
+      "source_text": "VideoWriteText(63, iy, $1F, 'Room: ' + Copy(EditorGetBoardName(P3, true), 1, 10));",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0512",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:512",
+      "routine": "EditorEditStatSettings",
+      "source_text": "VideoWriteText(64, 6, $1E, categoryName);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0513",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:513",
+      "routine": "EditorEditStatSettings",
+      "source_text": "VideoWriteText(64, 7, $1F, ElementDefs[element].Name);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-EDITOR-0654",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:654",
+      "routine": "EditorFloodFill",
+      "source_text": "BoardDrawTile(cursorX, cursorY)",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_board_draw_calls",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0656",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:656",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(cursorX - 1, cursorY - 1, $0F, #197);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-DRAW-EDITOR-0659",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:659",
+      "routine": "EditorFloodFill",
+      "source_text": "BoardDrawTile(cursorX, cursorY);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_board_draw_calls",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0710",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:710",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(cursorX - 1, cursorY - 1, $0F, #197);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0719",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:719",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(62, 21, $1F, '       ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0726",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:726",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(72, 19, $1E, '       ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0727",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:727",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(69, 21, $1F, '        ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0741",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:741",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(63, 4, $1E, 'Can not edit');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0743",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:743",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(63, 5, $1E, 'a saved game!')",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0745",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:745",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(63, 5, $1E, '  ' + World.Info.Name + '!');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0809",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:809",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(cursorX - 1, cursorY - 1, $0F, #197);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0822",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:822",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(65, i, $1E, ElementDefs[iElem].CategoryName);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0826",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:826",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(61, i, ((i mod 2) shl 6) + $30, ' ' + ElementDefs[iElem].EditorShortcut + ' ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0827",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:827",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(65, i, $1F, ElementDefs[iElem].Name);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-0838",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:838",
+      "routine": "EditorFloodFill",
+      "source_text": "VideoWriteText(78, i, elemMenuColor, ElementDefs[iElem].Character);",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_canvas_output",
+      "scope": "pending_editor_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1006",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1006",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(61, 4, $30, ' Return ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1007",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1007",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(64, 5, $1F, ' Insert line');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1008",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1008",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(61, 7, $70, ' Ctrl-Y ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1009",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1009",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(64, 8, $1F, ' Delete line');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1010",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1010",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(61, 10, $30, ' Cursor keys ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1011",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1011",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(64, 11, $1F, ' Move cursor');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1012",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1012",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(61, 13, $70, ' Insert ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1013",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1013",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(64, 14, $1F, ' Insert mode: ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1014",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1014",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(61, 16, $30, ' Delete ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1015",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1015",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(64, 17, $1F, ' Delete char');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1016",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1016",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(61, 19, $70, ' Escape ');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-CELL-EDITOR-1017",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1017",
+      "routine": "EditorOpenEditTextWindow",
+      "source_text": "VideoWriteText(64, 20, $1F, ' Exit editor');",
+      "acceptance_case_ids": [
+        "E2-08-AC005"
+      ],
+      "evidence_group": "editor_help_adapter",
+      "scope": "presentation_adapter",
+      "evidence_class": "S",
+      "status": "presentation_only"
+    },
+    {
+      "id": "E2-08-DRAW-OOP-0438",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:438",
+      "routine": "OopPlaceTile",
+      "source_text": "BoardDrawTile(x, y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-DRAW-OOP-0785",
+      "source_kind": "BoardDrawTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:785",
+      "routine": "OopExecute",
+      "source_text": "BoardDrawTile(X, Y);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "shared_board_draw_calls",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP+I",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0104",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:104",
+      "routine": "TextWindowDrawTitle",
+      "source_text": "VideoWriteText(TextWindowX + 2, TextWindowY + 1, color, TextWindowStrInnerEmpty);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0105",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:105",
+      "routine": "TextWindowDrawTitle",
+      "source_text": "VideoWriteText(TextWindowX + ((TextWindowWidth - Length(title)) div 2), TextWindowY + 1, color, title);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0117",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:117",
+      "routine": "TextWindowDrawOpen",
+      "source_text": "VideoWriteText(TextWindowX, TextWindowY + iy + 1, $0F, TextWindowStrText);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0118",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:118",
+      "routine": "TextWindowDrawOpen",
+      "source_text": "VideoWriteText(TextWindowX, TextWindowY + TextWindowHeight - iy - 1, $0F, TextWindowStrText);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0119",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:119",
+      "routine": "TextWindowDrawOpen",
+      "source_text": "VideoWriteText(TextWindowX, TextWindowY + iy, $0F, TextWindowStrTop);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0120",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:120",
+      "routine": "TextWindowDrawOpen",
+      "source_text": "VideoWriteText(TextWindowX, TextWindowY + TextWindowHeight - iy, $0F, TextWindowStrBottom);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0124",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:124",
+      "routine": "TextWindowDrawOpen",
+      "source_text": "VideoWriteText(TextWindowX, TextWindowY + 2, $0F, TextWindowStrSep);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0136",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:136",
+      "routine": "TextWindowDrawClose",
+      "source_text": "VideoWriteText(TextWindowX, TextWindowY + iy, $0F, TextWindowStrTop);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0137",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:137",
+      "routine": "TextWindowDrawClose",
+      "source_text": "VideoWriteText(TextWindowX, TextWindowY + TextWindowHeight - iy, $0F, TextWindowStrBottom);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0155",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:155",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 2, lineY, $1C, TextWindowStrInnerArrows)",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0157",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:157",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 2, lineY, $1E, TextWindowStrInnerEmpty);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0160",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:160",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 4, lineY, $1E, Lines[lpos]^);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0169",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:169",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(textX + 2, lineY, $1D, #16);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0185",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:185",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(textX, lineY, textColor,",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0190",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:190",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 2, lineY, $1E, TextWindowStrInnerSep);",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0192",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:192",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 2, lineY, $1A, '   Use            to view text,');",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0193",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:193",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 2 + 7, lineY, $1F, #24' '#25', Enter');",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0195",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:195",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 2 + 1, lineY, $1A, '                 to print.');",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0196",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:196",
+      "routine": "TextWindowDrawLine",
+      "source_text": "VideoWriteText(TextWindowX + 2 + 12, lineY, $1F, 'Alt-P');",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_draw",
+      "scope": "shared_engine_output",
+      "evidence_class": "D+DP",
+      "status": "partial"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0406",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:406",
+      "routine": "DeleteCurrLine",
+      "source_text": "VideoWriteText(77, 14, $1E, 'on ')",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_delete",
+      "scope": "pending_text_window_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0408",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:408",
+      "routine": "DeleteCurrLine",
+      "source_text": "VideoWriteText(77, 14, $1E, 'off');",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_delete",
+      "scope": "pending_text_window_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0412",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:412",
+      "routine": "DeleteCurrLine",
+      "source_text": "VideoWriteText(charPos + TextWindowX + 3,",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_delete",
+      "scope": "pending_text_window_output",
+      "evidence_class": "S",
+      "status": "pending"
+    },
+    {
+      "id": "E2-08-CELL-TXTWIND-0416",
+      "source_kind": "VideoWriteText",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:416",
+      "routine": "DeleteCurrLine",
+      "source_text": "VideoWriteText(charPos + TextWindowX + 3,",
+      "acceptance_case_ids": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "evidence_group": "text_window_delete",
+      "scope": "pending_text_window_output",
+      "evidence_class": "S",
+      "status": "pending"
+    }
+  ],
+  "limitations": [
+    "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
+    "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
+    "The pending Editor and transition rows require direct logical cell-event comparison or stronger source evidence before AC005 can close.",
+    "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals."
+  ]
+}
