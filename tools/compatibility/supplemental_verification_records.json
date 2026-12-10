@@ -6888,6 +6888,126 @@
       ],
       "oracle_interventions": "The Pascal fixture controls the board, player, wall, phase, direction, and target tiles, then executes the untouched ElementDefs[E_BLINK_WALL].TickProc. The callback captures emitted cells; it does not replace gameplay routines. The production capture uses the actual shared tick and zoo_board_draw_tile. No clock, RNG, allocation history, or hardware output was substituted.",
       "blocker_closure_credit": false
+    },
+    {
+      "id": "2026-12-10-e2-08-duplicator-tick-cell-writes-current-source",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0970",
+        "E2-08-DRAW-ELEMENTS-0988",
+        "E2-08-DRAW-ELEMENTS-0993",
+        "E2-08-DRAW-ELEMENTS-1003"
+      ],
+      "routine": "ElementDuplicatorTick cooldown, clone, tile-copy, and final redraw cell writes",
+      "evidence_class": "D+DP",
+      "result": "passed_three_current_source_direct_Pascal_production_cell_differentials; AC002 remains partial; AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "38bc98f7dd6c7f7a953ac52b235885775543779c",
+      "source_tree_sha": "724e34089aabb614a72b2ca0a5db060100762a4b",
+      "local_source_commit": "38bc98f7dd6c7f7a953ac52b235885775543779c",
+      "local_source_tree_sha": "724e34089aabb614a72b2ca0a5db060100762a4b",
+      "published_revision": "809d010d8f3154d37d2cd94ca88a2667d747723c",
+      "published_parent": "c773c4a28d89656089e012f886b438ef332d164c",
+      "published_tree_sha": "724e34089aabb614a72b2ca0a5db060100762a4b",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "052759c40ef163805f9398a26e7441e84e6a3f393919089fd68490bdc4393419",
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 272,
+      "direct_pascal_capture_files": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-events.out",
+          "bytes": 272,
+          "sha256": "89d3abd2952b13bab61b2f52f9299f41f1d26296d15a042a4ce8e1799616c440"
+        }
+      ],
+      "oracle_capture": "tools/pascal-compat/PUSHCEL.EXPECTED",
+      "oracle_capture_files": [
+        "tools/pascal-compat/PUSHCEL.EXPECTED",
+        "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "b25ad409d3ac3cf0ddd582a97d4722d64422a317",
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 4,
+      "direct_differential_comparisons_passed": 3,
+      "direct_differential_exit_codes": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cases_matched": 8,
+      "cases_total": 8,
+      "fields_matched": 56,
+      "fields_total": 56,
+      "ordered_cell_writes_matched": 14,
+      "ordered_cell_writes_total": 14,
+      "event_fields_matched": 56,
+      "event_fields_total": 56,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 302035,
+      "production_wasm_sha256": "65cd9d5f3aa350ccdcf5b6d5208a8ab4ddfe66bb5056461dd0f14ebb9d62b66c",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 2,
+      "initial_diagnostic": "An initial direct comparison found that the production capture ended when the player-contact callback yielded, before its OOP continuation completed the final draw; Pascal completes this draw synchronously. The production test capture was extended through the existing zoo_tick continuation, after which three rebuilt D/DP comparisons passed. An earlier long DOS filename was truncated under the DOS 8.3 filesystem and corrected to PUSHCEL.OUT. A manual check using the pre-rebuild wasm was discarded. No engine gameplay source changed.",
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-writes.md",
+      "summary": "Four fresh direct Pascal sessions produced byte-identical 272-byte PUSHCEL captures. After correcting the route-8 continuation capture, 3/3 current D/DP comparisons passed across 8 routes, 14 ordered writes and 56 event fields; the existing 12-route state/sound matrix matched 828/828 fields. The focused runtime suite passed 3/3 runs. Four frozen E2-08 call sites now have direct D/DP evidence; AC002 remains partial and AC005 pending. No new acceptance case, integrated fixture, clean-suite credit, or blocker closure.",
+      "detail": "Route 1 covers the cooldown draw at ELEMENTS.PAS:970; route 2 reaches the clone draw at :988; route 3 reaches the non-stat tile copy at :993; routes 2-8 cover the final self redraw at :1003, including route 8 after the production OOP continuation. The first proper-path differential exposed the capture-boundary problem and is recorded as one explained test-harness diagnostic. Four valid-path direct Pascal sessions repeated the same PUSHCEL bytes.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "ndk_clang": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 302035,
+        "sha256": "65cd9d5f3aa350ccdcf5b6d5208a8ab4ddfe66bb5056461dd0f14ebb9d62b66c"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "09e1a97710ffa2c0098a9be5a1faff7818e39cb6bfc40ca40d174061ec6f3037",
+        "comparator_sha256": "d48d2acd9eca8cee7ce9f774149ec9176fa834af72b3956485f03a893dcec1f8",
+        "pascal_verifier_sha256": "7a58f6fdcc412afa9d62ccf5fef393f14d860ea7d2213fc08e4515d2eda49946",
+        "production_capture_harness_sha256": "127a1f4a928454de0b258505f47777d11fc5e9a9e322f11967b7bafbfd1d3212",
+        "runtime_verifier_sha256": "bbd78b8a4216bd7073c5de7d54929417a8c2f050a598f5a56f115d2c467de5de"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0 on three consecutive verified runs)",
+        "node tools/pascal-compat/compare-pusher-duplicator-tick.js PUSHDUP.OUT oop_movement.wasm PUSHCEL.OUT (invoked by the focused verifier)"
+      ],
+      "oracle_interventions": "PUSHDUP.PAS sets controlled stat/tile/sound fields and assigns an output-only VideoWriteText callback that records cells only around calls to the unchanged ElementDefs[E_DUPLICATOR].TickProc. The production test invokes the real zoo_e_duplicator_tick and video callback. Route 8 capture spans the already-used zoo_tick call-stack continuation to observe the callback completion corresponding to Pascal synchronous execution. No gameplay semantics, RNG, clock, allocator history, or hardware output was substituted.",
+      "blocker_closure_credit": false,
+      "published_source_commit": "809d010d8f3154d37d2cd94ca88a2667d747723c",
+      "differential_comparisons_passed": 3
     }
   ]
 }

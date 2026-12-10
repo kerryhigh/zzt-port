@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 40,
-    "partial_direct_evidence": 40,
+    "verified_direct_D_DP": 44,
+    "partial_direct_evidence": 36,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -2729,8 +2729,28 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/PUSHCEL.EXPECTED",
+          "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-events.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-writes.md",
+        "verification_result": "Two fresh direct Pascal/DOSBox-X sessions repeated the same capture byte-for-byte. Two current D/DP comparisons matched all eight Duplicator routes and all 14 ordered writes (56 tuple fields); the enclosing Pusher/Duplicator matrix also matched its 12 callback state/sound rows. The routes exercise the cooldown draw at ELEMENTS.PAS:970, object-clone draw at :988, non-stat tile-copy draw at :993, and the final draw at :1003, including the production OOP continuation for the player-contact route. The focused production runtime suite passed 2/2 times."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0988",
@@ -2744,8 +2764,28 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/PUSHCEL.EXPECTED",
+          "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-events.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-writes.md",
+        "verification_result": "Two fresh direct Pascal/DOSBox-X sessions repeated the same capture byte-for-byte. Two current D/DP comparisons matched all eight Duplicator routes and all 14 ordered writes (56 tuple fields); the enclosing Pusher/Duplicator matrix also matched its 12 callback state/sound rows. The routes exercise the cooldown draw at ELEMENTS.PAS:970, object-clone draw at :988, non-stat tile-copy draw at :993, and the final draw at :1003, including the production OOP continuation for the player-contact route. The focused production runtime suite passed 2/2 times."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0993",
@@ -2759,8 +2799,28 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/PUSHCEL.EXPECTED",
+          "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-events.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-writes.md",
+        "verification_result": "Two fresh direct Pascal/DOSBox-X sessions repeated the same capture byte-for-byte. Two current D/DP comparisons matched all eight Duplicator routes and all 14 ordered writes (56 tuple fields); the enclosing Pusher/Duplicator matrix also matched its 12 callback state/sound rows. The routes exercise the cooldown draw at ELEMENTS.PAS:970, object-clone draw at :988, non-stat tile-copy draw at :993, and the final draw at :1003, including the production OOP continuation for the player-contact route. The focused production runtime suite passed 2/2 times."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-1003",
@@ -2774,8 +2834,28 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/PUSHCEL.EXPECTED",
+          "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-events.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-writes.md",
+        "verification_result": "Two fresh direct Pascal/DOSBox-X sessions repeated the same capture byte-for-byte. Two current D/DP comparisons matched all eight Duplicator routes and all 14 ordered writes (56 tuple fields); the enclosing Pusher/Duplicator matrix also matched its 12 callback state/sound rows. The routes exercise the cooldown draw at ELEMENTS.PAS:970, object-clone draw at :988, non-stat tile-copy draw at :993, and the final draw at :1003, including the production OOP continuation for the player-contact route. The focused production runtime suite passed 2/2 times."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-1017",

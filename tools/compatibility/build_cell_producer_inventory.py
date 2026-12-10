@@ -297,6 +297,32 @@ BLINK_WALL_TICK_CELL_DIRECT_VERIFICATION = {
         "or blocker closure credit is claimed."
     ),
 }
+DUPLICATOR_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/PUSHDUP.PAS",
+        "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+        "tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": [
+        "tools/pascal-compat/PUSHCEL.EXPECTED",
+        "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-events.out",
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-duplicator-tick-cell-writes.md",
+    "verification_result": (
+        "Two fresh direct Pascal/DOSBox-X sessions repeated the same capture byte-for-byte. Two current D/DP comparisons "
+        "matched all eight Duplicator routes and all 14 ordered writes (56 tuple fields); the enclosing Pusher/Duplicator "
+        "matrix also matched its 12 callback state/sound rows. The routes exercise the cooldown draw at ELEMENTS.PAS:970, "
+        "object-clone draw at :988, non-stat tile-copy draw at :993, and the final draw at :1003, including the production "
+        "OOP continuation for the player-contact route. The focused production runtime suite passed 2/2 times."
+    ),
+}
 DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -461,6 +487,10 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 260): CENTIPEDE_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 825): BLINK_WALL_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 861): BLINK_WALL_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 970): DUPLICATOR_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 988): DUPLICATOR_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 993): DUPLICATOR_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1003): DUPLICATOR_TICK_CELL_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 155): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 157): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 160): TEXT_WINDOW_LINE_BRANCH_DIRECT_VERIFICATION,
