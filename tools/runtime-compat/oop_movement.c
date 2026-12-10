@@ -166,7 +166,9 @@ static int pushable_touch_cell_event_overflow;
 #define PLAYER_GLYPH_OUTPUT_COUNT ((PLAYER_GLYPH_PHASE_COUNT * 8) + 12 + 8 + 8 + 4)
 #define PLAYER_TICK_SOUND_CASE_COUNT 2
 #define PLAYER_TICK_SOUND_OUTPUT_STRIDE 24
-static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (PLAYER_TICK_SOUND_CASE_COUNT * PLAYER_TICK_SOUND_OUTPUT_STRIDE) + (4 * 2) + (6 * 2) + (7 * 2) + (16 * 2) + (9 * 3) + (16 * 2) + 1 + (24 * 2 * 2)];
+#define PLAYER_COUNTDOWN_SOUND_CASE_COUNT 2
+#define PLAYER_COUNTDOWN_SOUND_OUTPUT_STRIDE 27
+static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (PLAYER_TICK_SOUND_CASE_COUNT * PLAYER_TICK_SOUND_OUTPUT_STRIDE) + (PLAYER_COUNTDOWN_SOUND_CASE_COUNT * PLAYER_COUNTDOWN_SOUND_OUTPUT_STRIDE) + (4 * 2) + (6 * 2) + (7 * 2) + (16 * 2) + (9 * 3) + (16 * 2) + 1 + (24 * 2 * 2)];
 static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
@@ -3760,6 +3762,67 @@ int32_t run_element_draw_capture_checks(void) {
 		element_draw_outputs[index++] = state.sound.current_priority;
 		element_draw_outputs[index++] = state.sound.is_playing ? 1 : 0;
 		// Pascal SoundBufferPos is 1-based; LibZoo's internal buffer_pos is 0-based.
+		element_draw_outputs[index++] = state.sound.buffer_pos + 1;
+		element_draw_outputs[index++] = state.sound.duration_multiplier;
+		element_draw_outputs[index++] = state.sound.duration_counter;
+		element_draw_outputs[index++] = state.sound.buffer_len;
+		for (sound_byte = 0; sound_byte < 14; sound_byte++)
+			element_draw_outputs[index++] = sound_byte < state.sound.buffer_len
+				? state.sound.buffer[sound_byte] : 0;
+	}
+	for (player_case = 0; player_case < PLAYER_COUNTDOWN_SOUND_CASE_COUNT; player_case++) {
+		int16_t sound_byte;
+		int16_t clock_hsecs = player_case == 0 ? 96 : 102;
+		reset_movement_state("");
+		state.board.stat_count = 0;
+		state.board.stats[0].x = 10;
+		state.board.stats[0].y = 10;
+		state.board.stats[0].under.element = ZOO_E_EMPTY;
+		state.board.stats[0].under.color = 0x70;
+		state.board.tiles[10][10].element = ZOO_E_PLAYER;
+		state.board.tiles[10][10].color = 0x1F;
+		state.func_draw_sidebar = test_sidebar_update;
+		state.player_character = 2;
+		state.world.info.health = 100;
+		state.world.info.ammo = 0;
+		state.world.info.torches = 0;
+		state.world.info.torch_ticks = 0;
+		state.world.info.energizer_ticks = 0;
+		state.board.info.time_limit_sec = 20;
+		state.world.info.board_time_sec = 9;
+		state.world.info.board_time_hsec = 0;
+		state.current_tick = 0;
+		state.tick_duration = 4;
+		state.input.delta_x = 0;
+		state.input.delta_y = 0;
+		state.input.key_pressed = 0;
+		state.player_dir_x = 0;
+		state.player_dir_y = 0;
+		state.sound.enabled = true;
+		state.sound.block_queueing = false;
+		state.sound.current_priority = -1;
+		state.sound.is_playing = false;
+		state.sound.buffer_pos = 0;
+		state.sound.duration_multiplier = 1;
+		state.sound.duration_counter = 1;
+		state.sound.buffer_len = 0;
+		memset(state.sound.buffer, 0, sizeof(state.sound.buffer));
+		force_elapsed_for_tick_check = true;
+		integrated_fixed_clock_enabled = true;
+		integrated_fixed_clock_hsecs = clock_hsecs;
+		zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+		force_elapsed_for_tick_check = false;
+		integrated_fixed_clock_enabled = false;
+		element_draw_outputs[index++] = clock_hsecs / 6;
+		element_draw_outputs[index++] = state.world.info.board_time_sec;
+		element_draw_outputs[index++] = state.world.info.board_time_hsec;
+		element_draw_outputs[index++] = state.board.info.time_limit_sec;
+		element_draw_outputs[index++] = state.world.info.health;
+		element_draw_outputs[index++] = state.sound.enabled ? 1 : 0;
+		element_draw_outputs[index++] = state.sound.block_queueing ? 1 : 0;
+		element_draw_outputs[index++] = state.sound.current_priority;
+		element_draw_outputs[index++] = state.sound.is_playing ? 1 : 0;
+		/* Pascal SoundBufferPos is 1-based; LibZoo's internal buffer_pos is 0-based. */
 		element_draw_outputs[index++] = state.sound.buffer_pos + 1;
 		element_draw_outputs[index++] = state.sound.duration_multiplier;
 		element_draw_outputs[index++] = state.sound.duration_counter;

@@ -145,6 +145,65 @@ begin
 	WriteLn(output);
 end;
 
+procedure CapturePlayerCountdownSoundTick(labelText: string; timerTickValue, boardTimeSec, timeLimitSec: integer);
+var
+	i: integer;
+begin
+	BoardCreate;
+	Board.StatCount := 0;
+	Board.Stats[0].X := 10;
+	Board.Stats[0].Y := 10;
+	Board.Stats[0].Under.Element := E_EMPTY;
+	Board.Stats[0].Under.Color := $70;
+	Board.Tiles[10][10].Element := E_PLAYER;
+	Board.Tiles[10][10].Color := $1F;
+	ElementDefs[E_PLAYER].Character := #2;
+	World.Info.Health := 100;
+	World.Info.Ammo := 0;
+	World.Info.Torches := 0;
+	World.Info.TorchTicks := 0;
+	World.Info.EnergizerTicks := 0;
+	Board.Info.TimeLimitSec := timeLimitSec;
+	World.Info.BoardTimeSec := boardTimeSec;
+	World.Info.BoardTimeHsec := 0;
+	TimerTicks := timerTickValue;
+	SoundTimeCheckCounter := 0;
+	UseSystemTimeForElapsed := false;
+	CurrentTick := 0;
+	TickSpeed := 4;
+	TickTimeDuration := 4;
+	InputDeltaX := 0;
+	InputDeltaY := 0;
+	InputShiftPressed := false;
+	InputShiftAccepted := false;
+	InputKeyPressed := #0;
+	PlayerDirX := 0;
+	PlayerDirY := 0;
+	GamePaused := false;
+	GamePlayExitRequested := false;
+	SoundEnabled := true;
+	SoundBlockQueueing := false;
+	SoundClearQueue;
+	SoundCurrentPriority := -1;
+	SoundBufferPos := 1;
+	SoundDurationMultiplier := 1;
+	SoundDurationCounter := 1;
+	ElementDefs[E_PLAYER].TickProc(0);
+	Write(output, 'player-countdown-sound ', labelText,
+		' ', TimerTicks, ' ', World.Info.BoardTimeSec, ' ', World.Info.BoardTimeHsec,
+		' ', Board.Info.TimeLimitSec, ' ', World.Info.Health,
+		' ', Ord(SoundEnabled), ' ', Ord(SoundBlockQueueing),
+		' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying),
+		' ', SoundBufferPos, ' ', SoundDurationMultiplier,
+		' ', SoundDurationCounter, ' ', Length(SoundBuffer));
+	for i := 1 to 14 do
+		if i <= Length(SoundBuffer) then
+			Write(output, ' ', Ord(SoundBuffer[i]))
+		else
+			Write(output, ' 0');
+	WriteLn(output);
+end;
+
 procedure CaptureStar(labelText: string; startColor: byte);
 var
 	localPhase: integer;
@@ -330,6 +389,8 @@ begin
 	CapturePlayerTick('normal-stable', 0, 3, 2, $1F);
 	CapturePlayerSoundTick('torch-expiry', 1, 0);
 	CapturePlayerSoundTick('energizer-warning', 0, 11);
+	CapturePlayerCountdownSoundTick('countdown-before-due', 16, 9, 20);
+	CapturePlayerCountdownSoundTick('countdown-warning', 17, 9, 20);
 	for direction := 0 to 3 do
 		CapturePusher(direction);
 	for phase := 0 to 5 do
