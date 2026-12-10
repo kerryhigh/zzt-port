@@ -34,11 +34,11 @@ def group(scope, status, evidence_class, implementations, fixtures, evidence, re
 GROUPS = {
     "shared_board_draw_calls": group(
         "shared_engine_output", "partial", "D+DP+I",
-        ["third_party/libzoo/src/libzoo/zoo_stat_move", "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "tools/runtime-compat/oop_movement.c::test_video_write"],
-        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/STATMOVE.PAS", "tools/pascal-compat/STATPREP.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/CONVPRB.PAS", "tools/pascal-compat/CENTIPR.PAS", "tools/pascal-compat/BLINKPRB.PAS", "tools/pascal-compat/compare-stat-move.js", "tools/pascal-compat/compare-stat-prepare.js", "tools/pascal-compat/compare-board-border-output.js", "tools/pascal-compat/compare-conveyor-tick.js", "tools/pascal-compat/compare-centipede-tick.js", "tools/pascal-compat/compare-blink-wall-tick.js", "tools/pascal-compat/verify.ps1", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
-        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-add-remove-stat-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-writes.md", SOURCE_AUDIT],
-        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 writes), the Conveyor callback matrix including nested ring-copy/source-clear calls and CW/CCW wrapper redraws (53 writes), the Centipede head tick call (36 writes), MoveStat's player redraw/torch-difference sites (164 ordered writes), RemoveStat/AddStat restoration and reuse routes (six writes), and BoardPrepareTileForPlacement's five direct-Pascal calls (seven writes). The remaining caller/branch event matrix is still open.",
-        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-events.out", "tools/pascal-compat/CONV-TICK.EXPECTED", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out"],
+        ["third_party/libzoo/src/libzoo/zoo_stat_move", "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick", "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch", "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch", "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "tools/runtime-compat/oop_movement.c::test_video_write"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/STATMOVE.PAS", "tools/pascal-compat/STATPREP.PAS", "tools/pascal-compat/TORCHPR.PAS", "tools/pascal-compat/TERRAIN.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/CONVPRB.PAS", "tools/pascal-compat/CENTIPR.PAS", "tools/pascal-compat/BLINKPRB.PAS", "tools/pascal-compat/compare-stat-move.js", "tools/pascal-compat/compare-stat-prepare.js", "tools/pascal-compat/compare-torch-touch.js", "tools/pascal-compat/compare-terrain-touch.js", "tools/pascal-compat/compare-board-border-output.js", "tools/pascal-compat/compare-conveyor-tick.js", "tools/pascal-compat/compare-centipede-tick.js", "tools/pascal-compat/compare-blink-wall-tick.js", "tools/pascal-compat/verify.ps1", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-add-remove-stat-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-torch-touch-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-writes.md", SOURCE_AUDIT],
+        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 writes), the Conveyor callback matrix including nested ring-copy/source-clear calls and CW/CCW wrapper redraws (53 writes), the Centipede head tick call (36 writes), MoveStat's player redraw/torch-difference sites (164 ordered writes), RemoveStat/AddStat restoration and reuse routes (six writes), and BoardPrepareTileForPlacement's five calls (seven writes), TorchTouch first-use/repeat (two writes), and InvisibleTouch/ForestTouch (three writes). The remaining caller/branch event matrix is still open.",
+        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md", "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-conveyor-nested-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-writes.md", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-state.out", "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out", "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-torch-touch-cell-events.out", "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-events.out", "tools/pascal-compat/CONV-TICK.EXPECTED", "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out"],
     ),
     "editor_board_draw_calls": group(
         "presentation_adapter", "presentation_only", "S",
@@ -597,12 +597,40 @@ TORCH_TOUCH_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+TERRAIN_TOUCH_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/TERRAIN.PAS",
+        "tools/pascal-compat/compare-terrain-touch.js",
+        "tools/pascal-compat/verify.ps1 -TerrainTouchOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-writes.md",
+    "verification_result": (
+        "Two fresh TP 5.5/DOSBox-X sessions repeated the 354-byte TERRAIN capture byte-for-byte. One current "
+        "D/DP comparison matched all six existing state/sound routes (70/70 fields) and three ordered cell "
+        "writes (15/15 event fields, 85/85 fields total): the invisible-wall normal-tile redraw and the forest "
+        "first-use/repeat empty-tile redraws. The focused runtime suite passed. This verifies ELEMENTS.PAS:1186 "
+        "and :1196 for these routes only; AC002 remains partial, AC005 remains pending, and no integrated replay "
+        "credit is claimed."
+    ),
+}
+
 
 DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1002): BOARD_PREPARE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1171): TORCH_TOUCH_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1186): TERRAIN_TOUCH_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1196): TERRAIN_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 494): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 498): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1034): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,

@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 53,
-    "partial_direct_evidence": 27,
+    "verified_direct_D_DP": 55,
+    "partial_direct_evidence": 25,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -29,6 +29,9 @@
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_stat_move",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
         "tools/runtime-compat/oop_movement.c::test_video_write"
@@ -37,12 +40,16 @@
         "tools/pascal-compat/INTEGPRB.PAS",
         "tools/pascal-compat/STATMOVE.PAS",
         "tools/pascal-compat/STATPREP.PAS",
+        "tools/pascal-compat/TORCHPR.PAS",
+        "tools/pascal-compat/TERRAIN.PAS",
         "tools/pascal-compat/BORDRPR.PAS",
         "tools/pascal-compat/CONVPRB.PAS",
         "tools/pascal-compat/CENTIPR.PAS",
         "tools/pascal-compat/BLINKPRB.PAS",
         "tools/pascal-compat/compare-stat-move.js",
         "tools/pascal-compat/compare-stat-prepare.js",
+        "tools/pascal-compat/compare-torch-touch.js",
+        "tools/pascal-compat/compare-terrain-touch.js",
         "tools/pascal-compat/compare-board-border-output.js",
         "tools/pascal-compat/compare-conveyor-tick.js",
         "tools/pascal-compat/compare-centipede-tick.js",
@@ -62,6 +69,8 @@
         "tools/compatibility/evidence/2026-12-10-e2-08-blink-wall-tick-cell-events.out",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-torch-touch-cell-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-events.out",
         "tools/pascal-compat/CONV-TICK.EXPECTED",
         "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-events.out"
       ],
@@ -77,9 +86,11 @@
         "tools/compatibility/evidence/2026-12-10-e2-08-move-stat-cell-writes.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-add-remove-stat-cell-writes.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-prepare-cell-writes.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-torch-touch-cell-writes.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-writes.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 writes), the Conveyor callback matrix including nested ring-copy/source-clear calls and CW/CCW wrapper redraws (53 writes), the Centipede head tick call (36 writes), MoveStat's player redraw/torch-difference sites (164 ordered writes), RemoveStat/AddStat restoration and reuse routes (six writes), and BoardPrepareTileForPlacement's five direct-Pascal calls (seven writes). The remaining caller/branch event matrix is still open."
+      "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. Focused current-source captures cover BoardDrawBorder's four call sites (680 events), BlinkWall's two tick call sites (3082 writes), the Conveyor callback matrix including nested ring-copy/source-clear calls and CW/CCW wrapper redraws (53 writes), the Centipede head tick call (36 writes), MoveStat's player redraw/torch-difference sites (164 ordered writes), RemoveStat/AddStat restoration and reuse routes (six writes), and BoardPrepareTileForPlacement's five calls (seven writes), TorchTouch first-use/repeat (two writes), and InvisibleTouch/ForestTouch (three writes). The remaining caller/branch event matrix is still open."
     },
     "editor_board_draw_calls": {
       "scope": "presentation_adapter",
@@ -3084,8 +3095,26 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/pascal-compat/verify.ps1 -TerrainTouchOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-writes.md",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions repeated the 354-byte TERRAIN capture byte-for-byte. One current D/DP comparison matched all six existing state/sound routes (70/70 fields) and three ordered cell writes (15/15 event fields, 85/85 fields total): the invisible-wall normal-tile redraw and the forest first-use/repeat empty-tile redraws. The focused runtime suite passed. This verifies ELEMENTS.PAS:1186 and :1196 for these routes only; AC002 remains partial, AC005 remains pending, and no integrated replay credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-1196",
@@ -3099,8 +3128,26 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/pascal-compat/verify.ps1 -TerrainTouchOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-terrain-touch-cell-writes.md",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions repeated the 354-byte TERRAIN capture byte-for-byte. One current D/DP comparison matched all six existing state/sound routes (70/70 fields) and three ordered cell writes (15/15 event fields, 85/85 fields total): the invisible-wall normal-tile redraw and the forest first-use/repeat empty-tile redraws. The focused runtime suite passed. This verifies ELEMENTS.PAS:1186 and :1196 for these routes only; AC002 remains partial, AC005 remains pending, and no integrated replay credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-1291",

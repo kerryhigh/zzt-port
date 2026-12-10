@@ -1,8 +1,24 @@
 program TerrainTouchProbe;
 uses Crt, Video, GameVars, Elements, Sounds, Game;
+var
+	captureCell: boolean;
+	capturedCellCount: integer;
+	capturedCellX, capturedCellY, capturedCellColor, capturedCellCharacter: byte;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
+	if captureCell and (x = 10) and (y = 9) then begin
+		capturedCellCount := capturedCellCount + 1;
+		if capturedCellCount = 1 then begin
+			capturedCellX := x;
+			capturedCellY := y;
+			capturedCellColor := color;
+			if Length(text) > 0 then
+				capturedCellCharacter := Ord(text[1])
+			else
+				capturedCellCharacter := 0;
+		end;
+	end;
 end;
 {$F-}
 var
@@ -30,6 +46,8 @@ end;
 
 begin
 	VideoWriteText := QuietWrite;
+	captureCell := false;
+	capturedCellCount := 0;
 	TickSpeed := 4;
 	TickTimeDuration := 4;
 	New(IoTmpBuf);
@@ -50,36 +68,51 @@ begin
 	Flush(output);
 
 	ResetScene;
-	Board.Tiles[10][10].Element := E_INVISIBLE;
-	Board.Tiles[10][10].Color := $2A;
-	ElementDefs[E_INVISIBLE].TouchProc(10, 10, 0, deltaX, deltaY);
-	WriteLn(output, 'invisible ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color, ' ',
+	Board.Tiles[11][10].Element := E_INVISIBLE;
+	Board.Tiles[11][10].Color := $2A;
+	captureCell := true;
+	capturedCellCount := 0;
+	ElementDefs[E_INVISIBLE].TouchProc(11, 10, 0, deltaX, deltaY);
+	captureCell := false;
+	WriteLn(output, 'invisible ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
 		Length(Board.Info.Message), ' ', Board.StatCount, ' ', Board.Stats[1].X, ' ', Board.Stats[1].Y, ' ',
 		Board.Stats[1].P2, ' ', SoundCurrentPriority, ' ', Length(SoundBuffer), ' ',
 		Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ', Ord(SoundBuffer[3]), ' ', Ord(SoundBuffer[4]), ' ',
 	deltaX, ' ', deltaY);
+	WriteLn(output, 'invisible-cell ', capturedCellCount, ' ', capturedCellX, ' ',
+		capturedCellY, ' ', capturedCellColor, ' ', capturedCellCharacter);
 	Flush(output);
 
 	ResetScene;
 	MessageForestNotShown := true;
-	Board.Tiles[10][10].Element := E_FOREST;
-	Board.Tiles[10][10].Color := $2B;
-	ElementDefs[E_FOREST].TouchProc(10, 10, 0, deltaX, deltaY);
-	WriteLn(output, 'forest-first ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color, ' ',
+	Board.Tiles[11][10].Element := E_FOREST;
+	Board.Tiles[11][10].Color := $2B;
+	captureCell := true;
+	capturedCellCount := 0;
+	ElementDefs[E_FOREST].TouchProc(11, 10, 0, deltaX, deltaY);
+	captureCell := false;
+	WriteLn(output, 'forest-first ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
 		Length(Board.Info.Message), ' ', Ord(MessageForestNotShown), ' ', Board.StatCount, ' ',
 		Board.Stats[1].P2, ' ', SoundCurrentPriority, ' ', Length(SoundBuffer), ' ',
 		Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ', deltaX, ' ', deltaY);
+	WriteLn(output, 'forest-first-cell ', capturedCellCount, ' ', capturedCellX, ' ',
+		capturedCellY, ' ', capturedCellColor, ' ', capturedCellCharacter);
 	Flush(output);
 
 	ResetScene;
 	MessageForestNotShown := false;
-	Board.Tiles[10][10].Element := E_FOREST;
-	Board.Tiles[10][10].Color := $2B;
-	ElementDefs[E_FOREST].TouchProc(10, 10, 0, deltaX, deltaY);
-	WriteLn(output, 'forest-repeat ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color, ' ',
+	Board.Tiles[11][10].Element := E_FOREST;
+	Board.Tiles[11][10].Color := $2B;
+	captureCell := true;
+	capturedCellCount := 0;
+	ElementDefs[E_FOREST].TouchProc(11, 10, 0, deltaX, deltaY);
+	captureCell := false;
+	WriteLn(output, 'forest-repeat ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
 		Length(Board.Info.Message), ' ', Ord(MessageForestNotShown), ' ', Board.StatCount, ' ',
 		SoundCurrentPriority, ' ', Length(SoundBuffer), ' ', Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ',
 		deltaX, ' ', deltaY);
+	WriteLn(output, 'forest-repeat-cell ', capturedCellCount, ' ', capturedCellX, ' ',
+		capturedCellY, ' ', capturedCellColor, ' ', capturedCellCharacter);
 	Flush(output);
 
 	ResetScene;

@@ -73,6 +73,11 @@ static int16_t energizer_touch_broadcast_state_outputs[22];
 static int16_t energizer_touch_broadcast_message_outputs[30];
 static int16_t energizer_touch_broadcast_sound_outputs[112];
 static int16_t terrain_touch_outputs[70];
+static int16_t terrain_touch_cell_outputs[3 * 5];
+static bool terrain_touch_cell_capture_enabled;
+static int terrain_touch_cell_case_index;
+static int terrain_touch_cell_event_count;
+static int terrain_touch_cell_event_overflow;
 static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t door_touch_message_outputs[17 * 62];
 static int16_t black_key_message_outputs[2 * 63];
@@ -639,6 +644,18 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 			torch_touch_cell_event_overflow = 1;
 		}
 		torch_touch_cell_event_count++;
+	}
+	if (terrain_touch_cell_capture_enabled && x == 10 && y == 9) {
+		int offset = terrain_touch_cell_case_index * 5;
+		if (terrain_touch_cell_event_count == 0) {
+			terrain_touch_cell_outputs[offset + 1] = x;
+			terrain_touch_cell_outputs[offset + 2] = y;
+			terrain_touch_cell_outputs[offset + 3] = color;
+			terrain_touch_cell_outputs[offset + 4] = character;
+		} else {
+			terrain_touch_cell_event_overflow = 1;
+		}
+		terrain_touch_cell_event_count++;
 	}
 	if (duplicator_tick_cell_capture_enabled) {
 		int case_base = duplicator_tick_cell_case_index * DUPLICATOR_TICK_CELL_OUTPUT_STRIDE;
@@ -6374,6 +6391,20 @@ static void reset_terrain_touch_scene(int element, uint8_t color) {
 	state.sound.current_priority = -1;
 }
 
+static void begin_terrain_touch_cell_capture(int case_index) {
+	terrain_touch_cell_case_index = case_index;
+	terrain_touch_cell_event_count = 0;
+	terrain_touch_cell_event_overflow = 0;
+	terrain_touch_cell_capture_enabled = true;
+}
+
+static int finish_terrain_touch_cell_capture(void) {
+	int offset = terrain_touch_cell_case_index * 5;
+	terrain_touch_cell_capture_enabled = false;
+	terrain_touch_cell_outputs[offset] = terrain_touch_cell_event_count;
+	return terrain_touch_cell_event_count == 1 && !terrain_touch_cell_event_overflow ? 0 : 1;
+}
+
 static int check_terrain_touches(void) {
 	static const char invisible_message[] = "You are blocked by an invisible wall.";
 	static const char forest_message[] = "A path is cleared through the forest.";
@@ -6388,7 +6419,9 @@ static int check_terrain_touches(void) {
 	int i;
 
 	reset_terrain_touch_scene(ZOO_E_INVISIBLE, 0x2A);
+	begin_terrain_touch_cell_capture(0);
 	zoo_element_defs[ZOO_E_INVISIBLE].touch_func(&state, 11, 10, 0, &dx, &dy);
+	if (finish_terrain_touch_cell_capture() != 0) return 90;
 	if (state.board.tiles[11][10].element != ZOO_E_NORMAL
 		|| state.board.tiles[11][10].color != 0x2A) return 1;
 	if (strcmp(state.board.info.message, invisible_message) != 0
@@ -6416,7 +6449,9 @@ static int check_terrain_touches(void) {
 	dy = -1;
 	reset_terrain_touch_scene(ZOO_E_FOREST, 0x2B);
 	state.msg_flags.forest = true;
+	begin_terrain_touch_cell_capture(1);
 	zoo_element_defs[ZOO_E_FOREST].touch_func(&state, 11, 10, 0, &dx, &dy);
+	if (finish_terrain_touch_cell_capture() != 0) return 91;
 	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[11][10].color != 0x2B || state.msg_flags.forest) return 10;
 	if (strcmp(state.board.info.message, forest_message) != 0
@@ -6440,7 +6475,9 @@ static int check_terrain_touches(void) {
 	dy = -1;
 	reset_terrain_touch_scene(ZOO_E_FOREST, 0x2B);
 	state.msg_flags.forest = false;
+	begin_terrain_touch_cell_capture(2);
 	zoo_element_defs[ZOO_E_FOREST].touch_func(&state, 11, 10, 0, &dx, &dy);
+	if (finish_terrain_touch_cell_capture() != 0) return 92;
 	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[11][10].color != 0x2B || state.msg_flags.forest) return 14;
 	if (state.board.info.io_message_length != 0 || state.board.stat_count != 0) return 15;
@@ -6532,6 +6569,10 @@ int32_t run_terrain_touch_capture_checks(void) {
 
 uint32_t terrain_touch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) terrain_touch_outputs;
+}
+
+uint32_t terrain_touch_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) terrain_touch_cell_outputs;
 }
 
 static int check_shared_damage_and_slime_touch(void) {

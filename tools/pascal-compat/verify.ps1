@@ -6230,15 +6230,29 @@ if ($TerrainTouchOnly) {
 		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
 	}
 	Write-Host 'Compiling and running the focused direct Turbo Pascal terrain-touch probe.'
-	Invoke-DosboxSession 'TERRAIN-ONLY' @(
-		'TPC.EXE /B /EBIN /UBIN TERRAIN.PAS > TERRAIN.LOG',
-		'BIN\TERRAIN.EXE'
-	) '3000'
+	Invoke-DosboxSession 'TERRAIN-COMPILE' @('TPC.EXE /B /EBIN /UBIN TERRAIN.PAS > TERRAIN.LOG') 'max'
+	$terrainCompileLog = Join-Path $stageRoot 'TERRAIN.LOG'
+	if ([IO.File]::ReadAllText($terrainCompileLog) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal terrain-touch probe compilation reported an error. See $terrainCompileLog."
+	}
 
 	$terrainOutput = Join-Path $stageRoot 'TERRAIN.OUT'
-	if (-not (Test-Path -LiteralPath $terrainOutput -PathType Leaf)) {
-		throw "Focused terrain-touch probe did not write TERRAIN.OUT. See $stageRoot\TERRAIN-ONLY.LOG."
+	$terrainCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('TERRAIN-RUN-A', 'TERRAIN-RUN-B')) {
+		if (Test-Path -LiteralPath $terrainOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $terrainOutput -Force
+		}
+		Invoke-DosboxSession $runName @('BIN\TERRAIN.EXE') 'max'
+		if (-not (Test-Path -LiteralPath $terrainOutput -PathType Leaf)) {
+			throw "Focused terrain-touch probe did not write TERRAIN.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$terrainCaptures.Add([IO.File]::ReadAllBytes($terrainOutput))
 	}
+	if ([Convert]::ToBase64String($terrainCaptures[0]) -cne [Convert]::ToBase64String($terrainCaptures[1])) {
+		throw 'Direct Turbo Pascal terrain-touch captures differ across two fresh DOSBox-X sessions.'
+	}
+
+	Write-Host 'Direct Turbo Pascal terrain-touch capture repeated byte-identically in two fresh DOSBox-X sessions.'
 
 	Push-Location $repoRoot
 	try {

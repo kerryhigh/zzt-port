@@ -34,6 +34,20 @@ for (const item of cases) {
   expected.push(...fields);
 }
 if (expected.length !== 70) throw new Error(`Terrain field manifest should contain 70 fields, got ${expected.length}`);
+const cellCases = [
+  { label: 'invisible-cell' },
+  { label: 'forest-first-cell' },
+  { label: 'forest-repeat-cell' }
+];
+const expectedCells = cellCases.map((item) => {
+  const line = output.find((candidate) => candidate.startsWith(`${item.label} `));
+  if (!line) throw new Error(`Turbo Pascal terrain output is missing the ${item.label} row`);
+  const fields = line.trim().split(/\s+/).slice(1).map(Number);
+  if (fields.length !== 5 || fields.some((value) => !Number.isInteger(value))) {
+    throw new Error(`Malformed Turbo Pascal ${item.label} row: expected five integer fields, got ${fields.length}`);
+  }
+  return fields;
+});
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
@@ -52,7 +66,19 @@ if (expected.length !== 70) throw new Error(`Terrain field manifest should conta
       }
     }
   }
-  console.log('Turbo Pascal versus production terrain touch: invisible, forest first/repeat, fake first/repeat, and water match 6/6 cases and 70/70 state/sound fields.');
+  const cellPointer = instance.exports.terrain_touch_cell_output_ptr();
+  const cellNames = ['matching-coordinate write count', 'video x', 'video y', 'DOS color attribute', 'CP437 character'];
+  let cellFields = 0;
+  for (let rowIndex = 0; rowIndex < expectedCells.length; rowIndex++) {
+    const actualCell = new Int16Array(instance.exports.memory.buffer, cellPointer + rowIndex * 5 * 2, 5);
+    for (let fieldIndex = 0; fieldIndex < 5; fieldIndex++) {
+      if (actualCell[fieldIndex] !== expectedCells[rowIndex][fieldIndex]) {
+        throw new Error(`Terrain-touch ${cellCases[rowIndex].label} ${cellNames[fieldIndex]} differs: production=${actualCell[fieldIndex]}, Turbo Pascal=${expectedCells[rowIndex][fieldIndex]}`);
+      }
+      cellFields++;
+    }
+  }
+  console.log(`Turbo Pascal versus production terrain touch: 6/6 state/sound routes and 70/70 fields; invisible and forest first/repeat match 3/3 ordered cell writes and ${cellFields}/15 event fields (85/85 fields total).`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
