@@ -3,7 +3,8 @@ uses Crt, Video, GameVars, Elements, Game, Sounds;
 var
 	output: text;
 	writeCount, lastWriteX, lastWriteY, lastWriteColor, lastWriteChar, lastWriteLength: integer;
-	i, element, tileColor: integer;
+	i, element, tileColor, x, y: integer;
+	caseId: longint;
 {$F+}
 procedure CaptureWrite(x, y, color: byte; text: TVideoLine);
 begin
@@ -19,7 +20,7 @@ begin
 end;
 {$F-}
 
-procedure CaptureTile(caseId, x, y, elementId, tileColor, isDark, torchTicks,
+procedure CaptureTile(caseId: longint; x, y, elementId, tileColor, isDark, torchTicks,
 	playerX, playerY, forceDarkness, monochrome, tick, p1, stepX, stepY: integer);
 begin
 	BoardCreate;
@@ -69,29 +70,55 @@ begin
 	Rewrite(output);
 
 	{ Exercise the full serialized tile color byte for every defined element ID. }
+	caseId := 0;
 	for element := 0 to MAX_ELEMENT do
 		for tileColor := 0 to $FF do
-			CaptureTile((element * 256) + tileColor, 10, 10, element,
-				tileColor, 0, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+			begin
+				CaptureTile(caseId, 10, 10, element, tileColor,
+					0, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+				Inc(caseId);
+			end;
+
+	{ Exercise every playable tile coordinate for every ElementDefs slot. }
+	for element := 0 to MAX_ELEMENT do
+		for y := 1 to BOARD_HEIGHT do
+			for x := 1 to BOARD_WIDTH do
+				begin
+					CaptureTile(caseId, x, y, element, $A6,
+						0, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+					Inc(caseId);
+				end;
 
 	{ Colored text cells use a different foreground attribute in monochrome mode. }
 	for element := E_TEXT_BLUE to E_TEXT_WHITE do
-		CaptureTile(((MAX_ELEMENT + 1) * 256) + (element - E_TEXT_BLUE), 10, 10, element, $A6,
-			0, 0, 1, 1, 0, 1, 7, 5, 1, -1);
+		begin
+			CaptureTile(caseId, 10, 10, element, $A6,
+				0, 0, 1, 1, 0, 1, 7, 5, 1, -1);
+			Inc(caseId);
+		end;
 
 	{ Darkness, visible elements, torch radius boundary, and ForceDarknessOff. }
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 7, 12, 12, E_NORMAL, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 8, 12, 12, E_PLAYER, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 9, 12, 12, E_PASSAGE, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 10, 12, 12, E_TORCH, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 11, 14, 10, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 12, 10, 15, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 13, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 14, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 1, 0, 7, 5, 1, -1);
+	CaptureTile(caseId, 12, 12, E_NORMAL, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, 12, 12, E_PLAYER, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, 12, 12, E_PASSAGE, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, 12, 12, E_TORCH, $A6, 1, 0, 1, 1, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, 14, 10, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, 10, 15, E_NORMAL, $A6, 1, 1, 10, 10, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, 14, 10, E_NORMAL, $A6, 1, 0, 10, 10, 1, 0, 7, 5, 1, -1);
+	Inc(caseId);
 
 	{ Pascal's tile array includes the outer fringe; byte coordinates wrap at zero. }
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 15, 0, 0, E_NORMAL, $D4, 0, 0, 10, 10, 0, 0, 7, 5, 1, -1);
-	CaptureTile(((MAX_ELEMENT + 1) * 256) + 16, BOARD_WIDTH + 1, BOARD_HEIGHT + 1, E_NORMAL, $D4,
+	CaptureTile(caseId, 0, 0, E_NORMAL, $D4, 0, 0, 10, 10, 0, 0, 7, 5, 1, -1);
+	Inc(caseId);
+	CaptureTile(caseId, BOARD_WIDTH + 1, BOARD_HEIGHT + 1, E_NORMAL, $D4,
 		0, 0, 10, 10, 0, 0, 7, 5, 1, -1);
 
 	Close(output);

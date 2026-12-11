@@ -7,27 +7,37 @@ if (!pascalPath || !wasmPath) {
 
 const cases = [];
 const baseCaseId = 54 * 256;
+const boardWidth = 60;
+const boardHeight = 25;
 for (let element = 0; element <= 53; element++) {
   for (let color = 0; color <= 0xFF; color++) {
     cases.push({ id: (element * 256) + color, x: 10, y: 10, element, color, dark: 0, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 });
   }
 }
+let branchBaseCaseId = baseCaseId;
+for (let element = 0; element <= 53; element++) {
+  for (let y = 1; y <= boardHeight; y++) {
+    for (let x = 1; x <= boardWidth; x++) {
+      cases.push({ id: branchBaseCaseId++, x, y, element, color: 0xA6, dark: 0, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 });
+    }
+  }
+}
 for (let element = 47; element <= 53; element++) {
-  cases.push({ id: baseCaseId + element - 47, x: 10, y: 10, element, color: 0xA6, dark: 0, torch: 0, px: 1, py: 1, force: 0, mono: 1, tick: 7, p1: 5, sx: 1, sy: -1 });
+  cases.push({ id: branchBaseCaseId + element - 47, x: 10, y: 10, element, color: 0xA6, dark: 0, torch: 0, px: 1, py: 1, force: 0, mono: 1, tick: 7, p1: 5, sx: 1, sy: -1 });
 }
 cases.push(
-  { id: baseCaseId + 7, x: 12, y: 12, element: 22, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 8, x: 12, y: 12, element: 4, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 9, x: 12, y: 12, element: 11, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 10, x: 12, y: 12, element: 6, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 11, x: 14, y: 10, element: 22, color: 0xA6, dark: 1, torch: 1, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 12, x: 10, y: 15, element: 22, color: 0xA6, dark: 1, torch: 1, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 13, x: 14, y: 10, element: 22, color: 0xA6, dark: 1, torch: 0, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 14, x: 14, y: 10, element: 22, color: 0xA6, dark: 1, torch: 0, px: 10, py: 10, force: 1, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 15, x: 0, y: 0, element: 22, color: 0xD4, dark: 0, torch: 0, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
-  { id: baseCaseId + 16, x: 61, y: 26, element: 22, color: 0xD4, dark: 0, torch: 0, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 7, x: 12, y: 12, element: 22, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 8, x: 12, y: 12, element: 4, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 9, x: 12, y: 12, element: 11, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 10, x: 12, y: 12, element: 6, color: 0xA6, dark: 1, torch: 0, px: 1, py: 1, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 11, x: 14, y: 10, element: 22, color: 0xA6, dark: 1, torch: 1, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 12, x: 10, y: 15, element: 22, color: 0xA6, dark: 1, torch: 1, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 13, x: 14, y: 10, element: 22, color: 0xA6, dark: 1, torch: 0, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 14, x: 14, y: 10, element: 22, color: 0xA6, dark: 1, torch: 0, px: 10, py: 10, force: 1, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 15, x: 0, y: 0, element: 22, color: 0xD4, dark: 0, torch: 0, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
+  { id: branchBaseCaseId + 16, x: 61, y: 26, element: 22, color: 0xD4, dark: 0, torch: 0, px: 10, py: 10, force: 0, mono: 0, tick: 7, p1: 5, sx: 1, sy: -1 },
 );
-if (cases.length !== baseCaseId + 17) throw new Error(`Internal BoardDrawTile case count is ${cases.length}, expected ${baseCaseId + 17}.`);
+if (cases.length !== branchBaseCaseId + 17) throw new Error(`Internal BoardDrawTile case count is ${cases.length}, expected ${branchBaseCaseId + 17}.`);
 
 function expectedEvent(test, observed) {
   if (test.dark) {
@@ -73,7 +83,7 @@ for (let i = 0; i < cases.length; i++) {
   const status = instance.exports.run_board_tile_draw_capture_checks();
   if (status !== 0) throw new Error(`Production BoardDrawTile capture returned ${status}.`);
   const pointer = instance.exports.board_tile_draw_output_ptr();
-  const actual = new Int16Array(instance.exports.memory.buffer, pointer, cases.length * 9);
+  const actual = new Int32Array(instance.exports.memory.buffer, pointer, cases.length * 9);
   let compared = 0;
   for (let i = 0; i < cases.length; i++) {
     const expected = pascalRows[i];
@@ -96,7 +106,7 @@ for (let i = 0; i < cases.length; i++) {
     }
     compared++;
   }
-  console.log(`Turbo Pascal versus production BoardDrawTile matched ${compared}/${cases.length} cases across every tile color byte for every defined element, monochrome text, darkness and torch boundaries, and outer tile coordinates.`);
+  console.log(`Turbo Pascal versus production BoardDrawTile matched ${compared}/${cases.length} cases across every tile color byte and all 1,500 playable coordinates for every ElementDefs slot, plus monochrome, darkness, torch, and fringe cases.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

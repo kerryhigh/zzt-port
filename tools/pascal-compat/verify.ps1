@@ -7850,7 +7850,7 @@ if ($BoardTileOnly) {
         throw "Turbo Pascal BoardDrawTile probe compilation failed. See $compileLog."
     }
     foreach ($sessionIndex in 1..2) {
-        Invoke-DosboxSession "BOARDTILE-RUN-$sessionIndex" @('BIN\TILEOUT.EXE') 'max'
+        Invoke-DosboxSession "BOARDTILE-RUN-$sessionIndex" @('BIN\TILEOUT.EXE') 'max' -TimeoutMs 120000
         $probeOutput = Join-Path $stageRoot 'TILEOUT.OUT'
         if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
             throw "Direct Turbo Pascal BoardDrawTile session $sessionIndex did not write TILEOUT.OUT."
@@ -7875,7 +7875,7 @@ if ($BoardTileOnly) {
     } finally {
         Pop-Location
     }
-    Write-Host 'All 13,841 direct Pascal BoardDrawTile cases repeated and matched production D/DP.'
+    Write-Host 'All 94,841 direct Pascal BoardDrawTile cases repeated and matched production D/DP.'
     return
 }
 
