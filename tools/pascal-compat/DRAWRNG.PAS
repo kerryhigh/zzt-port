@@ -11,6 +11,7 @@ type
 
 var
 	cellOutput: text;
+	positionOutput: file of integer;
 	cellWriteEvents: array[1 .. CellEventCapacity] of TCellEvent;
 	cellWriteCount: integer;
 	cellWriteOverflow: boolean;
@@ -45,8 +46,17 @@ var
 	output: text;
 	caseIndex: integer;
 	ix, iy: integer;
+	positionX, positionY, eventIndex: integer;
 	initialSeed: longint;
 	previewDraw: integer;
+
+procedure WritePositionInteger(value: integer);
+var
+	recordValue: integer;
+begin
+	recordValue := value;
+	Write(positionOutput, recordValue);
+end;
 
 procedure SetupBoard;
 begin
@@ -79,6 +89,8 @@ begin
 	Rewrite(output);
 	Assign(cellOutput, 'DRAWCEL.OUT');
 	Rewrite(cellOutput);
+	Assign(positionOutput, 'DRAWPOS.BIN');
+	Rewrite(positionOutput);
 	for caseIndex := 1 to 7 do begin
 		SetupBoard;
 		initialSeed := Seeds[caseIndex];
@@ -103,8 +115,35 @@ begin
 				Write(cellOutput, ' ', X, ' ', Y, ' ', Color, ' ', Character);
 		WriteLn(cellOutput);
 	end;
+	for positionX := 1 to BOARD_WIDTH do
+		for positionY := 1 to BOARD_HEIGHT do begin
+			SetupBoard;
+			Board.Tiles[30][12].Element := E_SOLID;
+			Board.Tiles[30][12].Color := $17;
+			Board.Stats[0].X := positionX;
+			Board.Stats[0].Y := positionY;
+			Board.Tiles[positionX][positionY].Element := E_PLAYER;
+			Board.Tiles[positionX][positionY].Color := ElementDefs[E_PLAYER].Color;
+			cellWriteCount := 0;
+			cellWriteOverflow := false;
+			cellCaptureEnabled := true;
+			DrawPlayerSurroundings(positionX, positionY, 0);
+			cellCaptureEnabled := false;
+			WritePositionInteger(positionX);
+			WritePositionInteger(positionY);
+			WritePositionInteger(cellWriteCount);
+			WritePositionInteger(Ord(cellWriteOverflow));
+			for eventIndex := 1 to cellWriteCount do
+				with cellWriteEvents[eventIndex] do begin
+					WritePositionInteger(X);
+					WritePositionInteger(Y);
+					WritePositionInteger(Color);
+					WritePositionInteger(Character);
+				end;
+		end;
 	Close(output);
 	Close(cellOutput);
+	Close(positionOutput);
 	WorldUnload;
 	Dispose(IoTmpBuf);
 end.

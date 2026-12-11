@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalPath, cellPath, wasmPath] = process.argv.slice(2);
-if (!pascalPath || !cellPath || !wasmPath) {
-  throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT DRAWCEL.OUT oop_movement.wasm');
+const [pascalPath, cellPath, positionPath, wasmPath] = process.argv.slice(2);
+if (!pascalPath || !cellPath || !positionPath || !wasmPath) {
+  throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT DRAWCEL.OUT DRAWPOS.BIN oop_movement.wasm');
 }
 
 const seeds = [0, 1, 2, 3, 4, 5, 7];
@@ -91,7 +91,64 @@ const expectedCellEvents = cellRows.map((row, i) => {
     cellEventsCompared += actualCount;
   }
 
-  console.log(`Turbo Pascal versus production DrawPlayerSurroundings: all seven Random(7) outcomes and final tile fields match (77/77 fields); ordered logical cell writes match (${cellEventsCompared} events, ${cellFieldsCompared} fields), including coordinates, attribute bytes, and CP437 bytes.`);
+  const positionBytes = fs.readFileSync(positionPath);
+  const positionPointer = instance.exports.draw_surroundings_position_output_ptr();
+  const positionStride = 4 + (247 * 4);
+  const actualPosition = new Int16Array(instance.exports.memory.buffer, positionPointer, positionStride);
+  let positionOffset = 0;
+  let positionCasesCompared = 0;
+  let positionEventsCompared = 0;
+  let positionFieldsCompared = 0;
+  for (let x = 1; x <= 60; x++) {
+    for (let y = 1; y <= 25; y++) {
+      const caseLabel = `origin (${x},${y})`;
+      if (positionOffset + 8 > positionBytes.length) {
+        throw new Error(`Turbo Pascal DrawPlayerSurroundings position matrix ended before ${caseLabel}; byte offset=${positionOffset}`);
+      }
+      const expectedX = positionBytes.readInt16LE(positionOffset);
+      const expectedY = positionBytes.readInt16LE(positionOffset + 2);
+      const expectedCount = positionBytes.readInt16LE(positionOffset + 4);
+      const expectedOverflow = positionBytes.readInt16LE(positionOffset + 6);
+      if (expectedX !== x || expectedY !== y || expectedCount < 0 || expectedCount > 247
+        || expectedOverflow !== 0 || positionOffset + 8 + (expectedCount * 8) > positionBytes.length) {
+        throw new Error(`Malformed Turbo Pascal DrawPlayerSurroundings ${caseLabel} header at byte ${positionOffset}: ${[expectedX, expectedY, expectedCount, expectedOverflow]}`);
+      }
+
+      const status = instance.exports.run_draw_surroundings_position_check(x, y);
+      if (status !== 0) throw new Error(`Production DrawPlayerSurroundings ${caseLabel} returned ${status}`);
+      const actualX = actualPosition[0];
+      const actualY = actualPosition[1];
+      const actualCount = actualPosition[2];
+      const actualOverflow = actualPosition[3];
+      if (actualX !== expectedX || actualY !== expectedY || actualCount !== expectedCount || actualOverflow !== expectedOverflow) {
+        throw new Error(`DrawPlayerSurroundings ${caseLabel} event header differs: production ${[actualX, actualY, actualCount, actualOverflow]}, Turbo Pascal ${[expectedX, expectedY, expectedCount, expectedOverflow]}`);
+      }
+      positionFieldsCompared += 4;
+      for (let field = 0; field < expectedCount * 4; field++) {
+        const expectedValue = positionBytes.readInt16LE(positionOffset + 8 + (field * 2));
+        const actualValue = actualPosition[4 + field];
+        if (actualValue !== expectedValue) {
+          const event = Math.floor(field / 4);
+          const cellField = ['x', 'y', 'attribute', 'CP437 byte'][field % 4];
+          const precedingExpected = [];
+          const firstField = Math.max(0, field - 4);
+          for (let i = firstField; i < Math.min(expectedCount * 4, field + 5); i++) {
+            precedingExpected.push(positionBytes.readInt16LE(positionOffset + 8 + (i * 2)));
+          }
+          throw new Error(`DrawPlayerSurroundings ${caseLabel} event ${event + 1} ${cellField} differs: production ${actualValue}, Turbo Pascal ${expectedValue}; nearby expected event fields=${JSON.stringify(precedingExpected)}`);
+        }
+        positionFieldsCompared++;
+      }
+      positionEventsCompared += expectedCount;
+      positionCasesCompared++;
+      positionOffset += 8 + (expectedCount * 8);
+    }
+  }
+  if (positionOffset !== positionBytes.length) {
+    throw new Error(`Turbo Pascal DrawPlayerSurroundings position matrix has ${positionBytes.length - positionOffset} trailing byte(s) after ${positionCasesCompared} origins`);
+  }
+
+  console.log(`Turbo Pascal versus production DrawPlayerSurroundings: all seven Random(7) outcomes and final tile fields match (77/77 fields); the ${positionCasesCompared}-origin ordered cell-write matrix matches (${positionEventsCompared} writes, ${positionEventsCompared * 4} event fields plus ${positionCasesCompared * 4} origin-header fields = ${positionFieldsCompared} total fields), including clipped coordinates, attributes, and CP437 bytes; centered seed writes also match (${cellEventsCompared} writes, ${cellFieldsCompared} fields).`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

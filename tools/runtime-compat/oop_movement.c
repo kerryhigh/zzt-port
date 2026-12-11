@@ -187,7 +187,10 @@ static int32_t draw_phase2_nonbreakable_outputs[30];
 #define DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY 512
 #define DRAW_SURROUNDINGS_CELL_CASE_COUNT 7
 #define DRAW_SURROUNDINGS_CELL_STRIDE (2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4))
+#define DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY 247
+#define DRAW_SURROUNDINGS_POSITION_OUTPUT_STRIDE (4 + (DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY * 4))
 static int16_t draw_surroundings_cell_outputs[DRAW_SURROUNDINGS_CELL_CASE_COUNT * DRAW_SURROUNDINGS_CELL_STRIDE];
+static int16_t draw_surroundings_position_outputs[DRAW_SURROUNDINGS_POSITION_OUTPUT_STRIDE];
 static int16_t draw_star_damage_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
 static int16_t draw_breakable_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
 static int16_t draw_phase2_breakable_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
@@ -3793,6 +3796,39 @@ uint32_t draw_surroundings_rng_output_ptr(void) {
 
 uint32_t draw_surroundings_cell_output_ptr(void) {
 	return (uint32_t) (uintptr_t) draw_surroundings_cell_outputs;
+}
+
+int32_t run_draw_surroundings_position_check(int32_t x, int32_t y) {
+	int16_t *out = draw_surroundings_position_outputs;
+	int event_index;
+	if (x < 1 || x > ZOO_BOARD_WIDTH || y < 1 || y > ZOO_BOARD_HEIGHT) return 1;
+	reset_draw_surroundings_rng_state(0);
+	state.board.tiles[30][12].element = ZOO_E_SOLID;
+	state.board.tiles[30][12].color = 0x17;
+	state.board.stats[0].x = (int16_t) x;
+	state.board.stats[0].y = (int16_t) y;
+	state.board.tiles[x][y].element = ZOO_E_PLAYER;
+	state.board.tiles[x][y].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	draw_surroundings_cell_capture_enabled = 1;
+	zoo_draw_player_surroundings(&state, (int16_t) x, (int16_t) y, 0);
+	draw_surroundings_cell_capture_enabled = 0;
+	if (draw_surroundings_cell_event_overflow
+		|| draw_surroundings_cell_event_count > DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY) return 2;
+	*out++ = (int16_t) x;
+	*out++ = (int16_t) y;
+	*out++ = (int16_t) draw_surroundings_cell_event_count;
+	*out++ = (int16_t) draw_surroundings_cell_event_overflow;
+	for (event_index = 0; event_index < draw_surroundings_cell_event_count; event_index++) {
+		int event_offset = event_index * 4;
+		int field;
+		for (field = 0; field < 4; field++)
+			*out++ = draw_surroundings_cell_events[event_offset + field];
+	}
+	return 0;
+}
+
+uint32_t draw_surroundings_position_output_ptr(void) {
+	return (uint32_t) (uintptr_t) draw_surroundings_position_outputs;
 }
 
 int32_t run_draw_star_damage_check(void) {

@@ -4827,20 +4827,27 @@ if ($DrawSurroundingsRngOnly) {
 	Invoke-DosboxSession 'DRAWRNG-CAPTURE-A' @('BIN\DRAWRNG.EXE') 'max'
 	$rngOutput = Join-Path $stageRoot 'DRAWRNG.OUT'
 	$cellOutput = Join-Path $stageRoot 'DRAWCEL.OUT'
+	$positionOutput = Join-Path $stageRoot 'DRAWPOS.BIN'
 	if (-not (Test-Path -LiteralPath $rngOutput -PathType Leaf) -or
-		-not (Test-Path -LiteralPath $cellOutput -PathType Leaf)) {
-		throw "First direct DrawPlayerSurroundings capture did not write both output files. See $stageRoot\DRAWRNG-CAPTURE-A.LOG."
+		-not (Test-Path -LiteralPath $cellOutput -PathType Leaf) -or
+		-not (Test-Path -LiteralPath $positionOutput -PathType Leaf)) {
+		throw "First direct DrawPlayerSurroundings capture did not write all three output files. See $stageRoot\DRAWRNG-CAPTURE-A.LOG."
 	}
 	$rngFirst = [IO.File]::ReadAllBytes($rngOutput)
 	$cellFirst = [IO.File]::ReadAllBytes($cellOutput)
+	$positionFirst = [IO.File]::ReadAllBytes($positionOutput)
 	Invoke-DosboxSession 'DRAWRNG-CAPTURE-B' @('BIN\DRAWRNG.EXE') 'max'
 	$rngSecond = [IO.File]::ReadAllBytes($rngOutput)
 	$cellSecond = [IO.File]::ReadAllBytes($cellOutput)
+	$positionSecond = [IO.File]::ReadAllBytes($positionOutput)
 	$rngFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rngFirst))
 	$rngSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rngSecond))
 	$cellFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($cellFirst))
 	$cellSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($cellSecond))
-	if ($rngFirstHash -cne $rngSecondHash -or $cellFirstHash -cne $cellSecondHash) {
+	$positionFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($positionFirst))
+	$positionSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($positionSecond))
+	if ($rngFirstHash -cne $rngSecondHash -or $cellFirstHash -cne $cellSecondHash -or
+		$positionFirstHash -cne $positionSecondHash) {
 		throw 'Repeated direct Pascal DrawPlayerSurroundings captures were not byte-identical.'
 	}
 	Push-Location $repoRoot
@@ -4850,6 +4857,7 @@ if ($DrawSurroundingsRngOnly) {
 		& node 'tools/pascal-compat/compare-draw-surroundings-rng.js' `
 			$rngOutput `
 			$cellOutput `
+			$positionOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings RNG comparison failed with exit code $LASTEXITCODE." }
 	} finally {
@@ -11718,6 +11726,7 @@ try {
     & node 'tools/pascal-compat/compare-draw-surroundings-rng.js' `
         (Join-Path $stageRoot 'DRAWRNG.OUT') `
         (Join-Path $stageRoot 'DRAWCEL.OUT') `
+		(Join-Path $stageRoot 'DRAWPOS.BIN') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings RNG comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-draw-star-damage.js' `
