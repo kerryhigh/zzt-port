@@ -10078,6 +10078,126 @@
       "oracle_interventions": "DRAWRNG.PAS controls BoardCreate, board cells, player position, per-origin World.Info.Health=100, and RandSeed=0, then calls the original DrawPlayerSurroundings(...,1). Its output-only VideoWriteText callback captures ordered x/y/attribute/CP437 bytes and suppresses physical video output. The production harness starts the equivalent BoardCreate outside ring, board, health, and RNG state and calls the real shared zoo_draw_player_surroundings routine. It captures 37 additional post-call state fields per origin, including stable sound queue priority/length/bytes; asynchronous timer-driven playback status/cursor is excluded. The test buffer is 512 events per origin. Only the probe, capture harness, comparator and verifier are changed; untouched reference gameplay and production gameplay routines remain unchanged.",
       "verification_exit_code": 0,
       "differential_comparisons_passed": 2
+    },
+    {
+      "id": "2026-12-10-e2-08-draw-surroundings-phase2-origin-matrix",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "DrawPlayerSurroundings bombPhase=2 at all 60x25 legal board origins",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_D_DP_phase2_origin_matrix; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "d75b48a8a4c7ca28b8874ebb0ee27f2f197fb7f6",
+      "source_tree_sha": "81d856021e80b63875d37e8dcdbf57b183038c73",
+      "published_source_commit": "a84d6df564ac85e5089bfd5d43b2553baa4767ab",
+      "published_parent": "e7a2a623e852cbae16ee8790869f6903141509d2",
+      "published_tree_sha": "81d856021e80b63875d37e8dcdbf57b183038c73",
+      "published_revision": "a84d6df564ac85e5089bfd5d43b2553baa4767ab",
+      "worktree_changes_included_in_checkpoint": false,
+      "origin_range": {
+        "x": [
+          1,
+          60
+        ],
+        "y": [
+          1,
+          25
+        ],
+        "cases": 1500
+      },
+      "controlled_start": "Each origin starts from BoardCreate, a deterministic Breakable/Empty/Solid 60x25 tile pattern with varied byte colors, a Player at that origin, and RandSeed 0.",
+      "maximum_observed_events_per_origin": 247,
+      "capture_capacity_per_origin": 512,
+      "production_capture_capacity_per_origin": 247,
+      "origins_matched": 1500,
+      "origins_total": 1500,
+      "cases_matched": 1500,
+      "cases_total": 1500,
+      "ordered_cell_writes_matched": 297150,
+      "ordered_cell_writes_total": 297150,
+      "event_fields_matched": 1188600,
+      "event_fields_total": 1188600,
+      "origin_state_header_fields_matched": 10500,
+      "final_tile_element_color_fields_matched": 594300,
+      "total_fields_matched": 1793400,
+      "total_fields_total": 1793400,
+      "random_state_changed_origins": 0,
+      "capture_overflows": 0,
+      "out_of_board_writes": 0,
+      "unexplained_mismatches": 0,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_exit_code": 0,
+      "direct_pascal_raw_output_bytes": 3586800,
+      "direct_pascal_raw_output_sha256": "5C5FBB7E4B2E1D8770B4C230CBBE53F53237AB793632FA07E4E8C72EEFBC76B8",
+      "direct_pascal_output_repeated_identically": true,
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-phase2-origin-matrix.bin",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "focused_runner_differential_comparisons": 1,
+      "focused_runner_differential_passed": 1,
+      "additional_comparator_replay_passed": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "production_wasm_bytes": 313750,
+      "production_wasm_sha256": "B09FD5762FE0BB64D0CFBEE63DC2513E598E87E73390B64ED82191C3E31F1CD3",
+      "new_acceptance_cases": 0,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "acceptance_status_changed": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-phase2-origin-matrix.md",
+      "summary": "The compiled Pascal and production phase-2 DrawPlayerSurroundings matrix matched all 1,500 origins, 297,150 ordered writes, 594,300 final tile fields, and 10,500 header fields (1,793,400 total fields), with zero mismatches. Two fresh Pascal sessions repeated the raw capture; two D/DP executions and the shared runtime suite passed. Phase 2 made no RNG calls. AC002 remains partial; no E2-10, clean-suite, or blocker-closure credit.",
+      "harness_diagnostics": "Probe setup and capture are separate from reference gameplay. The Pascal capture reinitializes a deterministic Breakable/Empty/Solid board and captures VideoWriteText events and post-call scanned tile element/color. Production runs the actual zoo_draw_player_surroundings routine. The fixed matrix contains no sound or clock dependency.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "DOSBox-X 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9",
+        "runtime_build": "Android NDK 27.2.12479018 / Clang 18.0.3"
+      },
+      "source_hashes": {
+        "tools/pascal-compat/DRAWRNG.PAS": {
+          "sha256": "47C4346CCABFBDEB20389E075B0FD9D552933487B2DAB7C086F24E884F1CEA47",
+          "bytes": 10649
+        },
+        "tools/pascal-compat/compare-draw-surroundings-rng.js": {
+          "sha256": "667BC73C54F644FCC5041941F3D8EA057399638709EF1FDF5A0C59868BA7BC67",
+          "bytes": 20236
+        },
+        "tools/runtime-compat/oop_movement.c": {
+          "sha256": "3B91ECE300ADC5F5BFA8CFA921A5A465619CF8A6304852C9845B2EE65C4EAA51",
+          "bytes": 598730
+        },
+        "build/runtime-compatibility/oop_movement.wasm": {
+          "sha256": "B09FD5762FE0BB64D0CFBEE63DC2513E598E87E73390B64ED82191C3E31F1CD3",
+          "bytes": 313750
+        },
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": {
+          "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "bytes": 61379
+        },
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": {
+          "sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "bytes": 52180
+        }
+      },
+      "verification_commands": [
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DrawSurroundingsRngOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "node tools/pascal-compat/compare-draw-surroundings-rng.js build/pascal-compat-draw-surroundings-rng/DRAWRNG.OUT build/pascal-compat-draw-surroundings-rng/DRAWCEL.OUT build/pascal-compat-draw-surroundings-rng/DRAWPOS.BIN build/pascal-compat-draw-surroundings-rng/DRAWBOM.BIN build/pascal-compat-draw-surroundings-rng/DRAWPH2M.BIN build/runtime-compatibility/oop_movement.wasm"
+      ],
+      "oracle_interventions": [
+        "The reference gameplay source is compiled unchanged; DRAWRNG.PAS installs an output-only VideoWriteText capture callback.",
+        "Each probe case rebuilds BoardCreate state with a deterministic board pattern and sets RandSeed to zero before the phase-2 call.",
+        "The production side calls the actual zoo_draw_player_surroundings routine through the shared runtime harness; no reference gameplay semantics are patched."
+      ],
+      "verification_exit_code": 0,
+      "differential_comparisons_passed": 2
     }
   ]
 }
