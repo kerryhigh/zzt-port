@@ -550,6 +550,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_oop_bind_reverse_fit_checks', '-Wl,--export=oop_bind_reverse_fit_output_ptr',
 	'-Wl,--export=run_oop_bind_repeat_checks', '-Wl,--export=oop_bind_repeat_output_ptr',
 	'-Wl,--export=run_oop_stat_move_capture_checks', '-Wl,--export=oop_stat_move_output_ptr', '-Wl,--export=oop_stat_move_output_count',
+	'-Wl,--export=run_stat_heap_growth_capture_checks', '-Wl,--export=stat_heap_growth_output_ptr',
 	'-Wl,--export=run_element_move_capture_checks', '-Wl,--export=element_move_output_ptr', '-Wl,--export=element_move_output_count',
 	'-Wl,--export=run_oop_stat_board_change_capture_checks', '-Wl,--export=oop_stat_board_change_output_ptr', '-Wl,--export=oop_stat_board_change_output_count',
 	'-Wl,--export=run_oop_board_prepare_capture_checks', '-Wl,--export=oop_board_prepare_output_ptr',

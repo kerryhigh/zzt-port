@@ -774,6 +774,9 @@ function pascalSoundParse(input) {
   const statMoveResult = oopMovementInstance.exports.run_oop_stat_move_capture_checks();
   if (statMoveResult !== 0) throw new Error('Stat MoveStat check returned ' + statMoveResult);
 	console.log('Stats: MoveStat preserves stat fields and script data while moving across empty and nonempty destination tiles');
+  const statHeapGrowthResult = oopMovementInstance.exports.run_stat_heap_growth_capture_checks();
+  if (statHeapGrowthResult !== 0) throw new Error(`Stat heap growth/aliased AddStat check returned ${statHeapGrowthResult}`);
+	console.log('Stats: AddStat preserves earlier script blocks and copies a live heap-backed template across the 256-byte arena growth boundary');
   const elementMoveResult = oopMovementInstance.exports.run_element_move_capture_checks();
   if (elementMoveResult !== 0) throw new Error('ElementMove stat/tile branch capture returned ' + elementMoveResult);
 	console.log('Elements: ElementMove runs the stat-move and tile-copy branches against the production movement and draw routines');

@@ -22,6 +22,7 @@ static int board_close_oom_test_malloc_calls;
 static size_t board_close_oom_test_last_malloc_size;
 static int16_t oop_put_push_outputs[2 * 71];
 static int16_t oop_entry_push_outputs[6 * 25];
+static int16_t stat_heap_growth_outputs[382];
 static zoo_video_driver video;
 static int video_write_count;
 #define TRANSITION_CELL_CASE_COUNT 2
@@ -14658,4 +14659,64 @@ int32_t run_spinning_gun_cell_capture_checks(void) {
 
 uint32_t spinning_gun_cell_output_ptr(void) {
 	return (uint32_t) (uintptr_t) spinning_gun_cell_outputs;
+}
+
+int32_t run_stat_heap_growth_capture_checks(void) {
+	char script_a[120];
+	char script_b[120];
+	zoo_stat template_stat;
+	int i, stat_id, byte_index;
+	int16_t *out = stat_heap_growth_outputs;
+
+	reset_movement_state("");
+	state.board.stat_count = 0;
+	memset(state.board.stats, 0, sizeof(state.board.stats));
+	memset(state.board.tiles, 0, sizeof(state.board.tiles));
+	for (i = 0; i < 120; i++) {
+		script_a[i] = (char) (i == 0 ? 120 : ((i * 37 + 11) & 0xFF));
+		script_b[i] = (char) (i == 0 ? 120 : ((i * 53 + 19) & 0xFF));
+	}
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = script_a;
+	template_stat.data_len = 120;
+	zoo_stat_add(&state, 12, 10, ZOO_E_OBJECT, 0x2B, 4, &template_stat);
+	if (state.board.stat_count != 1 || state.board.data_heap_used != 120) return 1;
+
+	template_stat.data = script_b;
+	zoo_stat_add(&state, 13, 10, ZOO_E_OBJECT, 0x3C, 5, &template_stat);
+	if (state.board.stat_count != 2 || state.board.data_heap_used != 240) return 2;
+
+	/* Use the first heap-backed stat as the source. The 360-byte total forces
+	 * zoo_stat_add to preserve the source while the 256-byte arena grows. */
+	zoo_stat_add(&state, 14, 10, ZOO_E_OBJECT, 0x4D, 6, &state.board.stats[1]);
+	if (state.board.stat_count != 3 || state.board.data_heap_used != 360
+		|| state.board.data_heap_capacity < state.board.data_heap_used) return 3;
+	if (state.board.stats[1].data == state.board.stats[2].data
+		|| state.board.stats[1].data == state.board.stats[3].data
+		|| state.board.stats[2].data == state.board.stats[3].data) return 4;
+	if (memcmp(state.board.stats[1].data, script_a, sizeof(script_a)) != 0
+		|| memcmp(state.board.stats[2].data, script_b, sizeof(script_b)) != 0
+		|| memcmp(state.board.stats[3].data, script_a, sizeof(script_a)) != 0) return 5;
+
+	*out++ = state.board.stat_count;
+	for (stat_id = 1; stat_id <= 3; stat_id++) {
+		zoo_stat *stat = &state.board.stats[stat_id];
+		*out++ = (int16_t) stat_id;
+		*out++ = stat->x;
+		*out++ = stat->y;
+		*out++ = stat->cycle;
+		*out++ = stat->data_len;
+		*out++ = stat->data_pos;
+		for (byte_index = 0; byte_index < 120; byte_index++) {
+			*out++ = (uint8_t) stat->data[byte_index];
+		}
+	}
+	*out++ = state.board.stats[1].data == state.board.stats[2].data;
+	*out++ = state.board.stats[1].data == state.board.stats[3].data;
+	*out++ = state.board.stats[2].data == state.board.stats[3].data;
+	return 0;
+}
+
+uint32_t stat_heap_growth_output_ptr(void) {
+	return (uint32_t) (uintptr_t) stat_heap_growth_outputs;
 }

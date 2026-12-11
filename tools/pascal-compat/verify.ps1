@@ -94,6 +94,7 @@ param(
     [switch]$BindSelectorAliasOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
+    [switch]$StatHeapGrowthOnly,
     [switch]$StatBoardChangeOnly,
     [switch]$BoardEnterOnly,
     [switch]$BoardEdgeOnly,
@@ -318,6 +319,7 @@ if ($BindWorldUnloadMultiOnly) { $stageName = 'pascal-compat-bind-world-unload-m
 if ($BindSelectorAliasOnly) { $stageName = 'pascal-compat-bind-selector-alias' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
+if ($StatHeapGrowthOnly) { $stageName = 'pascal-compat-stat-heap-growth' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($NegativeZeroAliasOnly) { $stageName = 'pascal-compat-negative-zero-alias' }
@@ -7491,6 +7493,61 @@ if ($BindFitOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat, runtime, and D/DP forward/reverse fragmented first-fit comparisons passed.'
+    return
+}
+
+if ($StatHeapGrowthOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STATGROW.PAS') -Destination (Join-Path $stageRoot 'STATGROW.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the AddStat heap-growth/aliased-template probe.'
+    Invoke-DosboxSession 'STATGROW-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'STATGROW-COMPILE' @('TPC.EXE /EBIN /UBIN STATGROW.PAS > STATGROW.LOG')
+    $compileLogPath = Join-Path $stageRoot 'STATGROW.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal STATGROW compilation reported an error. See $compileLogPath."
+    }
+
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "STATGROW-DP-$sessionIndex" @('BIN\STATGROW.EXE')
+        $capturePath = Join-Path $stageRoot 'STATGROW.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal STATGROW session $sessionIndex did not write STATGROW.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "STATGROW$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATGROW1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATGROW2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal STATGROW sessions did not produce byte-identical output.'
+    }
+    $oraclePath = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-11-e2-06-stat-heap-growth.out'
+    $expectedOracleHash = '7C4C0A31D1142314AE16D760D18CE4EC105AA183243BA36FACCC880FCAC8339B'
+    $actualOracleHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oraclePath).Hash
+    if ($actualOracleHash -cne $expectedOracleHash) {
+        throw "Pinned direct-Pascal STATGROW output hash changed: $actualOracleHash"
+    }
+    $oracleBytes = [IO.File]::ReadAllBytes($oraclePath)
+    if ($firstRun.Length -ne $oracleBytes.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($oracleBytes)) {
+        throw 'Direct Pascal STATGROW output differs from the pinned oracle capture.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-heap-growth.js' `
+            (Join-Path $stageRoot 'STATGROW1.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production AddStat heap-growth comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, production runtime, and D/DP AddStat heap-growth comparison passed.'
     return
 }
 
