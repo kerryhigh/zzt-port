@@ -71,3 +71,7 @@ Outputs are reproducible files in the ignored `build/pascal-compat-verification`
 - Node.js: v22.19.0; Python: 3.13.7.
 - `tools/runtime-compat/verify.ps1` and the complete `tools/pascal-compat/verify.ps1` runner exited 0.
 - E2-10 is still partial. Remaining fixtures and other engine blockers are listed in [`COMPATIBILITY_PROGRESS.md`](../../../COMPATIBILITY_PROGRESS.md).
+
+## 2026-12-11 focused follow-up
+
+The same fixed F03 scenario was extended to seven cycles to check a second Ammo pickup while the first pickup's message timer is still live. The seven-cycle Pascal/production replay passed 13 checkpoints / 44,591 state fields, eight logical sound events / 212 fields, 703 ordered cell writes / 2,812 fields, 561 stable generated-save bytes, and 879 preserved round-trip bytes with no unexplained differences. It adds no fixture ID or acceptance case and is not E2-11 clean-suite evidence. Full details and reproducible output hashes are in [the supplemental F03 evidence](2026-12-11-e2-10-f03-repeated-ammo-timer.md).

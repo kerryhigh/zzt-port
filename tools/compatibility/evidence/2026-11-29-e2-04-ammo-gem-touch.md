@@ -73,7 +73,7 @@ Both probes, expected outputs, and comparators are included in the default clean
 
 ## Remaining limits
 
-- Integrated repeat-pickup while the first message timer is active, timer progression/expiry, sidebar cell-write capture, and other callback interaction paths remain open. E2-10-F03 already covers the ordinary first-use player pickup path; the full clean manifest containing the new focused probe has not yet been rerun.
+- Integrated repeat-pickup while the first message timer is active is now covered by the focused seven-cycle E2-10-F03 follow-up. Timer progression/expiry, sidebar cell-write capture for these direct callback routes, and other callback interaction paths remain open. See [the integrated F03 follow-up](2026-12-11-e2-10-f03-repeated-ammo-timer.md).
 - This direct callback capture does not exercise the callbacks through integrated gameplay or compare real gameplay timing, collision order, or caller-specific source-stat behavior.
 - No authentic shipped `ZZT.EXE` comparison was performed.
-- The focused result does not alter the 54-case acceptance inventory, provide integrated fixture credit, or close E2-04.
+- The 2026-11-29 direct-callback result does not alter the 54-case acceptance inventory or close E2-04. The later seven-cycle integrated follow-up is recorded separately and does not add a fixture ID or acceptance case.

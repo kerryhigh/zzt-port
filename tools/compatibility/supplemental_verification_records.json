@@ -10786,6 +10786,153 @@
         "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -BoardTileOnly",
         "tools/runtime-compat/verify.ps1 (invoked by BoardTileOnly verifier)"
       ]
+    },
+    {
+      "id": "2026-12-11-e2-10-f03-repeated-ammo-timer",
+      "date": "2026-12-11",
+      "blocker": "E2-10",
+      "acceptance_case": "E2-10-F03",
+      "fixture_id": "E2-10-F03",
+      "routine": "GamePlayLoop and zoo_tick repeated Ammo pickup with the prior E_MESSAGE_TIMER live",
+      "evidence_class": "D+DP+I",
+      "result": "passed_supplemental_integrated_F03_repeated_Ammo_pickup",
+      "acceptance_case_status": "unchanged; existing F03 fixture was already complete",
+      "source_revision": "98b7f54dcc2c2de9f2d812c3987c57273604844c",
+      "source_tree_sha": "a13b587035afe605f21809ae1ee3dac66cfcbcb1",
+      "source_parent": "65b763a71583cb8b6cbcc1baf2a9e77d1584626f",
+      "source_parent_tree_sha": "9102dbf2879a8fd5b32806c47e20a63cf5a1c5dd",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "856a2cc5ec7b81ac54261741977c2961730d8b09",
+      "published_tree_sha": "a13b587035afe605f21809ae1ee3dac66cfcbcb1",
+      "published_parent": "da84ae2aef4ff34d0f40bcb7004adb6703e24a8c",
+      "published_parent_tree_sha": "9102dbf2879a8fd5b32806c47e20a63cf5a1c5dd",
+      "published_checkpoint_verified": true,
+      "publication_status": "Published to kerryhigh/zzt-port main through the connected GitHub integration. Local and remote checkpoint trees match; local and remote parent trees both equal 9102dbf2879a8fd5b32806c47e20a63cf5a1c5dd.",
+      "focused_runner_exit_code": 0,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_capture_sessions": 1,
+      "direct_pascal_capture_sessions_passed": 1,
+      "direct_pascal_output_repeatability": "not rerun across fresh capture sessions",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "integrated_fixture_replays": 1,
+      "integrated_fixture_id": "E2-10-F03",
+      "checkpoint_count": 13,
+      "checkpoint_names": [
+        "L0",
+        "S0",
+        "T1",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "T2",
+        "T3",
+        "F0"
+      ],
+      "fields_matched": 44591,
+      "fields_total": 44591,
+      "fields_per_checkpoint": [
+        3419,
+        3419,
+        3458,
+        3458,
+        3427,
+        3427,
+        3427,
+        3433,
+        3433,
+        3433,
+        3419,
+        3419,
+        3419
+      ],
+      "logical_sound_events_matched": 8,
+      "logical_sound_event_fields_matched": 212,
+      "ordered_cell_writes_matched": 703,
+      "ordered_cell_write_fields_matched": 2812,
+      "fresh_save_size_bytes": 887,
+      "fresh_save_stable_bytes_matched": 561,
+      "fresh_save_classified_undefined_or_pointer_positions": 326,
+      "fresh_save_stable_byte_differences": 0,
+      "roundtrip_save_preserved_bytes_matched": 879,
+      "roundtrip_save_classified_pointer_positions": 8,
+      "roundtrip_save_differences": 0,
+      "pascal_world_load_result": true,
+      "production_zoo_world_load_result": 0,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-10-f03-repeated-ammo-timer.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "oracle_capture_hashes": {
+        "INTEGPR.OUT": {
+          "bytes": 93981,
+          "sha256": "769264717b0c634ae5296b9636df63bdb89530726a4db848a2b68b44f89dfced"
+        },
+        "INTEGSND.OUT": {
+          "bytes": 533,
+          "sha256": "b35b23e51951481036931c70250a459bd345d983e50c6399883e7c425a5e1abd"
+        },
+        "INTEGCEL.OUT": {
+          "bytes": 9356,
+          "sha256": "2c4342f28ce2be410da7c1e3968dc33b8a99c723dada2764fe0e52da7544da0e"
+        },
+        "INTEGSAV.SAV": {
+          "bytes": 887,
+          "sha256": "0f21fee85059050232d1876faab92fb398dc637d6c39f738cc49030f62ba3c26"
+        },
+        "INTEGLOD.OUT": {
+          "bytes": 3,
+          "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+        },
+        "INTEG2SV.SAV": {
+          "bytes": 887,
+          "sha256": "0f21fee85059050232d1876faab92fb398dc637d6c39f738cc49030f62ba3c26"
+        }
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/integrated_gameplay.wasm (ignored generated artifact)",
+        "bytes": 180619,
+        "sha256": "ad792d05ebf877ad2143c40aa89fd8576d64960ebd1ba175a3fed6e4aa427e9b"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "pascal_probe_sha256": "e0ebee392ac8de1b803749c665ea4d724e6376c680e3e48899d457fe276526d2",
+        "comparator_sha256": "6acc6a7cdaa4a2f1975b271d220f9d6736bd8b00aadcd81e42001820f4e113c7",
+        "pascal_verifier_sha256": "18ad51375511780eda01c9ec81ab7bda157af5f95d8174b57ee6f75b48e81005",
+        "runtime_capture_harness_sha256": "fee96f588de8914e7920ff777a915f9e9a4bd2ca92e96ffc473014197e68c250",
+        "runtime_verifier_sha256": "5fb6bc476bc73b18a073d4c56c6f419b3ba8682d3a6cb19b1662c45a787af492",
+        "production_zoo_game_sha256": "55dd4c650fc531d9b29aa4e50c0392f8a6247e3b1567a0d862cef21ccf510f21",
+        "production_zoo_elements_sha256": "e6da99dba746390eba44ca5f446aceb2d1ec10e66ffdecf4c36e1cff5110c4f4"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -IntegratedF03Only -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (exit 0)",
+        "tools/runtime-compat/verify.ps1 (invoked by focused Pascal runner; exit 0)",
+        "node tools/pascal-compat/compare-integrated-gameplay.js ... combat-keys-pickups (13 checkpoints; exit 0)"
+      ],
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "turbo_pascal_tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "oracle_interventions": "Set RandSeed=0 and World.Info.unk1=0 as in the established F03 setup; use zero TickSpeed and deterministic logical clock/sound probe; inject normalized RFRRRRRR input only for this COMBATIN build; capture VideoWriteText and logical SoundQueue events without replacing original game-loop routines. Compile and execute in separate DOSBox-X sessions.",
+      "summary": "Supplemental focused E2-10-F03 replay extends the existing combat/key/door/pickup path to collect Ammo twice while the first E_MESSAGE_TIMER remains active. The current source passed 13 checkpoints / 44,591 state fields, 8 sound events, 703 ordered cell writes, both save comparisons, and the focused runtime suite. No frozen acceptance case, new fixture ID, clean-suite, or blocker-closure credit.",
+      "detail": "C6: player at (10,5), Ammo 5, timer stat 1 remains at (0,0) with positive P2. C7: player at (11,5), Ammo 10, same timer stat remains active. Comparator asserts E_MESSAGE_TIMER tile, timer position/P2, ammo and player position at both cycles."
     }
   ]
 }
