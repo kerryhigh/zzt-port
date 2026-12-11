@@ -128,6 +128,8 @@ static uint8_t resource_truncated_matrix_output[64];
 static int resource_truncated_matrix_output_length;
 static uint8_t resource_offset_past_eof_output[16];
 static int resource_offset_past_eof_output_length;
+static uint8_t resource_offset_at_eof_output[16];
+static int resource_offset_at_eof_output_length;
 static const char *const save_paths[SAVE_CASES] = {
     "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
     "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
@@ -890,6 +892,55 @@ int run_window_resource_offset_past_eof_checks(void) {
     return 0;
 }
 
+static int append_resource_offset_at_eof_byte(uint8_t value) {
+    if (resource_offset_at_eof_output_length >= (int) sizeof(resource_offset_at_eof_output)) return 0;
+    resource_offset_at_eof_output[resource_offset_at_eof_output_length++] = value;
+    return 1;
+}
+
+int run_window_resource_offset_at_eof_checks(void) {
+    static const uint8_t resource_name[] = "TRUNC.HLP";
+    zoo_text_window window;
+    resource_data_driver driver;
+    const int names_offset = 2;
+    const int offsets_offset = 2 + ZOO_IO_RESOURCE_DATA_MAX_FILES * (ZOO_IO_RESOURCE_DATA_NAME_MAX + 1);
+    int result, io_error;
+
+    memset(&window, 0, sizeof(window));
+    memset(&driver, 0, sizeof(driver));
+    memset(resource_data_file, 0, sizeof(resource_data_file));
+    resource_data_file[0] = 1;
+    resource_data_file[1] = 0;
+    resource_data_file[names_offset] = (uint8_t) (sizeof(resource_name) - 1);
+    memcpy(resource_data_file + names_offset + 1, resource_name, sizeof(resource_name) - 1);
+    resource_data_file[offsets_offset] = (uint8_t) RESOURCE_DATA_HEADER_SIZE;
+    resource_data_file[offsets_offset + 1] = (uint8_t) (RESOURCE_DATA_HEADER_SIZE >> 8);
+    resource_data_file[offsets_offset + 2] = 0;
+    resource_data_file[offsets_offset + 3] = 0;
+
+    driver.data_file_length = RESOURCE_DATA_HEADER_SIZE;
+    driver.base.func_open_file = open_resource_data;
+    zoo_io_set_resource_data_filename(&driver.base, "ZZT.DAT");
+    arena_used = 0;
+    allocation_count = 0;
+    resource_offset_at_eof_output_length = 0;
+    result = zoo_window_open_file(&driver.base, &window, "trunc.hlp");
+    io_error = zoo_io_result(&driver.base);
+
+    if (!append_resource_offset_at_eof_byte((uint8_t) (result ? 1 : 0)) ||
+        !append_resource_offset_at_eof_byte((uint8_t) (window.line_count & 0xFF)) ||
+        !append_resource_offset_at_eof_byte((uint8_t) ((window.line_count >> 8) & 0xFF)) ||
+        !append_resource_offset_at_eof_byte((uint8_t) (driver.base.resource_data_header.entry_count & 0xFF)) ||
+        !append_resource_offset_at_eof_byte((uint8_t) ((driver.base.resource_data_header.entry_count >> 8) & 0xFF)) ||
+        !append_resource_offset_at_eof_byte((uint8_t) (io_error & 0xFF)) ||
+        !append_resource_offset_at_eof_byte((uint8_t) ((io_error >> 8) & 0xFF))) {
+        zoo_window_close(&window);
+        return 1;
+    }
+    zoo_window_close(&window);
+    return 0;
+}
+
 static zoo_io_handle open_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
     file_driver *driver = (file_driver *) base;
     uint8_t *bytes = NULL;
@@ -1132,3 +1183,5 @@ uint8_t *window_resource_truncated_matrix_output_ptr(void) { return resource_tru
 int window_resource_truncated_matrix_output_len(void) { return resource_truncated_matrix_output_length; }
 uint8_t *window_resource_offset_past_eof_output_ptr(void) { return resource_offset_past_eof_output; }
 int window_resource_offset_past_eof_output_len(void) { return resource_offset_past_eof_output_length; }
+uint8_t *window_resource_offset_at_eof_output_ptr(void) { return resource_offset_at_eof_output; }
+int window_resource_offset_at_eof_output_len(void) { return resource_offset_at_eof_output_length; }

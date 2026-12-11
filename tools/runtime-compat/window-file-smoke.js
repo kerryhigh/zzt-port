@@ -134,6 +134,20 @@ const fs = require('node:fs');
   }
   console.log('Shared TextWindowOpenFile: an out-of-file resource offset preserves the Pascal line allocation and open result.');
 
+  const offsetAtEofResult = instance.exports.run_window_resource_offset_at_eof_checks();
+  if (offsetAtEofResult !== 0) {
+    throw new Error(`Resource-offset-at-EOF capture returned ${offsetAtEofResult}`);
+  }
+  const offsetAtEofLength = instance.exports.window_resource_offset_at_eof_output_len();
+  const offsetAtEofOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_resource_offset_at_eof_output_ptr(), offsetAtEofLength);
+  const expectedOffsetAtEofOutput = Uint8Array.from([1, 1, 0, 1, 0, 0, 0]);
+  if (offsetAtEofLength !== expectedOffsetAtEofOutput.length ||
+      offsetAtEofOutput.some((byte, index) => byte !== expectedOffsetAtEofOutput[index])) {
+    throw new Error(`Resource-offset-at-EOF output differs: ${Array.from(offsetAtEofOutput).join(',')}`);
+  }
+  console.log('Shared TextWindowOpenFile: a resource offset exactly at EOF produces the Pascal line allocation and open result.');
+
   const length = instance.exports.window_file_output_len();
   if (length <= 0) throw new Error('Window-file capture produced no bytes');
   const output = new Uint8Array(instance.exports.memory.buffer,

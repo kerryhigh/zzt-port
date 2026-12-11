@@ -193,6 +193,8 @@ $windowFileArgs = @(
     '-Wl,--export=window_resource_truncated_matrix_output_len',
     '-Wl,--export=run_window_resource_offset_past_eof_checks', '-Wl,--export=window_resource_offset_past_eof_output_ptr',
     '-Wl,--export=window_resource_offset_past_eof_output_len',
+    '-Wl,--export=run_window_resource_offset_at_eof_checks', '-Wl,--export=window_resource_offset_at_eof_output_ptr',
+    '-Wl,--export=window_resource_offset_at_eof_output_len',
     '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $windowFileSource,

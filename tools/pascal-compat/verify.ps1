@@ -81,6 +81,7 @@ param(
     [switch]$TextWindowTruncatedHeaderOnly,
     [switch]$TextWindowTruncatedRecordOnly,
     [switch]$TextWindowOffsetPastEofOnly,
+    [switch]$TextWindowOffsetAtEofOnly,
     [switch]$TextWindowCloseOnly,
     [switch]$TextWindowModalOnly,
     [switch]$BindReuseOnly,
@@ -344,6 +345,7 @@ if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 if ($TextWindowTruncatedHeaderOnly) { $stageName = 'pascal-compat-text-window-truncated-header' }
 if ($TextWindowTruncatedRecordOnly) { $stageName = 'pascal-compat-text-window-truncated-record' }
 if ($TextWindowOffsetPastEofOnly) { $stageName = 'pascal-compat-text-window-offset-eof' }
+if ($TextWindowOffsetAtEofOnly) { $stageName = 'pascal-compat-text-window-offset-at-eof' }
 if ($IntegratedF03Only) { $stageName = 'pascal-compat-integrated-f03' }
 if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
@@ -1535,6 +1537,50 @@ function Invoke-TextWindowOffsetPastEofProbe {
         }
     } else {
         Write-Host "Pinned resource-offset-past-EOF oracle not created yet; fresh direct output is at $probeOutput"
+    }
+    return $probeOutput
+}
+
+function Invoke-TextWindowOffsetAtEofProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWTOFE.PAS') -Destination (Join-Path $stageRoot 'TWTOFE.PAS')
+    Invoke-DosboxSession 'TWTOFE-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWTOFE.PAS > TWTOFE.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWTOFE.EXE'
+    $compileLog = Join-Path $stageRoot 'TWTOFE.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal resource-offset-at-EOF probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWTOFE.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWTOFE-RUN-A', 'TWTOFE-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWTOFE.EXE > TWRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal resource-offset-at-EOF probe halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal resource-offset-at-EOF probe did not write TWTOFE.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Resource-offset-at-EOF output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWTOFE.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal resource-offset-at-EOF output differs from the pinned oracle capture.'
+        }
+    } else {
+        Write-Host "Pinned resource-offset-at-EOF oracle not created yet; fresh direct output is at $probeOutput"
     }
     return $probeOutput
 }
@@ -3531,6 +3577,24 @@ if ($TextWindowOffsetPastEofOnly) {
             $textWindowOffsetPastEofOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo offset-past-EOF comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    return
+}
+
+if ($TextWindowOffsetAtEofOnly) {
+    $textWindowOffsetAtEofOutput = Invoke-TextWindowOffsetAtEofProbe
+    Write-Host "Focused direct-Pascal resource-offset-at-EOF output: $textWindowOffsetAtEofOutput"
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowOffsetAtEofOutput)))
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-text-window-offset-at-eof.js' `
+            $textWindowOffsetAtEofOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo offset-at-EOF comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
