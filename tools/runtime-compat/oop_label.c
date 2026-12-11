@@ -97,7 +97,7 @@ static int16_t oop_restart_label_outputs[2 * 6];
 static int16_t oop_script_entry_outputs[5 * 11];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
 static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 15 * sizeof(int16_t)];
-static uint8_t oop_send_capture_outputs[254];
+static uint8_t oop_send_capture_outputs[298];
 static void init_oop_flag_slot(int slot, const char *name, uint8_t marker);
 #define OOP_FLOW_STATE_FIELDS 27
 #define OOP_FLOW_ROW_FIELDS (OOP_FLOW_STATE_FIELDS + 1)
@@ -2701,6 +2701,78 @@ int32_t run_oop_send_capture_checks(void) {
 		capture_oop_send_i16(&output_index, test_state.board.stats[1].data_len);
 		capture_oop_send_i16(&output_index, test_state.board.stats[1].p2);
 		capture_oop_send_i16(&output_index, test_state.board.stat_count);
+	}
+
+	{
+		static char duplicate_cross_sender_source[] = "#SEND VILLAIN:HELLO\r#CYCLE 5\r#END\r";
+		static char duplicate_cross_locked_source[] = "@VILLAIN\r:HELLO\r#CYCLE 3\r#END\r";
+		static char duplicate_cross_first_source[] = "@villain\r:hello\r#CYCLE 7\r#END\r";
+		static char duplicate_cross_second_source[] = "@VILLAIN\r:HELLO\r#CYCLE 9\r#END\r";
+		int16_t first_target_start_position;
+		int16_t second_target_start_position;
+		memset(&test_state, 0, sizeof(test_state));
+		test_state.board.stat_count = 4;
+		test_state.board.stats[1].data = duplicate_cross_sender_source;
+		test_state.board.stats[1].data_len = (int16_t) (sizeof(duplicate_cross_sender_source) - 1);
+		test_state.board.stats[1].cycle = 2;
+		test_state.board.stats[2].data = duplicate_cross_locked_source;
+		test_state.board.stats[2].data_len = (int16_t) (sizeof(duplicate_cross_locked_source) - 1);
+		test_state.board.stats[2].cycle = 3;
+		test_state.board.stats[2].p2 = 1;
+		test_state.board.stats[3].data = duplicate_cross_first_source;
+		test_state.board.stats[3].data_len = (int16_t) (sizeof(duplicate_cross_first_source) - 1);
+		test_state.board.stats[3].cycle = 4;
+		test_state.board.stats[4].data = duplicate_cross_second_source;
+		test_state.board.stats[4].data_len = (int16_t) (sizeof(duplicate_cross_second_source) - 1);
+		test_state.board.stats[4].cycle = 6;
+		test_state.world.info.health = 91;
+		test_state.random_seed = 1234;
+		zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos,
+			"Duplicate cross-object sends");
+		first_target_start_position = test_state.board.stats[3].data_pos;
+		second_target_start_position = test_state.board.stats[4].data_pos;
+		if (first_target_start_position != 0) {
+			zoo_oop_execute(&test_state, 3, &test_state.board.stats[3].data_pos,
+				"First unlocked duplicate");
+		}
+		if (second_target_start_position != 0) {
+			zoo_oop_execute(&test_state, 4, &test_state.board.stats[4].data_pos,
+				"Second unlocked duplicate");
+		}
+		if (test_state.board.stats[1].cycle != 5
+			|| test_state.board.stats[1].data_pos != -1
+			|| test_state.board.stats[2].data_pos != 0
+			|| first_target_start_position != 8
+			|| test_state.board.stats[3].cycle != 7
+			|| test_state.board.stats[3].data_pos != -1
+			|| second_target_start_position != 8
+			|| test_state.board.stats[4].cycle != 9
+			|| test_state.board.stats[4].data_pos != -1
+			|| test_state.board.stat_count != 4
+			|| test_state.world.info.health != 91
+			|| test_state.random_seed != 1234) return 17;
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].p2);
+		capture_oop_send_i16(&output_index, first_target_start_position);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].p2);
+		capture_oop_send_i16(&output_index, second_target_start_position);
+		capture_oop_send_i16(&output_index, test_state.board.stats[4].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[4].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[4].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[4].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stat_count);
+		capture_oop_send_i16(&output_index, test_state.world.info.health);
+		capture_oop_send_i16(&output_index, (int16_t) (test_state.random_seed & 0xFFFF));
+		capture_oop_send_i16(&output_index, (int16_t) (test_state.random_seed >> 16));
 	}
 
 	if (output_index != sizeof(oop_send_capture_outputs)) return 10;

@@ -23,6 +23,7 @@ function parseRows() {
     ['F', 20],
     ['U', 3],
     ['V', 5],
+    ['W', 22],
   ];
   if (lines.length !== layouts.length) {
     throw new Error(`Expected ${layouts.length} Pascal OOP SEND rows, found ${lines.length}`);
@@ -51,9 +52,9 @@ function readSigned16(bytes, offset) {
   if (result !== 0) throw new Error(`Production OOP SEND capture returned ${result}`);
 
   const pointer = exports.oop_send_capture_output_ptr();
-  const actual = new Uint8Array(exports.memory.buffer, pointer, 254);
+  const actual = new Uint8Array(exports.memory.buffer, pointer, 298);
   let outputIndex = 0;
-  const production = [4, 4, 5, 4, 11, 4, 4, 8, 11, 12, 12, 20, 20, 3, 5].map((count) => {
+  const production = [4, 4, 5, 4, 11, 4, 4, 8, 11, 12, 12, 20, 20, 3, 5, 22].map((count) => {
     const row = [];
     for (let field = 0; field < count; field++) {
       row.push(readSigned16(actual, outputIndex));
@@ -78,6 +79,7 @@ function readSigned16(bytes, offset) {
     [3, 0, 41, 0, 4, 0, 27, 0, 0, 5, -1, 41, 0, 0, 0, 4, 27, 0, 2, 91], // False #IF skips #SEND while the sender continues on the next line.
     [1, 23, 62], // Direct OopSend selects the first matching same-object label.
     [17, -1, 62, 0, 1], // Parsed self-send executes that first label and terminates there.
+    [5, -1, 34, 0, 0, 3, 30, 1, 8, -1, 7, 30, 0, 8, -1, 9, 30, 0, 4, 91, 1234, 0], // Named send skips a locked duplicate and runs both unlocked case-insensitive duplicates.
   ];
 
   for (let row = 0; row < expected.length; row++) {
@@ -89,7 +91,7 @@ function readSigned16(bytes, offset) {
       }
     }
   }
-  console.log('Turbo Pascal versus production OOP SEND: 13 prior rows plus duplicate-label direct/parsed routes match across 127 state fields.');
+  console.log('Turbo Pascal versus production OOP SEND: 13 original rows plus duplicate-label and multi-target routes match across 149 state fields.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

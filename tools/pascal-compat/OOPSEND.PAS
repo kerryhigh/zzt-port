@@ -8,10 +8,10 @@ end;
 type
 	TProbeScript = string[255];
 var
-	senderScript, lockedTargetScript, openTargetScript: TProbeScript;
+	senderScript, lockedTargetScript, openTargetScript, thirdTargetScript: TProbeScript;
 	output: text;
 	sent: boolean;
-	targetStartPosition: integer;
+	targetStartPosition, thirdTargetStartPosition: integer;
 
 procedure InstallScript(statId: integer; var source: TProbeScript);
 begin
@@ -211,5 +211,41 @@ begin
 	OopExecute(1, Board.Stats[1].DataPos, 'Duplicate self labels');
 	WriteLn(output, 'V ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
 		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ', Board.StatCount);
+
+	{ One send skips a locked duplicate and enters both later unlocked duplicates. }
+	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
+	Board.StatCount := 4;
+	senderScript := '#SEND VILLAIN:HELLO' + #13 + '#CYCLE 5' + #13 + '#END' + #13;
+	lockedTargetScript := '@VILLAIN' + #13 + ':HELLO' + #13 + '#CYCLE 3' + #13 + '#END' + #13;
+	openTargetScript := '@villain' + #13 + ':hello' + #13 + '#CYCLE 7' + #13 + '#END' + #13;
+	thirdTargetScript := '@VILLAIN' + #13 + ':HELLO' + #13 + '#CYCLE 9' + #13 + '#END' + #13;
+	InstallScript(1, senderScript);
+	InstallScript(2, lockedTargetScript);
+	InstallScript(3, openTargetScript);
+	InstallScript(4, thirdTargetScript);
+	Board.Stats[1].Cycle := 2;
+	Board.Stats[2].Cycle := 3;
+	Board.Stats[3].Cycle := 4;
+	Board.Stats[4].Cycle := 6;
+	Board.Stats[2].P2 := 1;
+	World.Info.Health := 91;
+	RandSeed := 1234;
+	OopExecute(1, Board.Stats[1].DataPos, 'Duplicate cross-object sends');
+	targetStartPosition := Board.Stats[3].DataPos;
+	thirdTargetStartPosition := Board.Stats[4].DataPos;
+	if targetStartPosition <> 0 then
+		OopExecute(3, Board.Stats[3].DataPos, 'First unlocked duplicate');
+	if thirdTargetStartPosition <> 0 then
+		OopExecute(4, Board.Stats[4].DataPos, 'Second unlocked duplicate');
+	WriteLn(output, 'W ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ',
+		Board.Stats[2].DataPos, ' ', Board.Stats[2].Cycle, ' ',
+		Board.Stats[2].DataLen, ' ', Board.Stats[2].P2, ' ',
+		targetStartPosition, ' ', Board.Stats[3].DataPos, ' ',
+		Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen, ' ', Board.Stats[3].P2, ' ',
+		thirdTargetStartPosition, ' ', Board.Stats[4].DataPos, ' ',
+		Board.Stats[4].Cycle, ' ', Board.Stats[4].DataLen, ' ', Board.Stats[4].P2, ' ',
+		Board.StatCount, ' ', World.Info.Health, ' ',
+		(RandSeed and $FFFF), ' ', ((RandSeed shr 16) and $FFFF));
 	Close(output);
 end.
