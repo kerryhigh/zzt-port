@@ -1863,7 +1863,10 @@ end;
     $randomStartIndex = $gamePlayLoop.IndexOf($randomStartAnchor, [StringComparison]::Ordinal)
     if ($randomStartIndex -lt 0) { throw 'Could not locate GamePlayLoop RNG phase for EDSAVE cycle capture.' }
     $randomStartEnd = $randomStartIndex + $randomStartAnchor.Length
-    $cycleStartCapture = "`r`n`t`tif EditorSaveProbeMode in [9, 10, 11] then begin`r`n`t`t`tEditorSaveProbeStartTick := CurrentTick;`r`n`t`t`tEditorSaveProbeCycles := 0;`r`n`t`tend;"
+    # Mode 9 is the accepted keyboard-save route. Start it immediately before
+    # the source-defined 420 -> 1 CurrentTick rollover so the existing real
+    # GamePlayLoop checkpoints verify that boundary under the same input tape.
+    $cycleStartCapture = "`r`n`t`tif EditorSaveProbeMode = 9 then CurrentTick := 419;`r`n`t`tif EditorSaveProbeMode in [9, 10, 11] then begin`r`n`t`t`tEditorSaveProbeStartTick := CurrentTick;`r`n`t`t`tEditorSaveProbeCycles := 0;`r`n`t`tend;"
     $gamePlayLoop = $gamePlayLoop.Substring(0, $randomStartEnd) + $cycleStartCapture + $gamePlayLoop.Substring($randomStartEnd)
     $statInitAnchor = 'CurrentStatTicked := Board.StatCount + 1;'
     $statInitIndex = $gamePlayLoop.IndexOf($statInitAnchor, $randomStartEnd + $cycleStartCapture.Length, [StringComparison]::Ordinal)

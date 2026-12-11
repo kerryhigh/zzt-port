@@ -1522,6 +1522,11 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	state.tick_speed = 0;
 	zoo_ui_init(&integrated_player_save_ui, &state);
 	zoo_game_start(&state, GS_PLAY);
+	if (case_index == 3) {
+		/* Match the direct-Pascal controlled boundary setup for the keyboard
+		 * save route; two real host frames cross CurrentTick 420 -> 1. */
+		state.current_tick = 419;
+	}
 	state.game_paused = false;
 	initial_tick = state.current_tick;
 	if (case_index != 0 && !capture_integrated_gameplay_snapshot(
