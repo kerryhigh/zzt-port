@@ -392,10 +392,11 @@ begin
 	WriteSnapshot(output, 2);
 	MoveStat(1, 13, 10);
 	WriteSnapshot(output, 3);
-	Write(output, ' 3');
+	Write(output, ' 4');
 	RunPlayerMove(output, 1, 30, 13, 31, 13, true, 200);
 	RunPlayerMove(output, 2, 1, 1, 60, 25, true, 200);
 	RunPlayerMove(output, 3, 30, 13, 31, 13, false, 0);
+	RunPlayerMove(output, 4, 30, 13, 31, 13, true, 0);
 	Write(output, ' -606 3');
 	RunInactiveStatMove(output, 1, 2, 10, 10, 11, 10);
 	RunInactiveStatMove(output, 2, 2, 10, 10, 0, 10);

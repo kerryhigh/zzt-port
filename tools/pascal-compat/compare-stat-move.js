@@ -12,8 +12,8 @@ function readCapture(path) {
     if (!/^-?\d+$/.test(token)) throw new Error(path + ': nonnumeric capture token ' + JSON.stringify(token));
     return Number(token);
   });
-  if (values.length < 70 || values[69] !== 3) {
-    throw new Error(path + ': expected the 69-field base plus three player-movement cases, got ' + values.length + ' fields');
+  if (values.length < 70 || values[69] !== 4) {
+    throw new Error(path + ': expected the 69-field base plus four player-movement cases, got ' + values.length + ' fields');
   }
   return values;
 }
@@ -41,7 +41,7 @@ const caseFields = [
   'draw callback count', 'ordered cell-write count',
 ];
 let cursor = 70;
-for (let scenario = 1; scenario <= 3; scenario++) {
+for (let scenario = 1; scenario <= 4; scenario++) {
   for (const field of caseFields) names.push('player scenario ' + scenario + ' ' + field);
   const eventCount = firstPascal[cursor + 16];
   if (!Number.isInteger(eventCount) || eventCount < 0 || cursor + 17 + eventCount * 4 > firstPascal.length) {
@@ -235,4 +235,4 @@ if (outputCount !== firstPascal.length) {
     + ' production=' + (production[index] ?? '<end>'));
 }
 console.log('Direct Pascal/production stat comparison matched ' + outputCount + ' fields, including MoveStat redraw and inactive-slot paths plus inactive-slot RemoveStat.');
-console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal at IDs 2 and 151, including fringe tile (61,26), stat links, tick index, tile restoration, non-empty script release, immediate AddStat block reuse, preservation of a block shared with an active stat, and ordered draw writes.');
+console.log('Coverage: object movement across empty/nonempty tiles; adjacent player movement on dark boards with active and expired torches; non-adjacent edge-to-edge dark movement; ordinary lit-board movement; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal at IDs 2 and 151, including fringe tile (61,26), stat links, tick index, tile restoration, non-empty script release, immediate AddStat block reuse, preservation of a block shared with an active stat, and ordered draw writes.');

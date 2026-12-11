@@ -10633,10 +10633,11 @@ int32_t run_oop_stat_move_capture_checks(void) {
 	zoo_stat_move(&state, 1, 13, 10);
 	capture_stat_move_snapshot(&out, 3);
 	if (out != oop_stat_move_outputs + OOP_STAT_MOVE_BASE_FIELDS) return 1;
-	*out++ = 3;
+	*out++ = 4;
 	if (append_stat_move_player_case(&out, 1, 30, 13, 31, 13, true, 200) != 0) return 2;
 	if (append_stat_move_player_case(&out, 2, 1, 1, 60, 25, true, 200) != 0) return 3;
 	if (append_stat_move_player_case(&out, 3, 30, 13, 31, 13, false, 0) != 0) return 4;
+	if (append_stat_move_player_case(&out, 4, 30, 13, 31, 13, true, 0) != 0) return 13;
 	*out++ = -606;
 	*out++ = 3;
 	if (append_stat_move_inactive_case(&out, 1, 2, 10, 10, 11, 10) != 0) return 6;
