@@ -11053,7 +11053,7 @@
         "build/pascal-compat-stat-move/STATMOVE2.OUT"
       ],
       "oracle_capture": "tools/compatibility/evidence/2026-12-11-e2-06-stat-move-zero-torch.out",
-      "oracle_git_blob_sha": "898d612457d82a7a89efcc7b340bad7afade576f",
+      "oracle_git_blob_sha": "d6d610d79e379407b231e7b467a831bf72e9e2ba",
       "oracle_output_line_endings_normalized": false,
       "direct_differential_comparisons": 1,
       "direct_differential_comparisons_passed": 1,
