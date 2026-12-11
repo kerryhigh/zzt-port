@@ -11,7 +11,7 @@
       "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
       "acceptance_case_status": "partial",
       "source_revision": "30c53bc80c7702ff86ef6dea1ba674acbe2a896c",
-      "worktree_changes_included_in_checkpoint": true,
+      "worktree_changes_included_in_checkpoint": false,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
@@ -10801,7 +10801,7 @@
       "source_tree_sha": "a13b587035afe605f21809ae1ee3dac66cfcbcb1",
       "source_parent": "65b763a71583cb8b6cbcc1baf2a9e77d1584626f",
       "source_parent_tree_sha": "9102dbf2879a8fd5b32806c47e20a63cf5a1c5dd",
-      "worktree_changes_included_in_checkpoint": false,
+      "worktree_changes_included_in_checkpoint": true,
       "published_source_commit": "856a2cc5ec7b81ac54261741977c2961730d8b09",
       "published_tree_sha": "a13b587035afe605f21809ae1ee3dac66cfcbcb1",
       "published_parent": "da84ae2aef4ff34d0f40bcb7004adb6703e24a8c",
@@ -11312,6 +11312,122 @@
       "counts_toward_acceptance_inventory": false,
       "comparison_routes_matched": 1,
       "comparison_routes_total": 1
+    },
+    {
+      "id": "2026-12-11-e2-06-text-window-edit-split-alias",
+      "date": "2026-12-11",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "related_acceptance_cases": [
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "evidence_class": "D+DP+P",
+      "routine": "TXTWIND.PAS::TextWindowEdit Enter split; production zoo_window_edit_key",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:441-450",
+        "third_party/libzoo/src/libzoo/zoo_window.c:263-277"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin,zoo_window_edit_key",
+        "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_alias_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/EDTBRCH.PAS::CaptureTextWindowEditAlias",
+        "tools/pascal-compat/compare-editor-stat-text.js (branches mode)",
+        "tools/runtime-compat/editor-flood-fill-smoke.js",
+        "tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly",
+        "tools/runtime-compat/verify.ps1"
+      ],
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002-AC004 remain partial",
+      "acceptance_case_status": "partial",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "6b2fd77082a3fae2ea4a8acdf0d13fa679b57b4a0352d4f09fccc25a78709cfb",
+      "source_revision": "887431c684c7cceb9cc667e7ccdce97479a3fbe6",
+      "source_tree_sha": "ee79bcfc3623bd9f9b68d5fc074c11d9d0c796db",
+      "local_source_commit": "887431c684c7cceb9cc667e7ccdce97479a3fbe6",
+      "local_source_tree_sha": "ee79bcfc3623bd9f9b68d5fc074c11d9d0c796db",
+      "published_source_commit": "eacaf10c3ff0fe3d91eb05dd9f547ea1cc6c8a6d",
+      "published_parent": "3d592f8c52fb899bcbd92888d7e3cab72797c65b",
+      "published_tree_sha": "ee79bcfc3623bd9f9b68d5fc074c11d9d0c796db",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 36,
+      "direct_pascal_raw_output_sha256": "3C83A2D47654B1D333C600A4564BC1C797FFC1E20A7C9B6963516E18E4C562BD",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-editor-stat-text-branches/EDTALIAS-A.OUT",
+        "build/pascal-compat-editor-stat-text-branches/EDTALIAS.OUT"
+      ],
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/EDTALIAS.OUT",
+      "oracle_git_blob_sha": "2b9e6efd99c451b3bc0d82c1dffcff2c6981eb9e",
+      "oracle_capture_bytes": 35,
+      "oracle_output_line_endings_normalized": true,
+      "oracle_output_sha256": "5FB33DDC60724302FD8B34FA3432C2F166818FC9C4C5B02D143CD35BDD347BEF",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "differential_exit_code": 0,
+      "comparison_routes_matched": 1,
+      "comparison_routes_total": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 14,
+      "fields_total": 14,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "verification_exit_code": 0,
+      "production_wasm_path": "build/runtime-compatibility/editor_flood_fill.wasm (ignored generated artifact)",
+      "production_wasm_bytes": 63292,
+      "production_wasm_sha256": "692B07C83272C6F2ABE95500A19A568775D902734C9BD6319BBBCC289A46BDA2",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 3,
+      "initial_diagnostic": "The initial probe compile required an explicit Pascal pointer typecast. A subsequent runtime invocation found the new production test function was not exported from the WebAssembly harness. The next verification exposed only CRLF-versus-LF differences in the textual oracle pin; line-ending normalization was added. The final complete focused run passed, with no gameplay differential mismatch.",
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-text-window-edit-split-alias.md",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_txtwind_sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+        "production_zoo_window_sha256": "DCD4385FB3174C7C111BB09185013F2C7A53BA4A87641722A35E0355DE933400",
+        "pascal_probe_sha256": "3436E151E8707F152DB2DD99DD5E99C633857D0027122326D0B4AA92F1207A00",
+        "comparator_sha256": "34F6DE601B82C14F4C48CE89D7E8128F68D1FC0567CE993FE34135F2FC8E47BB",
+        "pascal_verifier_sha256": "1C0AA9E33FDF5D789534C22342314DC0E042C8340B7A1DE53BAE2EF9D347E7AC",
+        "production_capture_harness_sha256": "1E682D4B353A41CFF5E08EEB2161C39EE468DBDE8DA1FF79CC92A1D25314C8C3",
+        "production_smoke_sha256": "0B1D8A0D198222F992D22166A0C158D7647586972A2C37954712540339E03048",
+        "runtime_verifier_sha256": "9CCA90D99DD0D12F132905214FF8C4634499D4D795A7C7B08B77C88F22846775"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two direct Pascal sessions repeat the pin, the focused runtime suite and D/DP comparison pass)",
+        "node --check tools/pascal-compat/compare-editor-stat-text.js; node --check tools/runtime-compat/editor-flood-fill-smoke.js; git diff --check (exit 0)"
+      ],
+      "oracle_interventions": "The verifier stages a copy of the reconstructed Pascal source; TXTWIND.PAS itself is unchanged. EDTBRCH.PAS initializes TextWindow state with ABCDE, retains its original line pointer, injects only the deterministic Right/Right/Enter/Escape tape through an InputUpdate hook, and observes output through the no-op VideoWriteText callback. The staged TextWindowEdit checkpoint hook records keys but does not replace the routine. The capture compares pointer identity only as booleans and records bytes read through the retained alias; no numeric segment/offset is compared. Production invokes the actual shared zoo_window_edit_begin/zoo_window_edit_key functions, using the same keys and initial bytes.",
+      "summary": "Two fresh TP 5.5/DOSBox-X sessions repeat the 36-byte TextWindowEdit Enter-split capture. The direct D/DP comparison matches the line count, original/new allocation identity, and exposed AB/CDE bytes in 14/14 fields; the production runtime suite passes. This supplements E2-06 AC002/AC003/AC004 only; these cases remain partial and no integrated, clean-suite, or blocker-closure credit is claimed.",
+      "detail": "Original TXTWIND.PAS allocates Lines[2] on Enter, copies CDE there, and assigns AB back through Lines[1]. The probe retains Lines[1] before editing, then verifies the retained pointer is still the prefix line and the suffix has a distinct allocation. Direct output is 2 1 0 1 2 65 66 2 65 66 3 67 68 69. It compares allocation identity and bytes visible through the alias while ignoring numeric addresses.",
+      "blocker_closure_credit": false
     }
   ]
 }
