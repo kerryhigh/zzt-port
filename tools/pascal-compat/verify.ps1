@@ -79,6 +79,7 @@ param(
     [switch]$TextWindowLineBranchesOnly,
     [switch]$TextWindowOpenOnly,
     [switch]$TextWindowTruncatedHeaderOnly,
+    [switch]$TextWindowTruncatedRecordOnly,
     [switch]$TextWindowCloseOnly,
     [switch]$TextWindowModalOnly,
     [switch]$BindReuseOnly,
@@ -340,6 +341,7 @@ if ($EditorStatTextBranchesOnly) { $stageName = 'pascal-compat-editor-stat-text-
 if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
 if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 if ($TextWindowTruncatedHeaderOnly) { $stageName = 'pascal-compat-text-window-truncated-header' }
+if ($TextWindowTruncatedRecordOnly) { $stageName = 'pascal-compat-text-window-truncated-record' }
 if ($IntegratedF03Only) { $stageName = 'pascal-compat-integrated-f03' }
 if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
@@ -1397,6 +1399,51 @@ function Invoke-TextWindowTruncatedHeaderProbe {
         }
     } else {
         Write-Host "Pinned truncated resource-header oracle not created yet; fresh direct output is at $probeOutput"
+    }
+    return $probeOutput
+}
+
+function Invoke-TextWindowTruncatedRecordProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWTRRD.PAS') -Destination (Join-Path $stageRoot 'TWTRRD.PAS')
+    Invoke-DosboxSession 'TWTRRD-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWTRRD.PAS > TWTRRD.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWTRRD.EXE'
+    $compileLog = Join-Path $stageRoot 'TWTRRD.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal truncated resource-record probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWTRRD.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWTRRD-RUN-A', 'TWTRRD-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWTRRD.EXE > TWRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal truncated resource-record probe halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal truncated resource-record probe did not write TWTRRD.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Truncated resource-record output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWTRRD.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal truncated resource-record output differs from the pinned oracle capture.'
+        }
+    } else {
+        Write-Host "Pinned truncated resource-record oracle not created yet; fresh direct output is at $probeOutput"
     }
     return $probeOutput
 }
@@ -3350,6 +3397,24 @@ if ($TextWindowTruncatedHeaderOnly) {
             $textWindowTruncatedHeaderOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo truncated resource-header comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    return
+}
+
+if ($TextWindowTruncatedRecordOnly) {
+    $textWindowTruncatedRecordOutput = Invoke-TextWindowTruncatedRecordProbe
+    Write-Host "Focused direct-Pascal truncated resource-record output: $textWindowTruncatedRecordOutput"
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowTruncatedRecordOutput)))
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-text-window-truncated-record.js' `
+            $textWindowTruncatedRecordOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo truncated resource-record comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }

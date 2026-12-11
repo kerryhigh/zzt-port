@@ -634,6 +634,7 @@ static void zoo_window_append_resource_data(zoo_io_driver *io, zoo_text_window *
 				at_eof = false;
 				continue;
 			}
+			memset(line, 0, sizeof(line));
 			length_read = h.func_read(&h, &line_length, 1);
 			if (length_read != 1) {
 				io->io_result = ZOO_IO_ERROR_END_OF_FILE;
@@ -646,8 +647,8 @@ static void zoo_window_append_resource_data(zoo_io_driver *io, zoo_text_window *
 				zoo_window_append_bytes(window, &empty_line, 0);
 				ret_val = false;
 			} else {
-				zoo_window_append_bytes(window, line, (uint8_t) (length_read > ZOO_WINDOW_LINE_MAX
-					? ZOO_WINDOW_LINE_MAX : length_read));
+				/* Pascal keeps the record's length byte when a short BlockRead fills only a prefix. */
+				zoo_window_append_bytes(window, line, line_length);
 			}
 			if (window->line_count != previous_count + 1) {
 				io->io_result = ZOO_IO_ERROR_ACCESS_DENIED;

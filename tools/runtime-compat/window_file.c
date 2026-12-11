@@ -116,6 +116,14 @@ static int resource_truncated_header_path_failures;
 static int resource_truncated_header_open_result;
 static int resource_truncated_header_io_result;
 static int resource_truncated_header_entry_count;
+static uint8_t resource_truncated_record_output[32];
+static int resource_truncated_record_output_length;
+static int resource_truncated_record_open_count;
+static int resource_truncated_record_external_open_count;
+static int resource_truncated_record_path_failures;
+static int resource_truncated_record_open_result;
+static int resource_truncated_record_io_result;
+static int resource_truncated_record_entry_count;
 static const char *const save_paths[SAVE_CASES] = {
     "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
     "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
@@ -679,6 +687,76 @@ int run_window_resource_truncated_header_checks(void) {
     return 0;
 }
 
+static int append_resource_truncated_record_byte(uint8_t value) {
+    if (resource_truncated_record_output_length >= (int) sizeof(resource_truncated_record_output)) return 0;
+    resource_truncated_record_output[resource_truncated_record_output_length++] = value;
+    return 1;
+}
+
+int run_window_resource_truncated_record_checks(void) {
+    static const uint8_t resource_name[] = "TRUNC.HLP";
+    zoo_text_window window;
+    resource_data_driver driver;
+    const int names_offset = 2;
+    const int offsets_offset = 2 + ZOO_IO_RESOURCE_DATA_MAX_FILES * (ZOO_IO_RESOURCE_DATA_NAME_MAX + 1);
+    size_t line_length;
+    uint8_t first_byte = 0, second_byte = 0;
+    int result;
+
+    memset(&window, 0, sizeof(window));
+    memset(&driver, 0, sizeof(driver));
+    memset(resource_data_file, 0, sizeof(resource_data_file));
+    resource_data_file[0] = 1;
+    resource_data_file[1] = 0;
+    resource_data_file[names_offset] = (uint8_t) (sizeof(resource_name) - 1);
+    memcpy(resource_data_file + names_offset + 1, resource_name, sizeof(resource_name) - 1);
+    resource_data_file[offsets_offset] = (uint8_t) RESOURCE_DATA_HEADER_SIZE;
+    resource_data_file[offsets_offset + 1] = (uint8_t) (RESOURCE_DATA_HEADER_SIZE >> 8);
+    resource_data_file[offsets_offset + 2] = 0;
+    resource_data_file[offsets_offset + 3] = 0;
+    resource_data_file[RESOURCE_DATA_HEADER_SIZE] = 5;
+    resource_data_file[RESOURCE_DATA_HEADER_SIZE + 1] = 'A';
+    resource_data_file[RESOURCE_DATA_HEADER_SIZE + 2] = 'B';
+
+    driver.data_file_length = RESOURCE_DATA_HEADER_SIZE + 3;
+    driver.base.func_open_file = open_resource_data;
+    zoo_io_set_resource_data_filename(&driver.base, "ZZT.DAT");
+    arena_used = 0;
+    allocation_count = 0;
+    resource_truncated_record_output_length = 0;
+    result = zoo_window_open_file(&driver.base, &window, "trunc.hlp");
+    resource_truncated_record_open_result = result ? 1 : 0;
+    resource_truncated_record_io_result = zoo_io_result(&driver.base);
+    resource_truncated_record_entry_count = driver.base.resource_data_header.entry_count;
+    resource_truncated_record_open_count = driver.open_count;
+    resource_truncated_record_external_open_count = driver.external_open_count;
+    resource_truncated_record_path_failures = driver.path_failures;
+
+    line_length = window.line_count > 0 ? zoo_window_line_length_at(&window, 0) : 0;
+    if (line_length > 0) first_byte = (uint8_t) window.lines[0][0];
+    if (line_length > 1) second_byte = (uint8_t) window.lines[0][1];
+    if (!append_resource_truncated_record_byte((uint8_t) (window.line_count & 0xFF)) ||
+        !append_resource_truncated_record_byte((uint8_t) ((window.line_count >> 8) & 0xFF)) ||
+        !append_resource_truncated_record_byte((uint8_t) (resource_truncated_record_entry_count & 0xFF)) ||
+        !append_resource_truncated_record_byte((uint8_t) ((resource_truncated_record_entry_count >> 8) & 0xFF)) ||
+        !append_resource_truncated_record_byte((uint8_t) (resource_truncated_record_io_result & 0xFF)) ||
+        !append_resource_truncated_record_byte((uint8_t) ((resource_truncated_record_io_result >> 8) & 0xFF)) ||
+        !append_resource_truncated_record_byte((uint8_t) line_length) ||
+        !append_resource_truncated_record_byte(first_byte) ||
+        !append_resource_truncated_record_byte(second_byte)) {
+        zoo_window_close(&window);
+        return 1;
+    }
+    if (!result || window.line_count != 1 || resource_truncated_record_open_count != 2 ||
+        resource_truncated_record_external_open_count != 0 || resource_truncated_record_path_failures != 0 ||
+        resource_truncated_record_entry_count != 1) {
+        zoo_window_close(&window);
+        return 2;
+    }
+    zoo_window_close(&window);
+    return 0;
+}
+
 static zoo_io_handle open_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
     file_driver *driver = (file_driver *) base;
     uint8_t *bytes = NULL;
@@ -909,3 +987,11 @@ int window_resource_truncated_header_path_failures(void) { return resource_trunc
 int window_resource_truncated_header_open_result(void) { return resource_truncated_header_open_result; }
 int window_resource_truncated_header_io_result(void) { return resource_truncated_header_io_result; }
 int window_resource_truncated_header_entry_count(void) { return resource_truncated_header_entry_count; }
+uint8_t *window_resource_truncated_record_output_ptr(void) { return resource_truncated_record_output; }
+int window_resource_truncated_record_output_len(void) { return resource_truncated_record_output_length; }
+int window_resource_truncated_record_resource_open_count(void) { return resource_truncated_record_open_count; }
+int window_resource_truncated_record_external_open_count(void) { return resource_truncated_record_external_open_count; }
+int window_resource_truncated_record_path_failures(void) { return resource_truncated_record_path_failures; }
+int window_resource_truncated_record_open_result(void) { return resource_truncated_record_open_result; }
+int window_resource_truncated_record_io_result(void) { return resource_truncated_record_io_result; }
+int window_resource_truncated_record_entry_count(void) { return resource_truncated_record_entry_count; }

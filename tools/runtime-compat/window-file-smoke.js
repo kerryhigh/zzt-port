@@ -78,6 +78,28 @@ const fs = require('node:fs');
   }
   console.log('Shared TextWindowOpenFile: one-byte ZZT.DAT header sets EntryCount=-1 and falls back to TRUNC.HLP with IOResult=0.');
 
+  const truncatedRecordResult = instance.exports.run_window_resource_truncated_record_checks();
+  if (truncatedRecordResult !== 0) {
+    throw new Error(`Truncated resource-record capture returned ${truncatedRecordResult}`);
+  }
+  const truncatedRecordLength = instance.exports.window_resource_truncated_record_output_len();
+  const truncatedRecordOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_resource_truncated_record_output_ptr(), truncatedRecordLength);
+  const expectedTruncatedRecordOutput = Uint8Array.from([1, 0, 1, 0, 0, 0, 5, 65, 66]);
+  if (truncatedRecordLength !== expectedTruncatedRecordOutput.length ||
+      truncatedRecordOutput.some((byte, index) => byte !== expectedTruncatedRecordOutput[index])) {
+    throw new Error(`Truncated resource-record output differs: ${Array.from(truncatedRecordOutput).join(',')}`);
+  }
+  if (instance.exports.window_resource_truncated_record_resource_open_count() !== 2 ||
+      instance.exports.window_resource_truncated_record_external_open_count() !== 0 ||
+      instance.exports.window_resource_truncated_record_path_failures() !== 0 ||
+      instance.exports.window_resource_truncated_record_open_result() !== 1 ||
+      instance.exports.window_resource_truncated_record_io_result() !== 0 ||
+      instance.exports.window_resource_truncated_record_entry_count() !== 1) {
+    throw new Error('Truncated resource-record lookup, retained length, or post-read IOResult differs');
+  }
+  console.log('Shared TextWindowOpenFile: truncated resource payload preserves the Pascal length byte and defined prefix; unavailable tail bytes use defined zero fill.');
+
   const length = instance.exports.window_file_output_len();
   if (length <= 0) throw new Error('Window-file capture produced no bytes');
   const output = new Uint8Array(instance.exports.memory.buffer,
