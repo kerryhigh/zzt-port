@@ -10698,6 +10698,94 @@
       "differential_comparisons": 2,
       "differential_comparisons_passed": 2,
       "differential_exit_code": 0
+    },
+    {
+      "id": "2026-12-11-e2-03-e2-08-board-draw-tile-branch-map",
+      "date": "2026-12-11",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-08-AC002"
+      ],
+      "source_branch_ids": [
+        "E2-03-BR-GAME-0371",
+        "E2-03-BR-GAME-0378",
+        "E2-03-BR-GAME-0380",
+        "E2-03-BR-GAME-0383",
+        "E2-03-BR-GAME-0387",
+        "E2-03-BR-GAME-0389"
+      ],
+      "routine": "GAME.PAS::BoardDrawTile / zoo_board_draw_tile",
+      "evidence_class": "D+DP+S",
+      "result": "passed_supplemental_current_source_direct_Pascal_production_differential; acceptance cases remain partial",
+      "detail": "Two direct Pascal captures repeat byte-identically; one D/DP comparison matches 94,841 cases and 853,569 values; focused runtime suite passes. The six frozen source branch route assignments are mapped from controlled source inputs. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "acceptance_case_status": "partial",
+      "source_revision": "1f9aff9b92d14fa532522e28dbdb59ad753e0395",
+      "source_tree_sha": "abd224aaf6561dc69b77d7045fa3ebe5821d953c",
+      "source_parent": "8843378ae5ef02943c3946a3208a8aafc8043e12",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "f001324e46b6f206e8dc8497f965d66035db9eb5",
+      "published_tree_sha": "abd224aaf6561dc69b77d7045fa3ebe5821d953c",
+      "published_parent": "219942b00582e0fdf21e8a946ab063949258c846",
+      "published_checkpoint_verified": true,
+      "publication_status": "Published to kerryhigh/zzt-port main through the connected GitHub integration; remote main, commit parent, complete tree SHA, new evidence file blob, and TileDraw oracle blob were verified through the connector.",
+      "cases_matched": 94841,
+      "cases_total": 94841,
+      "fields_matched": 853569,
+      "fields_total": 853569,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "fresh_session_repeatability_pairs": 1,
+      "direct_pascal_raw_output_bytes": 3328600,
+      "direct_pascal_raw_output_sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/TILEOUT.OUT",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 314988,
+      "production_wasm_sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "summary": "Current-source BoardDrawTile run is pinned and its six associated frozen source-branch rows now carry explicit D/DP/S evidence; parent blockers remain open.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 314988,
+        "sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_reference_elements_sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "pascal_probe_sha256": "e012e86262793963053c7d9faeddb07d70e9f70408ce919916f57b2bd553f015",
+        "comparator_sha256": "10e17704cd4a26c1bed80fb73d7764e95c1025400923300f1406b26abb00df43",
+        "pascal_verifier_sha256": "a852fd907a720b57a72404ae556e686161114ac2d0c165b50fa4d21879c08616",
+        "runtime_capture_harness_sha256": "221da620ff734f53bc1ffe5ec1632bb02064efab38d8f061bfe469bbfca09e68",
+        "production_zoo_game_sha256": "55dd4c650fc531d9b29aa4e50c0392f8a6247e3b1567a0d862cef21ccf510f21"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -BoardTileOnly",
+        "tools/runtime-compat/verify.ps1 (invoked by BoardTileOnly verifier)"
+      ]
     }
   ]
 }

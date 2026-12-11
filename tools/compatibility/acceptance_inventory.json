@@ -66624,6 +66624,13 @@
     "blocker_closure_credit": false,
     "production_runtime_suite": "passed once in the focused verifier (exit 0)",
     "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -BoardTileOnly",
-    "verifier_exit_code": 0
+    "verifier_exit_code": 0,
+    "local_source_commit": "1f9aff9b92d14fa532522e28dbdb59ad753e0395",
+    "local_source_tree": "abd224aaf6561dc69b77d7045fa3ebe5821d953c",
+    "local_source_parent": "8843378ae5ef02943c3946a3208a8aafc8043e12",
+    "published_source_commit": "f001324e46b6f206e8dc8497f965d66035db9eb5",
+    "published_tree": "abd224aaf6561dc69b77d7045fa3ebe5821d953c",
+    "published_parent": "219942b00582e0fdf21e8a946ab063949258c846",
+    "published_checkpoint_verified": true
   }
 }
