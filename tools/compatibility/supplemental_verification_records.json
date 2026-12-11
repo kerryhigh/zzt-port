@@ -12380,7 +12380,10 @@
       "published_revision": "a55c5570ff949918010b77fbf3e8ac0f084b29a3",
       "new_acceptance_case_ids": [
         "E2-06-AC006"
-      ]
+      ],
+      "differential_comparisons_passed": 0,
+      "production_harness_assertions_passed": 21,
+      "production_harness_assertions_total": 21
     }
   ]
 }

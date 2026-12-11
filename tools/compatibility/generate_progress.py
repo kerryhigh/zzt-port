@@ -2199,6 +2199,13 @@ def main() -> None:
                 runtime_suite_summary = f"exit {item.get('runtime_suite_exit_code')}"
             if item.get("runtime_suite_rerun_for_this_record") is False:
                 runtime_suite_summary += " (not rerun)"
+            if item.get("no_differential_reason"):
+                differential_summary = "direct differential invocations not applicable (0); "
+            else:
+                differential_summary = (
+                    f"direct differential invocations {item.get('differential_comparisons_passed', 'not recorded')}/"
+                    f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
+                )
             published_revision = item.get("published_revision")
             published_suffix = (
                 f"; published [`{published_revision}`](https://github.com/kerryhigh/zzt-port/commit/{published_revision})"
@@ -2245,6 +2252,8 @@ def main() -> None:
                 field_summary = (
                     f"{item['serialized_bytes_matched']}/{item['serialized_bytes_total']} serialized bytes matched"
                 )
+            elif item.get("no_differential_reason"):
+                field_summary = "direct differential state-field totals not applicable"
             else:
                 field_summary = "field-level totals not emitted by this comparator"
             if "comparison_routes_total" in item:
@@ -2256,11 +2265,20 @@ def main() -> None:
                 comparison_summary = (
                     f"{item.get('cases_matched', 'not recorded')}/{item['cases_total']} cases and "
                 )
+            elif item.get("no_differential_reason"):
+                comparison_summary = f"{str(item['no_differential_reason']).rstrip('.')}; "
             else:
                 comparison_summary = "focused comparison routes not counted; "
             source_revision = item.get("source_revision", "not recorded")
             if item.get("worktree_changes_included_in_checkpoint"):
                 source_revision += " plus recorded worktree changes"
+            production_harness_summary = ""
+            if "production_harness_assertions_total" in item:
+                production_harness_summary = (
+                    f"production harness assertions "
+                    f"{item.get('production_harness_assertions_passed', 'not recorded')}/"
+                    f"{item['production_harness_assertions_total']} passed; "
+                )
             new_acceptance_case_ids = item.get("new_acceptance_case_ids", [])
             if new_acceptance_case_ids:
                 acceptance_scope_summary = (
@@ -2278,10 +2296,10 @@ def main() -> None:
             lines.append(
                 f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{FOCUSED_DIFFERENTIAL_ROUTINE_OVERRIDES.get(item.get('id'), item.get('routine', 'routine not recorded'))}]`: "
                 f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
-                f"direct differential invocations {item.get('differential_comparisons_passed', 'not recorded')}/"
-                f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
+                f"{differential_summary}"
                 f"{comparison_summary}"
                 f"{field_summary}; "
+                f"{production_harness_summary}"
                 f"runtime suite {runtime_suite_summary}; source `{source_revision}`{published_suffix}; "
                 f"toolchain: {toolchain_summary}; {acceptance_scope_summary}. "
                 f"[evidence]({item.get('evidence', 'not recorded')})."
