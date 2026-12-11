@@ -10933,6 +10933,85 @@
       "oracle_interventions": "Set RandSeed=0 and World.Info.unk1=0 as in the established F03 setup; use zero TickSpeed and deterministic logical clock/sound probe; inject normalized RFRRRRRR input only for this COMBATIN build; capture VideoWriteText and logical SoundQueue events without replacing original game-loop routines. Compile and execute in separate DOSBox-X sessions.",
       "summary": "Supplemental focused E2-10-F03 replay extends the existing combat/key/door/pickup path to collect Ammo twice while the first E_MESSAGE_TIMER remains active. The current source passed 13 checkpoints / 44,591 state fields, 8 sound events, 703 ordered cell writes, both save comparisons, and the focused runtime suite. No frozen acceptance case, new fixture ID, clean-suite, or blocker-closure credit.",
       "detail": "C6: player at (10,5), Ammo 5, timer stat 1 remains at (0,0) with positive P2. C7: player at (11,5), Ammo 10, same timer stat remains active. Comparator asserts E_MESSAGE_TIMER tile, timer position/P2, ammo and player position at both cycles."
+    },
+    {
+      "id": "2026-12-11-e2-05-oop-send-interleaved-label-lock",
+      "date": "2026-12-11",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC002",
+      "routine": "OOP.PAS::OopSend and OOP.PAS::OopExecute",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "78a931dd37ebfbfa0764f850044a256ae95f6fab",
+      "source_tree_sha": "5b0c815dfdc11185b320007f78e18b9e528fcf9c",
+      "published_source_commit": "6a33bbec1c9a1b9eb871c6a05e1cfa6b3bbccf59",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 455,
+      "direct_pascal_raw_output_sha256": "C01A58AA6C2B2A728B4516D2DC1B046B0E2EA971D832BB5C989A0C575EB8E732",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-11-e2-05-oop-send-interleaved-label-lock.out",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 170,
+      "fields_total": 170,
+      "new_route_fields_matched": 21,
+      "new_route_fields_total": 21,
+      "comparator_rows_matched": 17,
+      "comparator_rows_total": 17,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 103906,
+      "production_wasm_sha256": "9ABAD17FCB491645296EF9BC24314CEA33620A6EC803001F1B09DE15E0F84170",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-05-oop-send-interleaved-label-lock.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "summary": "A compiled-Pascal/production #SEND differential covers an unlocked duplicate object name with no requested label, followed by a locked matching label and a later unlocked matching duplicate. Two direct Pascal sessions repeat byte-identically; the new route matches 21/21 fields, and all 17 #SEND routes match 170/170 fields. The runtime suite passes. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "The sender runs #SEND VILLAIN:GO, then #CYCLE 5 and #END. Stat 2 is an unlocked @villain with :OTHER only and stays unchanged. Stat 3 has :GO but is locked and stays unchanged. Stat 4 has :go, receives DataPos=8, runs #CYCLE 9 and #END, and ends at DataPos=-1. Captured state retains stat count 4, Health 91, and RandSeed 1234.",
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "turbo_pascal_tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_label.wasm (ignored generated artifact)",
+        "bytes": 103906,
+        "sha256": "9ABAD17FCB491645296EF9BC24314CEA33620A6EC803001F1B09DE15E0F84170"
+      },
+      "source_hashes": {
+        "pascal_reference_oop_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "production_zoo_oop_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "pascal_probe_sha256": "037A0139D3ACB7DE3838166DA52A8E485359E4FB4E2A7F20304C3EEE7B432A36",
+        "comparator_sha256": "F383FCEC369D58B84932F36512CFA5A67414FBB7B64C16214CFB1CC7BE579015",
+        "pascal_verifier_sha256": "327A3B4690DA8DA6F1A25E8BB49856FAA6E278708612B765DEF98A31C4DBCA07",
+        "production_capture_harness_sha256": "602C4D7D0CC3640351E3E01E19745A12E320A416D38349C224147E017ED36112",
+        "runtime_verifier_sha256": "5FB6BC476BC73B18A073D4C56C6F419B3BA8682D3A6CB19B1662C45A787AF492"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopSendCursorOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (exit 0; two fresh Pascal oracle sessions repeat byte-identically; runtime suite and D/DP comparator pass)"
+      ],
+      "oracle_interventions": "OOPSEND.PAS initializes deterministic script contents, stat count/order/cycles/lock state, Health, and RandSeed; installs an output-only no-op VideoWriteText callback; and captures returned state. The compiled reconstructed gameplay source and OOP.PAS are unchanged. The production harness invokes actual shared zoo_oop_execute and zoo_oop_send routines and captures selected state. No clock, allocation history, pointer value, audio hardware, or renderer is used to substitute semantics.",
+      "blocker_closure_credit": false
     }
   ]
 }
