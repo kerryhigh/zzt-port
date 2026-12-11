@@ -50,7 +50,8 @@ begin
 end;
 {$F-}
 
-procedure RunCase(labelText, hyperlinkLine: string; expectedLinePos: integer);
+procedure RunCase(labelText, hyperlinkLine: string; expectedLinePos: integer;
+	hyperlinkAsSelect, expectedRejected: boolean);
 var
 	state: TTextWindowState;
 begin
@@ -69,14 +70,19 @@ begin
 	cellCaptureOverflow := false;
 	captureCaseLabel := labelText;
 	cellCaptureEnabled := true;
-	TextWindowSelect(state, false, false);
+	TextWindowSelect(state, hyperlinkAsSelect, false);
 	cellCaptureEnabled := false;
 	VideoProbeEnabled := false;
 	TextWindowProbeInputEnabled := false;
 	if cellCaptureOverflow then Halt(5);
 	if state.LinePos <> expectedLinePos then Halt(6);
-	if not TextWindowRejected then Halt(7);
-	WriteLn(output, labelText, ' ', state.LinePos, ' ', Ord(TextWindowRejected), ' ', Ord(InputKeyPressed));
+	if TextWindowRejected <> expectedRejected then Halt(7);
+	Write(output, labelText, ' ', state.LinePos, ' ', Ord(TextWindowRejected), ' ',
+		Ord(InputKeyPressed), ' ', Length(state.Hyperlink), ' ');
+	if state.Hyperlink = '' then
+		WriteLn(output, '-')
+	else
+		WriteLn(output, state.Hyperlink);
 	WriteLn(cellOutput, 'END ', labelText, ' ', cellCaptureCount);
 	for y := 0 to 24 do begin
 		Write(screenOutput, labelText, ' ', y);
@@ -99,8 +105,10 @@ begin
 	Rewrite(output);
 	Rewrite(cellOutput);
 	Rewrite(screenOutput);
-	RunCase('mixed', '!mIxEd;Open section', 2);
-	RunCase('prefix', '!prefix;Open section', 3);
+	RunCase('mixed', '!mIxEd;Open section', 2, false, true);
+	RunCase('prefix', '!prefix;Open section', 3, false, true);
+	RunCase('missing', '!absent;Open section', 1, false, false);
+	RunCase('select', '!mIxEd;Open section', 1, true, false);
 	Close(output);
 	Close(cellOutput);
 	Close(screenOutput);

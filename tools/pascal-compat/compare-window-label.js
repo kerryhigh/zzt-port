@@ -6,8 +6,12 @@ if (!pascalPath || !pascalCellsPath || !pascalScreenPath || !wasmPath) {
 }
 
 const cases = [
-  { name: 'mixed', pascalLine: 2, productionLine: 1 },
-  { name: 'prefix', pascalLine: 3, productionLine: 2 },
+  { name: 'mixed', pascalLine: 2, productionLine: 1, rejected: 1, key: 0, link: '', closes: 0 },
+  { name: 'prefix', pascalLine: 3, productionLine: 2, rejected: 1, key: 0, link: '', closes: 0 },
+  // TextWindowSelect accepts Enter and leaves LinePos unchanged. Its modal
+  // caller then dispatches the hyperlink, for which production requests close.
+  { name: 'missing', pascalLine: 1, productionLine: 0, rejected: 0, key: 13, link: '', closes: 1 },
+  { name: 'select', pascalLine: 1, productionLine: 0, rejected: 0, key: 13, link: 'mIxEd', closes: 1 },
 ];
 
 const resultRows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
@@ -17,8 +21,12 @@ if (resultRows.length !== cases.length) {
 for (let i = 0; i < cases.length; i++) {
   const values = resultRows[i].trim().split(/\s+/);
   const expected = cases[i];
-  if (values.length !== 4 || values[0] !== expected.name
-      || Number(values[1]) !== expected.pascalLine || Number(values[2]) !== 1 || Number(values[3]) !== 0) {
+  if (values.length !== 6 || values[0] !== expected.name
+      || Number(values[1]) !== expected.pascalLine
+      || Number(values[2]) !== expected.rejected
+      || Number(values[3]) !== expected.key
+      || Number(values[4]) !== expected.link.length
+      || values[5] !== (expected.link || '-')) {
     throw new Error(`Unexpected compiled-Pascal label result for ${expected.name}: ${resultRows[i]}`);
   }
 }
@@ -82,6 +90,8 @@ const pascalScreens = cases.map((testCase, caseIndex) => {
     instance.exports.window_label_render_events_ptr(), cases.length * eventCapacity * 4);
   const productionScreens = new Uint8Array(instance.exports.memory.buffer,
     instance.exports.window_label_render_screens_ptr(), cases.length * 4000);
+  const productionLinks = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_label_render_links_ptr(), cases.length * 21);
 
   let comparedEvents = 0;
   let comparedEventFields = 0;
@@ -90,8 +100,15 @@ const pascalScreens = cases.map((testCase, caseIndex) => {
     const testCase = cases[caseIndex];
     const resultOffset = caseIndex * 3;
     const eventCount = results[resultOffset + 2];
-    if (results[resultOffset] !== testCase.productionLine || results[resultOffset + 1] !== 0) {
+    if (results[resultOffset] !== testCase.productionLine || results[resultOffset + 1] !== testCase.closes) {
       throw new Error(`Production ${testCase.name} label result differs: line=${results[resultOffset]}, closes=${results[resultOffset + 1]}`);
+    }
+    const linkBase = caseIndex * 21;
+    let linkEnd = linkBase;
+    while (linkEnd < linkBase + 21 && productionLinks[linkEnd] !== 0) linkEnd++;
+    const productionLink = Buffer.from(productionLinks.slice(linkBase, linkEnd)).toString('ascii');
+    if (productionLink !== testCase.link) {
+      throw new Error(`Production ${testCase.name} hyperlink differs: ${JSON.stringify(productionLink)} vs ${JSON.stringify(testCase.link)}`);
     }
     if (eventCount !== completed.get(testCase.name)) {
       throw new Error(`Production ${testCase.name} emitted ${eventCount} cell writes; Pascal emitted ${completed.get(testCase.name)}`);
@@ -124,5 +141,5 @@ const pascalScreens = cases.map((testCase, caseIndex) => {
     }
   }
 
-  console.log(`Text-window label D/DP: ${cases.length}/${cases.length} compiled-Pascal selector cases matched (case-insensitive and prefix labels); ${comparedEvents}/${comparedEvents} ordered cell writes (${comparedEventFields}/${comparedEventFields} fields) and ${comparedScreenBytes}/${comparedScreenBytes} final 80x25 character/attribute bytes matched.`);
+  console.log(`Text-window label D/DP: ${cases.length}/${cases.length} compiled-Pascal cases matched (case-insensitive/prefix jumps, missing-label close request, and hyperlink-as-select); ${comparedEvents}/${comparedEvents} ordered cell writes (${comparedEventFields}/${comparedEventFields} fields) and ${comparedScreenBytes}/${comparedScreenBytes} final 80x25 character/attribute bytes matched.`);
 })();
