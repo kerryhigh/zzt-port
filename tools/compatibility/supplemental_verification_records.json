@@ -11936,6 +11936,123 @@
       "oracle_interventions": "TWTRRD.PAS creates controlled ZZT.DAT bytes with one TRUNC.HLP record whose declared line length is five and whose payload contains only AB, then calls the unchanged original TextWindowOpenFile and captures the resulting defined fields. The production runtime driver returns the corresponding truncated resource file and calls the real shared zoo_window_open_file path. The Pascal gameplay/file routine was not patched; no allocator tail bytes are compared.",
       "summary": "A direct compiled-Pascal probe found that the original routine preserves a five-byte declared resource line after only two bytes are available, while production initially reduced the line length to two. The shared production routine now retains the declared length and defines the unread suffix with zero fill. The final DP comparison matches 9/9 defined fields and both focused runtime-suite runs passed. AC002/AC004 remain partial; no new case, integrated fixture, clean-suite, or blocker closure is credited.",
       "detail": "The stable capture is 01 00 01 00 00 00 05 41 42. The three unread payload bytes are allocator-dependent and excluded from equality."
+    },
+    {
+      "id": "2026-12-11-e2-06-truncated-resource-record-matrix",
+      "date": "2026-12-11",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "related_acceptance_cases": [
+        "E2-06-AC004"
+      ],
+      "evidence_class": "D+S+DP+P",
+      "routine": "TXTWIND.PAS::TextWindowOpenFile; shared zoo_window_append_resource_data payload short-read handling",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:518,582-586",
+        "third_party/libzoo/src/libzoo/zoo_window.c:605-656"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_resource_data",
+        "tools/runtime-compat/window_file.c::run_window_resource_truncated_record_matrix_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TWTRMX.PAS",
+        "tools/pascal-compat/compare-text-window-truncated-matrix.js",
+        "tools/pascal-compat/verify.ps1 -TextWindowTruncatedRecordOnly",
+        "tools/runtime-compat/window_file.c::run_window_resource_truncated_record_matrix_checks",
+        "tools/runtime-compat/window-file-smoke.js",
+        "tools/runtime-compat/verify.ps1"
+      ],
+      "result": "passed_supplemental_direct_Pascal_production_matrix; AC002 and AC004 remain partial",
+      "acceptance_case_status": "partial",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "6b2fd77082a3fae2ea4a8acdf0d13fa679b57b4a0352d4f09fccc25a78709cfb",
+      "source_revision": "af709383a13c13656e5e41a2ec3907d29256b684",
+      "source_tree_sha": "67a4b5644626ab97f9d97e3cf563c2c618df01b7",
+      "local_source_commit": "af709383a13c13656e5e41a2ec3907d29256b684",
+      "local_source_tree_sha": "67a4b5644626ab97f9d97e3cf563c2c618df01b7",
+      "published_source_commit": "00ee42b2b1229eba7af82d92c691939640ec9814",
+      "published_parent": "a2bdc790a8c8341e40f209ac8eeea9b483525909",
+      "published_tree_sha": "67a4b5644626ab97f9d97e3cf563c2c618df01b7",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 50,
+      "direct_pascal_raw_output_sha256": "CB3E5DC0E566AB16E17F1AF54688EF66B0DB895925CBE63423A0DEF18C7B9F88",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-text-window-truncated-record/TWTRMX.OUT (two fresh sessions in each of two focused runs)"
+      ],
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/TWTRMX.OUT",
+      "oracle_git_blob_sha": "0b5ebb7ff0092a86bc4ebfb1b2b8c900de18464a",
+      "oracle_capture_bytes": 50,
+      "oracle_output_line_endings_normalized": false,
+      "oracle_output_encoding": "binary row records; little-endian words; prefix tail limited to bytes actually read",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "direct_differential_exit_codes": [
+        0,
+        0
+      ],
+      "differential_exit_code": 0,
+      "comparison_routes_matched": 5,
+      "comparison_routes_total": 5,
+      "cases_matched": 5,
+      "cases_total": 5,
+      "fields_matched": 50,
+      "fields_total": 50,
+      "aggregate_fields_matched": 100,
+      "aggregate_fields_total": 100,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "verification_exit_code": 0,
+      "production_wasm_path": "build/runtime-compatibility/window_file.wasm (ignored generated artifact)",
+      "production_wasm_bytes": 30012,
+      "production_wasm_sha256": "AA68B53DD727F87D820853AD17FA07B3813F2A2C2ED1F43383E3BD88BC97BDFB",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 1,
+      "initial_diagnostic": "During the first harness wiring attempt, the new matrix function was not in the explicit WASM export list and the comparator could not invoke it. The export and production smoke assertion were added. The final two 5-prefix focused runs then passed; the earlier harness-call failure was not a Pascal/production mismatch.",
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-truncated-resource-matrix.md",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_txtwind_sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+        "production_zoo_window_sha256": "C4D3EB6D613D4078F675D9986461672FC980B0D62DB441EF904C8941CF81A054",
+        "pascal_probe_sha256": "39923CF8610F636F772F16F83485A018CAA55689BE230A6EE8FCC94A74FA6647",
+        "comparator_sha256": "7C0A2547424D2092D9D481B481F73572AB8015B6585A50D4FDC76FB6F54BD312",
+        "pascal_verifier_sha256": "678B220EB74D8A1165F03BCD24B77FFAA1B5D64D7224A88E475D7ECC37BDF623",
+        "production_capture_harness_sha256": "A35D97137E62CDE27708D0C7097403A28A53BD519C5E389407940DB9D56DEA3F",
+        "production_smoke_sha256": "FFEB87A1702966FF59D7E74EF699E28E9277F1967A6DDE3E5D56832911F485B0",
+        "runtime_verifier_sha256": "081CA5D2016960872E59187974700FEE061609C308E8342A2ED741831D79F3F1"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowTruncatedRecordOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0 twice; two fresh Pascal sessions per run repeat against the pinned 50-byte TWTRMX.OUT, all five direct comparisons pass, and runtime suite exits 0)",
+        "node --check tools/pascal-compat/compare-text-window-truncated-matrix.js; node --check tools/runtime-compat/window-file-smoke.js; git diff --check (exit 0)"
+      ],
+      "oracle_interventions": "TWTRMX.PAS writes a complete resource header and a declared five-byte line with zero through four payload bytes available, calls the unchanged original TextWindowOpenFile, and captures only the configured prefix plus defined state fields. The production harness creates the corresponding memory-backed resource file and calls the real zoo_window_open_file path. No gameplay or resource parser semantics are replaced; numeric pointers and unread allocator tail bytes are excluded.",
+      "summary": "A bounded D/DP matrix covered all possible truncated payload-prefix lengths for one declared five-byte resource line. Four direct Pascal sessions across two verifier runs repeated byte-identical output; both Pascal/production comparisons matched 5/5 routes and 50/50 defined bytes, and both production runtime suites passed. One initial harness export omission was fixed before the passing runs. E2-06-AC002/AC004 remain partial and no acceptance, integrated-fixture, clean-suite, or blocker-closure credit is claimed.",
+      "detail": "For available payload prefix lengths 0, 1, 2, 3, and 4, Pascal and production retained LineCount=1, EntryCount=1, IOResult=0, and the declared line length 5. Only the bytes present in each record were compared; unread tails are allocator-dependent."
     }
   ]
 }

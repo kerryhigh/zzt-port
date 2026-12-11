@@ -16,7 +16,7 @@ The first direct differential exposed a production defect: LibZoo reported a lin
 
 ## Scope and remaining uncertainty
 
-This verifies one truncated resource record whose declared line length exceeds the available payload by three bytes. It does not verify other truncation lengths, EOF while reading the length byte, malformed offsets, duplicate or overlapping resource records, other I/O errors, or the editor's help-file dispatch/edit/save routes. It does not claim allocator garbage beyond the bytes actually read is portable; production uses zero fill as defined controlled behavior for that unspecified tail.
+This original probe verifies one truncated resource record whose declared line length exceeds the available payload by three bytes. A separate follow-up matrix verifies every shorter payload prefix for a declared length of five; see [the truncated resource-record matrix evidence](2026-12-11-e2-06-truncated-resource-matrix.md). Other declared lengths, EOF while reading the length byte, malformed offsets, duplicate or overlapping resource records, other I/O errors, and the editor's help-file dispatch/edit/save routes remain open. Neither probe treats allocator garbage beyond the bytes actually read as portable; production uses zero fill as defined controlled behavior for that unspecified tail.
 
 ## Reproduction
 
