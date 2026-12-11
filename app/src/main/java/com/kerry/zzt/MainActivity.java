@@ -83,6 +83,7 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
     private static final int ACTION_SHOOT = 6;
     private static final int GAME_STATE_TITLE = 1;
     private static final int GAME_STATE_PLAY = 2;
+    private static final int GAME_ACTION_END_PLAY = 3;
     private static final int CATEGORY_ITEM = 1;
     private static final int CATEGORY_CREATURE = 2;
     private static final int CATEGORY_TERRAIN = 3;
@@ -159,6 +160,7 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
     private final Set<Integer> heldNativeActions = new java.util.HashSet<>();
     private final ArrayList<Runnable> activeTouchReleaseCallbacks = new ArrayList<>();
     private int modalPromptBlockDepth;
+    private boolean endPlayPromptShowing;
     private final boolean[] externalActivityBlocks = new boolean[EXPORT_BOARD + 1];
 
     @Override protected void onCreate(Bundle savedInstanceState) {
@@ -1043,9 +1045,12 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
                     case KeyEvent.KEYCODE_SPACE:
                         ZztNative.shootTap();
                         break;
-                    case KeyEvent.KEYCODE_Q:
-                        requestEndPlay();
+                    case KeyEvent.KEYCODE_Q: {
+                        int[] status = ZztNative.status();
+                        if (status != null && status.length > 1 && status[1] <= 0) requestEndPlay();
+                        else ZztNative.keyStroke('q');
                         break;
+                    }
                     case KeyEvent.KEYCODE_P:
                         // Let ElementPlayerTick pause after finishing this cycle's timers, as Pascal does.
                         ZztNative.keyStroke('p');
@@ -1106,11 +1111,13 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
         if (status == null || status.length == 0 || status[0] == GAME_STATE_TITLE) {
             confirmQuit();
         } else if (status[0] == GAME_STATE_PLAY) {
-            requestEndPlay();
+            if (status.length > 1 && status[1] <= 0) requestEndPlay();
+            else ZztNative.keyStroke(KEY_ESCAPE);
         }
     }
 
     private void requestEndPlay() {
+        if (endPlayPromptShowing) return;
         int[] status = ZztNative.status();
         if (status == null || status.length < 15 || status[0] != GAME_STATE_PLAY) return;
         if (status[1] <= 0) {
@@ -1120,21 +1127,26 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
         }
 
         boolean wasPaused = status[14] != 0;
+        endPlayPromptShowing = true;
         acquireModalPromptBlock();
         AlertDialog prompt = new AlertDialog.Builder(this)
                 .setTitle("End this game?")
                 .setNegativeButton("No", (dialog, which) -> {
                     ZztNative.resolveEndPlay(false, wasPaused);
+                    endPlayPromptShowing = false;
                     releaseModalPromptBlock();
                     refreshStatus();
                 })
                 .setPositiveButton("Yes", (dialog, which) -> {
                     ZztNative.resolveEndPlay(true, wasPaused);
-                    returnToTitle();
+                    endPlayPromptShowing = false;
+                    releaseModalPromptBlock();
+                    refreshStatus();
                 })
                 .create();
         prompt.setOnCancelListener(dialog -> {
             ZztNative.resolveEndPlay(false, wasPaused);
+            endPlayPromptShowing = false;
             releaseModalPromptBlock();
             refreshStatus();
         });
@@ -3612,6 +3624,9 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
         if (!framePosted) return;
         long nowMillis = frameTimeNanos / 1_000_000L;
         ZztNative.frame(frameTimeNanos);
+        if (ZztNative.gameActionRequested() == GAME_ACTION_END_PLAY && !endPlayPromptShowing) {
+            requestEndPlay();
+        }
         updateDisplay(nowMillis);
         Choreographer.getInstance().postFrameCallback(this);
     }

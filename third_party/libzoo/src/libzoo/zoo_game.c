@@ -1126,6 +1126,9 @@ void zoo_game_resolve_end_play(zoo_state *state, bool accepted, bool was_paused)
 	/* Pascal's GamePromptEndPlay consumes the prompt key, records the Yes/No
 	   result, and leaves the pause state that existed before the prompt intact. */
 	state->input.key_pressed = 0;
+	if (state->game_action_requested == ZOO_GAME_ACTION_END_PLAY) {
+		state->game_action_requested = ZOO_GAME_ACTION_NONE;
+	}
 	state->game_play_exit_requested = accepted;
 	state->game_paused = was_paused;
 }
@@ -1242,6 +1245,12 @@ static zoo_tick_retval zoo_game_tick(zoo_state *state) {
 		// It should fix a scenario where, after being paused,
 		// you move twice.
 		zoo_input_clear(&state->input);
+		/* Pascal only accepts Escape as an end-play prompt while paused. Q is
+		   handled by ElementPlayerTick and is therefore ignored in this branch. */
+		if (state->input.key_pressed == ZOO_WINDOW_KEY_ESCAPE && state->world.info.health > 0) {
+			state->game_action_requested = ZOO_GAME_ACTION_END_PLAY;
+			return RETURN_NEXT_FRAME;
+		}
 
 		if (state->input.delta_x != 0 || state->input.delta_y != 0) {
 			// push self

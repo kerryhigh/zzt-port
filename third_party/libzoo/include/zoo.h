@@ -516,7 +516,8 @@ typedef enum {
 typedef enum {
 	ZOO_GAME_ACTION_NONE,
 	ZOO_GAME_ACTION_SAVE_WORLD,
-	ZOO_GAME_ACTION_DEBUG_PROMPT
+	ZOO_GAME_ACTION_DEBUG_PROMPT,
+	ZOO_GAME_ACTION_END_PLAY
 } zoo_game_action;
 
 typedef struct s_zoo_state {

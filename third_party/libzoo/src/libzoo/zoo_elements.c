@@ -1593,6 +1593,24 @@ PlayerTickState1:
 	// Pascal handles these keys within ElementPlayerTick, before torch and
 	// energizer timers finish the current update.
 	switch (zoo_toupper(state->input.key_pressed)) {
+		case 27:
+		case 'Q':
+			/* Pascal calls GamePromptEndPlay from inside ElementPlayerTick.
+			   Suspend at its continuation so the torch, energizer, and timer tail
+			   still runs after the frontend resolves the prompt. */
+			if (state->world.info.health <= 0) {
+				state->game_play_exit_requested = true;
+				state->input.key_pressed = 0;
+				zoo_board_draw_border(state);
+			} else {
+				call = zoo_call_push(&(state->call_stack), TICK_FUNC, 2);
+				CALL_OOM_CHECK(state, call);
+				call->args.tick.func = zoo_e_player_tick;
+				call->args.tick.stat_id = stat_id;
+				state->game_action_requested = ZOO_GAME_ACTION_END_PLAY;
+				return;
+			}
+			break;
 		case 'P':
 			if (state->world.info.health > 0) state->game_paused = true;
 			break;

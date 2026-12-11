@@ -372,7 +372,6 @@ static void resolve_confirmation(uint16_t key) {
 		if (accepted) PostMessageW(g_window, WM_CLOSE, 0, 0);
 	} else if (mode == CONFIRM_QUIT_PLAY) {
 		zoo_game_resolve_end_play(&g_zoo, accepted, g_paused_before_confirmation);
-		if (accepted) zoo_world_return_title(&g_zoo);
 	}
 	InvalidateRect(g_window, NULL, FALSE);
 }
@@ -883,7 +882,7 @@ static bool route_gameplay_key(WPARAM virtual_key, bool pressed) {
 	bool handled = false;
 	if (!pressed || virtual_key >= 256) return false;
 	key = uppercase_ascii(map_virtual_key(virtual_key));
-	if (key != 'Q' && key != ZOO_KEY_ESCAPE && key != 'H' && key != 'F') return false;
+	if (key != 'H' && key != 'F') return false;
 
 	EnterCriticalSection(&g_state_lock);
 	if (g_zoo.game_state == GS_PLAY && zoo_call_empty(&g_zoo.call_stack)
@@ -892,16 +891,6 @@ static bool route_gameplay_key(WPARAM virtual_key, bool pressed) {
 		g_pressed_keys[virtual_key] = 0;
 		handled = true;
 		switch (key) {
-			case 'Q':
-			case ZOO_KEY_ESCAPE:
-				if (g_zoo.world.info.health <= 0) {
-					zoo_world_return_title(&g_zoo);
-				} else {
-					g_paused_before_confirmation = g_zoo.game_paused;
-					g_zoo.game_paused = true;
-					draw_confirmation_prompt("End this game? ", CONFIRM_QUIT_PLAY);
-				}
-				break;
 			case 'H': open_runtime_text_file("GAME.HLP", "Playing ZZT"); break;
 			case 'F': open_runtime_text_file("ORDER.HLP", "Order form"); break;
 		}
@@ -912,7 +901,14 @@ static bool route_gameplay_key(WPARAM virtual_key, bool pressed) {
 
 static void process_frontend_commands(void) {
 	uint16_t key = uppercase_ascii(g_zoo.input.key_pressed);
-	if (!zoo_call_empty(&g_zoo.call_stack) || g_confirmation_mode != CONFIRM_NONE) return;
+	if (g_confirmation_mode != CONFIRM_NONE) return;
+	if (g_zoo.game_state == GS_PLAY
+		&& g_zoo.game_action_requested == ZOO_GAME_ACTION_END_PLAY) {
+		g_paused_before_confirmation = g_zoo.game_paused;
+		draw_confirmation_prompt("End this game? ", CONFIRM_QUIT_PLAY);
+		return;
+	}
+	if (!zoo_call_empty(&g_zoo.call_stack)) return;
 
 	if (g_zoo.game_state == GS_TITLE && g_zoo.game_play_exit_requested) {
 		g_zoo.game_play_exit_requested = false;
@@ -932,21 +928,11 @@ static void process_frontend_commands(void) {
 	}
 
 	if (g_zoo.game_state != GS_PLAY) return;
-	if (g_zoo.game_play_exit_requested && g_zoo.world.info.health <= 0) {
-		g_zoo.game_play_exit_requested = false;
+	if (g_zoo.game_play_exit_requested) {
 		zoo_world_return_title(&g_zoo);
 		return;
 	}
-	if (key == 'Q' || key == ZOO_KEY_ESCAPE) {
-		g_zoo.input.key_pressed = 0;
-		if (g_zoo.world.info.health <= 0) {
-			zoo_world_return_title(&g_zoo);
-		} else {
-			g_paused_before_confirmation = g_zoo.game_paused;
-			g_zoo.game_paused = true;
-			draw_confirmation_prompt("End this game? ", CONFIRM_QUIT_PLAY);
-		}
-	} else if (key == 'H') {
+	if (key == 'H') {
 		g_zoo.input.key_pressed = 0;
 		open_runtime_text_file("GAME.HLP", "Playing ZZT");
 	} else if (key == 'F') {

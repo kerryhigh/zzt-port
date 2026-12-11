@@ -954,6 +954,12 @@ Java_com_kerry_zzt_ZztNative_resolveEndPlay(JNIEnv *env, jclass clazz,
     }
 }
 
+JNIEXPORT jint JNICALL
+Java_com_kerry_zzt_ZztNative_gameActionRequested(JNIEnv *env, jclass clazz) {
+    (void) env; (void) clazz;
+    return ready ? (jint) game.game_action_requested : 0;
+}
+
 JNIEXPORT void JNICALL
 Java_com_kerry_zzt_ZztNative_resolveTitleQuit(JNIEnv *env, jclass clazz,
         jboolean accepted) {

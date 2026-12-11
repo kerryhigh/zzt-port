@@ -5386,6 +5386,7 @@ if ($GamePromptEndPlayOnly) {
 		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
 	}
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ABORTIN.PAS') -Destination (Join-Path $stageRoot 'ABORTIN.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ABORTUP.PAS') -Destination (Join-Path $stageRoot 'ABORTUP.PAS')
 	Remove-Item -LiteralPath (Join-Path $stageRoot 'ABORT.OUT') -Force -ErrorAction SilentlyContinue
 	Write-Host 'Compiling and running the direct Turbo Pascal GamePromptEndPlay decision probe.'
 	Invoke-DosboxSession 'GAMEPROMPT-END-PLAY-ONLY' @(
@@ -5396,6 +5397,21 @@ if ($GamePromptEndPlayOnly) {
 	if (-not (Test-Path -LiteralPath $abortOutput -PathType Leaf)) {
 		throw "Focused GamePromptEndPlay probe did not write ABORT.OUT. See $stageRoot\GAMEPROMPT-END-PLAY-ONLY.LOG."
 	}
+	Write-Host 'Compiling and running the direct unpaused ElementPlayerTick/GamePlayLoop abort continuation probe: ABORTUP'
+	Invoke-DosboxSession 'GAMEPROMPT-UNPAUSED-TICK' @(
+		'TPC.EXE /B /EBIN /UBIN /ISRC /USRC ABORTUP.PAS > ABORTUP.LOG',
+		'BIN\ABORTUP.EXE'
+	) '5000'
+	$abortUnpausedOutput = Join-Path $stageRoot 'ABORTUP.OUT'
+	if (-not (Test-Path -LiteralPath $abortUnpausedOutput -PathType Leaf)) {
+		throw "Focused unpaused player-abort probe did not write ABORTUP.OUT. See $stageRoot\GAMEPROMPT-UNPAUSED-TICK.LOG."
+	}
+	$abortUnpausedOracle = Join-Path $PSScriptRoot 'oracle-outputs\ABORTUP.OUT'
+	$abortUnpausedBytes = [IO.File]::ReadAllBytes($abortUnpausedOutput)
+	$abortUnpausedExpectedBytes = [IO.File]::ReadAllBytes($abortUnpausedOracle)
+	if ([Convert]::ToBase64String($abortUnpausedBytes) -cne [Convert]::ToBase64String($abortUnpausedExpectedBytes)) {
+		throw "Direct Pascal unpaused player-abort output differs from the pinned oracle capture: $abortUnpausedOracle."
+	}
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
@@ -5404,6 +5420,11 @@ if ($GamePromptEndPlayOnly) {
 			$abortOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GamePromptEndPlay comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-unpaused-abort.js' `
+		$abortUnpausedOracle `
+			(Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm') `
+			(Join-Path $stageRoot 'DEMO.ZZT')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production unpaused GamePlayLoop abort differential failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}

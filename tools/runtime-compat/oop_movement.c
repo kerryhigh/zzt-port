@@ -501,6 +501,7 @@ static int32_t integrated_title_restore_failure_field_count_value;
 static int32_t integrated_title_restore_failure_error_value;
 static int32_t integrated_end_play_output[7][5];
 static int32_t integrated_end_play_loop_output[22];
+static int32_t integrated_unpaused_end_play_output[24];
 static int32_t integrated_refused_end_play_loop_output[2][22];
 static int32_t integrated_title_quit_output[3][2];
 static uint8_t integrated_editor_brd_bytes[INTEGRATED_GAMEPLAY_SAVE_CAPACITY];
@@ -12794,6 +12795,114 @@ uint32_t integrated_end_play_loop_output_ptr(void) {
 
 int32_t integrated_end_play_loop_output_count(void) {
 	return 22;
+}
+
+int32_t run_integrated_unpaused_end_play_check(int32_t world_length) {
+	zoo_io_handle world_handle;
+	zoo_tick_retval tick_result = RETURN_NEXT_CYCLE;
+	int result, calls;
+	if (world_length <= 0 || world_length > INTEGRATED_GAMEPLAY_SAVE_CAPACITY) return 70;
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	memset(&integrated_title_world_io, 0, sizeof(integrated_title_world_io));
+	memset(integrated_unpaused_end_play_output, 0, sizeof(integrated_unpaused_end_play_output));
+	video.func_write = test_video_write;
+	integrated_title_world_length = world_length;
+	integrated_title_world_io.read_only = true;
+	integrated_title_world_io.func_open_file = integrated_title_world_open_file;
+	state.d_video = &video;
+	state.d_io = &integrated_title_world_io;
+	state.func_draw_sidebar = test_sidebar_update;
+	state.func_random = integrated_gameplay_random;
+	state.random_seed = 0;
+	state.tick_speed = 0;
+	state.input.repeat_start = 4;
+	state.input.repeat_end = 6;
+	zoo_world_create(&state);
+	state.func_random = integrated_gameplay_random;
+	state.random_seed = 0;
+	world_handle = zoo_io_open_file_mem(integrated_demo_world_bytes, (size_t) world_length, MODE_READ);
+	result = zoo_world_load(&state, &world_handle, false);
+	if (world_handle.func_close != NULL) world_handle.func_close(&world_handle);
+	if (result != 0 || state.error_value != 0) return 71 - (result != 0 ? result : state.error_value);
+	state.return_board_id = state.world.info.current_board;
+	result = zoo_world_play(&state);
+	if (result != 0 || state.error_value != 0) return 72 - (result != 0 ? result : state.error_value);
+	zoo_sound_state_init(&state.sound);
+	state.sound.enabled = false;
+	state.sound.current_priority = -1;
+	/* Use the original player callback and game scheduler with a single active
+	   player stat. Q is read at the cycle boundary; Yes resumes call_state 2. */
+	state.board.stat_count = 0;
+	state.board.stats[0].cycle = 1;
+	state.game_paused = false;
+	state.world.info.torch_ticks = 2;
+	state.world.info.energizer_ticks = 0;
+	zoo_input_key_press(&state.input, 'Q');
+	force_elapsed_for_tick_check = true;
+	for (calls = 0; calls < 1000; calls++) {
+		tick_result = zoo_tick(&state);
+		if (tick_result == ERROR || state.error_value != 0) {
+			force_elapsed_for_tick_check = false;
+			return 73;
+		}
+		if (state.game_action_requested == ZOO_GAME_ACTION_END_PLAY) break;
+		if (tick_result == RETURN_NEXT_FRAME) {
+			force_elapsed_for_tick_check = false;
+			return 74;
+		}
+	}
+	if (calls == 1000 || state.call_stack.call == NULL
+			|| state.game_tick_state != 2 || state.input.key_pressed != 'Q'
+			|| state.world.info.torch_ticks != 2) {
+		force_elapsed_for_tick_check = false;
+		return 75;
+	}
+	zoo_game_resolve_end_play(&state, true, false);
+	for (calls = 0; calls < 1000; calls++) {
+		tick_result = zoo_tick(&state);
+		if (tick_result == ERROR || state.error_value != 0) {
+			force_elapsed_for_tick_check = false;
+			return 76;
+		}
+		if (tick_result == RETURN_NEXT_CYCLE && state.game_play_exit_requested
+				&& state.call_stack.call == NULL) break;
+	}
+	force_elapsed_for_tick_check = false;
+	if (calls == 1000) return 77;
+	integrated_unpaused_end_play_output[0] = state.game_play_exit_requested ? 1 : 0;
+	integrated_unpaused_end_play_output[1] = state.game_paused ? 1 : 0;
+	integrated_unpaused_end_play_output[2] = state.input.key_pressed;
+	integrated_unpaused_end_play_output[3] = state.input.key_buffer_count;
+	integrated_unpaused_end_play_output[4] = state.current_tick;
+	integrated_unpaused_end_play_output[5] = state.current_stat_tick;
+	integrated_unpaused_end_play_output[6] = state.tick_duration;
+	integrated_unpaused_end_play_output[7] = state.tick_counter;
+	integrated_unpaused_end_play_output[8] = state.world.info.current_board;
+	integrated_unpaused_end_play_output[9] = state.return_board_id;
+	integrated_unpaused_end_play_output[10] = state.world.info.health;
+	integrated_unpaused_end_play_output[11] = state.world.info.ammo;
+	integrated_unpaused_end_play_output[12] = state.world.info.is_save ? 1 : 0;
+	integrated_unpaused_end_play_output[13] = state.board.stat_count;
+	integrated_unpaused_end_play_output[14] = state.board.stats[0].x;
+	integrated_unpaused_end_play_output[15] = state.board.stats[0].y;
+	integrated_unpaused_end_play_output[16] = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].element;
+	integrated_unpaused_end_play_output[17] = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
+	integrated_unpaused_end_play_output[18] = state.sound.block_queueing ? 1 : 0;
+	integrated_unpaused_end_play_output[19] = state.sound.buffer_pos + 1;
+	integrated_unpaused_end_play_output[20] = state.sound.buffer_len;
+	integrated_unpaused_end_play_output[21] = state.sound.current_priority;
+	integrated_unpaused_end_play_output[22] = state.world.info.torch_ticks;
+	integrated_unpaused_end_play_output[23] = state.world.info.energizer_ticks;
+	return 0;
+}
+
+uint32_t integrated_unpaused_end_play_output_ptr(void) {
+	return (uint32_t) (uintptr_t) integrated_unpaused_end_play_output;
+}
+
+int32_t integrated_unpaused_end_play_output_count(void) {
+	return 24;
 }
 
 int32_t run_integrated_refused_end_play_loop_checks(int32_t world_length) {
