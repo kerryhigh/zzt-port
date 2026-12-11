@@ -93,7 +93,7 @@ class ZztStartupAdapterAuditTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(result["explicit_platform_startup_adapter_exclusions"], 2)
         self.assertEqual(result["startup_adapter_exclusion_errors"], [])
-        self.assertEqual(result["scope_mapping_still_required"], 29)
+        self.assertEqual(result["scope_mapping_still_required"], 28)
 
     def test_rejects_missing_exclusion_reason(self):
         code, result = self.check_inventory(lambda row: row.update(exclusion_reason=""))
@@ -187,6 +187,44 @@ class TitleRoutineMappingAuditTests(unittest.TestCase):
             self.assertEqual(row["verification_result"], "scope_excluded_source_review_only")
             self.assertTrue(row["exclusion_reason"])
             self.assertIn(self.evidence_path, row["exclusion_evidence"])
+
+
+class CopyStatDataToTextWindowAuditTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.inventory = json.loads(audit.INVENTORY_PATH.read_text(encoding="utf-8"))
+
+    def test_current_copy_stat_data_mapping_has_d_dp_and_partial_limits(self):
+        source = self.inventory["source_inventory"]
+        routines = {row["id"]: row for row in source["routines"]}
+        branches = {row["id"]: row for row in source["pascal_branch_sites"]}
+        row = routines["E2-03-ROUTINE-GAME-COPYSTATDATATOTEXTWINDOW"]
+        self.assertEqual(row["evidence_class"], "D+DP+P+S")
+        self.assertEqual(row["oracle_output"].split(" ", 1)[0],
+                         "tools/pascal-compat/oracle-outputs/EDTCOPY.OUT")
+        self.assertIn("partial", row["scope_status"])
+        self.assertEqual(row["production_implementation"], [
+            "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_copy_stat_data_to_window",
+            "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal_bytes",
+        ])
+        for fixture in row["test_fixture"]:
+            fixture_path = fixture.split("::", 1)[0]
+            self.assertTrue((audit.ROOT / fixture_path).is_file(), fixture)
+        for branch_id in ("E2-03-BR-GAME-0885", "E2-03-BR-GAME-0887"):
+            branch = branches[branch_id]
+            self.assertEqual(branch["evidence_class"], "D+DP")
+            self.assertIn("matched", branch["verification_result"])
+            for fixture in branch["test_fixture"]:
+                self.assertTrue((audit.ROOT / fixture).is_file(), fixture)
+        correction = self.inventory["source_inventory_mapping_correction_26"]
+        self.assertEqual(correction["acceptance_case_count"], 59)
+        self.assertEqual(correction["acceptance_case_ids_changed"], [])
+        self.assertEqual(correction["new_direct_pascal_sessions"], 2)
+        self.assertEqual(correction["new_direct_differential_comparisons"], 1)
+        self.assertEqual(correction["direct_pascal_cases_matched"], "8/8")
+        self.assertEqual(correction["direct_differential_fields_matched"], "139/139")
+        self.assertEqual(correction["unexplained_mismatches"], 0)
+        self.assertFalse(correction["acceptance_closure_credit"])
 
 
 class GameDebugPromptMappingAuditTests(unittest.TestCase):

@@ -765,6 +765,8 @@ char *zoo_window_line_selected(zoo_text_window *window);
 void zoo_window_append(zoo_text_window *window, const char *text);
 void zoo_window_append_bytes(zoo_text_window *window, const uint8_t *text, uint8_t length);
 void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const char *text);
+void zoo_window_append_pascal_bytes(zoo_state *state, zoo_text_window *window,
+		const uint8_t *text, uint8_t length);
 void zoo_window_close(zoo_text_window *window);
 
 void zoo_window_append_file(zoo_text_window *window, zoo_io_handle *h);

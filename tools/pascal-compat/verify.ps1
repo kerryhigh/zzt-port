@@ -3256,6 +3256,43 @@ end;
         }
     }
     Write-Host "Direct Pascal EditorLoop stat-settings captures repeated identically: SHA-256 $secondHash."
+    if ($EditorStatTextOnly) {
+        $copyProbePath = Join-Path $statStageRoot 'EDTCOPY.PAS'
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDTCOPY.PAS') -Destination $copyProbePath
+        Invoke-DosboxSession 'EDTCOPY-COMPILE' @('TPC.EXE /B /EBIN /ISRC /USRC EDTCOPY.PAS > EDTCOPY.LOG') '3000' $statStageRoot
+        $copyProbeExe = Join-Path $statStageBin 'EDTCOPY.EXE'
+        $copyProbeLog = Join-Path $statStageRoot 'EDTCOPY.LOG'
+        if (-not (Test-Path -LiteralPath $copyProbeExe -PathType Leaf) -or
+            [IO.File]::ReadAllText($copyProbeLog) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal CopyStatDataToTextWindow probe compilation failed. See $copyProbeLog."
+        }
+        Invoke-DosboxSession 'EDTCOPY-RUN-A' @('BIN\EDTCOPY.EXE') 'max' $statStageRoot
+        $copyFirstOutput = Join-Path $statStageRoot 'EDTCOPY.OUT'
+        if (-not (Test-Path -LiteralPath $copyFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal CopyStatDataToTextWindow probe did not write EDTCOPY.OUT. See $statStageRoot\EDTCOPY-RUN-A.LOG."
+        }
+        $copyFirst = Join-Path $stageRoot 'EDTCOPY-A.OUT'
+        Copy-Item -LiteralPath $copyFirstOutput -Destination $copyFirst -Force
+        Invoke-DosboxSession 'EDTCOPY-RUN-B' @('BIN\EDTCOPY.EXE') 'max' $statStageRoot
+        $copySecondOutput = Join-Path $statStageRoot 'EDTCOPY.OUT'
+        if (-not (Test-Path -LiteralPath $copySecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal CopyStatDataToTextWindow probe did not write EDTCOPY.OUT. See $statStageRoot\EDTCOPY-RUN-B.LOG."
+        }
+        $copyFirstText = [regex]::Replace([IO.File]::ReadAllText($copyFirst), "`r`n?", "`n")
+        $copySecondText = [regex]::Replace([IO.File]::ReadAllText($copySecondOutput), "`r`n?", "`n")
+        if ($copyFirstText -cne $copySecondText) {
+            throw 'Fresh direct Pascal CopyStatDataToTextWindow captures differ.'
+        }
+        $copyOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTCOPY.OUT'
+        if (Test-Path -LiteralPath $copyOracleOutput -PathType Leaf) {
+            $copyOracleText = [regex]::Replace([IO.File]::ReadAllText($copyOracleOutput), "`r`n?", "`n")
+            if ($copySecondText -cne $copyOracleText) {
+                throw 'Direct Pascal CopyStatDataToTextWindow output differs from its pinned oracle.'
+            }
+        }
+        Copy-Item -LiteralPath $copySecondOutput -Destination (Join-Path $stageRoot 'EDTCOPY.OUT') -Force
+        Write-Host "Direct Pascal CopyStatDataToTextWindow captures repeated identically: SHA-256 $((Get-FileHash -LiteralPath $copySecondOutput -Algorithm SHA256).Hash)."
+    }
     return $stageOutput
 }
 
@@ -3697,6 +3734,12 @@ if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnl
             (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
             $(if ($EditorStatTextBranchesOnly) { 'branches' } else { 'baseline' })
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditStat comparison failed with exit code $LASTEXITCODE." }
+        if ($EditorStatTextOnly) {
+            & node 'tools/pascal-compat/compare-copy-stat-data-window.js' `
+                (Join-Path $stageRoot 'EDTCOPY.OUT') `
+                (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+            if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo CopyStatDataToTextWindow comparison failed with exit code $LASTEXITCODE." }
+        }
         if ($EditorStatTextBranchesOnly) {
             & node 'tools/pascal-compat/compare-text-window-edit-limits.js' `
                 (Join-Path $stageRoot 'EDTLMAX.OUT') `

@@ -91,14 +91,16 @@ void zoo_window_append(zoo_text_window *window, const char *text) {
 	zoo_window_append_bytes(window, (const uint8_t *) text, (uint8_t) length);
 }
 
-void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const char *text) {
+void zoo_window_append_pascal_bytes(zoo_state *state, zoo_text_window *window,
+		const uint8_t *text, uint8_t length) {
 	char *record = NULL;
 	uint32_t offset = 0;
-	int16_t buflen = strlen(text);
+	int16_t buflen = length;
 	int16_t line_index = window->line_count < 0 ? 0 : window->line_count;
 	int16_t needed = line_index + 1;
 
 	if (buflen > ZOO_WINDOW_LINE_MAX) buflen = ZOO_WINDOW_LINE_MAX;
+	if (text == NULL) buflen = 0;
 	if (state != NULL && state->board.data_heap != NULL) {
 		if (window->pascal_heap_line_capacity < needed) {
 			int16_t new_capacity = window->pascal_heap_line_capacity > 0
@@ -119,7 +121,7 @@ void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const c
 			record = zoo_board_data_heap_alloc(&state->board, ZOO_WINDOW_LINE_MAX + 1, &offset);
 			if (record != NULL) {
 				record[0] = (char) buflen;
-				memcpy(record + 1, text, (size_t) buflen);
+				if (buflen > 0) memcpy(record + 1, text, (size_t) buflen);
 				zoo_board_data_heap_mark_allocated(&state->board, offset, ZOO_WINDOW_LINE_MAX + 1);
 				window->pascal_heap_line_records[line_index] = record;
 				window->pascal_heap_board = &state->board;
@@ -127,7 +129,14 @@ void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const c
 		}
 	}
 
-	zoo_window_append(window, text);
+	zoo_window_append_bytes(window, text, (uint8_t) buflen);
+}
+
+void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const char *text) {
+	size_t length = strlen(text);
+	if (length > ZOO_WINDOW_LINE_MAX) length = ZOO_WINDOW_LINE_MAX;
+	zoo_window_append_pascal_bytes(state, window, (const uint8_t *) text,
+		(uint8_t) length);
 }
 
 static bool zoo_window_edit_reserve(zoo_state *state, zoo_text_window *window, int16_t needed) {

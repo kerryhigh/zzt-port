@@ -9431,37 +9431,39 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
-      "source_tree_sha": "dec68c545e095ed3734a6f3b4df71d13562fe92a",
+      "source_revision": "522f52d18d35208b2eae267ed962c5de0a926eac",
+      "source_tree_sha": "3a8d9d52c5acdea8b31351d9f2bdd2d878d362eb",
       "worktree_changes_included_in_checkpoint": true,
-      "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-platform-build-recheck.md",
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-stat-text-import-platform-builds.md",
       "android": {
-        "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
-        "engine_source_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
+        "source_revision": "522f52d18d35208b2eae267ed962c5de0a926eac",
         "exit_code": 0,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-        "artifact_bytes": 846782,
-        "artifact_sha256": "65839d663c0f69d79a2c7b9e9a482009e2b5ddf5041f40f08ad7fc6496468dab",
+        "artifact_bytes": 850550,
+        "artifact_sha256": "1765b95a806f8882801539038d8197ad152081de3eec6ba9816ad203c9fa2a73",
+        "android_test_artifact": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+        "android_test_artifact_bytes": 67144,
+        "android_test_artifact_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa",
         "native_abis": [
           "arm64-v8a",
           "x86_64"
         ],
         "device_tested": false,
         "tasks": [
-          "assembleDebug"
+          "assembleDebug",
+          "assembleDebugAndroidTest"
         ],
-        "command": ".\\gradlew.bat assembleDebug",
+        "command": "$env:GRADLE_USER_HOME='build\\gradle-home'; .\\gradlew.bat --offline :app:assembleDebug :app:assembleDebugAndroidTest",
         "gradle": "8.11.1",
         "jdk": "Temurin 17.0.20.1",
         "ndk": "27.2.12479018",
-        "exit_code_detail": "BUILD SUCCESSFUL; arm64-v8a and x86_64 native targets built",
+        "exit_code_detail": "BUILD SUCCESSFUL; 64 actionable tasks, 10 executed, 54 up-to-date; APK contains arm64-v8a and x86_64 native libraries",
         "non_fatal_warnings": [
           "Existing Android Clang warnings: unsupported GCC optimize pragma and unused variables in shared LibZoo source."
         ]
       },
       "windows": {
-        "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
-        "engine_source_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
+        "source_revision": "522f52d18d35208b2eae267ed962c5de0a926eac",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
@@ -9471,10 +9473,10 @@
           "sharp_bilinear_integer_and_fractional",
           "win32_pcm_pascal_drum_timing"
         ],
-        "artifact": "build/windows-math-helpers/Release/ZZT.exe",
+        "artifact": "build/windows-e2-03-stat-data/Release/ZZT.exe",
         "artifact_bytes": 147968,
-        "artifact_sha256": "851d824a81028d8f0e57a7b00a9ce88a2f574712c710a9f3d77bd51a54c443ca",
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory 'build/windows-math-helpers'",
+        "artifact_sha256": "1e15d534a84a32f133bc42edac4c96e9996a95905c6e265281f679da5dc3f24b",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory 'build/windows-e2-03-stat-data'",
         "compiler": "Visual Studio 2022 MSVC 19.44.35215.0 / MSBuild 17.14.19",
         "windows_sdk": "10.0.26100.0",
         "cmake": "3.31.6"

@@ -505,6 +505,45 @@ int zoo_editor_update_stat_text(zoo_state *state, int16_t x, int16_t y,
     return 0;
 }
 
+int zoo_editor_copy_stat_data_to_window(zoo_state *state, int16_t stat_id,
+        zoo_text_window *window, bool has_lookahead, uint8_t lookahead) {
+    zoo_stat *stat;
+    uint8_t line[255];
+    uint16_t line_length = 0;
+    int32_t i;
+
+    if (state == NULL || window == NULL || stat_id < 0
+            || stat_id > state->board.stat_count) return ZOO_ERROR_INVAL;
+
+    stat = &state->board.stats[stat_id];
+    if (stat->data_len > 0 && (stat->data == NULL || stat->data_is_opaque)) {
+        return ZOO_ERROR_INVAL;
+    }
+
+    /* TextWindowInitState sets Pascal's LinePos to one. This API stores the
+       same first-line position in LibZoo's zero-based window convention. */
+    window->line_count = 0;
+    window->line_pos = 0;
+    if (stat->data_len < 0) return 0;
+
+    /* GAME.PAS intentionally loops through DataLen inclusive. The final
+       byte is a controlled stand-in for the original allocator-dependent
+       one-past read; unknown memory is never read from the host pointer. */
+    for (i = 0; i <= (int32_t) stat->data_len; i++) {
+        uint8_t value = (i < stat->data_len)
+                ? (uint8_t) stat->data[i]
+                : (has_lookahead ? lookahead : 0);
+        if (value == 13) {
+            zoo_window_append_pascal_bytes(state, window, line,
+                    (uint8_t) line_length);
+            line_length = 0;
+        } else if (line_length < sizeof(line)) {
+            line[line_length++] = value;
+        }
+    }
+    return 0;
+}
+
 int zoo_editor_flood_fill(zoo_state *state, zoo_editor_context *context,
         int16_t x, int16_t y, uint8_t element, uint8_t cursor_color,
         bool use_clipboard, bool pattern_color) {

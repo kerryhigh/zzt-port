@@ -86,6 +86,30 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (statText.some((value, index) => value !== expectedStatText[index])) {
     throw new Error('Editor Scroll program-text bytes differ: ' + statText.join(','));
   }
+  const statTextWindowResult = instance.exports.run_editor_copy_stat_text_window_checks();
+  if (statTextWindowResult !== 0) {
+    throw new Error('Shared LibZoo stat-data-to-text-window checks failed: ' + statTextWindowResult);
+  }
+  const statTextWindowPointer = instance.exports.editor_copy_stat_text_window_output_ptr();
+  const statTextWindowCount = instance.exports.editor_copy_stat_text_window_output_length();
+  const statTextWindow = Array.from(new Int16Array(
+    instance.exports.memory.buffer, statTextWindowPointer, statTextWindowCount
+  ));
+  const expectedStatTextWindow = [
+    1, 1, 1, 65, -1,
+    2, 2, 1, 65, 1, 66, -1,
+    3, 2, 0, 0, -1,
+    4, 1, 3, 128, 0, 255, -1,
+    5, 1, 50, ...Array(50).fill(65), -1,
+    6, 0, -1,
+    7, 1, 0, -1,
+    8, 1, 50, ...Array(50).fill(65), -1,
+    9, 1, 1, 65, -1
+  ];
+  if (statTextWindow.length !== expectedStatTextWindow.length
+      || statTextWindow.some((value, index) => value !== expectedStatTextWindow[index])) {
+    throw new Error('Shared LibZoo stat-data-to-text-window state differs: ' + statTextWindow.join(','));
+  }
   const textWindowEditResult = instance.exports.run_text_window_edit_checks();
   if (textWindowEditResult !== 0) {
     throw new Error('Shared TextWindowEdit production check failed: ' + textWindowEditResult);

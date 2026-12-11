@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-32",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-33",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -11390,12 +11390,20 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:63",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:873"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_copy_stat_data_to_window",
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal_bytes"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDTCOPY.PAS",
+          "tools/pascal-compat/compare-copy-stat-data-window.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_copy_stat_text_window_checks",
+          "tools/runtime-compat/editor-flood-fill-smoke.js"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/EDTCOPY.OUT (379 bytes; SHA-256 2bbe2c9c5eb00ba841cda1095794a4a030bd731c732bccf3962f55ef96600821; 8 controlled direct-Pascal cases)",
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Two fresh compiled-Pascal sessions repeated the capture. Eight controlled cases and 139/139 serialized state fields matched production. One unknown-lookahead zero-fill policy assertion passed as P only. Nil/opaque pointers, negative DataLen, and uncontrolled allocator-tail behavior remain partial; E2-03 AC001/AC004 stay partial.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path; nil/opaque pointers, negative DataLen, and uncontrolled allocator lookahead remain partial"
       },
       {
         "id": "E2-03-ROUTINE-GAME-DAMAGESTAT",
@@ -24738,9 +24746,12 @@
         "routine": "CopyStatDataToTextWindow",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:885",
         "source_text": "for i := 0 to DataLen do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/EDTCOPY.PAS",
+          "tools/pascal-compat/compare-copy-stat-data-window.js"
+        ],
+        "verification_result": "Direct cases cover DataLen 0, 3, 60, and 260 with valid allocated lookahead; all 8 D/DP scenarios and their line output fields matched."
       },
       {
         "id": "E2-03-BR-GAME-0887",
@@ -24752,9 +24763,12 @@
         "routine": "CopyStatDataToTextWindow",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:887",
         "source_text": "if dataChr = KEY_ENTER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/EDTCOPY.PAS",
+          "tools/pascal-compat/compare-copy-stat-data-window.js"
+        ],
+        "verification_result": "Direct cases include CR and non-CR bytes, consecutive CRs, empty data with CR lookahead, embedded NUL/CP437, and long-line truncation; all 8 D/DP scenarios matched."
       },
       {
         "id": "E2-03-BR-GAME-0900",
@@ -67412,5 +67426,38 @@
       "file_reads_verified": true,
       "verification_method": "Connected GitHub integration ref, commit, and file reads; remote file blob SHAs match local committed tree."
     }
+  },
+  "source_inventory_mapping_correction_26": {
+    "revision": "engine-2.0-initial-freeze-correction-33",
+    "previous_revision": "engine-2.0-initial-freeze-correction-32",
+    "date": "2026-12-11",
+    "reason": "Map the frozen GAME.PAS::CopyStatDataToTextWindow routine and its controlled CR/lookahead branches to the shared stat import and Pascal-byte text-window append path. Keep unknown allocator-tail behavior explicitly partial and production-only.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped": [
+      "E2-03-ROUTINE-GAME-COPYSTATDATATOTEXTWINDOW"
+    ],
+    "source_branch_ids_mapped": [
+      "E2-03-BR-GAME-0885",
+      "E2-03-BR-GAME-0887"
+    ],
+    "new_direct_pascal_sessions": 2,
+    "new_direct_differential_comparisons": 1,
+    "direct_pascal_cases_matched": "8/8",
+    "direct_differential_fields_matched": "139/139",
+    "production_only_regressions": 1,
+    "unexplained_mismatches": 0,
+    "current_engine_revision": "522f52d18d35208b2eae267ed962c5de0a926eac",
+    "current_engine_tree_sha": "3a8d9d52c5acdea8b31351d9f2bdd2d878d362eb",
+    "implementation_function_body_sha256": {
+      "zoo_editor_copy_stat_data_to_window": "d7b220b2481b294add6263021985dcb4b2b7afffe7aaee89f311236f6d2cd846",
+      "zoo_window_append_pascal_bytes": "2656a74a1dc28acfe36eeab9e210cac431925851b81d177ddae5704cfeefd485"
+    },
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-copy-stat-data-text-window.md",
+    "new_acceptance_cases": 0,
+    "acceptance_case_count": 59,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
   }
 }

@@ -76,6 +76,13 @@ int zoo_editor_update_stat(zoo_state *state, zoo_editor_context *context,
         int step_x, int step_y);
 int zoo_editor_update_stat_text(zoo_state *state, int16_t x, int16_t y,
         const uint8_t *replacement, int32_t length);
+/* Reconstruct GAME.PAS CopyStatDataToTextWindow's inclusive Data[0..DataLen]
+   scan. `has_lookahead`/`lookahead` model the byte Pascal reads just beyond
+   the declared script length; pass false when allocator state cannot define
+   that byte, in which case the unknown value is normalized to zero. The
+   destination must be a fresh or closed window, as with TextWindowInitState. */
+int zoo_editor_copy_stat_data_to_window(zoo_state *state, int16_t stat_id,
+        zoo_text_window *window, bool has_lookahead, uint8_t lookahead);
 
 /*
  * Fill the connected component containing (x, y), preserving the original

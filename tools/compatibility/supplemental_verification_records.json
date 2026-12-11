@@ -12985,6 +12985,111 @@
       "published_parent": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
       "published_checkpoint_verified": true,
       "published_file_read_verified": true
+    },
+    {
+      "id": "2026-12-11-e2-03-copy-stat-data-window-import",
+      "date": "2026-12-11",
+      "date_utc": "2026-12-11",
+      "blocker": "E2-03",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "acceptance_case_status": "partial",
+      "routine_id": "E2-03-ROUTINE-GAME-COPYSTATDATATOTEXTWINDOW",
+      "routine": "GAME.PAS::CopyStatDataToTextWindow -> shared stat-to-window import and Pascal-byte line append",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-33",
+      "inventory_case_count": 59,
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_copy_stat_data_to_text_window_differential; unknown allocator byte isolated as production-only policy; E2-03 acceptance remains partial",
+      "source_revision": "522f52d18d35208b2eae267ed962c5de0a926eac",
+      "source_tree_sha": "3a8d9d52c5acdea8b31351d9f2bdd2d878d362eb",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 379,
+      "direct_pascal_capture_sha256": "2bbe2c9c5eb00ba841cda1095794a4a030bd731c732bccf3962f55ef96600821",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 8,
+      "cases_total": 8,
+      "fields_matched": 139,
+      "fields_total": 139,
+      "unexplained_mismatches": 0,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "production_only_regressions": 1,
+      "production_only_regressions_passed": 1,
+      "production_only_regression_detail": "Unknown lookahead passes has_lookahead=false; production ignores the supplied byte and uses the explicit zero fallback without reading beyond stat.data.",
+      "new_acceptance_cases": 0,
+      "new_acceptance_case_ids": [],
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_copy_stat_data_to_window",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal_bytes"
+      ],
+      "production_function_body_sha256": {
+        "zoo_editor_copy_stat_data_to_window": "d7b220b2481b294add6263021985dcb4b2b7afffe7aaee89f311236f6d2cd846",
+        "zoo_window_append_pascal_bytes": "2656a74a1dc28acfe36eeab9e210cac431925851b81d177ddae5704cfeefd485"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "third_party/libzoo/src/libzoo/zoo_editor.c": "e4d3a6d11ae2c6653bb238aa4057ebdf92b52cd5552cb3702b7b4b9e353bb022",
+        "third_party/libzoo/src/libzoo/zoo_window.c": "447446e5558d6fae7cf78dbd710ef82619c50dd6273025c4219b07fc1adb6db6",
+        "tools/pascal-compat/EDTCOPY.PAS": "9dd4857aead65e8bcdb1ba77d8c044287b84a481b01af6bcac6be94c34078d76",
+        "tools/pascal-compat/compare-copy-stat-data-window.js": "1916082aab5140376a2cad5d462f08a6ce567cbe93e434009faa4fcbe4ce8fad",
+        "tools/runtime-compat/editor_flood_fill.c": "b49b89285d2497323beeaeffe1a6eb5081e5054f2357832432e5c1c1597cfc021",
+        "tools/runtime-compat/editor-flood-fill-smoke.js": "ce2dee17adbcc0e0b57708f37bb88f3aa8b67a347d3b587487da580830252238",
+        "tools/pascal-compat/verify.ps1": "b54ce14fddcc43639d422159208bcfcdbac1cda68f27f65c95f67b0f3e65620",
+        "tools/runtime-compat/verify.ps1": "9f1af338a9e6d0f1756d5063f5861f08a9b8cc4919f3e1239ae041a4fbc73d1a"
+      },
+      "oracle_output": {
+        "file": "tools/pascal-compat/oracle-outputs/EDTCOPY.OUT",
+        "bytes": 379,
+        "sha256": "2bbe2c9c5eb00ba841cda1095794a4a030bd731c732bccf3962f55ef96600821"
+      },
+      "production_wasm_bytes": 68346,
+      "production_wasm_sha256": "ce084205999fe1afc880a126f30b8c5e4903aa90ec86cef3b9617a3d39031f0e",
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_copy_stat_text_window_checks",
+      "production_comparator": "tools/pascal-compat/compare-copy-stat-data-window.js",
+      "direct_pascal_probes": [
+        "tools/pascal-compat/EDTCOPY.PAS"
+      ],
+      "comparators": [
+        "tools/pascal-compat/compare-copy-stat-data-window.js"
+      ],
+      "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "verification_exit_code": 0,
+      "oracle_interventions": [
+        "The direct probe allocates DataLen+1 bytes and writes a defined byte at Data[DataLen] to make the original inclusive read safe and repeatable.",
+        "It initializes controlled script bytes and calls untouched reconstructed CopyStatDataToTextWindow/TextWindowAppend directly. No Pascal gameplay source is modified.",
+        "Two fresh DOSBox-X sessions repeat the direct capture. The unknown-memory route is production-only and is not compared as a Pascal fact."
+      ],
+      "unverified_routes": [
+        "Nil or opaque Data pointer behavior.",
+        "Negative DataLen route.",
+        "Uncontrolled allocator-tail bytes; only explicit lookahead bytes are D/DP compared.",
+        "Full editor input integration; this probe verifies import state only."
+      ],
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5 (proprietary, excluded from repository)",
+        "turbo_pascal_tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beBA72a51970db33a88df2bf6",
+        "android_ndk": "27.2.12479018",
+        "clang": "18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-copy-stat-data-text-window.md",
+      "scope_limitations": "Only controlled DataLen+1 allocations are used for direct differential; unknown allocator memory is normalized by a separate production-only zero-fill policy. This is a routine mapping, not E2-03 acceptance closure.",
+      "differential_comparisons_passed": 1,
+      "most_recent_focused_verification": true,
+      "detail": "8/8 controlled cases and 139/139 fields matched; D 2/2 sessions, DP 1/1 comparator, P runtime suite 1/1; no acceptance, integrated replay, or clean-suite credit."
     }
   ]
 }

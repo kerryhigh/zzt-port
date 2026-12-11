@@ -170,6 +170,8 @@ static int32_t editor_board_info_neighbor_cancel_outputs[11];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
+static int16_t editor_copy_stat_text_window_outputs[256];
+static int32_t editor_copy_stat_text_window_output_count;
 static int16_t text_window_edit_outputs[9];
 static int16_t text_window_edit_branch_outputs[9];
 static int16_t text_window_edit_alias_outputs[14];
@@ -890,6 +892,99 @@ int32_t run_editor_update_stat_text_checks(void) {
 		if (editor_update_stat_text_outputs[i] != expected[i]) return i + 8;
 	}
 	return 0;
+}
+
+static int editor_copy_stat_text_window_case(int16_t case_id,
+		const uint8_t *data, int16_t data_len, bool has_lookahead, uint8_t lookahead) {
+	zoo_text_window window = {0};
+	int32_t offset = editor_copy_stat_text_window_output_count;
+	int result;
+	if (offset + 4 >= (int32_t) (sizeof(editor_copy_stat_text_window_outputs)
+			/ sizeof(editor_copy_stat_text_window_outputs[0]))) return 1;
+	game.board.stats[1].data = (char *) data;
+	game.board.stats[1].data_len = data_len;
+	game.board.stats[1].data_in_heap = false;
+	game.board.stats[1].data_is_opaque = false;
+	result = zoo_editor_copy_stat_data_to_window(&game, 1, &window,
+		has_lookahead, lookahead);
+	if (result != 0) return 2;
+	editor_copy_stat_text_window_outputs[offset++] = case_id;
+	editor_copy_stat_text_window_outputs[offset++] = window.line_count;
+	for (int16_t line = 0; line < window.line_count; line++) {
+		uint8_t length = zoo_window_line_length_at(&window, line);
+		if (offset + length + 2 >= (int32_t) (sizeof(editor_copy_stat_text_window_outputs)
+				/ sizeof(editor_copy_stat_text_window_outputs[0]))) {
+			zoo_window_close(&window);
+			return 3;
+		}
+		editor_copy_stat_text_window_outputs[offset++] = length;
+		for (uint8_t i = 0; i < length; i++) {
+			editor_copy_stat_text_window_outputs[offset++] =
+					(uint8_t) window.lines[line][i];
+		}
+	}
+	editor_copy_stat_text_window_outputs[offset++] = -1;
+	editor_copy_stat_text_window_output_count = offset;
+	zoo_window_close(&window);
+	return 0;
+}
+
+int32_t run_editor_copy_stat_text_window_checks(void) {
+	static const uint8_t with_unterminated_tail[] = {'A', 13, 'B'};
+	static const uint8_t consecutive_breaks[] = {13, 13};
+	static const uint8_t cp437_and_nul[] = {0x80, 0x00, 0xFF};
+	static const uint8_t no_break[] = {'X', 'Y', 'Z'};
+	static const uint8_t empty_data[] = {0};
+	static uint8_t long_data[260];
+	static uint8_t long_line[60];
+	zoo_stat source = {0};
+	int result;
+
+	clear_state();
+	memset(editor_allocation_records, 0, sizeof(editor_allocation_records));
+	editor_allocation_pool_used = 0;
+	editor_free_count = 0;
+	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	game.board.data_heap = (char *) editor_board_data_heap;
+	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
+	game.board.data_heap_used = 0;
+	game.board.stats[1] = source;
+	game.board.stat_count = 1;
+	memset(editor_copy_stat_text_window_outputs, 0,
+		sizeof(editor_copy_stat_text_window_outputs));
+	editor_copy_stat_text_window_output_count = 0;
+	for (size_t i = 0; i < sizeof(long_line); i++) long_line[i] = 'A';
+	for (size_t i = 0; i < sizeof(long_data); i++) long_data[i] = 'A';
+
+	result = editor_copy_stat_text_window_case(1, with_unterminated_tail, 3, true, '!');
+	if (result != 0) return 1 + result;
+	result = editor_copy_stat_text_window_case(2, with_unterminated_tail, 3, true, 13);
+	if (result != 0) return 4 + result;
+	result = editor_copy_stat_text_window_case(3, consecutive_breaks, 2, true, '!');
+	if (result != 0) return 7 + result;
+	result = editor_copy_stat_text_window_case(4, cp437_and_nul, 3, true, 13);
+	if (result != 0) return 10 + result;
+	result = editor_copy_stat_text_window_case(5, long_line, 60, true, 13);
+	if (result != 0) return 13 + result;
+	result = editor_copy_stat_text_window_case(6, no_break, 3, true, '!');
+	if (result != 0) return 16 + result;
+	result = editor_copy_stat_text_window_case(7, empty_data, 0, true, 13);
+	if (result != 0) return 19 + result;
+	result = editor_copy_stat_text_window_case(8, long_data, 260, true, 13);
+	if (result != 0) return 22 + result;
+	result = editor_copy_stat_text_window_case(9, with_unterminated_tail, 3, false, 13);
+	if (result != 0) return 25 + result;
+	game.board.stats[1].data = NULL;
+	game.board.stats[1].data_len = 0;
+	return 0;
+}
+
+uint32_t editor_copy_stat_text_window_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_copy_stat_text_window_outputs;
+}
+
+int32_t editor_copy_stat_text_window_output_length(void) {
+	return editor_copy_stat_text_window_output_count;
 }
 
 uint32_t editor_update_stat_text_output_ptr(void) {

@@ -1308,7 +1308,10 @@ def main() -> None:
         supplemental_date = str(supplemental_run.get("date", ""))[:10]
         latest_date = str(latest_focused_run.get("date", ""))[:10]
         if supplemental_date > latest_date or (
-            supplemental_date == latest_date and supplemental_date != focused_record_date
+            supplemental_date == latest_date and (
+                supplemental_date != focused_record_date
+                or supplemental_run.get("most_recent_focused_verification") is True
+            )
         ):
             latest_focused_run = supplemental_run
 
