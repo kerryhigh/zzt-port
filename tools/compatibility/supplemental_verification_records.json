@@ -10271,6 +10271,111 @@
       },
       "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopSendCursorOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
       "summary": "A named #SEND with one locked duplicate followed by two unlocked case-insensitive duplicate targets matched the reconstructed Pascal reference and production. Row W contributes 22/22 fields; the full 16-row comparator passes 149/149 fields. Four direct Pascal sessions repeat as two fresh-session pairs; three differential invocations and two runtime suites pass. AC002 remains partial."
+    },
+    {
+      "id": "2026-12-10-e2-03-current-tick-rollover-save-replay",
+      "date": "2026-12-10",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC004",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "routine": "GamePlayLoop CurrentTick rollover through accepted PlayerTick save route (GAME.PAS:1515, 1582-1589)",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_full_state_rollover; AC001 and AC004 remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "a0f0741e2e99a62a726523862c8d1923ad7838b3",
+      "source_tree_sha": "70f9ad12faca83e53d0eeedcd3d38fe827b6d9f6",
+      "source_parent": "baf93460fb4844a6d5fb1280eaf8fb17b96a7651",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "e0ecdb1a294ca4fe2f2fed523c36d04eab7830ea",
+      "published_tree_sha": "70f9ad12faca83e53d0eeedcd3d38fe827b6d9f6",
+      "published_parent": "bca1298d9fec8dcebb96e8d97dc8987cb837870e",
+      "published_checkpoint_verified": true,
+      "publication_status": "The code/test checkpoint is available on kerryhigh/zzt-port main and its parent, tree, and five changed blobs were verified through the connected GitHub integration; this evidence and generated progress update are in the following documentation checkpoint.",
+      "cases_matched": 1,
+      "cases_total": 1,
+      "direct_pascal_sessions": 6,
+      "direct_pascal_sessions_passed": 6,
+      "direct_pascal_output_repeated_identically": true,
+      "fresh_session_repeatability_pairs": 3,
+      "direct_pascal_cycle_output": "PLAYER-KEYBOARD 419 1 2",
+      "current_tick_checkpoints": {
+        "P": 419,
+        "C": 420,
+        "F": 1
+      },
+      "logical_cycles_crossed": 2,
+      "direct_differential_comparisons": 3,
+      "direct_differential_comparisons_passed": 3,
+      "snapshots_matched_per_comparison": 9,
+      "snapshots_total_per_comparison": 9,
+      "fields_matched_per_comparison": 30672,
+      "fields_total_per_comparison": 30672,
+      "fields_matched_across_comparisons": 92016,
+      "fields_total_across_comparisons": 92016,
+      "normalized_environment_fields_per_comparison": 27,
+      "save_routes_matched_per_comparison": 3,
+      "save_routes_total_per_comparison": 3,
+      "selected_save_return_fields_matched_per_comparison": 51,
+      "selected_save_return_fields_total_per_comparison": 51,
+      "saved_game_bytes_matched_per_comparison": 835,
+      "saved_game_bytes_total_per_comparison": 835,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "serializer_suite_runs": 3,
+      "serializer_suite_runs_passed": 3,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "new_integrated_fixtures": 0,
+      "clean_suite_credit": false,
+      "blocker_closed": false,
+      "oracle_outputs": [
+        {
+          "path": "tools/pascal-compat/oracle-outputs/EDSTCYC.OUT",
+          "bytes": 86,
+          "sha256": "17FCF7FE96F6717BF4087345A6E28C1B2B8E2CB3105F876CE2B2AD8BB1F3630C"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT",
+          "bytes": 64688,
+          "sha256": "781E488E17632473AEAAD46B39E6EC9200A4DFDF9BBF227873C3EA902E0DFD3F"
+        }
+      ],
+      "source_hashes": {
+        "untouched_pascal_game_pas": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "unchanged_pascal_gamevars_pas": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0"
+      },
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "turbo_pascal_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "interventions": [
+        "A clean verification staging copy assigns CurrentTick=419 only in the existing mode-9 route immediately after the original GamePlayLoop Random(100) call; the consumed RNG state is left intact.",
+        "The original GamePlayLoop, ElementPlayerTick, GameWorldSave, WorldSave, prompt/input routines, and shared zoo_tick/save routines execute unchanged.",
+        "A deterministic 24-hundredth clock sample, existing typed-key tape, zero tick speed, and output capture are controlled test inputs.",
+        "The shared production harness applies the same start phase after zoo_game_start and replays the same accepted keyboard save through real gameplay frames."
+      ],
+      "commands": [
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -CaptureE2_03KeyboardOracle -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (run twice)"
+      ],
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-03-current-tick-rollover-save-replay.md",
+      "summary": "The existing accepted GamePlayLoop save route now crosses CurrentTick 419 to 420 to 1 with direct Pascal and shared production P/C/F checkpoints. Three focused runs produced six fresh Pascal sessions and matched nine snapshots / 30,672 comparable fields per run; 27 clock/RNG environment values were normalized. Runtime and serializer suites passed 3/3. AC001 and AC004 remain partial; no E2-10 fixture or clean-suite credit.",
+      "fields_matched": 30672,
+      "fields_total": 30672,
+      "differential_comparisons_passed": 3
     }
   ]
 }

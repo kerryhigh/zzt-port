@@ -35215,39 +35215,109 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-10-e2-05-oop-send-multiple-unlocked-targets",
+      "id": "2026-12-10-e2-03-current-tick-rollover-save-replay",
       "date": "2026-12-10",
-      "blocker": "E2-05",
-      "acceptance_case": "E2-05-AC002",
-      "routine": "OopSend/OopExecute named duplicate-label dispatch (OOP.PAS:487-513, :729-732)",
-      "evidence_class": "D+DP+P",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC004",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "routine": "GamePlayLoop CurrentTick rollover through accepted PlayerTick save route (GAME.PAS:1515, 1582-1589)",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_full_state_rollover; AC001 and AC004 remain partial",
       "acceptance_case_status": "partial",
-      "source_revision": "9d0629df1ae4362c852e79013f4d23dc1fdd4aa9",
-      "source_tree_sha": "e87fe507b06e321f234d9cde1e71a15d745ed8da",
-      "published_source_commit": "9698049ea3124fcd9f19c40f7a15db4029b9aadb",
-      "published_tree_sha": "e87fe507b06e321f234d9cde1e71a15d745ed8da",
-      "published_parent": "c3a23c93376f5a56f66a628ffd91d12851ac2c8f",
+      "source_revision": "a0f0741e2e99a62a726523862c8d1923ad7838b3",
+      "source_tree_sha": "70f9ad12faca83e53d0eeedcd3d38fe827b6d9f6",
+      "source_parent": "baf93460fb4844a6d5fb1280eaf8fb17b96a7651",
       "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "e0ecdb1a294ca4fe2f2fed523c36d04eab7830ea",
+      "published_tree_sha": "70f9ad12faca83e53d0eeedcd3d38fe827b6d9f6",
+      "published_parent": "bca1298d9fec8dcebb96e8d97dc8987cb837870e",
+      "published_checkpoint_verified": true,
+      "publication_status": "The code/test checkpoint is available on kerryhigh/zzt-port main and its parent, tree, and five changed blobs were verified through the connected GitHub integration; this evidence and generated progress update are in the following documentation checkpoint.",
       "cases_matched": 1,
       "cases_total": 1,
-      "fields_matched": 149,
-      "fields_total": 149,
-      "direct_pascal_sessions": 4,
-      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_sessions": 6,
+      "direct_pascal_sessions_passed": 6,
+      "direct_pascal_output_repeated_identically": true,
+      "fresh_session_repeatability_pairs": 3,
+      "direct_pascal_cycle_output": "PLAYER-KEYBOARD 419 1 2",
+      "current_tick_checkpoints": {
+        "P": 419,
+        "C": 420,
+        "F": 1
+      },
+      "logical_cycles_crossed": 2,
       "direct_differential_comparisons": 3,
-      "differential_comparisons_passed": 3,
-      "runtime_suite_runs": 2,
-      "runtime_suite_runs_passed": 2,
+      "direct_differential_comparisons_passed": 3,
+      "snapshots_matched_per_comparison": 9,
+      "snapshots_total_per_comparison": 9,
+      "fields_matched_per_comparison": 30672,
+      "fields_total_per_comparison": 30672,
+      "fields_matched_across_comparisons": 92016,
+      "fields_total_across_comparisons": 92016,
+      "normalized_environment_fields_per_comparison": 27,
+      "save_routes_matched_per_comparison": 3,
+      "save_routes_total_per_comparison": 3,
+      "selected_save_return_fields_matched_per_comparison": 51,
+      "selected_save_return_fields_total_per_comparison": 51,
+      "saved_game_bytes_matched_per_comparison": 835,
+      "saved_game_bytes_total_per_comparison": 835,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "serializer_suite_runs": 3,
+      "serializer_suite_runs_passed": 3,
       "unexplained_mismatches": 0,
-      "evidence": "tools/compatibility/evidence/2026-12-10-e2-05-oop-send-multiple-unlocked-targets.md",
+      "new_acceptance_cases": 0,
+      "new_integrated_fixtures": 0,
+      "clean_suite_credit": false,
+      "blocker_closed": false,
+      "oracle_outputs": [
+        {
+          "path": "tools/pascal-compat/oracle-outputs/EDSTCYC.OUT",
+          "bytes": 86,
+          "sha256": "17FCF7FE96F6717BF4087345A6E28C1B2B8E2CB3105F876CE2B2AD8BB1F3630C"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT",
+          "bytes": 64688,
+          "sha256": "781E488E17632473AEAAD46B39E6EC9200A4DFDF9BBF227873C3EA902E0DFD3F"
+        }
+      ],
+      "source_hashes": {
+        "untouched_pascal_game_pas": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "unchanged_pascal_gamevars_pas": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0"
+      },
       "toolchain": {
         "turbo_pascal": "5.5",
+        "turbo_pascal_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
         "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
         "node": "v22.19.0",
-        "python": "3.13.7",
-        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3"
+        "python": "3.13.7"
       },
-      "publication_status": "Connected @GitHub integration created the exact local tree with the mapped parent, advanced main by expected-SHA fast-forward, and read back the commit and branch head."
+      "interventions": [
+        "A clean verification staging copy assigns CurrentTick=419 only in the existing mode-9 route immediately after the original GamePlayLoop Random(100) call; the consumed RNG state is left intact.",
+        "The original GamePlayLoop, ElementPlayerTick, GameWorldSave, WorldSave, prompt/input routines, and shared zoo_tick/save routines execute unchanged.",
+        "A deterministic 24-hundredth clock sample, existing typed-key tape, zero tick speed, and output capture are controlled test inputs.",
+        "The shared production harness applies the same start phase after zoo_game_start and replays the same accepted keyboard save through real gameplay frames."
+      ],
+      "commands": [
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -CaptureE2_03KeyboardOracle -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (run twice)"
+      ],
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-03-current-tick-rollover-save-replay.md",
+      "summary": "The existing accepted GamePlayLoop save route now crosses CurrentTick 419 to 420 to 1 with direct Pascal and shared production P/C/F checkpoints. Three focused runs produced six fresh Pascal sessions and matched nine snapshots / 30,672 comparable fields per run; 27 clock/RNG environment values were normalized. Runtime and serializer suites passed 3/3. AC001 and AC004 remain partial; no E2-10 fixture or clean-suite credit.",
+      "fields_matched": 30672,
+      "fields_total": 30672,
+      "differential_comparisons_passed": 3
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -37775,107 +37845,39 @@
       ]
     },
     "previous_latest_focused_engine_attempt": {
-      "id": "2026-12-08-e2-05-oop-cycle-value-boundaries",
-      "date": "2026-12-08",
+      "id": "2026-12-10-e2-05-oop-send-multiple-unlocked-targets",
+      "date": "2026-12-10",
       "blocker": "E2-05",
       "acceptance_case": "E2-05-AC002",
-      "related_acceptance_cases": [
-        "E2-05-AC002",
-        "E2-05-BR-OOP-0779"
-      ],
-      "routine": "OopExecute #CYCLE Integer and Turbo Pascal Val overflow boundaries (OOP.PAS:779)",
-      "source_revision": "24ab6b1ffaa5f6671f6290e767d646daf1823df6",
-      "source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
-      "production_engine_revision": "e5b80b1bba2383bf00491c3daf104563a013a7ad",
-      "worktree_changes_included_in_checkpoint": false,
-      "published_source_commit": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
-      "published_source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
-      "published_revision": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
-      "published_parent": "3e638086814ebf26db455bc3a0058b0dff055298",
+      "routine": "OopSend/OopExecute named duplicate-label dispatch (OOP.PAS:487-513, :729-732)",
       "evidence_class": "D+DP+P",
-      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
       "acceptance_case_status": "partial",
-      "cases_matched": 29,
-      "cases_total": 29,
-      "fields_matched": 783,
-      "fields_total": 783,
-      "fields_matched_per_run": 783,
-      "fields_total_per_run": 783,
-      "fields_matched_across_runs": 1566,
-      "fields_total_across_runs": 1566,
-      "direct_pascal_sessions": 2,
-      "direct_pascal_sessions_passed": 2,
-      "direct_pascal_output_repeated_identically": true,
-      "direct_pascal_raw_output_bytes": 1962,
-      "direct_pascal_raw_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
-      "direct_differential_comparisons": 2,
-      "direct_differential_comparisons_passed": 2,
-      "differential_comparisons_passed": 2,
+      "source_revision": "9d0629df1ae4362c852e79013f4d23dc1fdd4aa9",
+      "source_tree_sha": "e87fe507b06e321f234d9cde1e71a15d745ed8da",
+      "published_source_commit": "9698049ea3124fcd9f19c40f7a15db4029b9aadb",
+      "published_tree_sha": "e87fe507b06e321f234d9cde1e71a15d745ed8da",
+      "published_parent": "c3a23c93376f5a56f66a628ffd91d12851ac2c8f",
+      "worktree_changes_included_in_checkpoint": false,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 149,
+      "fields_total": 149,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_differential_comparisons": 3,
+      "differential_comparisons_passed": 3,
       "runtime_suite_runs": 2,
       "runtime_suite_runs_passed": 2,
-      "runtime_suite_exit_code": 0,
-      "runtime_suite_rerun_for_this_record": true,
       "unexplained_mismatches": 0,
-      "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.out",
-      "oracle_output_bytes": 1962,
-      "oracle_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
-      "production_capture": "build/runtime-compatibility/oop_label.wasm",
-      "production_wasm_bytes": 99364,
-      "production_wasm_sha256": "510893C99C381803AB3112C190B5275F39D727E748D50BEA9DA1BD5BB226EDF0",
-      "cycle_boundary_results": {
-        "#CYCLE 32767": {
-          "cycle_after": 32767,
-          "data_pos_after": -1
-        },
-        "#CYCLE 32768": {
-          "parsed_value": -32768,
-          "cycle_after": 3,
-          "data_pos_after": -1
-        },
-        "#CYCLE 65537": {
-          "parsed_value": 1,
-          "cycle_after": 1,
-          "data_pos_after": -1
-        },
-        "#CYCLE 2147483648": {
-          "val_error": 10,
-          "parsed_value": 0,
-          "cycle_after": 3,
-          "data_pos_after": -1
-        }
-      },
-      "acceptance_inventory_case_count": 58,
-      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 #CYCLE branch row now links the four command-level Integer/Val-boundary routes.",
-      "blocker_closure_credit": 0,
-      "integrated_fixture_credit": 0,
-      "clean_suite_credit": false,
-      "publication_status": "Connected @GitHub integration verified this evidence/checklist/progress checkpoint at remote commit 86ef1af63e2c8ad290873cbe4c6333d88a61b4bf, exact tree 4fbed3fae8fde0562f1bb56a0757e474e7fe2cac and mapped parent f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; main advanced without force and the progress, evidence, frozen branch row, and verification records are readable.",
-      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
-      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-05-oop-send-multiple-unlocked-targets.md",
       "toolchain": {
-        "turbo_pascal": "Borland Turbo Pascal 5.5",
-        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
-        "dosbox_x_file_version": "2022.09.0",
-        "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "turbo_pascal": "5.5",
+        "dosbox_x": "2022.09.0",
         "node": "v22.19.0",
-        "python": "3.13.7"
+        "python": "3.13.7",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3"
       },
-      "source_hashes": {
-        "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
-        "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8D78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
-        "tools/pascal-compat/OOPFLOW.PAS": "BAD66EA9923C6A754C26F980713B7FD1C01F1D44FE9C6A8A48D84047659716DF",
-        "tools/runtime-compat/oop_label.c": "39CE1AFA50FB1D3E47D3508F7F23D84F2656763EE5D4A3E0F0F0A1E19F049598",
-        "tools/pascal-compat/compare-oop-flow.js": "0D23F4D8A4137782D99FB4D9E91003D32C577C2C474A900F04AB6F3904ED33AE",
-        "tools/pascal-compat/verify.ps1": "C23B59D7EBC4097CC8C9CF3D75DB9BF5593CC56CBA80AD99A187BC5F574271DB"
-      },
-      "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
-      ],
-      "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
-      "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
-      "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
-      "oracle_pin_bootstrap": "A capture-only Pascal invocation established the new pinned file and stopped because the pin did not yet exist; it is excluded from passing-run counts.",
-      "acceptance_case_closure_credit": 0
+      "publication_status": "Connected @GitHub integration created the exact local tree with the mapped parent, advanced main by expected-SHA fast-forward, and read back the commit and branch head."
     },
     "previous_full_runner_attempt": {
       "date": "2026-12-04",
@@ -38548,6 +38550,41 @@
         "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
         "summary": "Two fresh direct-Pascal captures each for active-board and inactive-board WorldUnload/WorldLoad histories repeated their pinned bytes. Current production matched 69/69 and 42/42 fields; runtime suite passed. Existing WorldSave full-file comparison was mapped without rerunning it.",
         "detail": "This updates the frozen source routine map only. No acceptance IDs or denominator changed; WorldLoad, WorldSave, WorldUnload and E2-03 remain partial."
+      },
+      {
+        "id": "2026-12-10-e2-05-oop-send-multiple-unlocked-targets",
+        "date": "2026-12-10",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "routine": "OopSend/OopExecute named duplicate-label dispatch (OOP.PAS:487-513, :729-732)",
+        "evidence_class": "D+DP+P",
+        "acceptance_case_status": "partial",
+        "source_revision": "9d0629df1ae4362c852e79013f4d23dc1fdd4aa9",
+        "source_tree_sha": "e87fe507b06e321f234d9cde1e71a15d745ed8da",
+        "published_source_commit": "9698049ea3124fcd9f19c40f7a15db4029b9aadb",
+        "published_tree_sha": "e87fe507b06e321f234d9cde1e71a15d745ed8da",
+        "published_parent": "c3a23c93376f5a56f66a628ffd91d12851ac2c8f",
+        "worktree_changes_included_in_checkpoint": false,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 149,
+        "fields_total": 149,
+        "direct_pascal_sessions": 4,
+        "direct_pascal_sessions_passed": 4,
+        "direct_differential_comparisons": 3,
+        "differential_comparisons_passed": 3,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "unexplained_mismatches": 0,
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-05-oop-send-multiple-unlocked-targets.md",
+        "toolchain": {
+          "turbo_pascal": "5.5",
+          "dosbox_x": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3"
+        },
+        "publication_status": "Connected @GitHub integration created the exact local tree with the mapped parent, advanced main by expected-SHA fast-forward, and read back the commit and branch head."
       }
     ],
     "e2_09_editor_board_info_neighbor_cancel": {
