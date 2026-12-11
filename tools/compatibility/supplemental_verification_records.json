@@ -12479,6 +12479,104 @@
       "diagnostic_notes": "The initial capture draft emitted Boolean tests for script bytes. That fixture/schema mistake was corrected to capture the raw byte values; the final clean rerun passed.",
       "summary": "Two fresh compiled-Pascal sessions were byte-identical. The adjacent-free AddStat/RemoveStat history matched 26/26 production fields, including reuse of the first of two consecutive freed blocks by a 64-byte script. The production regression asserted all 26 expected fields and the complete focused runtime suite exited 0. D+DP+P; no new case, integrated fixture, clean-suite, or blocker closure credit. E2-06-AC002 remains partial.",
       "detail": "AddStat 32/48/16-byte scripts; RemoveStat(1) twice; AddStat 64 bytes; keeper script, tile state, replacement bytes and alias relationships matched."
+    },
+    {
+      "id": "2026-12-11-e2-01-board-draw-border-routine-mapping",
+      "date": "2026-12-11",
+      "blocker": "E2-01",
+      "acceptance_case": "E2-01-AC001",
+      "related_acceptance_cases": [
+        "E2-01-AC001"
+      ],
+      "routine": "GAME.PAS::BoardDrawBorder ordered edge-cell writes",
+      "source_inventory_ids": [
+        "E2-03-ROUTINE-GAME-BOARDDRAWBORDER"
+      ],
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_differential; E2-01-AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "75f78fab35e9b9b56eaf663f084862ae6d396e99",
+      "source_tree_sha": "6bfeeb8321d875cf64d2d44db440b93ce65ed295",
+      "published_source_commit": "de510488a6b62c6a53110288e4c0cd484a12984d",
+      "published_parent": "e8a3f189d5912f996889cdd1e035a61e81f67cb1",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_probe": "tools/pascal-compat/BORDRPR.PAS",
+      "oracle_output_file": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+      "oracle_output_git_blob_sha": "0fbcda474328cf37b38917624b57d9120521d18f",
+      "oracle_output_committed_bytes": 23105,
+      "oracle_output_committed_sha256": "48407309e1ade6612082a906096d1bb85aca0a238da2f4b4e9afd47f25e9221a",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 23105,
+      "direct_pascal_raw_output_sha256": "48407309e1ade6612082a906096d1bb85aca0a238da2f4b4e9afd47f25e9221a",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 680,
+      "cases_total": 680,
+      "fields_matched": 6120,
+      "fields_total": 6120,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-board-border-output.js",
+      "test_fixture": [
+        "tools/pascal-compat/BORDRPR.PAS",
+        "tools/pascal-compat/compare-board-border-output.js",
+        "tools/pascal-compat/verify.ps1 -BoardBorderOnly",
+        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks",
+        "tools/runtime-compat/verify.ps1"
+      ],
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 318215,
+        "sha256": "4031c4976998595b2ecd20defa76dcca421f217cbcc022b006b2ca9afb49909a"
+      },
+      "oracle_interventions": [
+        "BORDRPR.PAS calls the original WorldCreate, BoardCreate, and BoardDrawBorder routines with a controlled board/player/torch fixture across four lighting and text-attribute passes.",
+        "The Pascal VideoWriteText callback is output-only and captures event index, screen coordinates, text length, DOS attribute, CP437 glyph, and final tile element/color; no Pascal gameplay routine is changed.",
+        "The production capture calls the actual shared zoo_board_draw_border and zoo_board_draw_tile routines through the runtime harness."
+      ],
+      "pin_normalization": "The two raw direct Pascal .OUT files are byte-identical and match the checked-in 23,105-byte capture exactly; the comparator parses the ordered event tuples without normalizing the captured bytes.",
+      "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardBorderOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+      "verification_exit_code": 0,
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "production_zoo_game_sha256": "5aca5421c6c3c703403aa8a2b37da5bfe5bd96493335d5a2168998859775b848",
+        "pascal_probe_sha256": "CAFDADDCF7D8BF80CD927237B2801ABC5A4E992ECDB587A0FEA05630E5AA29BD",
+        "comparator_sha256": "A0222C70D695FEF66EE98EC5B96DBFFC16E033F0635E82DE30892C3C174B76A4",
+        "pascal_verifier_sha256": "20D38E95B8A5D8738CFAC6E5093B50C1B7C067D9E3506ABBFDA114D455612C3B",
+        "production_capture_harness_sha256": "299BBB38C82AD30B4E276C8A2AA12370D7D93D7216B756E8D588321D9B4F0838",
+        "runtime_verifier_sha256": "273D16774EECBDA74557C752FBA8502795510CC80BE7ECAAD76BE1DE9B92BA21"
+      },
+      "inventory_revision": "engine-2.0-initial-freeze-correction-26",
+      "inventory_case_count": 59,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": false,
+      "blocker_closure_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-01-board-draw-border-routine-mapping.md",
+      "machine_evidence": "tools/compatibility/acceptance_inventory.json::source_inventory.routines/E2-03-ROUTINE-GAME-BOARDDRAWBORDER",
+      "summary": "Two fresh TP 5.5/DOSBox-X captures repeated byte-for-byte and one current D/DP comparison matched all 680 ordered border writes and 6,120 values; focused production runtime suite passed. This maps an existing routine row only; AC001 remains partial and no acceptance, integrated replay, clean-suite, or blocker closure credit is added.",
+      "detail": "Four actual BoardDrawBorder passes exercise top/bottom/left/right iteration, duplicate corners, the strict torch-distance boundary, ForceDarknessOff, and color/monochrome text attributes. Other BoardDrawTile callback branches remain outside this row-level verification."
     }
   ]
 }

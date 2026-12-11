@@ -10981,12 +10981,35 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:47",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:401"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BORDRPR.PAS",
+          "tools/pascal-compat/compare-board-border-output.js",
+          "tools/pascal-compat/verify.ps1 -BoardBorderOnly",
+          "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+          "tools/compatibility/evidence/2026-12-11-e2-01-board-draw-border-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+            "git_blob_sha": "0fbcda474328cf37b38917624b57d9120521d18f",
+            "bytes": 23105,
+            "sha256": "48407309e1ade6612082a906096d1bb85aca0a238da2f4b4e9afd47f25e9221a",
+            "fresh_sessions": 2,
+            "byte_identical": true,
+            "current_source_rerun_exact_match": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source rerun (2026-12-11): two fresh Turbo Pascal 5.5/DOSBox-X captures repeat byte-for-byte; one D/DP comparison matched 680/680 ordered writes and 6,120/6,120 captured values; the focused production runtime suite passed. This maps the four border loops under the captured darkness, torch-boundary, and text-attribute scenarios; broader BoardDrawTile state branches remain separate.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-01-board-draw-border-routine-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDDRAWTILE",
