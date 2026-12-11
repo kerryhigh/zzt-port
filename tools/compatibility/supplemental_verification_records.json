@@ -10376,6 +10376,113 @@
       "fields_matched": 30672,
       "fields_total": 30672,
       "differential_comparisons_passed": 3
+    },
+    {
+      "id": "2026-12-10-e2-03-display-message-replacement-clear",
+      "date": "2026-12-10",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001"
+      ],
+      "routine": "DisplayMessage replacement and empty-message paths (GAME.PAS:1149; zoo_game.c:790-813)",
+      "detail": "Nine direct-Pascal/production message-timer cases match 1242 state fields and 281 ordered cell writes; AC001 remains partial.",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "7c182b7422e1d70c19642ac7046007c9e0971a9b",
+      "source_tree_sha": "14bf9c54c9fbef862e6efdbf4273a332a86563a7",
+      "source_parent": "5c94ec8149e218b1e5c5cce4d121428d9e8d59cb",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "1a7b5dfc5aff3d712a7705f9cb81d5ba2adcdc03",
+      "published_tree_sha": "14bf9c54c9fbef862e6efdbf4273a332a86563a7",
+      "published_parent": "05c708bba15b910b529751ca87eb6bd79a6ec089",
+      "published_checkpoint_verified": true,
+      "publication_status": "Connected GitHub integration published the exact local source tree on main; the local parent maps to the verified remote parent and both consecutive commits are present. The changed blobs and branch ancestry were read back.",
+      "cases_matched": 2,
+      "cases_total": 2,
+      "message_timer_cases_compared": 9,
+      "fields_matched": 1242,
+      "fields_total": 1242,
+      "ordered_cell_write_events_matched": 281,
+      "ordered_cell_write_events_total": 281,
+      "cell_event_fields_matched": 1142,
+      "cell_event_fields_total": 1142,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "fresh_session_repeatability_pairs": 1,
+      "direct_pascal_raw_output_bytes": 7153,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 314559,
+      "production_wasm_sha256": "EBB28677BA5A0B7F74DE3E229093DDE4948E1F2CF3E69090EE30111518A60E3D",
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": 0,
+      "acceptance_inventory_case_count": 58,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "acceptance_inventory_changes": "Added direct-Pascal source, production path, fixture, and pinned-output evidence to E2-03-AC001 only. No acceptance ID or status changed.",
+      "oracle_outputs": [
+        {
+          "path": "tools/pascal-compat/oracle-outputs/MSGTIK.OUT",
+          "bytes": 3442,
+          "sha256": "0E9494E56199C70B7F9306F9D3858A8173EB5887D4031A329BA57D67EC960561",
+          "git_blob_sha": "9003c766be7a60094109ca5ac201fefbdff6386a"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/MSGCEL.OUT",
+          "bytes": 3711,
+          "sha256": "E2BDA6F718720E950D73CC3345397CC1183BE58F36705316590421A65F8B50AF",
+          "git_blob_sha": "54fa93ec0bbc129794dacb6431cb8ca48aed94e6"
+        }
+      ],
+      "source_hashes": {
+        "untouched_pascal_game_pas": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "production_zoo_game_c": "C7015A92DE656529F82463128C7E611660578E9E308709E55F03279EB4AF5606",
+        "pascal_probe_msgtik_pas": "DFEB98B020AD88ED2DDD6E1246E3FA2ED273FE64CFD4DB1F5D4CDAB673A43CAA",
+        "production_capture_oop_movement_c": "2B09BE48607A1F28AD1BC51DF3E904700E4D54CC4311BD54494D9E5357828CE8",
+        "comparator_js": "9F70421DA1772A73970A626222F0357B0BBDCD1427FC343CC4B70355DCEC99FB",
+        "focused_verifier_ps1": "8402CACAD257321CF7FCFDADB8C63D41B66FBB682FC186591DFAD9B13A707E61"
+      },
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message/zoo_display_message_bytes"
+      ],
+      "direct_pascal_probe": "tools/pascal-compat/MSGTIK.PAS",
+      "production_capture": "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks",
+      "production_comparator": "tools/pascal-compat/compare-message-timer.js",
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-03-display-message-replacement-clear.md",
+      "oracle_interventions": "The direct probe uses normal WorldCreate/BoardCreate and active-timer setup; VideoWriteText is redirected to CaptureWrite only to observe cell writes. No Pascal gameplay semantic, RNG, clock, or allocator intervention is applied. Production uses actual zoo_display_message with equivalent state.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "commands": [
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-message-timer.ps1",
+        "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+      ],
+      "broader_pascal_runner_attempt": {
+        "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "exit_code": 1,
+        "stopped_before_target_probe": true,
+        "reason": "DOSBox-X exceeded the existing 30-second timeout in DRAWRNG; MSGTIK was not reached."
+      },
+      "summary": "Two direct Pascal sessions repeated the pinned 3442-byte state and 3711-byte cell-event outputs exactly. The focused comparison passes all nine cases: 1242/1242 state/final-row fields and 281 ordered cell writes / 1142 event fields. The production runtime suite passed once. The broad Pascal verifier stopped at an earlier DRAWRNG timeout before MSGTIK; this probe has zero unexplained mismatches but receives no full-suite, E2-10, clean-suite, acceptance-closure, or blocker-closure credit.",
+      "differential_comparisons_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "published_revision": "1a7b5dfc5aff3d712a7705f9cb81d5ba2adcdc03"
     }
   ]
 }

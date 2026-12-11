@@ -59,6 +59,13 @@ The shared high-score harness also requires Node.js, Java 17, and the Android ND
 ./tools/pascal-compat/verify.ps1 -DosboxExecutable "<path-to-dosbox-x.exe>"
 ```
 
+For the focused `DisplayMessage` empty/replacement differential, first run
+`./tools/runtime-compat/verify.ps1` to build the shared production WebAssembly
+harness, then run
+`./tools/pascal-compat/verify-message-timer.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable "<path-to-dosbox-x.exe>"`.
+It compiles the direct Pascal probe, repeats it in two fresh DOSBox-X sessions,
+checks the pinned raw oracle files, and compares all nine message-timer routes.
+
 The reconstructed source documents Turbo Pascal 5.5 acquisition and build requirements in [`third_party/reconstruction-of-zzt/README.MD`](third_party/reconstruction-of-zzt/README.MD). Node.js is required for JavaScript differential comparators. Verification staging, generated objects, APKs, local compiler binaries, and caches are ignored by Git. Turbo Pascal 5.5 must be obtained separately and configured locally; do not add its executables to commits.
 
 Evidence labels used in the checklist and reports:

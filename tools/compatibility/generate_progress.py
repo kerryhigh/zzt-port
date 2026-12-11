@@ -1705,6 +1705,15 @@ def main() -> None:
         ])
     star_tick_attempt = runner.get("star_tick_branch_cross_reference", {})
     engine_attempt = runner.get("latest_focused_engine_attempt", {})
+    engine_attempt_date = str(engine_attempt.get("date", ""))[:10]
+    # Supplemental records are append-ordered within the same day. Keep the
+    # current-development section aligned with the newest recorded focused run,
+    # rather than leaving it on the last full-run snapshot.
+    for supplemental_run in supplemental_runs:
+        supplemental_date = str(supplemental_run.get("date", ""))[:10]
+        if supplemental_date and supplemental_date >= engine_attempt_date:
+            engine_attempt = supplemental_run
+            engine_attempt_date = supplemental_date
     colorname_alias = runner.get("e2_04_black_colorname_alias_differential", {})
     if engine_attempt:
         if "fields_matched" in engine_attempt and "fields_total" in engine_attempt:
