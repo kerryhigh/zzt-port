@@ -1014,6 +1014,19 @@ def main() -> None:
     discrepancies = runner.get("known_discrepancies", [])
     sidebar_capture_scope = runner.get("sidebar_capture_scope_diagnostic", {})
     limitations = runner.get("non_blocking_limitations", [])
+    if any(
+        item.get("id") == "2026-12-11-e2-06-truncated-resource-header"
+        and item.get("scope_classification") == "optional_nonblocking_investigation"
+        for item in supplemental_runs
+    ):
+        limitations = [
+            (
+                "One-byte truncated ZZT.DAT header fallback was directly compared (D/DP, 15/15 bytes) and passed the focused runtime regression (P); this is a non-blocking investigation with no frozen acceptance ID. Other header lengths, invalid resource offsets, and matched but unreadable embedded payloads competing with same-name external files remain optional and untested. Valid duplicate, forced-external, and unmatched-fallback routes are directly verified."
+                if "Malformed/truncated ZZT.DAT headers, invalid resource offsets" in item
+                else item
+            )
+            for item in limitations
+        ]
     remaining = runner.get("remaining_mandatory_work", [])
     pascal_boardclose = runner.get("latest_attempt", {}).get("pascal_boardclose_brd", {})
     pascal_boardclose_worldsave = runner.get("latest_attempt", {}).get("pascal_boardclose_worldsave", {})
@@ -1744,11 +1757,29 @@ def main() -> None:
             f"Node {focused_toolchain.get('node', 'not recorded')}; "
             f"Python {focused_toolchain.get('python', 'not recorded')}"
         )
+        if engine_attempt.get("scope_classification") == "optional_nonblocking_investigation":
+            focused_attempt_label = (
+                f"Optional {engine_attempt.get('blocker', 'engine')} investigation "
+                f"`{engine_attempt.get('id', 'not recorded')}`"
+            )
+            focused_route_summary = (
+                f"{engine_attempt.get('comparison_routes_matched', 'not recorded')}/"
+                f"{engine_attempt.get('comparison_routes_total', 'not recorded')} focused comparison routes"
+            )
+        else:
+            focused_attempt_label = (
+                f"Focused {engine_attempt.get('blocker', 'engine')} case "
+                f"`{engine_attempt.get('id', 'not recorded')}`"
+            )
+            focused_route_summary = (
+                f"{engine_attempt.get('cases_matched', 'not recorded')}/"
+                f"{engine_attempt.get('cases_total', 'not recorded')} selected route"
+            )
         lines.extend([
             "",
             "### Current development attempt",
             "",
-            f"- Focused {engine_attempt.get('blocker', 'engine')} case `{engine_attempt.get('id', 'not recorded')}`: {engine_attempt.get('cases_matched', 'not recorded')}/{engine_attempt.get('cases_total', 'not recorded')} selected route; {focused_measure}. Direct Pascal sessions: {engine_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{engine_attempt.get('direct_pascal_sessions', 'not recorded')}; differential invocations: {engine_attempt.get('differential_comparisons_passed', 'not recorded')}/{engine_attempt.get('direct_differential_comparisons', 'not recorded')}; runtime-suite executions: {engine_attempt.get('runtime_suite_runs_passed', 'not recorded')}/{engine_attempt.get('runtime_suite_runs', 'not recorded')}; unexplained mismatches: {engine_attempt.get('unexplained_mismatches', 'not recorded')}.",
+            f"- {focused_attempt_label}: {focused_route_summary}; {focused_measure}. Direct Pascal sessions: {engine_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{engine_attempt.get('direct_pascal_sessions', 'not recorded')}; differential invocations: {engine_attempt.get('differential_comparisons_passed', 'not recorded')}/{engine_attempt.get('direct_differential_comparisons', 'not recorded')}; runtime-suite executions: {engine_attempt.get('runtime_suite_runs_passed', 'not recorded')}/{engine_attempt.get('runtime_suite_runs', 'not recorded')}; unexplained mismatches: {engine_attempt.get('unexplained_mismatches', 'not recorded')}.",
             f"- Source `{engine_attempt.get('source_revision', 'not recorded')}` (tree `{engine_attempt.get('source_tree_sha', 'not recorded')}`); {focused_publication_note}. "
             + (f"This verifies and closes `{engine_attempt.get('acceptance_case', 'the recorded acceptance case')}` only; it does not close blocker `{engine_attempt.get('blocker', 'not recorded')}` or earn clean-suite credit." if engine_attempt.get('acceptance_case_status') == 'complete' else "This supplemental route does not alter clean-suite totals or close an acceptance case."),
             f"- Toolchain: {focused_toolchain_summary}. Binary hashes and the exact command are in the linked focused evidence.",

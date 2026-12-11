@@ -11218,6 +11218,100 @@
       "oracle_interventions": "STATGROW.PAS controls the board/stat/script inputs, sets an output-only no-op VideoWriteText callback, and calls original WorldCreate/AddStat. Production uses real zoo_stat_add through its runtime capture. The comparator imports a deterministic malloc/realloc/free implementation; realloc copies existing bytes during growth. It compares logical alias predicates and visible script bytes, not numeric addresses. No gameplay semantic routines, clock, RNG, sound, or renderer behavior were replaced.",
       "blocker_closure_credit": false,
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-11-e2-06-truncated-resource-header",
+      "date": "2026-12-11",
+      "blocker": "E2-06",
+      "acceptance_case": null,
+      "routine": "Optional investigation: reconstructed TXTWIND.PAS::TextWindowOpenFile (lines 518, 544-555); production zoo_window_open_file / zoo_window_load_resource_data_header",
+      "evidence_class": "D+DP+P",
+      "result": "passed_optional_nonblocking_direct_Pascal_production_differential; no frozen acceptance case",
+      "source_revision": "be32b1620ccf657f5780cb21992f692ddc1c4652",
+      "source_tree_sha": "95448ac146e4c92b3f1c88771a382c32bd11ec73",
+      "local_source_commit": "be32b1620ccf657f5780cb21992f692ddc1c4652",
+      "local_source_tree_sha": "95448ac146e4c92b3f1c88771a382c32bd11ec73",
+      "published_source_commit": "4ce4de37e770ec34d0b49d2ea8688cab7115bdca",
+      "published_revision": "4ce4de37e770ec34d0b49d2ea8688cab7115bdca",
+      "published_parent": "d55171d45645a26f15a348e3c406cfc2dbdcddd7",
+      "published_tree_sha": "95448ac146e4c92b3f1c88771a382c32bd11ec73",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "6b2fd77082a3fae2ea4a8acdf0d13fa679b57b4a0352d4f09fccc25a78709cfb",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 15,
+      "direct_pascal_raw_output_sha256": "D63F16D0B707F5C823A6FC28D11E128F2A5068742E5F9323CAE1A77CBB87D640",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-text-window-truncated-header/TWTRNC.OUT"
+      ],
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/TWTRNC.OUT",
+      "oracle_git_blob_sha": "f4ac76648df869b6d4b6832ad2855056116f73b5",
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "serialized_bytes_matched": 15,
+      "serialized_bytes_total": 15,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "verification_exit_code": 0,
+      "production_wasm_bytes": 26509,
+      "production_wasm_sha256": "8157F5BBBF66DF08C598FA3CE634ABE17DFFD8916BCCA71FF89D9B1761C43B85",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-truncated-resource-header.md",
+      "source_revision_note": "No shared engine source changed; the direct Pascal/production behavior matched. This optional checkpoint adds only the direct probe, raw oracle output, comparison harness, and runtime regression assertion.",
+      "summary": "Two fresh Turbo Pascal sessions repeat the 15-byte truncated ZZT.DAT header capture. Original TextWindowOpenFile records EntryCount=-1, opens the external TRUNC.HLP fallback, and leaves IOResult=0. Shared LibZoo matches 15/15 bytes; the focused runtime suite passes. This optional investigation has no frozen acceptance ID and no E2-06 acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "One-byte truncated-header fallback: EntryCount=-1, external TRUNC.HLP loaded, IOResult=0; production matched the 15-byte capture.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/window_file.wasm (ignored generated artifact)",
+        "bytes": 26509,
+        "sha256": "8157F5BBBF66DF08C598FA3CE634ABE17DFFD8916BCCA71FF89D9B1761C43B85"
+      },
+      "source_hashes": {
+        "pascal_reference_txtwind_sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+        "production_zoo_window_sha256": "DCD4385FB3174C7C111BB09185013F2C7A53BA4A87641722A35E0355DE933400",
+        "pascal_probe_sha256": "8973EAADF6221EA872F1623A1A302C1B8C0F2EEB9B3135A4084680FBE87BBB2E",
+        "comparator_sha256": "44F6CFFBDC8D0F267E690816A3B7148884F151AA0E913C63E3C1ADE600EE5144",
+        "pascal_verifier_sha256": "B2912BA4C0967939629EFE8E90CDB0474CA9497DDEAB609245D546C92E51021C",
+        "production_capture_harness_sha256": "AF50EB45CC8B4EC57A743808AE3485FA4266C3C70FA14BC01F079E1F7741AF8A",
+        "runtime_verifier_sha256": "F4452748E9D34FCF9E5F7E8DB6E878E9CA153A397B3384C22AD675BE9FE532D3",
+        "runtime_smoke_sha256": "BE69107B045CDED6CEBC851D2091418350EBD1BE4461F30F6E99827B03C3497E"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowTruncatedHeaderOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh Pascal sessions repeat the pinned capture, focused runtime suite and D/DP comparison pass)",
+        "git diff --check; node --check tools/pascal-compat/compare-text-window-truncated-header.js; node --check tools/runtime-compat/window-file-smoke.js (exit 0)"
+      ],
+      "oracle_interventions": "TWTRNC.PAS prepares a one-byte ZZT.DAT, a matching external TRUNC.HLP, and a zero-initialized ResourceDataHeader, then calls the unchanged original TextWindowOpenFile. It reads IOResult after the call and writes only the observed state and external line bytes to an output capture. Production calls shared zoo_window_open_file through the runtime harness; its I/O driver returns the same one-byte resource file and eight-byte external file. No gameplay routine, filesystem parser semantics, RNG, clock, renderer, or sound implementation was replaced.",
+      "blocker_closure_credit": false,
+      "scope_classification": "optional_nonblocking_investigation",
+      "counts_toward_acceptance_inventory": false,
+      "comparison_routes_matched": 1,
+      "comparison_routes_total": 1
     }
   ]
 }

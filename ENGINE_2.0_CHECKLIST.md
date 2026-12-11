@@ -453,7 +453,7 @@ These are not Engine 2.0 blockers unless evidence shows an actual compatibility 
 - New world corpus expansion beyond the 10 fixed integrated replay fixtures.
 - Performance profiling, cleanup/refactoring, diagnostics, or API redesign that does not change behavior.
 - Any modern UI, larger map, new feature, different save system, graphics/audio enhancement, or convenience behavior. These change the product surface and are outside this compatibility milestone.
-- Malformed/truncated `ZZT.DAT` headers, invalid resource offsets, and a matched but unreadable embedded payload competing with a same-name external file. Valid duplicate, `*` override, and unmatched fallback routes are directly compared in [`resource precedence evidence`](tools/compatibility/evidence/2026-12-04-e2-06-text-window-resource-precedence.md); these malformed cases have no frozen acceptance ID unless new evidence demonstrates a material compatibility defect.
+- Malformed/truncated `ZZT.DAT` headers, invalid resource offsets, and a matched but unreadable embedded payload competing with a same-name external file. The one-byte truncated-header fallback has now been directly D/DP compared (15/15 captured bytes) and passed the focused runtime regression (P); it remains an optional investigation with no frozen acceptance ID. Other header lengths, invalid offsets, and unreadable embedded payloads remain untested and optional. Valid duplicate, `*` override, and unmatched fallback routes are directly compared in [`resource precedence evidence`](tools/compatibility/evidence/2026-12-04-e2-06-text-window-resource-precedence.md). See the [one-byte truncated-header evidence](tools/compatibility/evidence/2026-12-11-e2-06-truncated-resource-header.md).
 
 ## Completion record
 
