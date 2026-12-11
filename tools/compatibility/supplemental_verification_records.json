@@ -11680,6 +11680,142 @@
       "oracle_trace_capture_bytes": 112,
       "oracle_trace_output_sha256": "08DA7FFCB9AC64EEDC5D472D78E454554B36E664AA8993024998A56F45952C7E",
       "initial_diagnostic": "The first end-split final-state assertion expected two lines after Escape. Original TXTWIND.PAS:511-513 and the per-key D trace establish that post-loop cleanup disposes the empty trailing row; the fixture expectation was corrected. No production defect."
+    },
+    {
+      "id": "2026-12-11-e2-06-text-window-repeated-end-split",
+      "date": "2026-12-11",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "related_acceptance_cases": [
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "evidence_class": "D+S+DP+P",
+      "routine": "TXTWIND.PAS::TextWindowEdit repeated Enter at line end; production zoo_window_edit_begin/zoo_window_edit_key",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:441-450",
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:511-513",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin,zoo_window_edit_key",
+        "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_split_edge_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/EDTBRCH.PAS::CaptureTextWindowEditSplitEdges",
+        "tools/pascal-compat/compare-editor-stat-text.js (branches mode)",
+        "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_split_edge_checks",
+        "tools/runtime-compat/editor-flood-fill-smoke.js",
+        "tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly",
+        "tools/runtime-compat/verify.ps1"
+      ],
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002-AC004 remain partial",
+      "acceptance_case_status": "partial",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "6b2fd77082a3fae2ea4a8acdf0d13fa679b57b4a0352d4f09fccc25a78709cfb",
+      "source_revision": "4fabe8bd10b8f89de250f0e63a5f7c6854c9e78f",
+      "source_tree_sha": "67a308918d6c4cd72656890a5d4cb16d1234b4c2",
+      "local_source_commit": "4fabe8bd10b8f89de250f0e63a5f7c6854c9e78f",
+      "local_source_tree_sha": "67a308918d6c4cd72656890a5d4cb16d1234b4c2",
+      "published_source_commit": "d74b3ccfd43c30dde3e8c30dd41ba7b8d70bcfff",
+      "published_parent": "743d49b7c8374fd9718b8a3cc00da4e95f357194",
+      "published_tree_sha": "67a308918d6c4cd72656890a5d4cb16d1234b4c2",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 349,
+      "direct_pascal_raw_output_sha256": "F320C7FC54958FA9FCC906BF746614AE74936BBB1269A62867971FFDF8A5CE75",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-editor-stat-text-branches/EDTEDGE-A.OUT",
+        "build/pascal-compat-editor-stat-text-branches/EDTEDGE.OUT",
+        "build/pascal-compat-editor-stat-text-branches/EDGEDKEY-A.OUT",
+        "build/pascal-compat-editor-stat-text-branches/EDGEDKEY.OUT"
+      ],
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/EDTEDGE.OUT",
+      "oracle_git_blob_sha": "4bfa785d9b15f04ea53275e54531c799d5b7a71b",
+      "oracle_capture_bytes": 117,
+      "oracle_output_line_endings_normalized": true,
+      "oracle_output_sha256": "01FA46451D6889E4B7119FDBD1105EC2EB35154EC28A326F7B6C3DA921D3B271",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "differential_exit_code": 0,
+      "comparison_routes_matched": 3,
+      "comparison_routes_total": 3,
+      "cases_matched": 3,
+      "cases_total": 3,
+      "fields_matched": 51,
+      "fields_total": 51,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "verification_exit_code": 0,
+      "production_wasm_path": "build/runtime-compatibility/editor_flood_fill.wasm (ignored generated artifact)",
+      "production_wasm_bytes": 66421,
+      "production_wasm_sha256": "F4DC342214E7D3EFB1BFC3D204C4B4A114CF6F670EB04C4710FAF2BE5D025960",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 1,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-text-window-repeated-end-split.md",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_txtwind_sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+        "production_zoo_window_sha256": "DCD4385FB3174C7C111BB09185013F2C7A53BA4A87641722A35E0355DE933400",
+        "pascal_probe_sha256": "5479D4C949348321403BFC81BAC24CF370441C6DC7DE2BB76864F5F3D2DE7767",
+        "comparator_sha256": "4430F210886BF77C2EDB447165DE7A97567B9A5429393536468B174F4AF57AF0",
+        "pascal_verifier_sha256": "05EB5D3119D1E78B02639C71C1A0F8327E0966B02452B39049AB5BBDB0ACB0CB",
+        "production_capture_harness_sha256": "C1242CCC538E2E3CFDC8958B2E88924475DB10A5D32BC0596140D9300F30FB96",
+        "production_smoke_sha256": "135804EB1C850C02CFEE30744FF16B8C7C8DED4621990F4D1EC69A6DB02FC7D1",
+        "runtime_verifier_sha256": "B43A05E05EAFA92E1C6FD47CE13AE439806BC47233C279691DC9DEE594A22550"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh Pascal sessions repeat final output and per-key trace; focused runtime suite and three-route D/DP comparison pass)",
+        "node --check tools/pascal-compat/compare-editor-stat-text.js; node --check tools/runtime-compat/editor-flood-fill-smoke.js; git diff --check (exit 0)"
+      ],
+      "oracle_interventions": "The verifier builds and runs the reconstructed Pascal source in a staging copy; TXTWIND.PAS is unchanged. EDTBRCH.PAS initializes ABCDE and injects the deterministic five-Right, Enter, Enter, Escape key tape through the existing input hook. A checkpoint observer records key, cursor, line position, and count without replacing TextWindowEdit. VideoWriteText is captured through an output observer. Production invokes the real shared zoo_window_edit_begin/zoo_window_edit_key implementation with the corresponding deterministic tape. The per-key trace is D-only; only the three final rows are compared DP. Numeric Pascal pointers are not compared.",
+      "summary": "Two fresh compiled-Pascal sessions repeated the expanded final capture and per-key trace. The 3-route final-state comparison matched 51/51 fields; the focused production runtime suite passed once. Two Enter presses at line end produce three rows through Escape; the original post-loop cleanup removes one empty trailing row, leaving ABCDE and one empty row. This supplements E2-06 AC002/AC003/AC004 only; it adds no acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "The third route is five Right keys, Enter, Enter, Escape. The D-only trace records line counts 2 after the first Enter, 3 after the second Enter, and 3 after Escape. After the edit loop, TXTWIND.PAS:511-513 disposes only one trailing empty allocation and decrements LineCount once; the final captured state has two lines, ABCDE and an empty line. The original Pascal routine and production edit functions are used; only deterministic input and output observation are hooked.",
+      "blocker_closure_credit": false,
+      "scope_classification": "supplemental_engine_compatibility_evidence",
+      "counts_toward_acceptance_inventory": false,
+      "direct_pascal_raw_output_hashes": {
+        "EDTEDGE.OUT": {
+          "bytes": 120,
+          "sha256": "F320C7FC54958FA9FCC906BF746614AE74936BBB1269A62867971FFDF8A5CE75"
+        },
+        "EDGEDKEY.OUT": {
+          "bytes": 229,
+          "sha256": "4FB4325D51CB52E0073FF7B5EF8879F972AE6E6695251C83B6BCC9B5DE5C88A2"
+        }
+      },
+      "oracle_trace_capture": "tools/pascal-compat/oracle-outputs/EDGEDKEY.OUT",
+      "oracle_trace_git_blob_sha": "2a28956536630c265e754de6b2f224749a5108ec",
+      "oracle_trace_capture_bytes": 209,
+      "oracle_trace_output_sha256": "6F3C0E82F83BE667127D6795670020C669F1A0724F26B6CC58FB89C5F03816EC",
+      "initial_diagnostic": "The first focused verifier invocation correctly rejected the stale two-route pin after the expected capture expanded to three routes. Two fresh compiled-Pascal sessions then produced identical expanded captures; pins were updated from the direct Pascal output before the production differential. This was expected fixture refresh, not a compatibility mismatch."
     }
   ]
 }
