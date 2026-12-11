@@ -11686,12 +11686,55 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:61",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:815"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_save_world_cb (.SAV prompt/file adapter)",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name (.ZZT world-name assignment)",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/verify.ps1::EditorSaveChangedOnly",
+          "tools/pascal-compat/compare-editor-save-changed.js",
+          "tools/runtime-compat/ui_save_callback.c",
+          "tools/runtime-compat/ui-save-callback-smoke.js",
+          "tools/serializer-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+          "tools/compatibility/evidence/2026-12-11-e2-03-gameworldsave-source-mapping.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT",
+              "bytes": 84,
+              "sha256": "c9b27a7084567b037d39ad65c8d0bbf45dd9657a2e7b9e852a4b6763a2596bb7",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV",
+              "bytes": 835,
+              "sha256": "b4194580f240c7adaddd4e69fd045d385a90d5a5f007b0fb7c413c78d5233192",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT",
+              "bytes": 835,
+              "sha256": "2cb6b1bcb4d2b7a94d0221c6f76b5009f0d752a92ecc682c777a15d9098f7d8f",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "function_body_sha256": "zoo_world_save dc99051b8dd5cca017bbf5eba4feea8a57b6fc19272ff718c668a654f8b37228; zoo_editor_set_world_name 6f3e3ea5aa45b3ff0ae2c7e3390d5fadd8bcba398834b179965f41b287a230fd; zoo_ui_save_world_cb 136e21dd14cb03c0d132e72c7323c15e8dcf36f98f97a0ccd71dbcea2c903836",
+          "partial_scope_note": "Current-tree focused route recheck matched 6/6 controlled save-gate routes and 204/204 captured fields; accepted .ZZT and .SAV outputs each matched all 835 bytes. Prompt/file selection remain frontend adapters. Write-error cleanup, broader caller transitions, and other save boundaries remain partial."
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-tree focused Pascal and production verification passed: 6/6 controlled save-gate routes and 204/204 fields matched; accepted .ZZT and .SAV outputs each matched all 835 bytes; the runtime .SAV prompt comparison matched 3/3 outcomes. This is partial route coverage, not acceptance closure.",
+        "scope_status": "shared_engine_mapping_verified_partial; prompt and file selection remain frontend adapters",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-gameworldsave-source-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-GENERATETRANSITIONTABLE",
@@ -66833,6 +66876,29 @@
       "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
     ],
     "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-advancepointer-source-mapping.md",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_22": {
+    "revision": "engine-2.0-initial-freeze-correction-29",
+    "previous_revision": "engine-2.0-initial-freeze-correction-28",
+    "date": "2026-12-11",
+    "reason": "Map the existing GAME.PAS GameWorldSave routine to its split frontend prompt/file adapter and shared name assignment/serializer APIs using the current-tree direct Pascal, production prompt, and byte-exact save evidence. No acceptance case or release scope changed.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped": [
+      "E2-03-ROUTINE-GAME-GAMEWORLDSAVE"
+    ],
+    "new_direct_pascal_sessions": 2,
+    "new_direct_differential_comparisons": 1,
+    "current_source_routes_matched": "6/6 controlled save-gate routes",
+    "current_source_fields_matched": "204/204",
+    "current_source_serialized_bytes_matched": "835/835 .ZZT and 835/835 .SAV",
+    "production_prompt_outcomes_matched": "3/3",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-gameworldsave-source-mapping.md",
     "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,

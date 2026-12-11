@@ -1297,13 +1297,19 @@ def main() -> None:
 
     # The append-ordered differential list is authoritative within a day;
     # its final record replaces an older same-day attempt summary.
+    focused_record_date = None
     if focused_runs:
         last_focused_record = focused_runs[-1]
         if str(last_focused_record.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
             latest_focused_run = last_focused_record
+            focused_record_date = str(last_focused_record.get("date", ""))[:10]
 
     for supplemental_run in supplemental_runs:
-        if str(supplemental_run.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
+        supplemental_date = str(supplemental_run.get("date", ""))[:10]
+        latest_date = str(latest_focused_run.get("date", ""))[:10]
+        if supplemental_date > latest_date or (
+            supplemental_date == latest_date and supplemental_date != focused_record_date
+        ):
             latest_focused_run = supplemental_run
 
     serialization_focused_run = serialization_manifest.get("focused_verification", {})
