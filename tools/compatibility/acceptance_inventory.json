@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-25",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -23278,9 +23278,40 @@
         "routine": "BoardDrawTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:371",
         "source_text": "if not Board.Info.IsDark",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/pascal-compat/verify.ps1::BoardTileOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md",
+          "tools/pascal-compat/ELMODE.PAS::dark/lit editor-game sequence",
+          "tools/pascal-compat/compare-editor-mode.js",
+          "tools/compatibility/evidence/2026-12-11-e2-04-editor-element-mode.md"
+        ],
+        "verification_result": "Both outcomes for this frozen source branch row are mapped by the controlled Pascal cases and match the shared production capture. Route selection is S-class source mapping; output fields are D/DP. This row mapping does not close its parent blocker. Focused verifier rerun after pinning the oracle passed with exit code 0.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/TILEOUT.OUT",
+          "bytes": 3328600,
+          "sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+          "direct_pascal_sessions": 2,
+          "repeatability": "byte-identical"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (generated, ignored)",
+          "bytes": 314988,
+          "sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE",
+          "production_source_sha256": "55DD4C650FC531D9B29AA4E50C0392F8A6247E3B1567A0D862CEF21CCF510F21"
+        },
+        "comparison_result": "D/DP: 94,841/94,841 cases and 853,569/853,569 captured values matched; two fresh direct Pascal outputs were byte-identical. The editor-mode differential additionally covered ForceDarknessOff and restoration over dark/lit boards (110/110 fields across two direct comparisons).",
+        "related_oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/ELMODE.OUT",
+          "bytes": 260,
+          "sha256": "6610C8294A63F9452EF0DE71BA64A9A1141009AB09BE9B84138573D75F23398A",
+          "direct_pascal_sessions": 3,
+          "direct_differential_comparisons": 2,
+          "fields_matched": "110/110"
+        }
       },
       {
         "id": "E2-03-BR-GAME-0378",
@@ -23292,9 +23323,29 @@
         "routine": "BoardDrawTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:378",
         "source_text": "if Element = E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/pascal-compat/verify.ps1::BoardTileOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md"
+        ],
+        "verification_result": "Both outcomes for this frozen source branch row are mapped by the controlled Pascal cases and match the shared production capture. Route selection is S-class source mapping; output fields are D/DP. This row mapping does not close its parent blocker. Focused verifier rerun after pinning the oracle passed with exit code 0.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/TILEOUT.OUT",
+          "bytes": 3328600,
+          "sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+          "direct_pascal_sessions": 2,
+          "repeatability": "byte-identical"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (generated, ignored)",
+          "bytes": 314988,
+          "sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE",
+          "production_source_sha256": "55DD4C650FC531D9B29AA4E50C0392F8A6247E3B1567A0D862CEF21CCF510F21"
+        },
+        "comparison_result": "D/DP: 94,841/94,841 cases and 853,569/853,569 captured values matched; two fresh direct Pascal outputs were byte-identical."
       },
       {
         "id": "E2-03-BR-GAME-0380",
@@ -23306,9 +23357,29 @@
         "routine": "BoardDrawTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:380",
         "source_text": "else if ElementDefs[Element].HasDrawProc then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/pascal-compat/verify.ps1::BoardTileOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md"
+        ],
+        "verification_result": "Both outcomes for this frozen source branch row are mapped by the controlled Pascal cases and match the shared production capture. Route selection is S-class source mapping; output fields are D/DP. This row mapping does not close its parent blocker. Focused verifier rerun after pinning the oracle passed with exit code 0.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/TILEOUT.OUT",
+          "bytes": 3328600,
+          "sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+          "direct_pascal_sessions": 2,
+          "repeatability": "byte-identical"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (generated, ignored)",
+          "bytes": 314988,
+          "sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE",
+          "production_source_sha256": "55DD4C650FC531D9B29AA4E50C0392F8A6247E3B1567A0D862CEF21CCF510F21"
+        },
+        "comparison_result": "D/DP: 94,841/94,841 cases and 853,569/853,569 captured values matched; two fresh direct Pascal outputs were byte-identical."
       },
       {
         "id": "E2-03-BR-GAME-0383",
@@ -23320,9 +23391,29 @@
         "routine": "BoardDrawTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:383",
         "source_text": "end else if Element < E_TEXT_MIN then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/pascal-compat/verify.ps1::BoardTileOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md"
+        ],
+        "verification_result": "Both outcomes for this frozen source branch row are mapped by the controlled Pascal cases and match the shared production capture. Route selection is S-class source mapping; output fields are D/DP. This row mapping does not close its parent blocker. Focused verifier rerun after pinning the oracle passed with exit code 0.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/TILEOUT.OUT",
+          "bytes": 3328600,
+          "sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+          "direct_pascal_sessions": 2,
+          "repeatability": "byte-identical"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (generated, ignored)",
+          "bytes": 314988,
+          "sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE",
+          "production_source_sha256": "55DD4C650FC531D9B29AA4E50C0392F8A6247E3B1567A0D862CEF21CCF510F21"
+        },
+        "comparison_result": "D/DP: 94,841/94,841 cases and 853,569/853,569 captured values matched; two fresh direct Pascal outputs were byte-identical."
       },
       {
         "id": "E2-03-BR-GAME-0387",
@@ -23334,9 +23425,29 @@
         "routine": "BoardDrawTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:387",
         "source_text": "if Element = E_TEXT_WHITE then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/pascal-compat/verify.ps1::BoardTileOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md"
+        ],
+        "verification_result": "Both outcomes for this frozen source branch row are mapped by the controlled Pascal cases and match the shared production capture. Route selection is S-class source mapping; output fields are D/DP. This row mapping does not close its parent blocker. Focused verifier rerun after pinning the oracle passed with exit code 0.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/TILEOUT.OUT",
+          "bytes": 3328600,
+          "sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+          "direct_pascal_sessions": 2,
+          "repeatability": "byte-identical"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (generated, ignored)",
+          "bytes": 314988,
+          "sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE",
+          "production_source_sha256": "55DD4C650FC531D9B29AA4E50C0392F8A6247E3B1567A0D862CEF21CCF510F21"
+        },
+        "comparison_result": "D/DP: 94,841/94,841 cases and 853,569/853,569 captured values matched; two fresh direct Pascal outputs were byte-identical."
       },
       {
         "id": "E2-03-BR-GAME-0389",
@@ -23348,9 +23459,29 @@
         "routine": "BoardDrawTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:389",
         "source_text": "else if VideoMonochrome then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TILEOUT.PAS",
+          "tools/pascal-compat/compare-board-tile-output.js",
+          "tools/pascal-compat/verify.ps1::BoardTileOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md"
+        ],
+        "verification_result": "Both outcomes for this frozen source branch row are mapped by the controlled Pascal cases and match the shared production capture. Route selection is S-class source mapping; output fields are D/DP. This row mapping does not close its parent blocker. Focused verifier rerun after pinning the oracle passed with exit code 0.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/TILEOUT.OUT",
+          "bytes": 3328600,
+          "sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+          "direct_pascal_sessions": 2,
+          "repeatability": "byte-identical"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm (generated, ignored)",
+          "bytes": 314988,
+          "sha256": "C02D3471B45ECE155868091660030A657F5D59E14964CC478794047EF564F7FE",
+          "production_source_sha256": "55DD4C650FC531D9B29AA4E50C0392F8A6247E3B1567A0D862CEF21CCF510F21"
+        },
+        "comparison_result": "D/DP: 94,841/94,841 cases and 853,569/853,569 captured values matched; two fresh direct Pascal outputs were byte-identical."
       },
       {
         "id": "E2-03-BR-GAME-0405",
@@ -66456,5 +66587,43 @@
     "integrated_fixture_credit": 0,
     "clean_suite_credit": false,
     "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_19": {
+    "revision": "engine-2.0-initial-freeze-correction-25",
+    "previous_revision": "engine-2.0-initial-freeze-correction-24",
+    "date": "2026-12-11",
+    "reason": "Map six frozen BoardDrawTile branch rows using the current-source 94,841-case direct Pascal/production differential, retained oracle output, and the separate editor ForceDarknessOff transition probe. Acceptance scope remains frozen at 58 cases.",
+    "acceptance_case_ids_changed": [],
+    "source_branch_ids_mapped": [
+      "E2-03-BR-GAME-0371",
+      "E2-03-BR-GAME-0378",
+      "E2-03-BR-GAME-0380",
+      "E2-03-BR-GAME-0383",
+      "E2-03-BR-GAME-0387",
+      "E2-03-BR-GAME-0389"
+    ],
+    "new_direct_pascal_sessions": 2,
+    "new_direct_differential_comparisons": 1,
+    "reused_direct_pascal_sessions": 0,
+    "reused_direct_differential_comparisons": 0,
+    "reused_board_tile_cases_matched": "94,841/94,841 cases; 853,569/853,569 values; two fresh outputs repeated byte-identically",
+    "related_editor_mode_evidence_reused": "3 direct Pascal sessions; 2 D/DP comparisons; 110/110 fields",
+    "unexplained_mismatches": 0,
+    "source_hashes": {
+      "pascal_game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+      "pascal_elements_pas_sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+      "production_zoo_game_c_sha256": "55DD4C650FC531D9B29AA4E50C0392F8A6247E3B1567A0D862CEF21CCF510F21",
+      "pinned_pascal_output_sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+      "pascal_verifier_sha256": "a852FD907A720B57A72404AE556E686161114AC2D0C165B50FA4D21879C08616"
+    },
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-board-draw-tile-branch-mapping.md",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false,
+    "production_runtime_suite": "passed once in the focused verifier (exit 0)",
+    "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -BoardTileOnly",
+    "verifier_exit_code": 0
   }
 }

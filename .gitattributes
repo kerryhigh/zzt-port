@@ -197,3 +197,4 @@ tools/compatibility/evidence/2026-12-10-e2-05-oop-send-multiple-unlocked-targets
 tools/pascal-compat/oracle-outputs/MSGTIK.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/MSGCEL.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/ABORTUP.OUT -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/TILEOUT.OUT -text whitespace=cr-at-eol

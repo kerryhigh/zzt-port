@@ -7999,6 +7999,20 @@ if ($BoardTileOnly) {
         [Convert]::ToBase64String($firstCapture) -cne [Convert]::ToBase64String($secondCapture)) {
         throw 'Direct Pascal BoardDrawTile capture differed across two fresh DOSBox-X sessions.'
     }
+    $oraclePath = Join-Path $PSScriptRoot 'oracle-outputs\TILEOUT.OUT'
+    $oracleHash = '32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0'
+    if (-not (Test-Path -LiteralPath $oraclePath -PathType Leaf)) {
+        throw "Pinned direct-Pascal BoardDrawTile output is missing: $oraclePath"
+    }
+    $actualOracleHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oraclePath).Hash
+    if ($actualOracleHash -cne $oracleHash) {
+        throw "Pinned direct-Pascal BoardDrawTile output hash changed: $actualOracleHash"
+    }
+    $pinnedCapture = [IO.File]::ReadAllBytes($oraclePath)
+    if ($pinnedCapture.Length -ne $firstCapture.Length -or
+        [Convert]::ToBase64String($pinnedCapture) -cne [Convert]::ToBase64String($firstCapture)) {
+        throw 'Fresh direct Pascal BoardDrawTile capture differed from the pinned oracle output.'
+    }
 
     Push-Location $repoRoot
     try {
