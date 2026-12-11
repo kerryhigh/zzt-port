@@ -248,7 +248,11 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 $pythonCommand = Get-Command python -ErrorAction SilentlyContinue
 if (-not $pythonCommand) {
-    throw 'Python is required to audit the frozen OOP source inventory before Pascal compatibility verification.'
+    throw 'Python is required to audit shared platform sources and the frozen OOP inventory before Pascal compatibility verification.'
+}
+& $pythonCommand.Source (Join-Path $repoRoot 'tools\compatibility\audit_shared_platform_engine_sources.py')
+if ($LASTEXITCODE -ne 0) {
+    throw "Shared Android/Windows engine source audit failed with exit code $LASTEXITCODE."
 }
 & $pythonCommand.Source (Join-Path $repoRoot 'tools\compatibility\audit_oop_dispatch_inventory.py')
 if ($LASTEXITCODE -ne 0) {
