@@ -341,6 +341,17 @@ static zoo_tick_retval zoo_window_classic_tick(zoo_state *state, zoo_text_window
 
 			act_ok = zoo_input_action_pressed(&state->input, ZOO_ACTION_OK);
 			act_cancel = zoo_input_action_pressed(&state->input, ZOO_ACTION_CANCEL);
+			/* Pascal's TextWindowSelect resolves an in-document label and
+			 * redraws the new selection without closing the modal window. */
+			if (act_ok && !window->hyperlink_as_select) {
+				curr_str = zoo_window_line_selected(window);
+				if (curr_str != NULL && curr_str[0] == '!' && curr_str[1] != '-') {
+					if (!zoo_window_hyperlink(window, state, curr_str)) {
+						zoo_window_draw_text(window, state, false);
+						break;
+					}
+				}
+			}
 			if (act_ok || act_cancel) {
 				window->state = WINDOW_STATE_ANIM_CLOSE;
 				window->accepted = act_ok;
