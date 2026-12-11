@@ -16,7 +16,7 @@ Both direct Pascal/production comparisons matched all **7/7 defined fields**, an
 
 ## Scope and evidence limits
 
-This covers one exact-EOF resource offset. It does not cover partial length bytes, offsets into records, other I/O errors, help-editor dispatch/edit/save routes, or the remaining E2-06 allocator matrix. E2-06-AC002 and AC004 remain partial; no inventory case or blocker closes. These focused runs are not the E2-11 clean verification gate.
+This covers one exact-EOF resource offset, where no byte is available for the one-byte record-length read. It does not cover records truncated after a length byte, other malformed offsets, non-EOF I/O errors, help-editor dispatch/edit/save routes, or the remaining E2-06 allocator matrix. E2-06-AC002 and AC004 remain partial; no inventory case or blocker closes. These focused runs are not the E2-11 clean verification gate.
 
 ## Reproduction
 
