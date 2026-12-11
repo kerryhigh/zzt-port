@@ -194,3 +194,5 @@ tools/compatibility/evidence/2026-12-10-e2-08-modal-label-caller.out -text white
 tools/compatibility/evidence/2026-12-10-e2-08-modal-label-caller-events.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-08-modal-label-caller-screens.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-05-oop-send-multiple-unlocked-targets.out -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/MSGTIK.OUT -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/MSGCEL.OUT -text whitespace=cr-at-eol
