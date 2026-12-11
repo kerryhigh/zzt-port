@@ -1,5 +1,7 @@
 program EditorStatTextBranchProbe;
 uses Crt, Video, GameVars, Game, Input, Editor, TxtWind;
+type
+	PTextWindowLine = ^TTextWindowLine;
 var
 	textWindowLimitState: TTextWindowState;
 {$F+}
@@ -35,6 +37,46 @@ begin
 			WriteLn(outputFile);
 		end;
 	end;
+	Close(outputFile);
+	TextWindowFree(textWindowLimitState);
+end;
+function TextWindowAliasByte(line: PTextWindowLine; index: integer): integer;
+begin
+	TextWindowAliasByte := 0;
+	if (line <> nil) and (Length(line^) >= index) then
+		TextWindowAliasByte := Ord(line^[index]);
+end;
+function TextWindowAliasLength(line: PTextWindowLine): integer;
+begin
+	TextWindowAliasLength := 0;
+	if line <> nil then TextWindowAliasLength := Length(line^);
+end;
+procedure CaptureTextWindowEditAlias;
+var
+	outputFile: text;
+	retainedLine, firstLine, secondLine: PTextWindowLine;
+begin
+	TextWindowInitState(textWindowLimitState);
+	TextWindowAppend(textWindowLimitState, 'ABCDE');
+	retainedLine := PTextWindowLine(textWindowLimitState.Lines[1]);
+	InputProbeSetEditorTape(KEY_RIGHT + KEY_RIGHT + KEY_ENTER + KEY_ESCAPE);
+	TextWindowEdit(textWindowLimitState);
+	firstLine := nil;
+	secondLine := nil;
+	if textWindowLimitState.LineCount >= 1 then
+		firstLine := PTextWindowLine(textWindowLimitState.Lines[1]);
+	if textWindowLimitState.LineCount >= 2 then
+		secondLine := PTextWindowLine(textWindowLimitState.Lines[2]);
+	Assign(outputFile, 'EDTALIAS.OUT');
+	Rewrite(outputFile);
+	WriteLn(outputFile,
+		textWindowLimitState.LineCount, ' ', Ord(firstLine = retainedLine), ' ',
+		Ord(secondLine = retainedLine), ' ', Ord(firstLine <> secondLine), ' ',
+		TextWindowAliasLength(retainedLine), ' ', TextWindowAliasByte(retainedLine, 1), ' ',
+		TextWindowAliasByte(retainedLine, 2), ' ', TextWindowAliasLength(firstLine), ' ',
+		TextWindowAliasByte(firstLine, 1), ' ', TextWindowAliasByte(firstLine, 2), ' ',
+		TextWindowAliasLength(secondLine), ' ', TextWindowAliasByte(secondLine, 1), ' ',
+		TextWindowAliasByte(secondLine, 2), ' ', TextWindowAliasByte(secondLine, 3));
 	Close(outputFile);
 	TextWindowFree(textWindowLimitState);
 end;
@@ -248,6 +290,7 @@ begin
 		KEY_LEFT + KEY_ENTER + KEY_UP + KEY_BACKSPACE + KEY_CTRL_Y + KEY_ESCAPE);
 	EditorLoop;
 	CaptureTextWindowEditKeyCheckpoints;
+	CaptureTextWindowEditAlias;
 	CaptureTextWindowEditLimits;
 	CaptureTextWindowCharLimits;
 	CaptureTextWindowEmptyEscape;

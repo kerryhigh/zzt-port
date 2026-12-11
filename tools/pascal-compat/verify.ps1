@@ -2784,6 +2784,12 @@ end;
         }
         $traceFirstCopy = Join-Path $stageRoot 'EDTKEYS-A.OUT'
         Copy-Item -LiteralPath $traceFirstOutput -Destination $traceFirstCopy -Force
+        $aliasFirstOutput = Join-Path $statStageRoot 'EDTALIAS.OUT'
+        if (-not (Test-Path -LiteralPath $aliasFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit split/alias probe did not write EDTALIAS.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $aliasFirstCopy = Join-Path $stageRoot 'EDTALIAS-A.OUT'
+        Copy-Item -LiteralPath $aliasFirstOutput -Destination $aliasFirstCopy -Force
     }
     Invoke-DosboxSession ($probeName + '-RUN-B') @("BIN\$probeName.EXE") 'max' $statStageRoot
     $secondOutput = Join-Path $statStageRoot ($probeName + '.OUT')
@@ -2947,14 +2953,37 @@ end;
         }
         Copy-Item -LiteralPath $traceSecondOutput -Destination (Join-Path $stageRoot 'EDTKEYS.OUT') -Force
         Write-Host "Direct Pascal TextWindowEdit per-key captures repeated identically: SHA-256 $traceSecondHash."
+
+        $aliasSecondOutput = Join-Path $statStageRoot 'EDTALIAS.OUT'
+        if (-not (Test-Path -LiteralPath $aliasSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit split/alias capture did not write EDTALIAS.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $aliasFirstHash = (Get-FileHash -LiteralPath $aliasFirstCopy -Algorithm SHA256).Hash
+        $aliasSecondHash = (Get-FileHash -LiteralPath $aliasSecondOutput -Algorithm SHA256).Hash
+        if ($aliasFirstHash -ne $aliasSecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit split/alias captures differ: $aliasFirstHash versus $aliasSecondHash."
+        }
+        $aliasOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTALIAS.OUT'
+        if (Test-Path -LiteralPath $aliasOracleOutput -PathType Leaf) {
+            $aliasDirectText = [regex]::Replace([IO.File]::ReadAllText($aliasSecondOutput), "`r`n?", "`n")
+            $aliasOracleText = [regex]::Replace([IO.File]::ReadAllText($aliasOracleOutput), "`r`n?", "`n")
+            if ($aliasDirectText -cne $aliasOracleText) {
+                $aliasOracleHash = (Get-FileHash -LiteralPath $aliasOracleOutput -Algorithm SHA256).Hash
+                throw "Direct Pascal TextWindowEdit split/alias output differs from its pinned oracle after DOS text line-ending normalization: $aliasSecondHash versus $aliasOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $aliasSecondOutput -Destination (Join-Path $stageRoot 'EDTALIAS.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit split/alias captures repeated identically: SHA-256 $aliasSecondHash."
     }
     $stageOutput = Join-Path $stageRoot ($probeName + '.OUT')
     Copy-Item -LiteralPath $secondOutput -Destination $stageOutput -Force
     $oracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') ($probeName + '.OUT')
     if (Test-Path -LiteralPath $oracleOutput -PathType Leaf) {
         $oracleHash = (Get-FileHash -LiteralPath $oracleOutput -Algorithm SHA256).Hash
-        if ($secondHash -ne $oracleHash) {
-            throw "Direct Pascal $probeName output differs from its pinned oracle: $secondHash versus $oracleHash."
+        $directText = [regex]::Replace([IO.File]::ReadAllText($secondOutput), "`r`n?", "`n")
+        $oracleText = [regex]::Replace([IO.File]::ReadAllText($oracleOutput), "`r`n?", "`n")
+        if ($directText -cne $oracleText) {
+            throw "Direct Pascal $probeName output differs from its pinned oracle after DOS text line-ending normalization: $secondHash versus $oracleHash."
         }
     }
     Write-Host "Direct Pascal EditorLoop stat-settings captures repeated identically: SHA-256 $secondHash."

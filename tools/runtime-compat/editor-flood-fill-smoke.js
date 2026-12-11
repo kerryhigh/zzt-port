@@ -119,6 +119,20 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
       throw new Error(`Shared TextWindowEdit checkpoint ${step + 1} has unexpected input byte`);
     }
   }
+  const textWindowEditAliasResult = instance.exports.run_text_window_edit_alias_checks();
+  if (textWindowEditAliasResult !== 0) {
+    throw new Error('Shared TextWindowEdit split/alias production check failed: ' + textWindowEditAliasResult);
+  }
+  const textWindowEditAliasPointer = instance.exports.text_window_edit_alias_output_ptr();
+  const textWindowEditAlias = Array.from(new Int16Array(
+    instance.exports.memory.buffer,
+    textWindowEditAliasPointer,
+    14
+  ));
+  const expectedTextWindowEditAlias = [2, 1, 0, 1, 2, 65, 66, 2, 65, 66, 3, 67, 68, 69];
+  if (textWindowEditAlias.some((value, index) => value !== expectedTextWindowEditAlias[index])) {
+    throw new Error('Shared TextWindowEdit split/alias state differs: ' + textWindowEditAlias.join(','));
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);

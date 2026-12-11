@@ -172,6 +172,7 @@ static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
 static int16_t text_window_edit_outputs[9];
 static int16_t text_window_edit_branch_outputs[9];
+static int16_t text_window_edit_alias_outputs[14];
 #define TEXT_WINDOW_EDIT_TRACE_STEPS 23
 #define TEXT_WINDOW_EDIT_TRACE_LINES 4
 #define TEXT_WINDOW_EDIT_TRACE_LINE_BYTES 50
@@ -1066,12 +1067,76 @@ int32_t run_text_window_edit_branch_checks(void) {
 	return 0;
 }
 
+int32_t run_text_window_edit_alias_checks(void) {
+	static const int16_t expected[14] = {
+		2, 1, 0, 1, 2, 'A', 'B', 2, 'A', 'B', 3, 'C', 'D', 'E'
+	};
+	static const uint8_t keys[] = {
+		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT,
+		ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_ESCAPE
+	};
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	char *retained_record;
+	int16_t *output = text_window_edit_alias_outputs;
+	int result;
+
+	clear_state();
+	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	game.board.data_heap = (char *) editor_board_data_heap;
+	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
+	game.board.data_heap_used = 0;
+	memset(output, 0, sizeof(text_window_edit_alias_outputs));
+	zoo_window_append_pascal(&game, &window, "ABCDE");
+	if (window.line_count != 1 || window.pascal_heap_line_records == NULL
+			|| window.pascal_heap_line_records[0] == NULL) return 1;
+	retained_record = window.pascal_heap_line_records[0];
+	if (!zoo_window_edit_begin(&game, &window, &edit, 50, 18)) return 2;
+	for (size_t i = 0; i < sizeof(keys); i++) {
+		bool active = zoo_window_edit_key(&game, &window, &edit, keys[i]);
+		if (active != (i + 1 < sizeof(keys))) return (int32_t) i + 3;
+	}
+	if (window.line_count != 2 || window.pascal_heap_line_records[0] != retained_record
+			|| window.pascal_heap_line_records[1] == retained_record
+			|| window.pascal_heap_line_records[0] == window.pascal_heap_line_records[1]
+			|| (uint8_t) retained_record[0] != 2
+			|| retained_record[1] != 'A' || retained_record[2] != 'B'
+			|| zoo_window_line_length_at(&window, 0) != 2
+			|| window.lines[0][0] != 'A' || window.lines[0][1] != 'B'
+			|| zoo_window_line_length_at(&window, 1) != 3
+			|| window.lines[1][0] != 'C' || window.lines[1][1] != 'D'
+			|| window.lines[1][2] != 'E') return 7;
+	output[0] = window.line_count;
+	output[1] = window.pascal_heap_line_records[0] == retained_record;
+	output[2] = window.pascal_heap_line_records[1] == retained_record;
+	output[3] = window.pascal_heap_line_records[0] != window.pascal_heap_line_records[1];
+	output[4] = (uint8_t) retained_record[0];
+	output[5] = (uint8_t) retained_record[1];
+	output[6] = (uint8_t) retained_record[2];
+	output[7] = zoo_window_line_length_at(&window, 0);
+	output[8] = (uint8_t) window.lines[0][0];
+	output[9] = (uint8_t) window.lines[0][1];
+	output[10] = zoo_window_line_length_at(&window, 1);
+	output[11] = (uint8_t) window.lines[1][0];
+	output[12] = (uint8_t) window.lines[1][1];
+	output[13] = (uint8_t) window.lines[1][2];
+	for (int i = 0; i < 14; i++) {
+		if (output[i] != expected[i]) return 20 + i;
+	}
+	zoo_window_close(&window);
+	return 0;
+}
+
 uint32_t text_window_edit_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_outputs;
 }
 
 uint32_t text_window_edit_branch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_branch_outputs;
+}
+
+uint32_t text_window_edit_alias_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_alias_outputs;
 }
 
 uint32_t text_window_edit_branch_trace_output_ptr(void) {

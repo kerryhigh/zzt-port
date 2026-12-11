@@ -69,6 +69,24 @@ if (pascal.length !== expectedPascal.length || pascal.some((value, index) => val
       throw new Error(`Pascal/shared TextWindowEdit first divergence at key checkpoint ${step}, state field ${field}: Pascal ${directTrace[firstDifference]}, production ${productionTrace[firstDifference]}`);
     }
     console.log(`Direct Turbo Pascal/shared TextWindowEdit branch trace: ${checkpointCount}/${checkpointCount} per-key checkpoints and ${directTrace.length}/${directTrace.length} cursor/mode/document fields match.`);
+
+    const aliasPath = path.join(path.dirname(pascalPath), 'EDTALIAS.OUT');
+    const aliasLine = fs.readFileSync(aliasPath, 'ascii').trim();
+    const directAlias = aliasLine.split(/\s+/).map(Number);
+    const expectedAlias = [2, 1, 0, 1, 2, 65, 66, 2, 65, 66, 3, 67, 68, 69];
+    if (directAlias.length !== expectedAlias.length
+        || directAlias.some((value, index) => value !== expectedAlias[index])) {
+      throw new Error(`Direct Pascal TextWindowEdit split/alias output differs: ${directAlias.join(',')}`);
+    }
+    const aliasResult = exports.run_text_window_edit_alias_checks();
+    if (aliasResult !== 0) throw new Error(`Shared TextWindowEdit split/alias check returned ${aliasResult}`);
+    const aliasPointer = exports.text_window_edit_alias_output_ptr();
+    const productionAlias = Array.from(new Int16Array(exports.memory.buffer, aliasPointer, expectedAlias.length));
+    const aliasDifference = directAlias.findIndex((value, index) => value !== productionAlias[index]);
+    if (aliasDifference >= 0) {
+      throw new Error(`Pascal/shared TextWindowEdit first divergence at split/alias field ${aliasDifference + 1}: Pascal ${directAlias[aliasDifference]}, production ${productionAlias[aliasDifference]}`);
+    }
+    console.log(`Direct Turbo Pascal/shared TextWindowEdit Enter split: ${directAlias.length}/${directAlias.length} line, alias-identity, and exposed-byte fields match.`);
   }
 })().catch((error) => {
   console.error(error);
