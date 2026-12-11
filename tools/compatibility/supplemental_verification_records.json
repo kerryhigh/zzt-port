@@ -11012,6 +11012,113 @@
       ],
       "oracle_interventions": "OOPSEND.PAS initializes deterministic script contents, stat count/order/cycles/lock state, Health, and RandSeed; installs an output-only no-op VideoWriteText callback; and captures returned state. The compiled reconstructed gameplay source and OOP.PAS are unchanged. The production harness invokes actual shared zoo_oop_execute and zoo_oop_send routines and captures selected state. No clock, allocation history, pointer value, audio hardware, or renderer is used to substitute semantics.",
       "blocker_closure_credit": false
+    },
+    {
+      "id": "2026-12-11-e2-06-stat-move-zero-torch-dark",
+      "date": "2026-12-11",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC001",
+      "related_acceptance_cases": [
+        "E2-08-AC002"
+      ],
+      "source_callsite_ids": [
+        "E2-08-DRAW-GAME-1034",
+        "E2-08-DRAW-GAME-1035",
+        "E2-08-DRAW-GAME-1045"
+      ],
+      "routine": "GAME.PAS::MoveStat dark-board player redraw with zero TorchTicks",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "be0c44b0181068ebb397fc917569436a57112cd0",
+      "source_tree_sha": "2fbf67ef5f93e19278214be7f96e9cc2ca177904",
+      "local_source_commit": "be0c44b0181068ebb397fc917569436a57112cd0",
+      "local_source_tree_sha": "2fbf67ef5f93e19278214be7f96e9cc2ca177904",
+      "published_source_commit": "d44159ff33418cc43ff27ede00dbe37b4e089c73",
+      "published_parent": "aa21e3c22f8e107190929e40d02a54327757a18d",
+      "published_tree_sha": "2fbf67ef5f93e19278214be7f96e9cc2ca177904",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "6b2fd77082a3fae2ea4a8acdf0d13fa679b57b4a0352d4f09fccc25a78709cfb",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 2757,
+      "direct_pascal_raw_output_sha256": "3cb9654050509b3581d5555ef0be04625e519e3c245a2a3d0847270988d15b42",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-stat-move/STATMOVE1.OUT",
+        "build/pascal-compat-stat-move/STATMOVE2.OUT"
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-11-e2-06-stat-move-zero-torch.out",
+      "oracle_git_blob_sha": "898d612457d82a7a89efcc7b340bad7afade576f",
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "cases_matched": 4,
+      "cases_total": 4,
+      "fields_matched": 1015,
+      "fields_total": 1015,
+      "new_route_fields_matched": 25,
+      "new_route_fields_total": 25,
+      "ordered_cell_writes_matched": 178,
+      "ordered_cell_writes_total": 178,
+      "event_fields_matched": 712,
+      "event_fields_total": 712,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "verification_exit_code": 0,
+      "production_wasm_bytes": 315019,
+      "production_wasm_sha256": "e87035a5c15ca98e6196dfe68c69358089af069fb8f1d6c60a69a51d98cc5f50",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 2,
+      "initial_diagnostic": "The first comparator invocation rejected the old Pascal case-count marker after the new row was appended. After fixing that, the second invocation found the production capture still emitted a case-count marker of 3. Both were harness markers; after changing both to 4, the final full comparison matched every field.",
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-stat-move-zero-torch.md",
+      "source_revision_note": "The shared engine implementation did not change in this test checkpoint; the source revision records the committed probe/comparator/harness matrix.",
+      "summary": "The fourth player MoveStat case isolates a dark board with TorchTicks=0 from the same adjacent move with an active torch and the lit-board control. Two direct Pascal sessions repeat a 2,757-byte capture; production matches all 1,015/1,015 fields and 178/178 ordered writes, including the new 25-field route. The runtime suite passes. E2-06-AC001 and related E2-08-AC002 remain partial; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "At GAME.PAS:1037, IsDark=true with TorchTicks=0 takes the false side of the torch-fringe guard. The normal destination/source BoardDrawTile calls remain. The route emits two writes: player at (30,12) with attribute $1F/glyph 2, then obscured old cell (29,12) with attribute $07/CP437 $B0. The lit-board control writes attribute $0F/space at the old cell; active torch adds fringe writes. Four player routes match 25/25 new-route fields, and the complete existing movement/removal capture matches 1,015/1,015 fields.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 315019,
+        "sha256": "E87035A5C15CA98E6196DFE68C69358089AF069FB8F1D6C60A69A51D98CC5F50"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "production_zoo_game_sha256": "55dd4c650fc531d9b29aa4e50c0392f8a6247e3b1567a0d862cef21ccf510f21",
+        "pascal_probe_sha256": "5d59a9ae737f4cca81d444d56acc4f5d29d5af6667d54ebfa786dc5b32727503",
+        "comparator_sha256": "0a7867169389b3e97419e27a51ea6e77514ebb417c26496e2a46e9483c078baa",
+        "pascal_verifier_sha256": "327a3b4690da8da6f1a25e8bb49856faa6e278708612b765def98a31c4dbca07",
+        "production_capture_harness_sha256": "efd3ff8a79a6867a768c3c1202782a5ebc97f551082d75dff0cb6c5cbed043eb",
+        "runtime_verifier_sha256": "5fb6bc476bc73b18a073d4c56c6f419b3ba8682d3a6cb19b1662c45a787af492"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (exit 0; two fresh Pascal sessions byte-identical, runtime suite and D/DP comparison pass)",
+        "node --check tools/pascal-compat/compare-stat-move.js; git diff --check (exit 0)"
+      ],
+      "oracle_interventions": "STATMOVE.PAS initializes deterministic BoardCreate/player/tile/torch state, installs an output-only VideoWriteText capture callback, and invokes the unchanged GAME.PAS::MoveStat. Production calls the actual shared zoo_stat_move and captures ordered cell writes. The probe does not replace game-loop, RNG, clock, allocation, pointer, renderer, or audio semantics. The shared engine code and reconstructed gameplay source were not changed.",
+      "blocker_closure_credit": false
     }
   ]
 }
