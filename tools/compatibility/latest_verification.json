@@ -9431,39 +9431,41 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
-      "verified_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
-      "local_source_commit": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
-      "published_revision": "f6a7e84007542539420e0d5a5e96bd16a19ddcf5",
-      "published_tree_sha": "82ceaace189a0274828f869b5d39d203e6ba1fd8",
-      "publication_status": "The connected GitHub integration verified public main at f6a7e84007542539420e0d5a5e96bd16a19ddcf5; its tree matches this local checkpoint and its parent maps to d11d7b6c7fc3e8af87d2f5dcf6e564baa93cd822. The progress report and evidence were read back through the integration.",
-      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-debug-prompt.md",
+      "source_revision": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
+      "verified_tree_sha": "d30b39250a38de12132d51f83b30ca95f27bbe2d",
+      "local_source_commit": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
+      "published_revision": "00c86e7e972d8f04a7ca77b44c16d9270a485bfd",
+      "published_tree_sha": "d30b39250a38de12132d51f83b30ca95f27bbe2d",
+      "publication_status": "Published through the connected GitHub integration to kerryhigh/zzt-port main; integration commit 00c86e7e972d8f04a7ca77b44c16d9270a485bfd has the same tree and the mapped prior checkpoint as parent.",
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-01-shared-platform-engine-sources.md",
       "android": {
-        "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
-        "engine_source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+        "source_revision": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
+        "engine_source_revision": "c1eae8c35a2b7e10a75d705f22d7cdb2ee6b43b6",
         "exit_code": 0,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-        "artifact_bytes": 1124510,
-        "artifact_sha256": "EC51A060AAD559AA07180EAAC5CF137C42AAD3A1EEF14ADAB7727DA2F1D33F3F",
+        "artifact_bytes": 1125294,
+        "artifact_sha256": "4F392CFB64E1A14B3AA75AFD9139C5B79F37A031AC29C975FB2AE9F4C71D181F",
         "native_abis": [
           "arm64-v8a",
           "x86_64"
         ],
         "device_tested": false,
-        "command": "gradlew.bat --offline assembleDebug",
-        "gradle": "8.11.1",
-        "ndk": "27.2.12479018",
-        "warnings": [
-          "Android metrics settings were not writable.",
-          "Installed SDK processing tools reported an SDK XML version mismatch."
-        ],
         "tasks": [
           "assembleDebug"
+        ],
+        "command": "$zztGradleHome = Join-Path (Get-Location) 'build\\gradle-home'; $env:GRADLE_USER_HOME = $zztGradleHome; .\\gradlew.bat :app:assembleDebug",
+        "gradle": "8.11.1",
+        "jdk": "Temurin 17.0.20.1",
+        "ndk": "27.2.12479018",
+        "exit_code_detail": "BUILD SUCCESSFUL; arm64-v8a and x86_64 CMake targets built",
+        "non_fatal_warnings": [
+          "Android metrics settings file was not writable.",
+          "Installed SDK processing tools reported an SDK XML version mismatch."
         ]
       },
       "windows": {
-        "source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
-        "engine_source_revision": "0954dfb2d725ad2868e0dbde995eb155ed533c40",
+        "source_revision": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
+        "engine_source_revision": "c1eae8c35a2b7e10a75d705f22d7cdb2ee6b43b6",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
@@ -9473,11 +9475,32 @@
           "sharp_bilinear_integer_and_fractional",
           "win32_pcm_pascal_drum_timing"
         ],
-        "artifact": "build/windows-e2-04-playerq/Release/ZZT.exe",
-        "artifact_bytes": 147456,
-        "artifact_sha256": "AD9B029B7A2CCC4656C5BF97D52BD0F9D4B12DD9E70B5EB9C1DD006E8E938B7F",
-        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory build/windows-e2-04-playerq",
-        "compiler": "MSVC 19.44.35215.0"
+        "artifact": "build/windows-stage1/Release/ZZT.exe",
+        "artifact_bytes": 147968,
+        "artifact_sha256": "23DD124A7AA38DCE61819F4D5B9552DD3180ABE548AC169A267748788FC56A0D",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+        "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+        "windows_sdk": "10.0.26100.0"
+      },
+      "source_audit": {
+        "audit": "shared_platform_engine_sources",
+        "result": "passed",
+        "libzoo_core_sources_matched": 14,
+        "libzoo_ui_sources_common": 6,
+        "android_presentation_adapter_only": [
+          "zoo_sidebar_slim.c"
+        ],
+        "windows_presentation_adapter_only": [],
+        "shared_engine_compile_definitions": [
+          "ZOO_CONFIG_ENABLE_EDITOR_CONSTANTS",
+          "ZOO_CONFIG_USE_DOUBLE_FOR_MS",
+          "ZOO_OPTIMIZE"
+        ],
+        "generated_oop_token_source_shared": true,
+        "canonical_f01_fixture": "third_party/reconstruction-of-zzt/RES/DEMO.ZZT",
+        "demo_fixture_sha256": "b54610b5a52b125fa3083f38f6beec1cf2178655575fc0d60e999e2659253831",
+        "pascal_runner": "tools/pascal-compat/verify.ps1",
+        "runtime_runner": "tools/runtime-compat/verify.ps1"
       }
     },
     "e2_04_touch_callback_revalidation": {

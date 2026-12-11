@@ -148,16 +148,42 @@
       "blocker": "E2-01",
       "kind": "acceptance_requirement",
       "requirement": "Keep one canonical test fixture/oracle path for both platform builds; no duplicated game rules or platform-specific engine fork.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:148",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
+      "status": "complete",
+      "evidence_class": "S+P",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo.c",
+        "third_party/libzoo/src/libzoo/zoo_callstack.c",
+        "third_party/libzoo/src/libzoo/zoo_editor.c",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c",
+        "third_party/libzoo/src/libzoo/zoo_elements.c",
+        "third_party/libzoo/src/libzoo/zoo_game.c",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c",
+        "third_party/libzoo/src/libzoo/zoo_input.c",
+        "third_party/libzoo/src/libzoo/zoo_io.c",
+        "third_party/libzoo/src/libzoo/zoo_oop.c",
+        "third_party/libzoo/src/libzoo/zoo_sound.c",
+        "third_party/libzoo/src/libzoo/zoo_window.c",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c",
+        "third_party/libzoo/tools/tok2c.py and src/libzoo/zoo_oop_token.tok (shared generated OOP tokens)"
+      ],
+      "test_fixture": [
+        "tools/compatibility/audit_shared_platform_engine_sources.py",
+        "tools/compatibility/integrated_replay_fixture_manifest.json",
+        "third_party/reconstruction-of-zzt/RES/DEMO.ZZT (F01 canonical fixture)",
+        "app/src/main/assets/DEMO.ZZT (same SHA-256 as F01; consumed by Android and Windows smoke)",
+        "tools/pascal-compat/verify.ps1",
+        "tools/runtime-compat/verify.ps1",
+        "tools/compatibility/evidence/2026-12-11-e2-01-shared-platform-engine-sources.md"
+      ],
       "oracle_output": null,
-      "verification_result": "pending",
+      "verification_result": "Complete S+P architecture verification: source audit matched 14/14 shared LibZoo core C sources and the same ZOO_* compile definitions, confirmed the shared OOP token generator and canonical DEMO fixture hash, and confirmed the shared Pascal/runtime test entrypoints. The current checkpoint built on Windows x64 with CTest 3/3 and on Android arm64-v8a/x86_64 with assembleDebug exit 0. The Android-only zoo_sidebar_slim.c is a presentation adapter. No direct gameplay differential or device smoke is claimed.",
       "required_evidence_classes": [
         "P"
-      ]
+      ],
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-01-shared-platform-engine-sources.md",
+      "last_evidence_date": "2026-12-11"
     },
     {
       "id": "E2-01-AC005",

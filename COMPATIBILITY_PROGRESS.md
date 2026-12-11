@@ -13,7 +13,7 @@ Acceptance status counts are generated from the frozen checklist inventory and t
 
 | Blocker | Status | Complete / total acceptance cases | Partial | Pending | Checklist coverage |
 |---|---:|---:|---:|---:|---:|
-| E2-01 | partial | 1/5 | 2 | 2 | 20.0% |
+| E2-01 | partial | 2/5 | 2 | 1 | 40.0% |
 | E2-02 | partial | 4/9 | 5 | 0 | 44.4% |
 | E2-03 | partial | 2/4 | 2 | 0 | 50.0% |
 | E2-04 | partial | 1/5 | 3 | 1 | 20.0% |
@@ -29,10 +29,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **28**; partial: **21**; pending: **9**; failing: **0**.
+- Passing/complete: **29**; partial: **21**; pending: **8**; failing: **0**.
 - Required evidence classes mapped: **58/58**; D: 46, S: 16, P: 15, DP: 52, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **9**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **8**; IDs: E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **651**; explicitly excluded adapter/presentation entries: **112**.
 - Frozen Pascal routine map: **181/223** records have a shared mapping or explicit scope decision; **42** still require one; **29** mapped records are partial according to the current inventory. Latest source audit matched **326/326** declaration sites. This is source-inventory evidence, not behavioral verification.
 - Frozen serialized-field source map: **87/87** field rows mapped; **55** rows link to compiled-Pascal sample files and direct byte comparisons, while 31 runtime-only rows and 1 pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).
@@ -96,8 +96,8 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Serializer suite: Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open. Focused 2026-12-02 rerun of tools/serializer-compat/verify.ps1 also exited 0 after the zero-length BoardClose/BoardOpen alias change. The 2026-12-02 BoardChange zero-length alias differential ran the serializer suite successfully; production matched 35/35 fields.
 - Runtime compatibility suite: Focused production runtime compatibility suite passed on 2026-12-01 during targeted OopFindLabel RESTART D/DP verification; tools/runtime-compat/verify.ps1 exited 0 on source revision 25956ffa005152d464d66220fb0920ece069b4be. This is not a full clean Pascal suite or E2-10 fixture rerun. Focused tools/runtime-compat/verify.ps1 also exited 0 on local source commit df49eee55a0a2af17267df39b5898081221de63d after the zero-length Data alias fix. tools/runtime-compat/verify.ps1 exited 0 on local test checkpoint cf99d2632a33c0b287c00c994e3c6370201cda2d after extending the zero-length alias trace across BoardChange.
 - Android CP437/key bridge: Passed on checkout d8ffc9ab15bc32a506fc6131f23d33916589a7e8; tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, DOS attributes/blink phases, monochrome mapping, and DOS keyboard mappings passed. No device was connected. See tools/compatibility/evidence/2026-12-08-shared-engine-platform-builds.md.
-- Android build: Checkout `0954dfb2d725ad2868e0dbde995eb155ed533c40`: assembleDebug exit 0; native ABIs arm64-v8a, x86_64; debug APK 1124510 bytes; androidTest APK task not run; device tested: no. [evidence](tools/compatibility/evidence/2026-12-09-e2-04-player-debug-prompt.md)
-- Windows build/CTest: Checkout `0954dfb2d725ad2868e0dbde995eb155ed533c40`: Release x64; build exit 0; CTest 3/3 passed; executable 147456 bytes. [evidence](tools/compatibility/evidence/2026-12-09-e2-04-player-debug-prompt.md)
+- Android build: Checkout `3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118`: assembleDebug exit 0; native ABIs arm64-v8a, x86_64; debug APK 1125294 bytes; androidTest APK task not run; device tested: no. [evidence](tools/compatibility/evidence/2026-12-11-e2-01-shared-platform-engine-sources.md)
+- Windows build/CTest: Checkout `3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118`: Release x64; build exit 0; CTest 3/3 passed; executable 147968 bytes. [evidence](tools/compatibility/evidence/2026-12-11-e2-01-shared-platform-engine-sources.md)
 
 ## Frozen source inventory
 
