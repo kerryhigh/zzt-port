@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalPath, cellPath, positionPath, bombPositionPath, wasmPath] = process.argv.slice(2);
-if (![pascalPath, cellPath, positionPath, bombPositionPath, wasmPath].every(Boolean)) {
-	throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT DRAWCEL.OUT DRAWPOS.BIN DRAWBOM.BIN oop_movement.wasm');
+const [pascalPath, cellPath, positionPath, bombPositionPath, phaseTwoMatrixPath, wasmPath] = process.argv.slice(2);
+if (![pascalPath, cellPath, positionPath, bombPositionPath, phaseTwoMatrixPath, wasmPath].every(Boolean)) {
+	throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT DRAWCEL.OUT DRAWPOS.BIN DRAWBOM.BIN DRAWPH2M.BIN oop_movement.wasm');
 }
 
 const seeds = [0, 1, 2, 3, 4, 5, 7];
@@ -237,8 +237,87 @@ const expectedCellEvents = cellRows.map((row, i) => {
     throw new Error(`Turbo Pascal DrawPlayerSurroundings bomb-phase matrix has ${bombPositionBytes.length - bombOffset} trailing byte(s) after ${bombCasesCompared} origins`);
   }
 
+  const phaseTwoBytes = fs.readFileSync(phaseTwoMatrixPath);
+  const phaseTwoPointer = instance.exports.draw_surroundings_phase2_matrix_output_ptr();
+  const phaseTwoRegionCapacity = 247;
+  const phaseTwoEventCapacity = 247;
+  const phaseTwoStride = 7 + (phaseTwoEventCapacity * 4) + (phaseTwoRegionCapacity * 2);
+  const actualPhaseTwo = new Int16Array(instance.exports.memory.buffer, phaseTwoPointer, phaseTwoStride);
+  let phaseTwoOffset = 0;
+  let phaseTwoCasesCompared = 0;
+  let phaseTwoEventsCompared = 0;
+  let phaseTwoEventFieldsCompared = 0;
+  let phaseTwoTileFieldsCompared = 0;
+  for (let x = 1; x <= 60; x++) {
+    for (let y = 1; y <= 25; y++) {
+      const caseLabel = `phase-2 origin (${x},${y})`;
+      if (phaseTwoOffset + 14 > phaseTwoBytes.length) {
+        throw new Error(`Turbo Pascal DrawPlayerSurroundings phase-2 matrix ended before ${caseLabel}; byte offset=${phaseTwoOffset}`);
+      }
+      const expectedX = phaseTwoBytes.readInt16LE(phaseTwoOffset);
+      const expectedY = phaseTwoBytes.readInt16LE(phaseTwoOffset + 2);
+      const expectedCount = phaseTwoBytes.readInt16LE(phaseTwoOffset + 4);
+      const expectedOverflow = phaseTwoBytes.readInt16LE(phaseTwoOffset + 6);
+      const expectedSeedLow = phaseTwoBytes.readInt16LE(phaseTwoOffset + 8);
+      const expectedSeedHigh = phaseTwoBytes.readInt16LE(phaseTwoOffset + 10);
+      const expectedRegionCount = phaseTwoBytes.readInt16LE(phaseTwoOffset + 12);
+      const minX = Math.max(1, x - 9);
+      const maxX = Math.min(60, x + 9);
+      const minY = Math.max(1, y - 6);
+      const maxY = Math.min(25, y + 6);
+      const regionCount = (maxX - minX + 1) * (maxY - minY + 1);
+      const rowBytes = 14 + (expectedCount * 8) + (expectedRegionCount * 4);
+      if (expectedX !== x || expectedY !== y || expectedCount < 0 || expectedCount > phaseTwoEventCapacity
+        || expectedOverflow !== 0 || expectedRegionCount !== regionCount
+        || phaseTwoOffset + rowBytes > phaseTwoBytes.length) {
+        throw new Error(`Malformed Turbo Pascal ${caseLabel} header at byte ${phaseTwoOffset}: ${[expectedX, expectedY, expectedCount, expectedOverflow, expectedSeedLow, expectedSeedHigh, expectedRegionCount]}`);
+      }
+
+      const status = instance.exports.run_draw_surroundings_phase2_matrix_check(x, y);
+      if (status !== 0) throw new Error(`Production ${caseLabel} returned ${status}`);
+      const actualHeader = Array.from(actualPhaseTwo.slice(0, 7));
+      const expectedHeader = [expectedX, expectedY, expectedCount, expectedOverflow, expectedSeedLow, expectedSeedHigh, expectedRegionCount];
+      for (let field = 0; field < expectedHeader.length; field++) {
+        if (actualHeader[field] !== expectedHeader[field]) {
+          throw new Error(`DrawPlayerSurroundings ${caseLabel} header field ${field + 1} differs: production ${actualHeader[field]}, Turbo Pascal ${expectedHeader[field]}; headers=${JSON.stringify({ production: actualHeader, pascal: expectedHeader })}`);
+        }
+      }
+      for (let field = 0; field < expectedCount * 4; field++) {
+        const expected = phaseTwoBytes.readInt16LE(phaseTwoOffset + 14 + field * 2);
+        const actual = actualPhaseTwo[7 + field];
+        if (actual !== expected) {
+          const event = Math.floor(field / 4);
+          const eventField = ['x', 'y', 'attribute', 'CP437 byte'][field % 4];
+          throw new Error(`DrawPlayerSurroundings ${caseLabel} event ${event + 1} ${eventField} differs: production ${actual}, Turbo Pascal ${expected}`);
+        }
+      }
+      const stateOffset = phaseTwoOffset + 14 + expectedCount * 8;
+      const actualStateOffset = 7 + expectedCount * 4;
+      for (let field = 0; field < expectedRegionCount * 2; field++) {
+        const expected = phaseTwoBytes.readInt16LE(stateOffset + field * 2);
+        const actual = actualPhaseTwo[actualStateOffset + field];
+        if (actual !== expected) {
+          const cellIndex = Math.floor(field / 2);
+          const stateField = field % 2 === 0 ? 'tile element' : 'tile color';
+          const tileX = minX + Math.floor(cellIndex / (maxY - minY + 1));
+          const tileY = minY + (cellIndex % (maxY - minY + 1));
+          throw new Error(`DrawPlayerSurroundings ${caseLabel} final tile (${tileX},${tileY}) ${stateField} differs: production ${actual}, Turbo Pascal ${expected}`);
+        }
+      }
+      phaseTwoEventFieldsCompared += expectedCount * 4;
+      phaseTwoTileFieldsCompared += expectedRegionCount * 2;
+      phaseTwoEventsCompared += expectedCount;
+      phaseTwoCasesCompared++;
+      phaseTwoOffset += rowBytes;
+    }
+  }
+  if (phaseTwoOffset !== phaseTwoBytes.length) {
+    throw new Error(`Turbo Pascal DrawPlayerSurroundings phase-2 matrix has ${phaseTwoBytes.length - phaseTwoOffset} trailing byte(s) after ${phaseTwoCasesCompared} origins`);
+  }
+
   console.log(`Turbo Pascal versus production DrawPlayerSurroundings: all seven centered Random(7) outcomes and final tile fields match (77/77 fields); phase 0 matches ${positionCasesCompared}/1500 origins (${positionEventsCompared} writes, ${positionFieldsCompared} fields), including clipped coordinates, attributes, and CP437 bytes; centered seed writes also match (${cellEventsCompared} writes, ${cellFieldsCompared} fields).`);
   console.log(`Phase 1 bomb-origin matrix: ${bombCasesCompared}/1500 origins match (${bombEventsCompared} ordered writes, ${bombEventsCompared * 4} event fields, ${bombDamageStateFieldCount * bombCasesCompared} player-damage/message/stat/sound state fields, ${bombFieldsCompared} total fields); controlled RandSeed changed at ${bombRandomStatesChanged} origins; tile outcomes, attributes, and CP437 bytes match.`);
+  console.log(`Phase 2 origin matrix: ${phaseTwoCasesCompared}/1500 origins match (${phaseTwoEventsCompared} ordered writes, ${phaseTwoEventFieldsCompared} event fields, ${phaseTwoTileFieldsCompared} final tile element/color fields); no random draws occurred.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

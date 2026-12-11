@@ -4851,21 +4851,25 @@ if ($DrawSurroundingsRngOnly) {
 	$cellOutput = Join-Path $stageRoot 'DRAWCEL.OUT'
 	$positionOutput = Join-Path $stageRoot 'DRAWPOS.BIN'
 	$bombPositionOutput = Join-Path $stageRoot 'DRAWBOM.BIN'
+	$phaseTwoMatrixOutput = Join-Path $stageRoot 'DRAWPH2M.BIN'
 	if (-not (Test-Path -LiteralPath $rngOutput -PathType Leaf) -or
 		-not (Test-Path -LiteralPath $cellOutput -PathType Leaf) -or
 		-not (Test-Path -LiteralPath $positionOutput -PathType Leaf) -or
-		-not (Test-Path -LiteralPath $bombPositionOutput -PathType Leaf)) {
-		throw "First direct DrawPlayerSurroundings capture did not write all four output files. See $stageRoot\DRAWRNG-CAPTURE-A.LOG."
+		-not (Test-Path -LiteralPath $bombPositionOutput -PathType Leaf) -or
+		-not (Test-Path -LiteralPath $phaseTwoMatrixOutput -PathType Leaf)) {
+		throw "First direct DrawPlayerSurroundings capture did not write all five output files. See $stageRoot\DRAWRNG-CAPTURE-A.LOG."
 	}
 	$rngFirst = [IO.File]::ReadAllBytes($rngOutput)
 	$cellFirst = [IO.File]::ReadAllBytes($cellOutput)
 	$positionFirst = [IO.File]::ReadAllBytes($positionOutput)
 	$bombPositionFirst = [IO.File]::ReadAllBytes($bombPositionOutput)
+	$phaseTwoMatrixFirst = [IO.File]::ReadAllBytes($phaseTwoMatrixOutput)
 	Invoke-DosboxSession 'DRAWRNG-CAPTURE-B' @('BIN\DRAWRNG.EXE') 'max'
 	$rngSecond = [IO.File]::ReadAllBytes($rngOutput)
 	$cellSecond = [IO.File]::ReadAllBytes($cellOutput)
 	$positionSecond = [IO.File]::ReadAllBytes($positionOutput)
 	$bombPositionSecond = [IO.File]::ReadAllBytes($bombPositionOutput)
+	$phaseTwoMatrixSecond = [IO.File]::ReadAllBytes($phaseTwoMatrixOutput)
 	$rngFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rngFirst))
 	$rngSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rngSecond))
 	$cellFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($cellFirst))
@@ -4874,8 +4878,11 @@ if ($DrawSurroundingsRngOnly) {
 	$positionSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($positionSecond))
 	$bombPositionFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bombPositionFirst))
 	$bombPositionSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bombPositionSecond))
+	$phaseTwoMatrixFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($phaseTwoMatrixFirst))
+	$phaseTwoMatrixSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($phaseTwoMatrixSecond))
 	if ($rngFirstHash -cne $rngSecondHash -or $cellFirstHash -cne $cellSecondHash -or
-		$positionFirstHash -cne $positionSecondHash -or $bombPositionFirstHash -cne $bombPositionSecondHash) {
+		$positionFirstHash -cne $positionSecondHash -or $bombPositionFirstHash -cne $bombPositionSecondHash -or
+		$phaseTwoMatrixFirstHash -cne $phaseTwoMatrixSecondHash) {
 		throw 'Repeated direct Pascal DrawPlayerSurroundings captures were not byte-identical.'
 	}
 	Push-Location $repoRoot
@@ -4887,12 +4894,13 @@ if ($DrawSurroundingsRngOnly) {
 			$cellOutput `
 			$positionOutput `
 			$bombPositionOutput `
+			$phaseTwoMatrixOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings RNG comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
-	Write-Host 'Focused DrawPlayerSurroundings RNG, phase-0 and phase-1 origin matrices, repeatability, runtime suite, and D/DP comparisons passed.'
+	Write-Host 'Focused DrawPlayerSurroundings RNG, phase-0/1/2 origin matrices, repeatability, runtime suite, and D/DP comparisons passed.'
 	return
 }
 

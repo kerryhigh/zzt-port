@@ -191,9 +191,12 @@ static int32_t draw_phase2_nonbreakable_outputs[30];
 #define DRAW_SURROUNDINGS_POSITION_OUTPUT_STRIDE (4 + (DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY * 4))
 #define DRAW_SURROUNDINGS_BOMB_DAMAGE_STATE_FIELDS 37
 #define DRAW_SURROUNDINGS_BOMB_POSITION_OUTPUT_STRIDE (8 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4) + DRAW_SURROUNDINGS_BOMB_DAMAGE_STATE_FIELDS)
+#define DRAW_SURROUNDINGS_PHASE2_REGION_CELLS 247
+#define DRAW_SURROUNDINGS_PHASE2_MATRIX_OUTPUT_STRIDE (7 + (DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY * 4) + (DRAW_SURROUNDINGS_PHASE2_REGION_CELLS * 2))
 static int16_t draw_surroundings_cell_outputs[DRAW_SURROUNDINGS_CELL_CASE_COUNT * DRAW_SURROUNDINGS_CELL_STRIDE];
 static int16_t draw_surroundings_position_outputs[DRAW_SURROUNDINGS_POSITION_OUTPUT_STRIDE];
 static int16_t draw_surroundings_bomb_position_outputs[DRAW_SURROUNDINGS_BOMB_POSITION_OUTPUT_STRIDE];
+static int16_t draw_surroundings_phase2_matrix_outputs[DRAW_SURROUNDINGS_PHASE2_MATRIX_OUTPUT_STRIDE];
 static int16_t draw_star_damage_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
 static int16_t draw_breakable_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
 static int16_t draw_phase2_breakable_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
@@ -3845,6 +3848,68 @@ int32_t run_draw_surroundings_position_check(int32_t x, int32_t y) {
 
 uint32_t draw_surroundings_position_output_ptr(void) {
 	return (uint32_t) (uintptr_t) draw_surroundings_position_outputs;
+}
+
+int32_t run_draw_surroundings_phase2_matrix_check(int32_t x, int32_t y) {
+	int16_t *out = draw_surroundings_phase2_matrix_outputs;
+	int16_t ix, iy;
+	int min_x, max_x, min_y, max_y;
+	int event_index;
+	int state_count;
+	if (x < 1 || x > ZOO_BOARD_WIDTH || y < 1 || y > ZOO_BOARD_HEIGHT) return 1;
+	reset_draw_surroundings_rng_state(0);
+	for (ix = 1; ix <= ZOO_BOARD_WIDTH; ix++) {
+		for (iy = 1; iy <= ZOO_BOARD_HEIGHT; iy++) {
+			int cell_kind = (ix * 3 + iy * 5) % 4;
+			state.board.tiles[ix][iy].element = cell_kind == 0 ? ZOO_E_BREAKABLE
+				: cell_kind == 1 ? ZOO_E_EMPTY : ZOO_E_SOLID;
+			state.board.tiles[ix][iy].color = (uint8_t) ((ix * 13 + iy * 7) % 256);
+		}
+	}
+	state.board.stats[0].x = (int16_t) x;
+	state.board.stats[0].y = (int16_t) y;
+	state.board.stats[0].under.element = state.board.tiles[x][y].element;
+	state.board.stats[0].under.color = state.board.tiles[x][y].color;
+	state.board.tiles[x][y].element = ZOO_E_PLAYER;
+	state.board.tiles[x][y].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	draw_surroundings_cell_capture_enabled = 1;
+	zoo_draw_player_surroundings(&state, (int16_t) x, (int16_t) y, 2);
+	draw_surroundings_cell_capture_enabled = 0;
+	if (draw_surroundings_cell_event_overflow
+		|| draw_surroundings_cell_event_count > DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY) return 2;
+	min_x = x - ZOO_TORCH_DX - 1;
+	max_x = x + ZOO_TORCH_DX + 1;
+	min_y = y - ZOO_TORCH_DY - 1;
+	max_y = y + ZOO_TORCH_DY + 1;
+	if (min_x < 1) min_x = 1;
+	if (max_x > ZOO_BOARD_WIDTH) max_x = ZOO_BOARD_WIDTH;
+	if (min_y < 1) min_y = 1;
+	if (max_y > ZOO_BOARD_HEIGHT) max_y = ZOO_BOARD_HEIGHT;
+	state_count = (max_x - min_x + 1) * (max_y - min_y + 1);
+	*out++ = (int16_t) x;
+	*out++ = (int16_t) y;
+	*out++ = (int16_t) draw_surroundings_cell_event_count;
+	*out++ = (int16_t) draw_surroundings_cell_event_overflow;
+	*out++ = (int16_t) (state.random_seed & 0xFFFFu);
+	*out++ = (int16_t) (state.random_seed >> 16);
+	*out++ = (int16_t) state_count;
+	for (event_index = 0; event_index < draw_surroundings_cell_event_count; event_index++) {
+		int event_offset = event_index * 4;
+		int field;
+		for (field = 0; field < 4; field++)
+			*out++ = draw_surroundings_cell_events[event_offset + field];
+	}
+	for (ix = (int16_t) min_x; ix <= max_x; ix++) {
+		for (iy = (int16_t) min_y; iy <= max_y; iy++) {
+			*out++ = state.board.tiles[ix][iy].element;
+			*out++ = state.board.tiles[ix][iy].color;
+		}
+	}
+	return 0;
+}
+
+uint32_t draw_surroundings_phase2_matrix_output_ptr(void) {
+	return (uint32_t) (uintptr_t) draw_surroundings_phase2_matrix_outputs;
 }
 
 int32_t run_draw_surroundings_bomb_position_check(int32_t x, int32_t y) {
