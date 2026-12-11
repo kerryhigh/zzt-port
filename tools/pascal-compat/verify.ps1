@@ -2796,6 +2796,18 @@ end;
         }
         $middleAliasFirstCopy = Join-Path $stageRoot 'EDTMID-A.OUT'
         Copy-Item -LiteralPath $middleAliasFirstOutput -Destination $middleAliasFirstCopy -Force
+        $splitEdgeFirstOutput = Join-Path $statStageRoot 'EDTEDGE.OUT'
+        if (-not (Test-Path -LiteralPath $splitEdgeFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit split-edge probe did not write EDTEDGE.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $splitEdgeFirstCopy = Join-Path $stageRoot 'EDTEDGE-A.OUT'
+        Copy-Item -LiteralPath $splitEdgeFirstOutput -Destination $splitEdgeFirstCopy -Force
+        $splitEdgeTraceFirstOutput = Join-Path $statStageRoot 'EDGEDKEY.OUT'
+        if (-not (Test-Path -LiteralPath $splitEdgeTraceFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit split-edge key trace did not write EDGEDKEY.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $splitEdgeTraceFirstCopy = Join-Path $stageRoot 'EDGEDKEY-A.OUT'
+        Copy-Item -LiteralPath $splitEdgeTraceFirstOutput -Destination $splitEdgeTraceFirstCopy -Force
     }
     Invoke-DosboxSession ($probeName + '-RUN-B') @("BIN\$probeName.EXE") 'max' $statStageRoot
     $secondOutput = Join-Path $statStageRoot ($probeName + '.OUT')
@@ -3001,6 +3013,48 @@ end;
         }
         Copy-Item -LiteralPath $middleAliasSecondOutput -Destination (Join-Path $stageRoot 'EDTMID.OUT') -Force
         Write-Host "Direct Pascal TextWindowEdit middle-line split/alias captures repeated identically: SHA-256 $middleAliasSecondHash."
+
+        $splitEdgeSecondOutput = Join-Path $statStageRoot 'EDTEDGE.OUT'
+        if (-not (Test-Path -LiteralPath $splitEdgeSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit split-edge capture did not write EDTEDGE.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $splitEdgeFirstHash = (Get-FileHash -LiteralPath $splitEdgeFirstCopy -Algorithm SHA256).Hash
+        $splitEdgeSecondHash = (Get-FileHash -LiteralPath $splitEdgeSecondOutput -Algorithm SHA256).Hash
+        if ($splitEdgeFirstHash -ne $splitEdgeSecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit split-edge captures differ: $splitEdgeFirstHash versus $splitEdgeSecondHash."
+        }
+        $splitEdgeOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTEDGE.OUT'
+        if (Test-Path -LiteralPath $splitEdgeOracleOutput -PathType Leaf) {
+            $splitEdgeDirectText = [regex]::Replace([IO.File]::ReadAllText($splitEdgeSecondOutput), "`r`n?", "`n")
+            $splitEdgeOracleText = [regex]::Replace([IO.File]::ReadAllText($splitEdgeOracleOutput), "`r`n?", "`n")
+            if ($splitEdgeDirectText -cne $splitEdgeOracleText) {
+                $splitEdgeOracleHash = (Get-FileHash -LiteralPath $splitEdgeOracleOutput -Algorithm SHA256).Hash
+                throw "Direct Pascal TextWindowEdit split-edge output differs from its pinned oracle after DOS text line-ending normalization: $splitEdgeSecondHash versus $splitEdgeOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $splitEdgeSecondOutput -Destination (Join-Path $stageRoot 'EDTEDGE.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit split-edge captures repeated identically: SHA-256 $splitEdgeSecondHash."
+
+        $splitEdgeTraceSecondOutput = Join-Path $statStageRoot 'EDGEDKEY.OUT'
+        if (-not (Test-Path -LiteralPath $splitEdgeTraceSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit split-edge key trace did not write EDGEDKEY.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $splitEdgeTraceFirstHash = (Get-FileHash -LiteralPath $splitEdgeTraceFirstCopy -Algorithm SHA256).Hash
+        $splitEdgeTraceSecondHash = (Get-FileHash -LiteralPath $splitEdgeTraceSecondOutput -Algorithm SHA256).Hash
+        if ($splitEdgeTraceFirstHash -ne $splitEdgeTraceSecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit split-edge key traces differ: $splitEdgeTraceFirstHash versus $splitEdgeTraceSecondHash."
+        }
+        $splitEdgeTraceOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDGEDKEY.OUT'
+        if (Test-Path -LiteralPath $splitEdgeTraceOracleOutput -PathType Leaf) {
+            $splitEdgeTraceDirectText = [regex]::Replace([IO.File]::ReadAllText($splitEdgeTraceSecondOutput), "`r`n?", "`n")
+            $splitEdgeTraceOracleText = [regex]::Replace([IO.File]::ReadAllText($splitEdgeTraceOracleOutput), "`r`n?", "`n")
+            if ($splitEdgeTraceDirectText -cne $splitEdgeTraceOracleText) {
+                $splitEdgeTraceOracleHash = (Get-FileHash -LiteralPath $splitEdgeTraceOracleOutput -Algorithm SHA256).Hash
+                throw "Direct Pascal TextWindowEdit split-edge key trace differs from its pinned oracle after DOS text line-ending normalization: $splitEdgeTraceSecondHash versus $splitEdgeTraceOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $splitEdgeTraceSecondOutput -Destination (Join-Path $stageRoot 'EDGEDKEY.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit split-edge key traces repeated identically: SHA-256 $splitEdgeTraceSecondHash."
     }
     $stageOutput = Join-Path $stageRoot ($probeName + '.OUT')
     Copy-Item -LiteralPath $secondOutput -Destination $stageOutput -Force

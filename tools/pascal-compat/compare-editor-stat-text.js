@@ -114,6 +114,43 @@ if (pascal.length !== expectedPascal.length || pascal.some((value, index) => val
       throw new Error(`Pascal/shared TextWindowEdit middle split first divergence at field ${middleAliasDifference + 1}: Pascal ${directMiddleAlias[middleAliasDifference]}, production ${productionMiddleAlias[middleAliasDifference]}`);
     }
     console.log(`Direct Turbo Pascal/shared TextWindowEdit middle-line split: ${directMiddleAlias.length}/${directMiddleAlias.length} shifted allocation-identity and line-byte fields match.`);
+
+    const splitEdgePath = path.join(path.dirname(pascalPath), 'EDTEDGE.OUT');
+    const splitEdgeLines = fs.readFileSync(splitEdgePath, 'ascii').trim().split(/\r?\n/);
+    const expectedSplitEdges = [
+      [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 5, 65, 66, 67, 68, 69],
+      [2, 1, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0]
+    ];
+    if (splitEdgeLines.length !== expectedSplitEdges.length) {
+      throw new Error(`Direct Pascal TextWindowEdit split-edge output has ${splitEdgeLines.length} rows; expected ${expectedSplitEdges.length}`);
+    }
+    const directSplitEdges = splitEdgeLines.flatMap((line, row) => {
+      const values = line.trim().split(/\s+/).map(Number);
+      if (values.length !== expectedSplitEdges[row].length
+          || values.some((value, index) => value !== expectedSplitEdges[row][index])) {
+        throw new Error(`Direct Pascal TextWindowEdit split-edge case ${row + 1} differs: ${values.join(',')}`);
+      }
+      return values;
+    });
+    const splitEdgeResult = exports.run_text_window_edit_split_edge_checks();
+    if (splitEdgeResult !== 0) {
+      throw new Error(`Shared TextWindowEdit split-edge check returned ${splitEdgeResult}`);
+    }
+    const splitEdgePointer = exports.text_window_edit_split_edge_output_ptr();
+    const productionSplitEdges = Array.from(new Int16Array(
+      exports.memory.buffer,
+      splitEdgePointer,
+      directSplitEdges.length
+    ));
+    const splitEdgeDifference = directSplitEdges.findIndex(
+      (value, index) => value !== productionSplitEdges[index]
+    );
+    if (splitEdgeDifference >= 0) {
+      const row = Math.floor(splitEdgeDifference / expectedSplitEdges[0].length) + 1;
+      const field = splitEdgeDifference % expectedSplitEdges[0].length + 1;
+      throw new Error(`Pascal/shared TextWindowEdit split-edge first divergence at case ${row}, field ${field}: Pascal ${directSplitEdges[splitEdgeDifference]}, production ${productionSplitEdges[splitEdgeDifference]}`);
+    }
+    console.log(`Direct Turbo Pascal/shared TextWindowEdit split at line start/end: ${directSplitEdges.length}/${directSplitEdges.length} final alias and content fields match; Escape removes the empty trailing end-split line.`);
   }
 })().catch((error) => {
   console.error(error);

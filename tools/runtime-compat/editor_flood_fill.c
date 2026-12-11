@@ -174,6 +174,7 @@ static int16_t text_window_edit_outputs[9];
 static int16_t text_window_edit_branch_outputs[9];
 static int16_t text_window_edit_alias_outputs[14];
 static int16_t text_window_edit_middle_alias_outputs[28];
+static int16_t text_window_edit_split_edge_outputs[34];
 #define TEXT_WINDOW_EDIT_TRACE_STEPS 23
 #define TEXT_WINDOW_EDIT_TRACE_LINES 4
 #define TEXT_WINDOW_EDIT_TRACE_LINE_BYTES 50
@@ -1217,6 +1218,67 @@ int32_t run_text_window_edit_middle_alias_checks(void) {
 	return 0;
 }
 
+static int32_t run_text_window_edit_split_edge_case(int16_t scenario, int16_t *output) {
+	static const uint8_t start_keys[] = {
+		ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_ESCAPE
+	};
+	static const uint8_t end_keys[] = {
+		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT,
+		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT,
+		ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_ESCAPE
+	};
+	const uint8_t *keys = scenario == 1 ? start_keys : end_keys;
+	size_t key_count = scenario == 1 ? sizeof(start_keys) : sizeof(end_keys);
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	char *retained_record;
+	char *first_record, *second_record;
+	int16_t offset = 0;
+
+	if (scenario != 1 && scenario != 2) return 1;
+	clear_state();
+	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	game.board.data_heap = (char *) editor_board_data_heap;
+	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
+	game.board.data_heap_used = 0;
+	zoo_window_append_pascal(&game, &window, "ABCDE");
+	if (window.line_count != 1 || window.pascal_heap_line_records == NULL
+			|| window.pascal_heap_line_records[0] == NULL) return 2;
+	retained_record = window.pascal_heap_line_records[0];
+	if (!zoo_window_edit_begin(&game, &window, &edit, 50, 18)) return 3;
+	for (size_t i = 0; i < key_count; i++) {
+		bool active = zoo_window_edit_key(&game, &window, &edit, keys[i]);
+		if (active != (i + 1 < key_count)) return (int32_t) i + 4;
+	}
+	first_record = window.line_count >= 1 ? window.pascal_heap_line_records[0] : NULL;
+	second_record = window.line_count >= 2 ? window.pascal_heap_line_records[1] : NULL;
+	output[offset++] = scenario;
+	output[offset++] = window.line_count;
+	output[offset++] = first_record == retained_record;
+	output[offset++] = second_record == retained_record;
+	output[offset++] = first_record != second_record;
+	for (int16_t line = 0; line < 2; line++) {
+		uint8_t length = line < window.line_count ? zoo_window_line_length_at(&window, line) : 0;
+		output[offset++] = length;
+		for (int16_t column = 0; column < 5; column++) {
+			output[offset++] = column < length ? (uint8_t) window.lines[line][column] : 0;
+		}
+	}
+	if (offset != 17) return 13;
+	zoo_window_close(&window);
+	return 0;
+}
+
+int32_t run_text_window_edit_split_edge_checks(void) {
+	int32_t result;
+	memset(text_window_edit_split_edge_outputs, 0, sizeof(text_window_edit_split_edge_outputs));
+	result = run_text_window_edit_split_edge_case(1, text_window_edit_split_edge_outputs);
+	if (result != 0) return result;
+	result = run_text_window_edit_split_edge_case(2, text_window_edit_split_edge_outputs + 17);
+	if (result != 0) return result + 40;
+	return 0;
+}
+
 uint32_t text_window_edit_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_outputs;
 }
@@ -1231,6 +1293,10 @@ uint32_t text_window_edit_alias_output_ptr(void) {
 
 uint32_t text_window_edit_middle_alias_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_middle_alias_outputs;
+}
+
+uint32_t text_window_edit_split_edge_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_split_edge_outputs;
 }
 
 uint32_t text_window_edit_branch_trace_output_ptr(void) {

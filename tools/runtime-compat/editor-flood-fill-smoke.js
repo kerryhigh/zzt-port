@@ -148,6 +148,19 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (middleAlias.some((value, index) => value !== expectedMiddleAlias[index])) {
     throw new Error('Shared TextWindowEdit middle-line split/alias state differs: ' + middleAlias.join(','));
   }
+  const splitEdgeResult = instance.exports.run_text_window_edit_split_edge_checks();
+  if (splitEdgeResult !== 0) {
+    throw new Error('Shared TextWindowEdit split-edge production check failed: ' + splitEdgeResult);
+  }
+  const splitEdgePointer = instance.exports.text_window_edit_split_edge_output_ptr();
+  const splitEdge = Array.from(new Int16Array(instance.exports.memory.buffer, splitEdgePointer, 34));
+  const expectedSplitEdge = [
+    1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 5, 65, 66, 67, 68, 69,
+    2, 1, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0
+  ];
+  if (splitEdge.some((value, index) => value !== expectedSplitEdge[index])) {
+    throw new Error('Shared TextWindowEdit split-edge state differs: ' + splitEdge.join(','));
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);

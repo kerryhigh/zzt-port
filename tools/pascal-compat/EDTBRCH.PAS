@@ -128,6 +128,58 @@ begin
 	Close(outputFile);
 	TextWindowFree(textWindowLimitState);
 end;
+procedure CaptureTextWindowEditSplitEdgeCase(edgeCase: integer; var outputFile: text);
+var
+	retainedLine, firstLine, secondLine: PTextWindowLine;
+	traceFile: text;
+	tape: string;
+	i: integer;
+begin
+	TextWindowInitState(textWindowLimitState);
+	TextWindowAppend(textWindowLimitState, 'ABCDE');
+	retainedLine := PTextWindowLine(textWindowLimitState.Lines[1]);
+	tape := '';
+	if edgeCase = 2 then
+		for i := 1 to 5 do tape := tape + KEY_RIGHT;
+	tape := tape + KEY_ENTER + KEY_ESCAPE;
+	TextWindowEditProbeReset;
+	InputProbeSetEditorTape(tape);
+	TextWindowEdit(textWindowLimitState);
+	TextWindowEditProbeEnabled := false;
+	firstLine := nil;
+	secondLine := nil;
+	if textWindowLimitState.LineCount >= 1 then
+		firstLine := PTextWindowLine(textWindowLimitState.Lines[1]);
+	if textWindowLimitState.LineCount >= 2 then
+		secondLine := PTextWindowLine(textWindowLimitState.Lines[2]);
+	Write(outputFile, edgeCase, ' ', textWindowLimitState.LineCount, ' ',
+		Ord(firstLine = retainedLine), ' ', Ord(secondLine = retainedLine), ' ',
+		Ord(firstLine <> secondLine), ' ');
+	Write(outputFile, TextWindowAliasLength(firstLine));
+	for i := 1 to 5 do Write(outputFile, ' ', TextWindowAliasByte(firstLine, i));
+	Write(outputFile, ' ', TextWindowAliasLength(secondLine));
+	for i := 1 to 5 do Write(outputFile, ' ', TextWindowAliasByte(secondLine, i));
+	WriteLn(outputFile);
+	Assign(traceFile, 'EDGEDKEY.OUT');
+	if edgeCase = 1 then Rewrite(traceFile) else Append(traceFile);
+	WriteLn(traceFile, edgeCase, ' ', TextWindowEditProbeCount);
+	for i := 1 to TextWindowEditProbeCount do
+		WriteLn(traceFile, edgeCase, ' ', TextWindowEditProbeData[i].Key, ' ',
+			TextWindowEditProbeData[i].CharPos, ' ', TextWindowEditProbeData[i].LinePos, ' ',
+			TextWindowEditProbeData[i].LineCount);
+	Close(traceFile);
+	TextWindowFree(textWindowLimitState);
+end;
+procedure CaptureTextWindowEditSplitEdges;
+var
+	outputFile: text;
+begin
+	Assign(outputFile, 'EDTEDGE.OUT');
+	Rewrite(outputFile);
+	CaptureTextWindowEditSplitEdgeCase(1, outputFile);
+	CaptureTextWindowEditSplitEdgeCase(2, outputFile);
+	Close(outputFile);
+end;
 procedure CaptureTextWindowLimitCase(initialLines: integer; var outputFile: text);
 var
 	i: integer;
@@ -340,6 +392,7 @@ begin
 	CaptureTextWindowEditKeyCheckpoints;
 	CaptureTextWindowEditAlias;
 	CaptureTextWindowEditMiddleAlias;
+	CaptureTextWindowEditSplitEdges;
 	CaptureTextWindowEditLimits;
 	CaptureTextWindowCharLimits;
 	CaptureTextWindowEmptyEscape;
