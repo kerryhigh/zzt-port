@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalPath, cellPath, positionPath, wasmPath] = process.argv.slice(2);
-if (!pascalPath || !cellPath || !positionPath || !wasmPath) {
-  throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT DRAWCEL.OUT DRAWPOS.BIN oop_movement.wasm');
+const [pascalPath, cellPath, positionPath, bombPositionPath, wasmPath] = process.argv.slice(2);
+if (![pascalPath, cellPath, positionPath, bombPositionPath, wasmPath].every(Boolean)) {
+	throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT DRAWCEL.OUT DRAWPOS.BIN DRAWBOM.BIN oop_movement.wasm');
 }
 
 const seeds = [0, 1, 2, 3, 4, 5, 7];
@@ -148,7 +148,66 @@ const expectedCellEvents = cellRows.map((row, i) => {
     throw new Error(`Turbo Pascal DrawPlayerSurroundings position matrix has ${positionBytes.length - positionOffset} trailing byte(s) after ${positionCasesCompared} origins`);
   }
 
-  console.log(`Turbo Pascal versus production DrawPlayerSurroundings: all seven Random(7) outcomes and final tile fields match (77/77 fields); the ${positionCasesCompared}-origin ordered cell-write matrix matches (${positionEventsCompared} writes, ${positionEventsCompared * 4} event fields plus ${positionCasesCompared * 4} origin-header fields = ${positionFieldsCompared} total fields), including clipped coordinates, attributes, and CP437 bytes; centered seed writes also match (${cellEventsCompared} writes, ${cellFieldsCompared} fields).`);
+  const bombPositionBytes = fs.readFileSync(bombPositionPath);
+  const bombPositionPointer = instance.exports.draw_surroundings_bomb_position_output_ptr();
+  const bombPositionEventCapacity = 512;
+  const bombPositionStride = 8 + (bombPositionEventCapacity * 4);
+  const actualBombPosition = new Int16Array(instance.exports.memory.buffer, bombPositionPointer, bombPositionStride);
+  let bombOffset = 0;
+  let bombCasesCompared = 0;
+  let bombEventsCompared = 0;
+  let bombFieldsCompared = 0;
+  let bombRandomStatesChanged = 0;
+  for (let x = 1; x <= 60; x++) {
+    for (let y = 1; y <= 25; y++) {
+      const caseLabel = `phase-1 origin (${x},${y})`;
+      if (bombOffset + 16 > bombPositionBytes.length) {
+        throw new Error(`Turbo Pascal DrawPlayerSurroundings bomb-phase matrix ended before ${caseLabel}; byte offset=${bombOffset}`);
+      }
+      const expectedHeader = [];
+      for (let field = 0; field < 8; field++) expectedHeader.push(bombPositionBytes.readInt16LE(bombOffset + field * 2));
+      const [expectedX, expectedY, expectedCount, expectedOverflow] = expectedHeader;
+      if (expectedX !== x || expectedY !== y || expectedCount < 0 || expectedCount > bombPositionEventCapacity
+        || expectedOverflow !== 0 || bombOffset + 16 + (expectedCount * 8) > bombPositionBytes.length) {
+        throw new Error(`Malformed Turbo Pascal DrawPlayerSurroundings ${caseLabel} header at byte ${bombOffset}: ${expectedHeader}`);
+      }
+
+      const status = instance.exports.run_draw_surroundings_bomb_position_check(x, y);
+      if (status !== 0) throw new Error(`Production DrawPlayerSurroundings ${caseLabel} returned ${status}`);
+      for (let field = 0; field < 8; field++) {
+        const actual = actualBombPosition[field];
+        const expectedValue = expectedHeader[field];
+        if (actual !== expectedValue) {
+          const names = ['x', 'y', 'write count', 'overflow', 'RandSeed low', 'RandSeed high', 'empty-tile element', 'empty-tile attribute'];
+          throw new Error(`DrawPlayerSurroundings ${caseLabel} ${names[field]} differs: production ${actual}, Turbo Pascal ${expectedValue}`);
+        }
+        bombFieldsCompared++;
+      }
+      if (expectedHeader[4] !== 0 || expectedHeader[5] !== 0) bombRandomStatesChanged++;
+      for (let field = 0; field < expectedCount * 4; field++) {
+        const expectedValue = bombPositionBytes.readInt16LE(bombOffset + 16 + field * 2);
+        const actual = actualBombPosition[8 + field];
+        if (actual !== expectedValue) {
+          const event = Math.floor(field / 4);
+          const cellField = ['x', 'y', 'attribute', 'CP437 byte'][field % 4];
+          throw new Error(`DrawPlayerSurroundings ${caseLabel} event ${event + 1} ${cellField} differs: production ${actual}, Turbo Pascal ${expectedValue}`);
+        }
+        if (field % 4 === 0 && (actual < 0 || actual >= 60)) throw new Error(`Out-of-range production column ${actual} in ${caseLabel}`);
+        if (field % 4 === 1 && (actual < 0 || actual >= 25)) throw new Error(`Out-of-range production row ${actual} in ${caseLabel}`);
+        if (field % 4 >= 2 && (actual < 0 || actual > 255)) throw new Error(`Out-of-range production byte ${actual} in ${caseLabel}`);
+        bombFieldsCompared++;
+      }
+      bombEventsCompared += expectedCount;
+      bombCasesCompared++;
+      bombOffset += 16 + expectedCount * 8;
+    }
+  }
+  if (bombOffset !== bombPositionBytes.length) {
+    throw new Error(`Turbo Pascal DrawPlayerSurroundings bomb-phase matrix has ${bombPositionBytes.length - bombOffset} trailing byte(s) after ${bombCasesCompared} origins`);
+  }
+
+  console.log(`Turbo Pascal versus production DrawPlayerSurroundings: all seven centered Random(7) outcomes and final tile fields match (77/77 fields); phase 0 matches ${positionCasesCompared}/1500 origins (${positionEventsCompared} writes, ${positionFieldsCompared} fields), including clipped coordinates, attributes, and CP437 bytes; centered seed writes also match (${cellEventsCompared} writes, ${cellFieldsCompared} fields).`);
+  console.log(`Phase 1 bomb-origin matrix: ${bombCasesCompared}/1500 origins match (${bombEventsCompared} ordered writes, ${bombEventsCompared * 4} event fields, ${bombFieldsCompared} total fields); controlled RandSeed changed at ${bombRandomStatesChanged} origins; tile outcomes, attributes, and CP437 bytes match.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

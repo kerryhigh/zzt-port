@@ -49,6 +49,7 @@ var
 	positionX, positionY, eventIndex: integer;
 	initialSeed: longint;
 	previewDraw: integer;
+	bombPositionOutput: file of integer;
 
 procedure WritePositionInteger(value: integer);
 var
@@ -56,6 +57,14 @@ var
 begin
 	recordValue := value;
 	Write(positionOutput, recordValue);
+end;
+
+procedure WriteBombPositionInteger(value: integer);
+var
+	recordValue: integer;
+begin
+	recordValue := value;
+	Write(bombPositionOutput, recordValue);
 end;
 
 procedure SetupBoard;
@@ -91,6 +100,8 @@ begin
 	Rewrite(cellOutput);
 	Assign(positionOutput, 'DRAWPOS.BIN');
 	Rewrite(positionOutput);
+	Assign(bombPositionOutput, 'DRAWBOM.BIN');
+	Rewrite(bombPositionOutput);
 	for caseIndex := 1 to 7 do begin
 		SetupBoard;
 		initialSeed := Seeds[caseIndex];
@@ -141,9 +152,42 @@ begin
 					WritePositionInteger(Character);
 				end;
 		end;
+	for positionX := 1 to BOARD_WIDTH do
+		for positionY := 1 to BOARD_HEIGHT do begin
+			SetupBoard;
+			Board.Tiles[30][12].Element := E_SOLID;
+			Board.Tiles[30][12].Color := $17;
+			Board.Stats[0].X := positionX;
+			Board.Stats[0].Y := positionY;
+			Board.Tiles[positionX][positionY].Element := E_PLAYER;
+			Board.Tiles[positionX][positionY].Color := ElementDefs[E_PLAYER].Color;
+			World.Info.Health := 100;
+			RandSeed := 0;
+			cellWriteCount := 0;
+			cellWriteOverflow := false;
+			cellCaptureEnabled := true;
+			DrawPlayerSurroundings(positionX, positionY, 1);
+			cellCaptureEnabled := false;
+			WriteBombPositionInteger(positionX);
+			WriteBombPositionInteger(positionY);
+			WriteBombPositionInteger(cellWriteCount);
+			WriteBombPositionInteger(Ord(cellWriteOverflow));
+			WriteBombPositionInteger(RandSeed and $FFFF);
+			WriteBombPositionInteger((RandSeed shr 16) and $FFFF);
+			WriteBombPositionInteger(Board.Tiles[31][12].Element);
+			WriteBombPositionInteger(Board.Tiles[31][12].Color);
+			for eventIndex := 1 to cellWriteCount do
+				with cellWriteEvents[eventIndex] do begin
+					WriteBombPositionInteger(X);
+					WriteBombPositionInteger(Y);
+					WriteBombPositionInteger(Color);
+					WriteBombPositionInteger(Character);
+				end;
+		end;
 	Close(output);
 	Close(cellOutput);
 	Close(positionOutput);
+	Close(bombPositionOutput);
 	WorldUnload;
 	Dispose(IoTmpBuf);
 end.
