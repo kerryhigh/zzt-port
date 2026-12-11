@@ -16,6 +16,10 @@ The initial comparison found six genuine signed-width discrepancies in the C mac
 
 This maps the two existing source-routine records for the captured helper cases. It adds no top-level acceptance ID, integrated replay fixture, clean-suite credit, or blocker closure. E2-03-AC001 remains partial and Engine 2.0 remains open. The selected vectors are not an exhaustive enumeration of every `Integer` input pair, nor do they close every caller or malformed-state route.
 
+## Published source checkpoint
+
+The tested worktree was committed locally as `fd97bb0bcc1af3b2d4d72edf50fdb859a8700f4d` (tree `eff435fe6ecb4c2202be3290d1e4524bb6152986`) and published through the connected GitHub integration as [`8a8217d9dd4f3c7397a1d50b54ed1b9fcf73030a`](https://github.com/kerryhigh/zzt-port/commit/8a8217d9dd4f3c7397a1d50b54ed1b9fcf73030a), with the same tree and the mapped remote parent. The remote `main` ref, progress report, evidence, and raw Pascal capture were fetched and their commit/tree/blob identifiers verified.
+
 ## Evidence
 
 | Evidence | Result |

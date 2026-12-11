@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-11 — `GAME.PAS::Signum and Difference signed 16-bit helper semantics`; Two fresh direct Turbo Pascal captures repeated byte-identically; D/DP 13/13 values passed after fixing six discovered wrap mismatches; the shared runtime suite passed. The Windows x64 build/CTest passed 3/3 and Android assembleDebug passed for arm64-v8a/x86_64; device smoke was not run. Existing malformed-state caller routes and full Engine 2.0 gates remain open; source `9f919f809bc3a628211eb25c72b7411e9cc211fd plus recorded worktree changes`; [evidence](tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md)  
+**Most recent focused engine verification:** 2026-12-11 — `GAME.PAS::Signum and Difference signed 16-bit helper semantics`; Two fresh direct Turbo Pascal captures repeated byte-identically; D/DP 13/13 values passed after fixing six discovered wrap mismatches; the shared runtime suite passed. The Windows x64 build/CTest passed 3/3 and Android assembleDebug passed for arm64-v8a/x86_64; device smoke was not run. Existing malformed-state caller routes and full Engine 2.0 gates remain open; source `9f919f809bc3a628211eb25c72b7411e9cc211fd plus recorded worktree changes`; published [commit `8a8217d9dd4f3c7397a1d50b54ed1b9fcf73030a`](https://github.com/kerryhigh/zzt-port/commit/8a8217d9dd4f3c7397a1d50b54ed1b9fcf73030a); [evidence](tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md)  
 **Last full regression-suite run:** 2026-12-08 — source `41d1afed344bc18a43d9c5fe084ab2f11b729c17` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-27` (acceptance scope frozen 2026-12-04; source-inventory updates 2026-11-30, 2026-12-08, 2026-12-09, 2026-12-11; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -524,7 +524,7 @@ Total unclassified source inventory entries: **640**; explicitly excluded: **112
 ### Current development attempt
 
 - Focused E2-03 case `2026-12-11-e2-03-integer-wrap-helpers`: 13/13 selected route; 13/13 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
-- Source `9f919f809bc3a628211eb25c72b7411e9cc211fd` (tree `dec68c545e095ed3734a6f3b4df71d13562fe92a`); publication pending: not recorded. This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Source `9f919f809bc3a628211eb25c72b7411e9cc211fd` (tree `dec68c545e095ed3734a6f3b4df71d13562fe92a`); published source checkpoint [`8a8217d9dd4f3c7397a1d50b54ed1b9fcf73030a`](https://github.com/kerryhigh/zzt-port/commit/8a8217d9dd4f3c7397a1d50b54ed1b9fcf73030a). This supplemental route does not alter clean-suite totals or close an acceptance case.
 - Toolchain: TP 5.5 (TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909); DOSBox-X not recorded; Android NDK/Clang not recorded; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in the linked focused evidence.
 - Evidence: [`tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md`](tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md).
 
