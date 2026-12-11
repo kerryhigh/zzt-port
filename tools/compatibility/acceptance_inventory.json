@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-27",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-28",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10808,12 +10808,30 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:39",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:147"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_mem_getc",
+          "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_mem_putc",
+          "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_mem_read",
+          "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_mem_write",
+          "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_mem_skip",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_board_read_internal",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_board_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENC.PAS",
+          "tools/pascal-compat/compare-pascal-boardenc.js",
+          "tools/pascal-compat/BRDALI.PAS",
+          "tools/pascal-compat/compare-pascal-brd-alias.js",
+          "tools/compatibility/evidence/2026-11-25-e2-02-pascal-boardclose-binary.md",
+          "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
+        ],
+        "oracle_output": [
+          "BOARDENC.BRD: 289-byte Pascal payload, SHA-256 e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "BOARDENC.ZZT: 25,928-byte Pascal world save, SHA-256 5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa"
+        ],
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial source map reuses direct compiled-Pascal BoardClose/WorldSave and BoardOpen probes plus their existing production byte/state differentials. The Pascal cursor-advance helper runs in these real routines; shared production uses bounded buffer cursor and byte-pointer increments. Full serialized outputs and selected alias/prefix routes match. No new probe was run; far-segment/offset wrap and invalid-pointer behavior are not separately verified.",
+        "scope_status": "shared_engine_mapping_verified_partial_for_captured_paths"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDATTACK",
@@ -66794,6 +66812,27 @@
     "fields_total": 13,
     "oracle_output_sha256": "bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1",
     "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false  },
+  "source_inventory_mapping_correction_21": {
+    "revision": "engine-2.0-initial-freeze-correction-28",
+    "previous_revision": "engine-2.0-initial-freeze-correction-27",
+    "date": "2026-12-11",
+    "reason": "Source review maps the frozen GAME.PAS AdvancePointer routine to the shared bounded buffer cursor and pointer increments already exercised by compiled-Pascal BoardClose/BoardOpen probes. Existing D/DP byte/state evidence is reused; acceptance cases and release scope remain frozen.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped": [
+      "E2-03-ROUTINE-GAME-ADVANCEPOINTER"
+    ],
+    "new_direct_pascal_sessions": 0,
+    "new_direct_differential_comparisons": 0,
+    "reused_evidence": [
+      "tools/compatibility/evidence/2026-11-25-e2-02-pascal-boardclose-binary.md",
+      "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-advancepointer-source-mapping.md",
     "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
