@@ -10483,6 +10483,107 @@
       "differential_comparisons_passed": 1,
       "runtime_suite_exit_code": 0,
       "published_revision": "1a7b5dfc5aff3d712a7705f9cb81d5ba2adcdc03"
+    },
+    {
+      "id": "2026-12-11-e2-03-unpaused-player-abort-continuation",
+      "date": "2026-12-11",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001"
+      ],
+      "routine": "Unpaused ElementPlayerTick end-play confirmation continuation through GamePlayLoop",
+      "detail": "Direct Pascal GamePlayLoop and shared zoo_tick matched the accepted Q/Yes route in 24/24 named final-state fields; TorchTicks continued from 2 to 1. AC001 remains partial.",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "c1eae8c35a2b7e10a75d705f22d7cdb2ee6b43b6",
+      "source_tree_sha": "ee052742cc138dbe71458fc486683fff8a86311b",
+      "source_parent": "e4e8a39ef05d8c037eb1ec91af3eac53f10c0f2d",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "e38fa021b5ea0b7b1ebb3f728c9b6cb1e9d24085",
+      "published_tree_sha": "ee052742cc138dbe71458fc486683fff8a86311b",
+      "published_parent": "fd8efc89ef271f4670ddb44bef803ab2b8b901ae",
+      "published_checkpoint_verified": true,
+      "publication_status": "The GitHub integration published the exact local tree on kerryhigh/zzt-port main. The new remote commit, parent, main ref, and matching full tree SHA were read back through the integration.",
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 24,
+      "fields_total": 24,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "fresh_session_repeatability_pairs": 0,
+      "direct_pascal_raw_output_bytes": 55,
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_exit_code": 0,
+      "production_wasm_bytes": 180528,
+      "production_wasm_sha256": "C6CF402AEBEAB6A3E132D1C6576715DEAF3F8BD3DB2F843C93A6B5A46CEB4187",
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "new_integrated_fixtures": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": 0,
+      "blocker_closed": false,
+      "acceptance_inventory_case_count": 58,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "acceptance_inventory_changes": [],
+      "final_state_comparisons": 1,
+      "final_state_fields_matched": 24,
+      "final_state_fields_total": 24,
+      "oracle_outputs": [
+        {
+          "path": "tools/pascal-compat/oracle-outputs/ABORTUP.OUT",
+          "bytes": 55,
+          "sha256": "A4B9EB2826DABC46B2BBC51E89C11D26E8C4A81DC5D916D7274371983C6051FE",
+          "git_blob_sha": "1bc6390bfbd99b63e5b5dcb02726eea39bc0721f"
+        }
+      ],
+      "source_hashes": {
+        "untouched_pascal_game_pas": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "untouched_pascal_elements_pas": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "pascal_probe_abortup_pas": "611C4171D7199BC4EEC4658036E4AF2B02AE3C77757794D8EAFC063A55F5CA35",
+        "pascal_companion_abortin_pas": "7F6F8F59E880ECA61589736947A2307042DF30617C02387C866C312705F42DDD",
+        "production_zoo_elements_c": "E6DA99DBA746390EBA44CA5F446ACEB2D1EC10E66FFDECF4C36E1CFF5110C4F4",
+        "production_zoo_game_c": "EC4A9BD35180B5E5E6FA53172C060A66BCAA0F493FCE0067432931071A6AC741",
+        "production_capture_oop_movement_c": "221DA620FF734F53BC1FFE5EC1632BB02064EFAB38D8F061BFE469BBFCA09E68",
+        "comparator_player_unpaused_abort_js": "D29BC0CDD7185EAF219EC5D55DEE530C81EC704CE8C7316C67FDC8F172A9E78B",
+        "comparator_player_abort_js": "4097200AADDBE848F24743B01D51AB9F39EE74E54E7317AD29BDCA01B1FC66BA",
+        "focused_verifier_ps1": "926C9D2A708C1477819FFA890946C74E574FFE1C1BE046E0A197834473132B77",
+        "demo_world_zzt": "B54610B5A52B125FA3083F38F6BEEC1CF2178655575FC0D60E999E2659253831"
+      },
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick/zoo_game_resolve_end_play"
+      ],
+      "direct_pascal_probe": "tools/pascal-compat/ABORTUP.PAS and tools/pascal-compat/ABORTIN.PAS",
+      "production_capture": "tools/runtime-compat/oop_movement.c::run_integrated_unpaused_end_play_check",
+      "production_comparator": "tools/pascal-compat/compare-player-unpaused-abort.js and tools/pascal-compat/compare-player-abort.js",
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-unpaused-player-abort-continuation.md",
+      "oracle_interventions": "Untouched GAME.PAS and ELEMENTS.PAS were compiled. ABORTUP uses RandSeed=0, deterministic Q/Y input tape, zero tick speed and fixed clock/tick values, disables sound, limits unrelated autonomous stats, and redirects VideoWriteText to an empty callback only to suppress video output. No Pascal gameplay semantics or expected output were modified.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "commands": [
+        "& .\\tools\\pascal-compat\\verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' -GamePromptEndPlayOnly"
+      ],
+      "summary": "Two direct Pascal program sessions and two Pascal/production comparator invocations passed; the new unpaused Q/Yes route matched its pinned capture and all 24 named production state fields. The shared runtime suite passed once. No fresh-session repeatability pair was run. AC001 remains partial; zero new acceptance cases, integrated fixture, clean-suite, or blocker-closure credit.",
+      "published_revision": "e38fa021b5ea0b7b1ebb3f728c9b6cb1e9d24085",
+      "differential_comparisons": 2,
+      "differential_comparisons_passed": 2,
+      "differential_exit_code": 0
     }
   ]
 }
