@@ -9,9 +9,9 @@
 
 ## Scope and result
 
-The direct compiled-Pascal probe invokes the original `DrawPlayerSurroundings(x,y,0)` for every legal playable origin, `x=1..60` and `y=1..25`. The production comparator invokes the actual shared `zoo_draw_player_surroundings` routine for the same ordered origins. Phase 0 isolates the normal redraw scan and does not duplicate the separately verified phase-1 `Random(7)` cases.
+The direct compiled-Pascal probe invokes the original `DrawPlayerSurroundings(x,y,0)` for every legal playable origin, `x=1..60` and `y=1..25`. The production comparator invokes the actual shared `zoo_draw_player_surroundings` routine for the same ordered origins. Phase 0 isolates the normal redraw scan. A later supplemental D/DP capture covers phase 1 at all 1,500 origins; see [phase-1 origin matrix evidence](2026-12-10-e2-08-draw-surroundings-phase1-origin-matrix.md).
 
-All **1,500/1,500 origins** matched. The matrix contains **297,150 ordered cell writes**, with **1,188,600 event fields** (zero-based x/y, DOS attribute byte, CP437 byte) and **6,000 origin-header fields**, for **1,194,600 total compared fields**. There were no capture overflows, out-of-board writes, or unexplained differences. The existing seven centered phase-1 RNG cases still match 77/77 state fields and 1,736 ordered writes / 6,958 event fields.
+All **1,500/1,500 origins** matched. The matrix contains **297,150 ordered cell writes**, with **1,188,600 event fields** (zero-based x/y, DOS attribute byte, CP437 byte) and **6,000 origin-header fields**, for **1,194,600 total compared fields**. There were no capture overflows, out-of-board writes, or unexplained differences. The existing seven centered phase-1 RNG cases still match 77/77 state fields and 1,736 ordered writes / 6,958 event fields. The supplemental phase-1 origin matrix matches another 297,256 ordered writes; it is recorded separately and does not increase the acceptance inventory.
 
 AC002 remains partial. This sweep covers the source-defined playfield scan at every legal player origin; it does not cover the full set of gameplay callers, message rows, or text-window draw/restore paths. It adds no acceptance case, E2-10 fixture credit, clean-suite credit, or blocker-closure credit.
 
