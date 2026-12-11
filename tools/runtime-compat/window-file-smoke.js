@@ -100,6 +100,26 @@ const fs = require('node:fs');
   }
   console.log('Shared TextWindowOpenFile: truncated resource payload preserves the Pascal length byte and defined prefix; unavailable tail bytes use defined zero fill.');
 
+  const truncatedMatrixResult = instance.exports.run_window_resource_truncated_record_matrix_checks();
+  if (truncatedMatrixResult !== 0) {
+    throw new Error(`Truncated resource-record matrix returned ${truncatedMatrixResult}`);
+  }
+  const truncatedMatrixLength = instance.exports.window_resource_truncated_matrix_output_len();
+  const truncatedMatrixOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_resource_truncated_matrix_output_ptr(), truncatedMatrixLength);
+  const expectedTruncatedMatrixOutput = Uint8Array.from([
+    0,1,0,1,0,0,0,5,
+    1,1,0,1,0,0,0,5,65,
+    2,1,0,1,0,0,0,5,65,66,
+    3,1,0,1,0,0,0,5,65,66,67,
+    4,1,0,1,0,0,0,5,65,66,67,68
+  ]);
+  if (truncatedMatrixLength !== expectedTruncatedMatrixOutput.length ||
+      truncatedMatrixOutput.some((byte, index) => byte !== expectedTruncatedMatrixOutput[index])) {
+    throw new Error(`Truncated resource-record matrix differs: ${Array.from(truncatedMatrixOutput).join(',')}`);
+  }
+  console.log('Shared TextWindowOpenFile: zero through four available resource payload bytes preserve the declared five-byte line and captured prefix.');
+
   const length = instance.exports.window_file_output_len();
   if (length <= 0) throw new Error('Window-file capture produced no bytes');
   const output = new Uint8Array(instance.exports.memory.buffer,

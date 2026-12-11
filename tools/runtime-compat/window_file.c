@@ -124,6 +124,8 @@ static int resource_truncated_record_path_failures;
 static int resource_truncated_record_open_result;
 static int resource_truncated_record_io_result;
 static int resource_truncated_record_entry_count;
+static uint8_t resource_truncated_matrix_output[64];
+static int resource_truncated_matrix_output_length;
 static const char *const save_paths[SAVE_CASES] = {
     "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
     "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
@@ -757,6 +759,86 @@ int run_window_resource_truncated_record_checks(void) {
     return 0;
 }
 
+static int append_resource_truncated_matrix_byte(uint8_t value) {
+    if (resource_truncated_matrix_output_length >= (int) sizeof(resource_truncated_matrix_output)) return 0;
+    resource_truncated_matrix_output[resource_truncated_matrix_output_length++] = value;
+    return 1;
+}
+
+int run_window_resource_truncated_record_matrix_checks(void) {
+    static const uint8_t resource_name[] = "TRUNC.HLP";
+    static const uint8_t payload[] = {'A', 'B', 'C', 'D', 'E'};
+    const int names_offset = 2;
+    const int offsets_offset = 2 + ZOO_IO_RESOURCE_DATA_MAX_FILES * (ZOO_IO_RESOURCE_DATA_NAME_MAX + 1);
+    int available;
+
+    resource_truncated_matrix_output_length = 0;
+    for (available = 0; available < (int) sizeof(payload); available++) {
+        zoo_text_window window;
+        resource_data_driver driver;
+        size_t line_length;
+        int result, io_error, i;
+
+        memset(&window, 0, sizeof(window));
+        memset(&driver, 0, sizeof(driver));
+        memset(resource_data_file, 0, sizeof(resource_data_file));
+        resource_data_file[0] = 1;
+        resource_data_file[1] = 0;
+        resource_data_file[names_offset] = (uint8_t) (sizeof(resource_name) - 1);
+        memcpy(resource_data_file + names_offset + 1, resource_name, sizeof(resource_name) - 1);
+        resource_data_file[offsets_offset] = (uint8_t) RESOURCE_DATA_HEADER_SIZE;
+        resource_data_file[offsets_offset + 1] = (uint8_t) (RESOURCE_DATA_HEADER_SIZE >> 8);
+        resource_data_file[offsets_offset + 2] = 0;
+        resource_data_file[offsets_offset + 3] = 0;
+        resource_data_file[RESOURCE_DATA_HEADER_SIZE] = 5;
+        for (i = 0; i < available; i++) {
+            resource_data_file[RESOURCE_DATA_HEADER_SIZE + 1 + i] = payload[i];
+        }
+
+        driver.data_file_length = RESOURCE_DATA_HEADER_SIZE + 1 + (size_t) available;
+        driver.base.func_open_file = open_resource_data;
+        zoo_io_set_resource_data_filename(&driver.base, "ZZT.DAT");
+        arena_used = 0;
+        allocation_count = 0;
+        result = zoo_window_open_file(&driver.base, &window, "trunc.hlp");
+        io_error = zoo_io_result(&driver.base);
+        line_length = window.line_count > 0 ? zoo_window_line_length_at(&window, 0) : 0;
+
+        if (!result || window.line_count != 1 || driver.base.resource_data_header.entry_count != 1 ||
+            line_length != 5 || driver.open_count != 2 || driver.external_open_count != 0 ||
+            driver.path_failures != 0) {
+            zoo_window_close(&window);
+            return 1 + available;
+        }
+        for (i = 0; i < available; i++) {
+            if (window.lines[0][i] != payload[i]) {
+                zoo_window_close(&window);
+                return 10 + available;
+            }
+        }
+
+        if (!append_resource_truncated_matrix_byte((uint8_t) available) ||
+            !append_resource_truncated_matrix_byte((uint8_t) (window.line_count & 0xFF)) ||
+            !append_resource_truncated_matrix_byte((uint8_t) ((window.line_count >> 8) & 0xFF)) ||
+            !append_resource_truncated_matrix_byte((uint8_t) (driver.base.resource_data_header.entry_count & 0xFF)) ||
+            !append_resource_truncated_matrix_byte((uint8_t) ((driver.base.resource_data_header.entry_count >> 8) & 0xFF)) ||
+            !append_resource_truncated_matrix_byte((uint8_t) (io_error & 0xFF)) ||
+            !append_resource_truncated_matrix_byte((uint8_t) ((io_error >> 8) & 0xFF)) ||
+            !append_resource_truncated_matrix_byte((uint8_t) line_length)) {
+            zoo_window_close(&window);
+            return 20;
+        }
+        for (i = 0; i < available; i++) {
+            if (!append_resource_truncated_matrix_byte((uint8_t) window.lines[0][i])) {
+                zoo_window_close(&window);
+                return 21;
+            }
+        }
+        zoo_window_close(&window);
+    }
+    return 0;
+}
+
 static zoo_io_handle open_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
     file_driver *driver = (file_driver *) base;
     uint8_t *bytes = NULL;
@@ -995,3 +1077,5 @@ int window_resource_truncated_record_path_failures(void) { return resource_trunc
 int window_resource_truncated_record_open_result(void) { return resource_truncated_record_open_result; }
 int window_resource_truncated_record_io_result(void) { return resource_truncated_record_io_result; }
 int window_resource_truncated_record_entry_count(void) { return resource_truncated_record_entry_count; }
+uint8_t *window_resource_truncated_matrix_output_ptr(void) { return resource_truncated_matrix_output; }
+int window_resource_truncated_matrix_output_len(void) { return resource_truncated_matrix_output_length; }

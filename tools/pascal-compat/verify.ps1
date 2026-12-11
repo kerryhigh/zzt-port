@@ -1448,6 +1448,51 @@ function Invoke-TextWindowTruncatedRecordProbe {
     return $probeOutput
 }
 
+function Invoke-TextWindowTruncatedRecordMatrixProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWTRMX.PAS') -Destination (Join-Path $stageRoot 'TWTRMX.PAS')
+    Invoke-DosboxSession 'TWTRMX-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWTRMX.PAS > TWTRMX.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWTRMX.EXE'
+    $compileLog = Join-Path $stageRoot 'TWTRMX.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal truncated resource-record matrix compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWTRMX.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWTRMX-RUN-A', 'TWTRMX-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWTRMX.EXE > TWRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal truncated resource-record matrix halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal truncated resource-record matrix did not write TWTRMX.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Truncated resource-record matrix output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWTRMX.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal truncated resource-record matrix output differs from the pinned oracle capture.'
+        }
+    } else {
+        Write-Host "Pinned truncated resource-record matrix oracle not created yet; fresh direct output is at $probeOutput"
+    }
+    return $probeOutput
+}
+
 function Invoke-TextWindowMissingFileProbe {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWMISS.PAS') -Destination (Join-Path $stageRoot 'TWMISS.PAS')
     Invoke-DosboxSession 'TWMISS-COMPILE' @(
@@ -3405,8 +3450,11 @@ if ($TextWindowTruncatedHeaderOnly) {
 
 if ($TextWindowTruncatedRecordOnly) {
     $textWindowTruncatedRecordOutput = Invoke-TextWindowTruncatedRecordProbe
+    $textWindowTruncatedMatrixOutput = Invoke-TextWindowTruncatedRecordMatrixProbe
     Write-Host "Focused direct-Pascal truncated resource-record output: $textWindowTruncatedRecordOutput"
     Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowTruncatedRecordOutput)))
+    Write-Host "Focused direct-Pascal truncated resource-record matrix output: $textWindowTruncatedMatrixOutput"
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowTruncatedMatrixOutput)))
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
@@ -3415,6 +3463,10 @@ if ($TextWindowTruncatedRecordOnly) {
             $textWindowTruncatedRecordOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo truncated resource-record comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-text-window-truncated-matrix.js' `
+            $textWindowTruncatedMatrixOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo truncated resource-record matrix comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
