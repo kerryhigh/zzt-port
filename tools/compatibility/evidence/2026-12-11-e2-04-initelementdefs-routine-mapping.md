@@ -14,6 +14,6 @@ This verifies the initialized definition table and the loop's inclusive extent. 
 
 The focused command and all probe interventions are documented in [`2026-12-09-e2-04-element-definitions-loop.md`](2026-12-09-e2-04-element-definitions-loop.md). That record identifies Turbo Pascal 5.5 and DOSBox-X 2022.09.0, pins `ELDEFPRB.OUT` at 3,947 bytes with SHA-256 `f3fecd8e2c746c4df5360f54c5d5adf7abd927716fbf834bdea35be98d5f5f4`, and records the compared production table hash. No oracle semantics or expected output were changed for this mapping.
 
-## Deliberately unmapped editor initialization
+## Separate editor-mode follow-up
 
-`InitElementsEditor` is not covered by this row. `EDITOR.PAS:625` calls it on editor entry; it changes Invisible's character and color and sets `ForceDarknessOff`. The Android JNI adapter currently applies corresponding display effects in `app/src/main/cpp/native-lib.c`, while the shared engine definition remains the game-mode Invisible tile. That is a separate platform-independence question requiring its own source/production path verification; no completion credit is inferred here.
+`InitElementsEditor` is mapped separately in [`2026-12-11-e2-04-editor-element-mode.md`](2026-12-11-e2-04-editor-element-mode.md). That focused probe compares its `ForceDarknessOff` and Invisible character transitions, plus the paired `InitElementsGame` reset, against shared LibZoo output. It does not expand this row's 54-row table comparison or close E2-04-AC001.
