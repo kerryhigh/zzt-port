@@ -200,3 +200,4 @@ tools/pascal-compat/oracle-outputs/ABORTUP.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/TILEOUT.OUT -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-11-e2-06-stat-move-zero-torch.out -text -eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-11-e2-06-stat-heap-growth.out -text -eol whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/MATHPRB.OUT -text whitespace=cr-at-eol

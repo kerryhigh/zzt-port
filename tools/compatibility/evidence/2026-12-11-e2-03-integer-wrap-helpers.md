@@ -27,7 +27,7 @@ This maps the two existing source-routine records for the captured helper cases.
 | Unexplained post-fix differences | 0 |
 | Integrated replay or release-gate credit | None |
 
-Pinned raw output: [`MATHPRB.OUT`](../../pascal-compat/oracle-outputs/MATHPRB.OUT), 153 bytes; Git blob `e6c77f3fb61faa4da82f253635c9595c4339ab42`; SHA-256 `bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1`.
+Pinned raw output: [`MATHPRB.OUT`](../../pascal-compat/oracle-outputs/MATHPRB.OUT), 153 bytes; Git blob `ee48bd0a0d69ad0eec634c807c3fb498fb5d0c7a`; SHA-256 `bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1`.
 
 Source hashes: reconstructed `GAME.PAS` SHA-256 `38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596`; production `zoo.h` hash recorded in the accompanying verification record.
 
