@@ -11816,6 +11816,126 @@
       "oracle_trace_capture_bytes": 209,
       "oracle_trace_output_sha256": "6F3C0E82F83BE667127D6795670020C669F1A0724F26B6CC58FB89C5F03816EC",
       "initial_diagnostic": "The first focused verifier invocation correctly rejected the stale two-route pin after the expected capture expanded to three routes. Two fresh compiled-Pascal sessions then produced identical expanded captures; pins were updated from the direct Pascal output before the production differential. This was expected fixture refresh, not a compatibility mismatch."
+    },
+    {
+      "id": "2026-12-11-e2-06-truncated-resource-record",
+      "date": "2026-12-11",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "related_acceptance_cases": [
+        "E2-06-AC004"
+      ],
+      "evidence_class": "D+S+DP+P",
+      "routine": "TXTWIND.PAS::TextWindowOpenFile truncated ZZT.DAT resource record; production zoo_window_append_resource_data",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:518,582-586",
+        "third_party/libzoo/src/libzoo/zoo_window.c:605-656"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_resource_data",
+        "tools/runtime-compat/window_file.c::run_truncated_resource_record_check"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TWTRRD.PAS",
+        "tools/pascal-compat/compare-text-window-truncated-record.js",
+        "tools/pascal-compat/verify.ps1 -TextWindowTruncatedRecordOnly",
+        "tools/runtime-compat/window_file.c::run_truncated_resource_record_check",
+        "tools/runtime-compat/window-file-smoke.js",
+        "tools/runtime-compat/verify.ps1"
+      ],
+      "result": "passed_supplemental_direct_Pascal_production_differential_after_fix; AC002 and AC004 remain partial",
+      "acceptance_case_status": "partial",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "6b2fd77082a3fae2ea4a8acdf0d13fa679b57b4a0352d4f09fccc25a78709cfb",
+      "source_revision": "5c0462f01cbfaca17d3a9d94d09ec81e7b85d515",
+      "source_tree_sha": "a970a41805220026af42eb37d5a219e996a6402e",
+      "local_source_commit": "5c0462f01cbfaca17d3a9d94d09ec81e7b85d515",
+      "local_source_tree_sha": "a970a41805220026af42eb37d5a219e996a6402e",
+      "published_source_commit": "7cdc4338c20cc3c39c522c7be21d44d35e4b3abc",
+      "published_parent": "a57dd42276fd9c7ebf5057744c5dc477c296762d",
+      "published_tree_sha": "a970a41805220026af42eb37d5a219e996a6402e",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 9,
+      "direct_pascal_raw_output_sha256": "10058B4519436C35E7AAD358477B7AE05A38B4AB95725A827B37F2F93F446745",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-text-window-truncated-record/TWTRRD.OUT (fresh session A and B, repeated before and after the production fix)"
+      ],
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/TWTRRD.OUT",
+      "oracle_git_blob_sha": "7f7b4a7f59c898a1b06731402589b6748e402be6",
+      "oracle_capture_bytes": 9,
+      "oracle_output_line_endings_normalized": false,
+      "oracle_output_hex": "01 00 01 00 00 00 05 41 42",
+      "oracle_output_interpretation": "one loaded line; one resource entry; IOResult 0 after TextWindowOpenFile; declared line length 5; available payload prefix AB",
+      "defined_fields_compared": 9,
+      "undefined_unread_payload_tail_excluded": true,
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        1,
+        0
+      ],
+      "differential_exit_code": 0,
+      "initial_diagnostic": "The first differential was a real production defect: Pascal retained the declared line length 5 after reading only two payload bytes, while the production TextWindow reported length 2. The shared production routine was changed to zero-initialize its temporary line buffer before the short read and append the declared length. The final differential then matched all 9 defined fields; unread tail bytes remain excluded as allocator-dependent.",
+      "comparison_routes_matched": 1,
+      "comparison_routes_total": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 9,
+      "fields_total": 9,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "verification_exit_code": 0,
+      "production_wasm_path": "build/runtime-compatibility/window_file.wasm (ignored generated artifact)",
+      "production_wasm_bytes": 28496,
+      "production_wasm_sha256": "28B204341B8194F5C7C1BE8F577C7E4D9B670CBC1B1433CFC16C2D0BE82EBCB9",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-truncated-resource-record.md",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_txtwind_sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+        "production_zoo_window_sha256": "C4D3EB6D613D4078F675D9986461672FC980B0D62DB441EF904C8941CF81A054",
+        "production_capture_harness_sha256": "760348E7CB669BDD5146C3C2B00A81D17AE7BC81D6DCD82D61F0348767634A90",
+        "production_smoke_sha256": "C36748BF5269B7861D4F79F4DA5F7FBAFE69D51A73A9652D5AB4915FC011A969",
+        "runtime_verifier_sha256": "E3AC730288557DAE43624B27643E666A2D9E0FB3F6EEFF5B36CFDFE8A2F1C139",
+        "pascal_probe_sha256": "C09D5E2DBD2410C985E8E9E3BE2AD169D07F50398C7B476B543BDC6FF73FE15D",
+        "comparator_sha256": "B2BC4DA43ADB7518FCA3E313A0074A0F222996E3A5D5C1FD6BD8C0949FBCBDE6",
+        "pascal_verifier_sha256": "5690FF3BE68E55939A9413460F3ABC53ECF6DCF2F3ACADBC3ACC879861151C81"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowTruncatedRecordOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (final exit 0; two fresh direct sessions repeat, pinned output matches, runtime suite passes, and the 1-route DP comparison matches 9/9 fields)",
+        "Same focused command before the fix (exit 1 at DP: direct Pascal declared line length 5 versus production line length 2; runtime suite itself exited 0)",
+        "node --check tools/pascal-compat/compare-text-window-truncated-record.js; node --check tools/runtime-compat/window-file-smoke.js; git diff --check (exit 0)"
+      ],
+      "oracle_interventions": "TWTRRD.PAS creates controlled ZZT.DAT bytes with one TRUNC.HLP record whose declared line length is five and whose payload contains only AB, then calls the unchanged original TextWindowOpenFile and captures the resulting defined fields. The production runtime driver returns the corresponding truncated resource file and calls the real shared zoo_window_open_file path. The Pascal gameplay/file routine was not patched; no allocator tail bytes are compared.",
+      "summary": "A direct compiled-Pascal probe found that the original routine preserves a five-byte declared resource line after only two bytes are available, while production initially reduced the line length to two. The shared production routine now retains the declared length and defines the unread suffix with zero fill. The final DP comparison matches 9/9 defined fields and both focused runtime-suite runs passed. AC002/AC004 remain partial; no new case, integrated fixture, clean-suite, or blocker closure is credited.",
+      "detail": "The stable capture is 01 00 01 00 00 00 05 41 42. The three unread payload bytes are allocator-dependent and excluded from equality."
     }
   ]
 }
