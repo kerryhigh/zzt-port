@@ -12843,7 +12843,12 @@
       },
       "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-game-debug-prompt-current-recheck.md",
       "evidence_detail": "This rerun reuses the existing DEBUGPR oracle and performs no new acceptance scope. The four-comparator invocation includes three collateral routes, which are reported separately and are not summed into the GameDebugPrompt 16-case/4000-field total.",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "published_source_commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+      "published_source_tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+      "published_parent": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true
     },
     {
       "id": "2026-12-11-e2-03-transition-current-recheck",
@@ -12974,7 +12979,12 @@
         "pascal_verify_shell": "Windows PowerShell 5.1"
       },
       "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-transition-source-mapping.md",
-      "differential_comparisons_passed": 1
+      "differential_comparisons_passed": 1,
+      "published_source_commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+      "published_source_tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+      "published_parent": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true
     }
   ]
 }

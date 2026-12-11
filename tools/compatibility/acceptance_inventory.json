@@ -67339,7 +67339,17 @@
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
     "clean_suite_credit": false,
-    "blocker_closure_credit": false
+    "blocker_closure_credit": false,
+    "published_checkpoint": {
+      "repository": "kerryhigh/zzt-port",
+      "branch": "main",
+      "commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+      "tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+      "parent_sha": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
+      "checkpoint_verified": true,
+      "file_reads_verified": true,
+      "verification_method": "Connected GitHub integration ref, commit, and file reads; remote file blob SHAs match local committed tree."
+    }
   },
   "source_inventory_mapping_correction_25": {
     "revision": "engine-2.0-initial-freeze-correction-32",
@@ -67391,6 +67401,16 @@
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
     "clean_suite_credit": false,
-    "blocker_closure_credit": false
+    "blocker_closure_credit": false,
+    "published_checkpoint": {
+      "repository": "kerryhigh/zzt-port",
+      "branch": "main",
+      "commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+      "tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+      "parent_sha": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
+      "checkpoint_verified": true,
+      "file_reads_verified": true,
+      "verification_method": "Connected GitHub integration ref, commit, and file reads; remote file blob SHAs match local committed tree."
+    }
   }
 }

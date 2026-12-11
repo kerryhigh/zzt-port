@@ -27590,7 +27590,13 @@
           "python": "3.13.7",
           "pascal_verify_shell": "Windows PowerShell 5.1"
         },
-        "detail": "The 16-case/4000-field total is the GameDebugPrompt route only; three collateral comparator routes are counted separately."
+        "detail": "The 16-case/4000-field total is the GameDebugPrompt route only; three collateral comparator routes are counted separately.",
+        "published_revision": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+        "published_source_commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+        "published_source_tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+        "published_parent": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
+        "published_checkpoint_verified": true,
+        "published_file_read_verified": true
       },
       {
         "id": "2026-12-11-e2-03-transition-current-recheck",
@@ -27641,7 +27647,13 @@
           "pascal_verify_shell": "Windows PowerShell 5.1"
         },
         "detail": "The current transition drawing helpers and current production fixture passed direct comparison. The editor-only Invisible tile branch is not present in this controlled fixture; RNG ordering and full lifecycle remain separate.",
-        "differential_comparisons_passed": 1
+        "differential_comparisons_passed": 1,
+        "published_revision": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+        "published_source_commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+        "published_source_tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+        "published_parent": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
+        "published_checkpoint_verified": true,
+        "published_file_read_verified": true
       }
     ],
     "e2_09_editor_set_copy": {
@@ -29447,7 +29459,9 @@
         "acceptance_inventory_changes": "Mapped one existing source routine only; no acceptance IDs were added or closed; no E2-10 or E2-11 credit.",
         "clean_suite_credit": false,
         "integrated_fixture_credit": 0,
-        "blocker_closure_credit": 0
+        "blocker_closure_credit": 0,
+        "published_source_commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+        "published_checkpoint_verified": true
       },
       {
         "id": "2026-12-11-e2-03-transition-current-recheck",
@@ -29464,7 +29478,9 @@
         "acceptance_inventory_changes": "Mapped three existing source routines only; no acceptance IDs were added or closed; no E2-10 or E2-11 credit.",
         "clean_suite_credit": false,
         "integrated_fixture_credit": 0,
-        "blocker_closure_credit": 0
+        "blocker_closure_credit": 0,
+        "published_source_commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+        "published_checkpoint_verified": true
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -33665,7 +33681,10 @@
         "shared_mapping_present; external_file_route_D_DP_verified; save_output_separately_verified; IOResult_resource_and_editor_routes_pending": 1,
         "shared_mapping_present; successful_save_bytes_and_failed_open_D_DP_verified; write_error_and_editor_workflow_pending": 1
       },
-      "inventory_case_count": 59
+      "inventory_case_count": 59,
+      "published_source_commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+      "published_source_tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+      "published_checkpoint_verified": true
     },
     "e2_01_editor_append_board": {
       "id": "2026-12-03-e2-01-shared-editor-append-board-save",

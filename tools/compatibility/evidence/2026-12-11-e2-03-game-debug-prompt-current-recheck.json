@@ -146,5 +146,15 @@
     "pascal_verify_shell": "Windows PowerShell 5.1"
   },
   "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-game-debug-prompt-current-recheck.md",
-  "evidence_detail": "This rerun reuses the existing DEBUGPR oracle and performs no new acceptance scope. The four-comparator invocation includes three collateral routes, which are reported separately and are not summed into the GameDebugPrompt 16-case/4000-field total."
+  "evidence_detail": "This rerun reuses the existing DEBUGPR oracle and performs no new acceptance scope. The four-comparator invocation includes three collateral routes, which are reported separately and are not summed into the GameDebugPrompt 16-case/4000-field total.",
+  "published_checkpoint": {
+    "repository": "kerryhigh/zzt-port",
+    "branch": "main",
+    "commit": "172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a",
+    "tree_sha": "3c21cf489f4846df41533422597eaed578dce15e",
+    "parent_sha": "192ed9d9f95bc2bdc84c24bbed43c61141e4b055",
+    "checkpoint_verified": true,
+    "file_reads_verified": true,
+    "verification_method": "Connected GitHub integration ref, commit, and file reads; remote file blob SHAs match local committed tree."
+  }
 }

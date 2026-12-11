@@ -29,3 +29,6 @@ The current `zoo_board_draw_transition` and `zoo_board_draw_fill_transition` fun
 The Pascal probe leaves gameplay routines untouched, uses a capture-only `VideoWriteText`, creates a controlled board, and supplies a deterministic permutation. It verifies cell output, not transition-table RNG generation or the broader board change/restore call graph. The shared source and test were built at revision `41244d7c0866f525361835bc7b4ba18b7d0a0159` (tree `4e2f7a7bc267262c99b0f656fe88f6a9901e41b8`).
 
 This mapping adds no acceptance case and gives no E2-10 integrated replay or E2-11 clean-suite credit. The ten-fixture integrated corpus remains separately tracked. Machine evidence records hashes, counts, toolchain, fixture paths, and current-source differences.
+## Published checkpoint
+
+This evidence, inventory, and generated progress report were published to [`kerryhigh/zzt-port`](https://github.com/kerryhigh/zzt-port) on `main` in commit [`172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a`](https://github.com/kerryhigh/zzt-port/commit/172f9dbc7b9a9f46d0c8b952a6a394ea60662c9a) (tree `3c21cf489f4846df41533422597eaed578dce15e`). The connected GitHub integration confirmed the branch ref, commit parent `192ed9d9f95bc2bdc84c24bbed43c61141e4b055`, and remote file blob hashes.
