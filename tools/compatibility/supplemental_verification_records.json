@@ -9631,6 +9631,97 @@
       "final_raw_evidence_commit": "3970d224d3ddc05b82b553ef2129e0a7abbde954",
       "final_raw_evidence_blob_sha": "b6cea1e2df2b2618daee854742ea8ae9365fb22f",
       "final_raw_evidence_verified": true
+    },
+    {
+      "id": "2026-12-10-e2-08-board-tile-coordinate-cross-product",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "BoardDrawTile element/color-byte and playable-coordinate matrices at GAME.PAS:366",
+      "evidence_class": "D+DP",
+      "result": "passed_expanded_coordinate_matrix; E2-08-AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "ec99f02dbe973ebd89905046edbf5c853597c787",
+      "source_tree_sha": "7159158a19780b708995bc6ee4605b3a25bc484e",
+      "local_source_commit": "ec99f02dbe973ebd89905046edbf5c853597c787",
+      "local_source_tree_sha": "7159158a19780b708995bc6ee4605b3a25bc484e",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "7025667385181484c1bcf6ffa93b85f79d4bf6a7",
+      "published_parent": "bc1ef3f73e35fecdef5410493750e98a4defbfcd",
+      "published_source_tree_sha": "7159158a19780b708995bc6ee4605b3a25bc484e",
+      "published_checkpoint_verified": true,
+      "published_blobs_verified": 4,
+      "published_branch_readback_verified": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_exit_code": 0,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 3328600,
+      "direct_pascal_raw_output_sha256": "32EE13151520FD6B73A3517F433B8A3FD393F7397B734643D0129D9E11F029E0",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-board-tile/TILEOUT1.OUT (fresh DOSBox-X session 1)",
+        "build/pascal-compat-board-tile/TILEOUT2.OUT (fresh DOSBox-X session 2)"
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-coordinate-crossproduct.out",
+      "oracle_output_git_blob_sha": "ffb2bf565d0c001d4c15afde9f91d9ac38add194",
+      "coordinate_element_cases": 81000,
+      "element_color_cross_product_cases": 13824,
+      "additional_monochrome_darkness_torch_fringe_cases": 17,
+      "cases_matched": 94841,
+      "cases_total": 94841,
+      "fields_matched": 853569,
+      "fields_total": 853569,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "production_wasm_bytes": 310127,
+      "production_wasm_sha256": "957653435F86A4BC12F2EA4478D843CEA06B5345615938162C59AB0C2F204845",
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored)",
+        "bytes": 310127,
+        "sha256": "957653435F86A4BC12F2EA4478D843CEA06B5345615938162C59AB0C2F204845"
+      },
+      "unexplained_mismatches": 0,
+      "explained_test_harness_diagnostic_failures": 1,
+      "initial_diagnostic": "Case 60324 (element ID 31, Line at coordinate 1,1) first differed because the production capture harness zeroed the board without restoring BoardCreate outer edges, interior border, and center player tile. The harness now reconstructs that source setup; the rerun passed without a production or Pascal gameplay change.",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "acceptance_status_changed": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-coordinate-crossproduct.md",
+      "detail": "D/DP matched 94,841/94,841 combined BoardDrawTile cases and 853,569/853,569 fields, including all 54 ElementDefs slots at all 1,500 playable coordinates plus the full tile-color-byte matrix; two fresh Turbo Pascal sessions repeated byte-exactly and the focused runtime suite passed. The initial coordinate difference was corrected by matching the probe baseline to BoardCreate; AC002 remains partial and no clean-suite, replay-fixture, or blocker-closure credit is awarded.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_reference_elements_sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "pascal_probe_sha256": "E012E86262793963053C7D9FAEDDB07D70E9F70408CE919916F57B2BD553F015",
+        "comparator_sha256": "10E17704CD4A26C1BED80FB73D7764E95C1025400923300F1406B26ABB00DF43",
+        "pascal_verifier_sha256": "5481C2487F2C48B4BB88AA5D027A8E00E31108B67E5E452196E272C894D130DF",
+        "production_capture_harness_sha256": "65AA1776199CD5B429DF507450976C741E06F0A22E040B2ED882C4F040368F08",
+        "runtime_compatibility_verifier_sha256": "A30E28DE5D91DA27785752F99DA27C777EC25F847EB19765E9FFAE66FD1978DF",
+        "production_zoo_game_sha256": "C7015A92DE656529F82463128C7E611660578E9E308709E55F03279EB4AF5606"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardTileOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (exit 0; compile, two direct Pascal sessions, shared runtime suite, D/DP differential)"
+      ],
+      "oracle_interventions": "The direct probe allocates IoTmpBuf for WorldCreate, calls original WorldCreate/BoardCreate, assigns controlled tile/stat/player/display/tick inputs, and captures only the original VideoWriteText callback. Production directly calls zoo_board_draw_tile; the C harness reproduces BoardCreate outer edges, normal border, center player, and stat-0 cycle before each target. No reference gameplay routine, production gameplay semantics, or expected oracle output was changed.",
+      "verification_exit_code": 0,
+      "differential_comparisons_passed": 1
     }
   ]
 }
