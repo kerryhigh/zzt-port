@@ -13467,11 +13467,13 @@ int32_t run_integrated_combat_key_pickup_checks(void) {
 	state.board.tiles[9][5].color = 0x4F;
 	state.board.tiles[10][5].element = ZOO_E_AMMO;
 	state.board.tiles[10][5].color = zoo_element_defs[ZOO_E_AMMO].color;
+	state.board.tiles[11][5].element = ZOO_E_AMMO;
+	state.board.tiles[11][5].color = zoo_element_defs[ZOO_E_AMMO].color;
 
-	result = integrated_gameplay_run_ticks(NULL, 0, "RFRRRRR", 7, 6, false, false, false, false);
+	result = integrated_gameplay_run_ticks(NULL, 0, "RFRRRRRR", 8, 7, false, false, false, false);
 	if (result != 0) return result;
-	if (state.board.stats[0].x != 10 || state.board.stats[0].y != 5) return 41;
-	if (state.world.info.ammo != 5) return 100 + state.world.info.ammo;
+	if (state.board.stats[0].x != 11 || state.board.stats[0].y != 5) return 41;
+	if (state.world.info.ammo != 10) return 100 + state.world.info.ammo;
 	if (state.world.info.gems != 1) return 200 + state.world.info.gems;
 	if (state.world.info.health != 101) return 300 + state.world.info.health;
 	if (state.world.info.keys[3]) return 400;
@@ -13481,7 +13483,8 @@ int32_t run_integrated_combat_key_pickup_checks(void) {
 			|| state.board.tiles[7][5].element != ZOO_E_EMPTY
 			|| state.board.tiles[8][5].element != ZOO_E_EMPTY
 			|| state.board.tiles[9][5].element != ZOO_E_EMPTY
-			|| state.board.tiles[10][5].element != ZOO_E_PLAYER) return 43;
+			|| state.board.tiles[10][5].element != ZOO_E_EMPTY
+			|| state.board.tiles[11][5].element != ZOO_E_PLAYER) return 43;
 	return 0;
 }
 

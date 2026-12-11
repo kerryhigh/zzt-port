@@ -55,6 +55,7 @@ const postCycleStateIds = scenario === 'board-neighbors-passages'
     : scenario === 'save-restore-world-reload-board-change' ? [2, 3, 4, 5] : [];
 const expectedCycleCount = scenario === 'dark-room-torch-energizer-timers-death' ? 120
   : scenario === 'pause-positive-scheduler-delayed-input' ? 5
+  : scenario === 'combat-keys-pickups' ? 7
   : scenario === 'malformed-load-high-score-insertion' ? 2 : 6;
 let postCycleStateIndex = 0;
 let nextTransitionId = 1;
@@ -766,12 +767,22 @@ function compareSerializedSave(label, pascalSave, productionSave, loadedFromFile
     const playerStatStart = scalarNames.length;
     const tileStart = scalarNames.length + (statCount + 1) * statFieldCount + schedulerFieldCount;
     const tileElementAt = (x, y) => final[tileStart + ((x * 27 + y) * 2)];
+    const cycleSnapshot = cycleId => {
+      const row = checkpointSpecs.findIndex(spec => spec.kind === 'C' && spec.id === cycleId);
+      if (row < 0) throw new Error(`F03 coverage assertion failed: cycle ${cycleId} checkpoint is missing`);
+      return expectedSnapshots[row].values;
+    };
+    const statFieldAt = (values, statId, field) => values[scalarNames.length + statId * statFieldCount + field];
+    const tileElementAtState = (values, x, y) => {
+      const stateTileStart = scalarNames.length + (values[11] + 1) * statFieldCount + schedulerFieldCount;
+      return values[stateTileStart + ((x * 27 + y) * 2)];
+    };
     if (statCount !== 1) throw new Error(`F03 coverage assertion failed: expected the player as the only remaining stat, observed Board.StatCount=${statCount}`);
-    if (final[0] !== 5 || final[1] !== 1 || final[2] !== 101 || final[7] !== 10) {
-      throw new Error(`F03 coverage assertion failed: ammo=${final[0]}, gems=${final[1]}, health=${final[2]}, score=${final[7]}; expected 5, 1, 101, 10`);
+    if (final[0] !== 10 || final[1] !== 1 || final[2] !== 101 || final[7] !== 10) {
+      throw new Error(`F03 coverage assertion failed: ammo=${final[0]}, gems=${final[1]}, health=${final[2]}, score=${final[7]}; expected 10, 1, 101, 10`);
     }
-    if (final[playerStatStart] !== 10 || final[playerStatStart + 1] !== 5) {
-      throw new Error(`F03 coverage assertion failed: expected player at (10,5), observed (${final[playerStatStart]},${final[playerStatStart + 1]})`);
+    if (final[playerStatStart] !== 11 || final[playerStatStart + 1] !== 5) {
+      throw new Error(`F03 coverage assertion failed: expected player at (11,5), observed (${final[playerStatStart]},${final[playerStatStart + 1]})`);
     }
     for (const [x, y, behavior] of [
       [6, 5, 'colored key pickup'],
@@ -783,8 +794,19 @@ function compareSerializedSave(label, pascalSave, productionSave, loadedFromFile
         throw new Error(`F03 coverage assertion failed at tile (${x},${y}) for ${behavior}: expected empty, observed element ${tileElementAt(x, y)}`);
       }
     }
-    if (tileElementAt(10, 5) !== 4) {
-      throw new Error(`F03 coverage assertion failed at tile (10,5) after ammunition pickup: expected player element 4, observed ${tileElementAt(10, 5)}`);
+    if (tileElementAt(10, 5) !== 0 || tileElementAt(11, 5) !== 4) {
+      throw new Error(`F03 coverage assertion failed after repeated ammunition pickup: expected emptied tile (10,5) and player element 4 at (11,5), observed ${tileElementAt(10, 5)} and ${tileElementAt(11, 5)}`);
+    }
+    for (const [cycleId, expectedAmmo, expectedPlayerX] of [[6, 5, 10], [7, 10, 11]]) {
+      const cycle = cycleSnapshot(cycleId);
+      const timerStatId = 1;
+      if (cycle[0] !== expectedAmmo || statFieldAt(cycle, 0, 0) !== expectedPlayerX
+          || cycle[11] !== timerStatId
+          || statFieldAt(cycle, timerStatId, 0) !== 0 || statFieldAt(cycle, timerStatId, 1) !== 0
+          || statFieldAt(cycle, timerStatId, 6) <= 0
+          || tileElementAtState(cycle, 0, 0) !== 2) {
+        throw new Error(`F03 coverage assertion failed at cycle ${cycleId}: expected ammo=${expectedAmmo}, player x=${expectedPlayerX}, and active E_MESSAGE_TIMER stat 1 at (0,0); observed ammo=${cycle[0]}, player x=${statFieldAt(cycle, 0, 0)}, statCount=${cycle[11]}, timer=(${statFieldAt(cycle, timerStatId, 0)},${statFieldAt(cycle, timerStatId, 1)}) P2=${statFieldAt(cycle, timerStatId, 6)}, tile00=${tileElementAtState(cycle, 0, 0)}`);
+      }
     }
   }
   if (scenario === 'object-stat-order') {

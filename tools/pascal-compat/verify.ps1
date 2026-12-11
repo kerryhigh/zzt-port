@@ -118,7 +118,8 @@ param(
     [switch]$EditorBoardNameOnly,
     [switch]$EditorSaveChangedOnly,
     [switch]$CaptureE2_03KeyboardOracle,
-    [switch]$TextWindowFileOnly
+    [switch]$TextWindowFileOnly,
+    [switch]$IntegratedF03Only
 )
 
 $ErrorActionPreference = 'Stop'
@@ -335,6 +336,7 @@ if ($EditorStatTextOnly) { $stageName = 'pascal-compat-editor-stat-text' }
 if ($EditorStatTextBranchesOnly) { $stageName = 'pascal-compat-editor-stat-text-branches' }
 if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
 if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
+if ($IntegratedF03Only) { $stageName = 'pascal-compat-integrated-f03' }
 if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
 if ($TigerTickOnly) { $stageName = 'pascal-compat-tiger-tick' }
@@ -8929,6 +8931,7 @@ Invoke-DosboxSession 'SOUNDFRQ' @(
     'BIN\SOUNDFRQ.EXE'
 )
 Set-ScrollPascalUnitHooks
+if (-not $IntegratedF03Only) {
 foreach ($probe in $probeFiles) {
     if ($probe.Program -in @('SHARKPRB', 'LIONPRB', 'RUFFPRB')) {
         # These callback probes need the same isolated compiled-engine setup
@@ -8998,7 +9001,8 @@ foreach ($probe in $probeFiles) {
                 "BIN\$($probe.Program).EXE 3"
             ) 'max'
         } else {
-            Invoke-DosboxSession "$sessionPrefix-RUN" @("BIN\$($probe.Program).EXE") 'max'
+            $probeTimeoutMs = if ($probe.Program -eq 'TILEOUT') { 120000 } else { 30000 }
+            Invoke-DosboxSession "$sessionPrefix-RUN" @("BIN\$($probe.Program).EXE") 'max' $stageRoot $probeTimeoutMs
         }
         if ($probe.Program -eq 'BINDPROB') {
             $bindSelfOutput = Join-Path $stageRoot 'BINDPROB.OUT'
@@ -9028,7 +9032,11 @@ foreach ($probe in $probeFiles) {
             Write-Host 'Direct Pascal #BIND SELF capture repeated byte-identically; values match the pinned output after DOS CRLF/repository LF normalization.'
         }
     } else {
-        Invoke-DosboxSession $baseName @($compile, "BIN\$($probe.Program).EXE") '3000'
+        # DrawPlayerSurroundings evaluates its complete coordinate/phase matrix
+        # in this session. Keep the same DOS execution path, but let DOSBox-X
+        # use its uncapped cycle mode as the focused RNG probe already does.
+        $probeCycles = if ($probe.Program -eq 'DRAWRNG') { 'max' } else { '3000' }
+        Invoke-DosboxSession $baseName @($compile, "BIN\$($probe.Program).EXE") $probeCycles
     }
 }
 
@@ -9189,16 +9197,19 @@ foreach ($caseId in 1..8) {
     Remove-Item -LiteralPath (Join-Path $stageRoot ('OCHC{0:D2}.OUT' -f $caseId)) -Force -ErrorAction SilentlyContinue
 }
 $oopCharCellCommands = [Collections.Generic.List[string]]::new()
-$oopCharCellCommands.Add('TPC.EXE /B /EBIN /UBIN OOPCHARC.PAS > OOPCHARC.LOG')
 for ($caseId = 1; $caseId -le 8; $caseId++) {
     $oopCharCellCommands.Add(('BIN\OOPCHARC.EXE {0}' -f $caseId))
 }
-Invoke-DosboxSession 'OOPCHARCPRB' $oopCharCellCommands.ToArray() 'max' $stageRoot 120000
+Invoke-DosboxSession 'OOPCHARCPRB-COMPILE' @('TPC.EXE /B /EBIN /UBIN OOPCHARC.PAS > OOPCHARC.LOG') 'max'
 $oopCharCellCompileLog = Join-Path $stageRoot 'OOPCHARC.LOG'
 if (-not (Test-Path -LiteralPath $oopCharCellCompileLog -PathType Leaf) -or
     [IO.File]::ReadAllText($oopCharCellCompileLog) -match 'Error\s+\d+:') {
     throw "Turbo Pascal OOP #CHAR cell probe compilation failed. See $oopCharCellCompileLog."
 }
+if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'OOPCHARC.EXE') -PathType Leaf)) {
+    throw 'Turbo Pascal did not produce BIN\OOPCHARC.EXE for the OOP #CHAR cell probe.'
+}
+Invoke-DosboxSession 'OOPCHARCPRB' $oopCharCellCommands.ToArray() 'max' $stageRoot 120000
 $oopCharCellRows = [Collections.Generic.List[string]]::new()
 for ($caseId = 1; $caseId -le 8; $caseId++) {
     $caseOutputPath = Join-Path $stageRoot ('OCHC{0:D2}.OUT' -f $caseId)
@@ -9541,6 +9552,7 @@ if ($oopAnyNamedElementCount -ne 42) {
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'OOPANY.OUT'), $oopAnyRows, [Text.Encoding]::ASCII)
 Write-Host "Turbo Pascal OOP ANY parsing: all $oopAnyNamedElementCount named tile elements match when present and miss when absent."
 
+}
 # Compile a non-interrupt wrapper around the original sound timer body only
 # after the ordinary Pascal probes have run. This lets the SoundTick probe
 # step the actual handler deterministically without installing its DOS vector.
@@ -9861,6 +9873,7 @@ $stagedGame = $stagedGame.Replace(
     $snapshotTailAnchor + "`r`n`t`tSnapshotExtWriteLifecycleTail(output);"
 )
 [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
+if (-not $IntegratedF03Only) {
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDTIK.PAS') -Destination (Join-Path $stageRoot 'SOUNDTIK.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDCLK.PAS') -Destination (Join-Path $stageRoot 'SOUNDCLK.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDCNT.PAS') -Destination (Join-Path $stageRoot 'SOUNDCNT.PAS')
@@ -11522,8 +11535,10 @@ foreach ($statCountFixture in @('STATC0.BRD', 'STATC1.BRD', 'STATC149.BRD', 'STA
     }
 }
 
+}
 Push-Location $repoRoot
 try {
+if (-not $IntegratedF03Only) {
     & '.\tools\serializer-compat\verify.ps1' `
         -PascalShortLengthOutput (Join-Path $stageRoot 'SHORTLEN.OUT') `
         -PascalShortLengthFixture (Join-Path $stageRoot 'PARTLEN.ZZT') `
@@ -12052,9 +12067,20 @@ try {
         (Join-Path $stageRoot 'INTEG2SV.SAV') `
         'walls-pushers-duplicators'
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production F02 walls/pushers/duplicators replay failed with exit code $LASTEXITCODE." }
+}
     # The normalized tape is needed only by F03. Inject it for this fixture's
     # compilation alone: adding its static string to INPUT changes the Pascal
     # heap boundary and perturbs unrelated allocator-sensitive oracle probes.
+    if ($IntegratedF03Only) {
+        Write-Host 'Compiling the instrumented Pascal engine units for focused F03 replay.'
+        Invoke-DosboxSession 'F03-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+        $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+        if (-not (Test-Path -LiteralPath $engineLogPath -PathType Leaf) -or
+            [IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal F03 engine compilation reported an error. See $engineLogPath."
+        }
+    }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'COMBATIN.PAS') -Destination (Join-Path $stageRoot 'COMBATIN.PAS') -Force
     $stagedInput = $stagedInputWithoutNormalizedTape
     $normalizedInterfaceAnchor = 'function InputProbeGetKeyBuffer: string;'
     $normalizedInterfaceIndex = $stagedInput.IndexOf($normalizedInterfaceAnchor, [StringComparison]::Ordinal)
@@ -12146,6 +12172,15 @@ end;
             throw "Pascal F03 integrated replay did not write $fixtureOutput. See $stageRoot\COMBATIN.LOG."
         }
     }
+    if ($IntegratedF03Only) {
+        Push-Location $repoRoot
+        try {
+            & '.\tools\runtime-compat\verify.ps1'
+            if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        } finally {
+            Pop-Location
+        }
+    }
     & node 'tools/pascal-compat/compare-integrated-gameplay.js' `
         (Join-Path $stageRoot 'INTEGPR.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm') `
@@ -12156,6 +12191,10 @@ end;
         (Join-Path $stageRoot 'INTEG2SV.SAV') `
         'combat-keys-pickups'
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production F03 combat/key/door/pickup replay failed with exit code $LASTEXITCODE." }
+    if ($IntegratedF03Only) {
+        Write-Host 'Focused F03 combat/key/door/repeated-pickup Pascal and production replay passed.'
+        return
+    }
 
     Write-Host 'Compiling and running the F04 stat-order/interacting-script gameplay replay: STATORD'
     foreach ($fixtureOutput in @('INTEGPR.OUT', 'INTEGSND.OUT', 'INTEGCEL.OUT', 'INTEGSAV.SAV', 'INTEGLOD.OUT', 'INTEG2SV.SAV')) {

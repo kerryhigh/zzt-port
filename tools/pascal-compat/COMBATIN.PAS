@@ -91,6 +91,8 @@ begin
 	Board.Tiles[9][5].Color := $4F;
 	Board.Tiles[10][5].Element := E_AMMO;
 	Board.Tiles[10][5].Color := ElementDefs[E_AMMO].Color;
+	Board.Tiles[11][5].Element := E_AMMO;
+	Board.Tiles[11][5].Color := ElementDefs[E_AMMO].Color;
 
 	GameStateElement := E_PLAYER;
 	GamePaused := true;
@@ -128,8 +130,8 @@ begin
 	Close(output);
 	GameLoopProbeEnabled := true;
 	GameLoopProbeCapture('L', 0);
-	InputProbeSetNormalizedTape('RFRRRRR');
-	GameLoopProbeStopAfter := 6;
+	InputProbeSetNormalizedTape('RFRRRRRR');
+	GameLoopProbeStopAfter := 7;
 	GameLoopProbeCycles := 0;
 	SoundProbeSetSchedule(0, 0, 0);
 	SoundProbeQueueCapture(false);
