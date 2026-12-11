@@ -12424,7 +12424,11 @@
       "source_revision": "e299a920b6a30e2fec2d97f7e8106ae9b1d0f25d",
       "source_tree_sha": "defdc6b6230e26e004a73a4422d6dbfced321afa",
       "worktree_changes_included_in_checkpoint": true,
-      "publication_status": "pending",
+      "publication_status": "published and verified through the connected GitHub integration",
+      "published_revision": "e8a3f189d5912f996889cdd1e035a61e81f67cb1",
+      "published_source_commit": "e8a3f189d5912f996889cdd1e035a61e81f67cb1",
+      "published_source_tree_sha": "8a60a4676255c9439e0d2b2b4b26c06fb635ad7e",
+      "publication_parent": "7a95a04ed1de582f2cf7d5d26745d044d2ef4989",
       "direct_pascal_probe": "tools/pascal-compat/ADJFRE.PAS",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
