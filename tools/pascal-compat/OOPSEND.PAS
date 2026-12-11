@@ -247,5 +247,42 @@ begin
 		Board.Stats[4].Cycle, ' ', Board.Stats[4].DataLen, ' ', Board.Stats[4].P2, ' ',
 		Board.StatCount, ' ', World.Info.Health, ' ',
 		(RandSeed and $FFFF), ' ', ((RandSeed shr 16) and $FFFF));
+
+	{ Search must continue after an unlocked duplicate lacks the label and a later
+	  duplicate with the label is locked; the next unlocked match receives it. }
+	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
+	Board.StatCount := 4;
+	senderScript := '#SEND VILLAIN:GO' + #13 + '#CYCLE 5' + #13 + '#END' + #13;
+	openTargetScript := '@villain' + #13 + ':OTHER' + #13 +
+		'#CYCLE 3' + #13 + '#END' + #13;
+	lockedTargetScript := '@VILLAIN' + #13 + ':GO' + #13 +
+		'#CYCLE 7' + #13 + '#END' + #13;
+	thirdTargetScript := '@VILLAIN' + #13 + ':go' + #13 +
+		'#CYCLE 9' + #13 + '#END' + #13;
+	InstallScript(1, senderScript);
+	InstallScript(2, openTargetScript);
+	InstallScript(3, lockedTargetScript);
+	InstallScript(4, thirdTargetScript);
+	Board.Stats[1].Cycle := 2;
+	Board.Stats[2].Cycle := 3;
+	Board.Stats[3].Cycle := 4;
+	Board.Stats[3].P2 := 1;
+	Board.Stats[4].Cycle := 6;
+	World.Info.Health := 91;
+	RandSeed := 1234;
+	OopExecute(1, Board.Stats[1].DataPos, 'Interleaved duplicate sends');
+	targetStartPosition := Board.Stats[4].DataPos;
+	if targetStartPosition <> 0 then
+		OopExecute(4, Board.Stats[4].DataPos, 'Eligible duplicate target');
+	WriteLn(output, 'Z ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ',
+		Board.Stats[2].DataPos, ' ', Board.Stats[2].Cycle, ' ',
+		Board.Stats[2].DataLen, ' ', Board.Stats[2].P2, ' ',
+		Board.Stats[3].DataPos, ' ', Board.Stats[3].Cycle, ' ',
+		Board.Stats[3].DataLen, ' ', Board.Stats[3].P2, ' ',
+		targetStartPosition, ' ', Board.Stats[4].DataPos, ' ',
+		Board.Stats[4].Cycle, ' ', Board.Stats[4].DataLen, ' ',
+		Board.Stats[4].P2, ' ', Board.StatCount, ' ', World.Info.Health, ' ',
+		(RandSeed and $FFFF), ' ', ((RandSeed shr 16) and $FFFF));
 	Close(output);
 end.
