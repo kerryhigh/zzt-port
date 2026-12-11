@@ -120,6 +120,20 @@ const fs = require('node:fs');
   }
   console.log('Shared TextWindowOpenFile: zero through four available resource payload bytes preserve the declared five-byte line and captured prefix.');
 
+  const offsetPastEofResult = instance.exports.run_window_resource_offset_past_eof_checks();
+  if (offsetPastEofResult !== 0) {
+    throw new Error(`Resource-offset-past-EOF capture returned ${offsetPastEofResult}`);
+  }
+  const offsetPastEofLength = instance.exports.window_resource_offset_past_eof_output_len();
+  const offsetPastEofOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_resource_offset_past_eof_output_ptr(), offsetPastEofLength);
+  const expectedOffsetPastEofOutput = Uint8Array.from([1, 1, 0, 1, 0, 0, 0]);
+  if (offsetPastEofLength !== expectedOffsetPastEofOutput.length ||
+      offsetPastEofOutput.some((byte, index) => byte !== expectedOffsetPastEofOutput[index])) {
+    throw new Error(`Resource-offset-past-EOF output differs: ${Array.from(offsetPastEofOutput).join(',')}`);
+  }
+  console.log('Shared TextWindowOpenFile: an out-of-file resource offset preserves the Pascal line allocation and open result.');
+
   const length = instance.exports.window_file_output_len();
   if (length <= 0) throw new Error('Window-file capture produced no bytes');
   const output = new Uint8Array(instance.exports.memory.buffer,

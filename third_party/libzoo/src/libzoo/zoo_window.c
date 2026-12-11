@@ -630,6 +630,8 @@ static void zoo_window_append_resource_data(zoo_io_driver *io, zoo_text_window *
 			size_t length_read;
 			int16_t previous_count;
 			if (at_eof) {
+				/* Pascal increments LineCount and allocates a record before its first BlockRead. */
+				zoo_window_append_bytes(window, &empty_line, 0);
 				io->io_result = ZOO_IO_ERROR_END_OF_FILE;
 				at_eof = false;
 				continue;
@@ -637,6 +639,8 @@ static void zoo_window_append_resource_data(zoo_io_driver *io, zoo_text_window *
 			memset(line, 0, sizeof(line));
 			length_read = h.func_read(&h, &line_length, 1);
 			if (length_read != 1) {
+				/* The legacy loop also leaves one allocated line when the length byte is missing. */
+				zoo_window_append_bytes(window, &empty_line, 0);
 				io->io_result = ZOO_IO_ERROR_END_OF_FILE;
 				continue;
 			}
