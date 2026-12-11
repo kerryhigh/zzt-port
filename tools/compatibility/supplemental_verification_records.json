@@ -12577,6 +12577,118 @@
       "machine_evidence": "tools/compatibility/acceptance_inventory.json::source_inventory.routines/E2-03-ROUTINE-GAME-BOARDDRAWBORDER",
       "summary": "Two fresh TP 5.5/DOSBox-X captures repeated byte-for-byte and one current D/DP comparison matched all 680 ordered border writes and 6,120 values; focused production runtime suite passed. This maps an existing routine row only; AC001 remains partial and no acceptance, integrated replay, clean-suite, or blocker closure credit is added.",
       "detail": "Four actual BoardDrawBorder passes exercise top/bottom/left/right iteration, duplicate corners, the strict torch-distance boundary, ForceDarknessOff, and color/monochrome text attributes. Other BoardDrawTile callback branches remain outside this row-level verification."
+    },
+    {
+      "id": "2026-12-11-e2-03-integer-wrap-helpers",
+      "date": "2026-12-11",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001"
+      ],
+      "routine": "GAME.PAS::Signum and Difference signed 16-bit helper semantics",
+      "source_inventory_ids": [
+        "E2-03-ROUTINE-GAME-SIGNUM",
+        "E2-03-ROUTINE-GAME-DIFFERENCE"
+      ],
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_differential; E2-03-AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
+      "source_tree_sha": "dec68c545e095ed3734a6f3b4df71d13562fe92a",
+      "worktree_changes_included_in_checkpoint": true,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-27",
+      "direct_pascal_probe": "tools/pascal-compat/MATHPRB.PAS",
+      "oracle_output_file": "tools/pascal-compat/oracle-outputs/MATHPRB.OUT",
+      "oracle_output_git_blob_sha": "e6c77f3fb61faa4da82f253635c9595c4339ab42",
+      "oracle_output_committed_bytes": 153,
+      "oracle_output_committed_sha256": "bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 153,
+      "direct_pascal_raw_output_sha256": "bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 13,
+      "cases_total": 13,
+      "fields_matched": 13,
+      "fields_total": 13,
+      "metrics_are_per_run": true,
+      "production_implementation": [
+        "third_party/libzoo/include/zoo.h::zoo_pascal_wrap_integer",
+        "third_party/libzoo/include/zoo.h::zoo_pascal_signum",
+        "third_party/libzoo/include/zoo.h::zoo_pascal_difference"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-math-helpers.js",
+      "production_capture": {
+        "path": "build/pascal-compat-math-helpers/math_helpers.wasm",
+        "bytes": 566,
+        "sha256": "730c8177fc4948d275ea36bc25cab597024a5aef2e5972760dd3b30442fa9079"
+      },
+      "test_fixture": [
+        "tools/pascal-compat/MATHPRB.PAS",
+        "tools/pascal-compat/oracle-outputs/MATHPRB.OUT",
+        "tools/pascal-compat/compare-math-helpers.js",
+        "tools/pascal-compat/verify-math-helpers.ps1",
+        "tools/runtime-compat/math_helpers.c",
+        "tools/runtime-compat/verify.ps1",
+        "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md",
+        "tools/compatibility/evidence/2026-12-11-e2-03-platform-build-recheck.md"
+      ],
+      "source_hashes": {
+        "reconstructed_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "production_zoo_h_sha256": "24e36c035a2b7b69e3570f1c1bfafb8179b529c69c19e05db946bb307ca3b9ba",
+        "pascal_probe_sha256": "8ea0ad6fdf375f21df3e8f262cc151260cd32fa6106b9e4d530ee9d2959c8278",
+        "production_harness_sha256": "1f3449e91dcb153e5991f30edab0f4c40b50df3af2aa23083585c19da190beaf",
+        "comparator_sha256": "b59cd6655c00352ed38dc0041704e3e84d592e28aa9e8341a20dcf1d6872ebbb",
+        "verifier_sha256": "9f212780284b0e8b2960bace4c961dfa90006911ce7373e576b5e237f840e1c6",
+        "tpc_exe_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6"
+      },
+      "pre_fix_differential": {
+        "result": "failed and resolved before acceptance inventory update",
+        "mismatch_count": 6,
+        "mismatches": [
+          "S_WRAP_NEG: production 1, Pascal -1",
+          "S_WRAP_POS: production -1, Pascal 1",
+          "D_MAX_MIN: production 65535, Pascal 1",
+          "D_MIN_MAX: production 65535, Pascal 1",
+          "D_WRAP_POS: production 65534, Pascal 2",
+          "D_WRAP_NEG: production 65534, Pascal 2"
+        ]
+      },
+      "unexplained_mismatches": 0,
+      "oracle_interventions": [
+        "Compiled untouched reconstructed Pascal engine units in a build staging directory.",
+        "Used local Integer variables to create two wrapped subtraction inputs.",
+        "Captured public Game.Signum and Game.Difference return values to a text file.",
+        "No reference gameplay source or routine semantics were changed."
+      ],
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_rerun_for_this_record": true,
+      "runtime_suite_exit_code": 0,
+      "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-math-helpers.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+      "verification_exit_code": 0,
+      "toolchain": {
+        "turbo_pascal": "5.5 (TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909)",
+        "dosbox_x_file_version": "2022.09.0",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md",
+      "summary": "Direct Pascal sign and distance helpers exposed and resolved signed 16-bit promotion differences; current differential 13/13 and runtime compatibility verifier passed.",
+      "detail": "Two fresh direct Turbo Pascal captures repeated byte-identically; D/DP 13/13 values passed after fixing six discovered wrap mismatches; the shared runtime suite passed. The Windows x64 build/CTest passed 3/3 and Android assembleDebug passed for arm64-v8a/x86_64; device smoke was not run. Existing malformed-state caller routes and full Engine 2.0 gates remain open.",
+      "new_acceptance_cases": 0,
+      "acceptance_closure_credit": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false
     }
   ]
 }

@@ -9431,20 +9431,17 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
-      "verified_tree_sha": "d30b39250a38de12132d51f83b30ca95f27bbe2d",
-      "local_source_commit": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
-      "published_revision": "00c86e7e972d8f04a7ca77b44c16d9270a485bfd",
-      "published_tree_sha": "d30b39250a38de12132d51f83b30ca95f27bbe2d",
-      "publication_status": "Published through the connected GitHub integration to kerryhigh/zzt-port main; integration commit 00c86e7e972d8f04a7ca77b44c16d9270a485bfd has the same tree and the mapped prior checkpoint as parent.",
-      "evidence": "tools/compatibility/evidence/2026-12-11-e2-01-shared-platform-engine-sources.md",
+      "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
+      "source_tree_sha": "dec68c545e095ed3734a6f3b4df71d13562fe92a",
+      "worktree_changes_included_in_checkpoint": true,
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-platform-build-recheck.md",
       "android": {
-        "source_revision": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
-        "engine_source_revision": "c1eae8c35a2b7e10a75d705f22d7cdb2ee6b43b6",
+        "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
+        "engine_source_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
         "exit_code": 0,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-        "artifact_bytes": 1125294,
-        "artifact_sha256": "4F392CFB64E1A14B3AA75AFD9139C5B79F37A031AC29C975FB2AE9F4C71D181F",
+        "artifact_bytes": 846782,
+        "artifact_sha256": "65839d663c0f69d79a2c7b9e9a482009e2b5ddf5041f40f08ad7fc6496468dab",
         "native_abis": [
           "arm64-v8a",
           "x86_64"
@@ -9453,19 +9450,18 @@
         "tasks": [
           "assembleDebug"
         ],
-        "command": "$zztGradleHome = Join-Path (Get-Location) 'build\\gradle-home'; $env:GRADLE_USER_HOME = $zztGradleHome; .\\gradlew.bat :app:assembleDebug",
+        "command": ".\\gradlew.bat assembleDebug",
         "gradle": "8.11.1",
         "jdk": "Temurin 17.0.20.1",
         "ndk": "27.2.12479018",
-        "exit_code_detail": "BUILD SUCCESSFUL; arm64-v8a and x86_64 CMake targets built",
+        "exit_code_detail": "BUILD SUCCESSFUL; arm64-v8a and x86_64 native targets built",
         "non_fatal_warnings": [
-          "Android metrics settings file was not writable.",
-          "Installed SDK processing tools reported an SDK XML version mismatch."
+          "Existing Android Clang warnings: unsupported GCC optimize pragma and unused variables in shared LibZoo source."
         ]
       },
       "windows": {
-        "source_revision": "3f7e97e4659a7f10bde5630b0ccbbf44f9fe0118",
-        "engine_source_revision": "c1eae8c35a2b7e10a75d705f22d7cdb2ee6b43b6",
+        "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
+        "engine_source_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
@@ -9475,32 +9471,13 @@
           "sharp_bilinear_integer_and_fractional",
           "win32_pcm_pascal_drum_timing"
         ],
-        "artifact": "build/windows-stage1/Release/ZZT.exe",
+        "artifact": "build/windows-math-helpers/Release/ZZT.exe",
         "artifact_bytes": 147968,
-        "artifact_sha256": "23DD124A7AA38DCE61819F4D5B9552DD3180ABE548AC169A267748788FC56A0D",
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
-        "compiler": "Visual Studio 2022 MSBuild 17.14.19",
-        "windows_sdk": "10.0.26100.0"
-      },
-      "source_audit": {
-        "audit": "shared_platform_engine_sources",
-        "result": "passed",
-        "libzoo_core_sources_matched": 14,
-        "libzoo_ui_sources_common": 6,
-        "android_presentation_adapter_only": [
-          "zoo_sidebar_slim.c"
-        ],
-        "windows_presentation_adapter_only": [],
-        "shared_engine_compile_definitions": [
-          "ZOO_CONFIG_ENABLE_EDITOR_CONSTANTS",
-          "ZOO_CONFIG_USE_DOUBLE_FOR_MS",
-          "ZOO_OPTIMIZE"
-        ],
-        "generated_oop_token_source_shared": true,
-        "canonical_f01_fixture": "third_party/reconstruction-of-zzt/RES/DEMO.ZZT",
-        "demo_fixture_sha256": "b54610b5a52b125fa3083f38f6beec1cf2178655575fc0d60e999e2659253831",
-        "pascal_runner": "tools/pascal-compat/verify.ps1",
-        "runtime_runner": "tools/runtime-compat/verify.ps1"
+        "artifact_sha256": "851d824a81028d8f0e57a7b00a9ce88a2f574712c710a9f3d77bd51a54c443ca",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory 'build/windows-math-helpers'",
+        "compiler": "Visual Studio 2022 MSVC 19.44.35215.0 / MSBuild 17.14.19",
+        "windows_sdk": "10.0.26100.0",
+        "cmake": "3.31.6"
       }
     },
     "e2_04_touch_callback_revalidation": {
@@ -33350,7 +33327,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md"
     },
     "e2_01_routine_inventory_audit_latest": {
-      "id": "2026-12-11-e2-01-routine-inventory-audit-current",
+      "id": "2026-12-11-e2-01-routine-inventory-audit-after-integer-helper-map",
       "date": "2026-12-11",
       "blocker": "E2-01",
       "acceptance_case": "E2-01-AC001",
@@ -33361,18 +33338,18 @@
       "audit_tests_passed": 10,
       "audit_tests_total": 10,
       "exit_code": 0,
-      "source_revision": "75f78fab35e9b9b56eaf663f084862ae6d396e99",
-      "source_tree_sha": "6bfeeb8321d875cf64d2d44db440b93ce65ed295",
-      "source_parent": "b6e1236d7b846dd2da74869411ee8a2f7fb89822",
+      "source_revision": "9f919f809bc3a628211eb25c72b7411e9cc211fd",
+      "source_tree_sha": "dec68c545e095ed3734a6f3b4df71d13562fe92a",
+      "source_parent": "75f78fab35e9b9b56eaf663f084862ae6d396e99",
       "worktree_inventory_and_test_changes_included": true,
-      "inventory_revision": "engine-2.0-initial-freeze-correction-26",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-27",
       "source_units": 11,
       "inventory_routine_records": 223,
       "pascal_declaration_sites": 326,
       "matched_declaration_sites": 326,
-      "records_with_scope_decision": 184,
-      "scope_mapping_still_required": 39,
-      "partially_mapped_records": 29,
+      "records_with_scope_decision": 186,
+      "scope_mapping_still_required": 37,
+      "partially_mapped_records": 30,
       "reused_element_callback_mappings": 21,
       "callback_mapping_errors": [],
       "missing_inventory_declarations": 0,
@@ -33387,14 +33364,14 @@
         "excluded_presentation_adapter": 19,
         "excluded_ui_presentation": 2,
         "mixed_dispatcher; selected_shared_state_routes_mapped; remaining_routes_pending": 1,
-        "requires_shared_mapping_or_adapter_exclusion": 39,
+        "requires_shared_mapping_or_adapter_exclusion": 37,
         "shared_definition_table_mapping_verified; callback semantics remain open": 1,
         "shared_editor_mode_activation_and_Invisible_glyph_mapping_verified_for_controlled_states; full_editor_entry_exit_workflow_and_other_initialization_effects_partial": 1,
         "shared_engine_mapping_verified_for_WorldCreate_and_controlled_editor_return_paths; other_initialization_effects_partial": 1,
         "shared_engine_mapping_verified_for_all_eleven_flags_through_WorldCreate": 1,
         "shared_engine_mapping_verified_for_captured_clock_paths": 2,
         "shared_engine_mapping_verified_for_captured_parser_routes": 11,
-        "shared_engine_mapping_verified_for_captured_path": 60,
+        "shared_engine_mapping_verified_for_captured_path": 62,
         "shared_engine_mapping_verified_for_captured_path; editing_and_limit_routes_partial": 1,
         "shared_engine_mapping_verified_for_captured_path; other world-create initialization fields and transitions partial": 1,
         "shared_engine_mapping_verified_for_captured_path; remaining_settings_and_cancel_paths_partial": 1,

@@ -155,9 +155,32 @@ void zoo_call_pop(zoo_call_stack *stack);
 #define zoo_sq(val) ((val)*(val))
 #define zoo_dist_sq(a, b) (zoo_sq((a)) + zoo_sq((b)))
 #define zoo_dist_sq2(a, b) (zoo_sq((a)) + 2*zoo_sq((b)))
-#define zoo_signum(val) ( ((val) > 0) ? 1 : ( ((val) < 0) ? -1 : 0 ) )
+
+// The reconstructed Pascal engine evaluates Integer expressions as signed
+// 16-bit values. Model narrowing and wrap explicitly so these helpers remain
+// defined by C rather than depending on signed overflow or host integer width.
+static inline int16_t zoo_pascal_wrap_integer(int32_t value) {
+	uint16_t bits = (uint16_t)value;
+	if (bits <= UINT16_C(0x7FFF)) return (int16_t)bits;
+	return (int16_t)((int32_t)bits - INT32_C(65536));
+}
+
+static inline int16_t zoo_pascal_signum(int32_t value) {
+	int16_t wrapped = zoo_pascal_wrap_integer(value);
+	return (wrapped > 0) ? 1 : ((wrapped < 0) ? -1 : 0);
+}
+
+static inline int16_t zoo_pascal_difference(int32_t a, int32_t b) {
+	int16_t left = zoo_pascal_wrap_integer(a);
+	int16_t right = zoo_pascal_wrap_integer(b);
+	int16_t difference = zoo_pascal_wrap_integer((int32_t)left - (int32_t)right);
+	if (difference >= 0) return difference;
+	return zoo_pascal_wrap_integer((int32_t)right - (int32_t)left);
+}
+
+#define zoo_signum(val) zoo_pascal_signum((int32_t)(val))
 #define zoo_abs(val) ( ((val) < 0) ? (-(val)) : (val) )
-#define zoo_difference(a, b) ( ((a) >= (b)) ? ((a) - (b)) : ((b) - (a)) )
+#define zoo_difference(a, b) zoo_pascal_difference((int32_t)(a), (int32_t)(b))
 #define zoo_toupper(c) (((c) >= 'a' && (c) <= 'z') ? ((c) - 0x20) : (c))
 
 // sound

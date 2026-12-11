@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-26",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-27",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -11424,12 +11424,35 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:71",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1083"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/include/zoo.h::zoo_pascal_difference",
+          "third_party/libzoo/include/zoo.h::zoo_pascal_wrap_integer"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/MATHPRB.PAS",
+          "tools/pascal-compat/oracle-outputs/MATHPRB.OUT",
+          "tools/pascal-compat/compare-math-helpers.js",
+          "tools/pascal-compat/verify-math-helpers.ps1",
+          "tools/runtime-compat/math_helpers.c",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/pascal-compat/oracle-outputs/MATHPRB.OUT",
+            "git_blob_sha": "e6c77f3fb61faa4da82f253635c9595c4339ab42",
+            "bytes": 153,
+            "sha256": "bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1",
+            "fresh_sessions": 2,
+            "byte_identical": true,
+            "current_source_rerun_exact_match": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source direct compiled-Pascal/production comparison passed 13/13 selected zero, sign, endpoint, normal-distance, and 16-bit-wrap cases; two fresh Pascal captures were byte-identical. The initial differential exposed and the current shared helper now preserves the captured Pascal overflow outcomes.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-DISPLAYIOERROR",
@@ -12064,12 +12087,35 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:70",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1073"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/include/zoo.h::zoo_pascal_signum",
+          "third_party/libzoo/include/zoo.h::zoo_pascal_wrap_integer"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/MATHPRB.PAS",
+          "tools/pascal-compat/oracle-outputs/MATHPRB.OUT",
+          "tools/pascal-compat/compare-math-helpers.js",
+          "tools/pascal-compat/verify-math-helpers.ps1",
+          "tools/runtime-compat/math_helpers.c",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/pascal-compat/oracle-outputs/MATHPRB.OUT",
+            "git_blob_sha": "e6c77f3fb61faa4da82f253635c9595c4339ab42",
+            "bytes": 153,
+            "sha256": "bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1",
+            "fresh_sessions": 2,
+            "byte_identical": true,
+            "current_source_rerun_exact_match": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source direct compiled-Pascal/production comparison passed 13/13 selected zero, sign, endpoint, normal-distance, and 16-bit-wrap cases; two fresh Pascal captures were byte-identical. The initial differential exposed and the current shared helper now preserves the captured Pascal overflow outcomes.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-TRANSITIONDRAWBOARDCHANGE",
@@ -66719,5 +66765,39 @@
     "case_count_before": 58,
     "case_count_after": 59,
     "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.md"
+  },
+  "source_inventory_mapping_correction_20": {
+    "revision": "engine-2.0-initial-freeze-correction-27",
+    "previous_revision": "engine-2.0-initial-freeze-correction-26",
+    "date": "2026-12-11",
+    "reason": "A direct Turbo Pascal 5.5 probe demonstrated that C integer promotion changed Signum and Difference outcomes when Pascal Integer subtraction wrapped at the signed 16-bit boundaries. Shared production now models the Pascal-width operation order with defined unsigned narrowing; the two existing source-routine rows are mapped to the D/DP/P/S evidence. Acceptance cases and release scope remain frozen.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped": [
+      "E2-03-ROUTINE-GAME-SIGNUM",
+      "E2-03-ROUTINE-GAME-DIFFERENCE"
+    ],
+    "new_direct_pascal_sessions": 2,
+    "new_direct_differential_comparisons": 1,
+    "unexplained_mismatches_after_fix": 0,
+    "pre_fix_first_divergence": "S_WRAP_NEG: production 1, Pascal -1",
+    "pre_fix_all_divergences": [
+      "S_WRAP_NEG 1 != -1",
+      "S_WRAP_POS -1 != 1",
+      "D_MAX_MIN 65535 != 1",
+      "D_MIN_MAX 65535 != 1",
+      "D_WRAP_POS 65534 != 2",
+      "D_WRAP_NEG 65534 != 2"
+    ],
+    "cases_matched_after_fix": 13,
+    "cases_total": 13,
+    "fields_matched_after_fix": 13,
+    "fields_total": 13,
+    "oracle_output_sha256": "bd96a66575a7ae9fd5c87e8c072aaaf11f6bf56c1c764998bd84a5bb184c94c1",
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-integer-wrap-helpers.md",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
   }
 }
