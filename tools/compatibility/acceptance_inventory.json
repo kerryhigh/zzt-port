@@ -16165,12 +16165,48 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1518"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_element_defs.inc::static 54-row zoo_element_defs table"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ELDEFPRB.PAS::WorldCreate -> InitElementDefs and all 54 element rows",
+          "tools/pascal-compat/compare-element-defs.js",
+          "tools/compatibility/evidence/2026-12-09-e2-04-element-definitions-loop.md",
+          "tools/compatibility/evidence/2026-12-11-e2-04-initelementdefs-routine-mapping.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/ELDEFPRB.OUT",
+              "bytes": 3947,
+              "sha256": "F3FECD8E2C746C4DF5360F54C5D5ADF7ABD927716FBF834BEDEA35BE98D5F5F4"
+            }
+          ],
+          "git_blob_sha": "5cbdc7c249ddd977bf214d0a611a522169a7ee87",
+          "comparison_class": "D+DP",
+          "cases_matched": 54,
+          "cases_total": 54,
+          "fields_matched": 1134,
+          "fields_total": 1134,
+          "direct_pascal_sessions": 1,
+          "direct_pascal_sessions_passed": 1,
+          "direct_differential_comparisons": 1,
+          "direct_differential_comparisons_passed": 1,
+          "production_capture": {
+            "path": "third_party/libzoo/src/libzoo/zoo_element_defs.inc",
+            "bytes": 49997,
+            "sha256": "D953F9FCB5A335A87CC83CDEC0E096DA2624B33447019372BE6E7DE568E88ACC"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-definitions-loop.md",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Reused direct compiled-Pascal and production-table evidence covers all 54 definition rows and 1,134/1,134 comparable fields, with the documented Player draw-callback adapter difference excluded. This maps the table initialization only; callback behavior and E2-04-AC001 remain partial.",
+        "scope_status": "shared_definition_table_mapping_verified; callback semantics and editor-mode initialization remain open",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-04-initelementdefs-routine-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-INITELEMENTSEDITOR",
@@ -66320,6 +66356,29 @@
     "reused_behavior_fields_matched": "24/24 for the unpaused continuation plus seven prompt/death decision cases",
     "unexplained_mismatches": 0,
     "evidence": "tools/compatibility/evidence/2026-12-11-e2-01-gameplayloop-prompt-routine-mapping.md",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_17": {
+    "revision": "engine-2.0-initial-freeze-correction-24",
+    "previous_revision": "engine-2.0-initial-freeze-correction-24",
+    "date": "2026-12-11",
+    "reason": "Map InitElementDefs to its already verified direct Pascal/production definition-table comparison. Reuse the pinned 54-row evidence without adding requirements or callback-coverage credit.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-04-ROUTINE-ELEMENTS-INITELEMENTDEFS"
+    ],
+    "new_direct_pascal_sessions": 0,
+    "new_direct_differential_comparisons": 0,
+    "reused_direct_pascal_sessions": 1,
+    "reused_direct_differential_comparisons": 1,
+    "reused_runtime_suites": 0,
+    "reused_behavior_fields_matched": "54/54 element-definition rows and 1,134/1,134 comparable fields",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-04-initelementdefs-routine-mapping.md",
     "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
