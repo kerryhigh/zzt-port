@@ -1,9 +1,24 @@
 const fs = require('node:fs');
+const path = require('node:path');
 
 const [pascalPath, cellPath, wasmPath] = process.argv.slice(2);
 if (!pascalPath || !cellPath || !wasmPath) {
   throw new Error('Usage: node compare-message-timer.js MSGTIK.OUT MSGCEL.OUT oop_movement.wasm');
 }
+
+function comparePinnedOutput(actualPath, pinnedName) {
+  const actual = fs.readFileSync(actualPath);
+  const pinnedPath = path.join(__dirname, 'oracle-outputs', pinnedName);
+  const pinned = fs.readFileSync(pinnedPath);
+  if (!actual.equals(pinned)) {
+    let offset = 0;
+    while (offset < actual.length && offset < pinned.length && actual[offset] === pinned[offset]) offset++;
+    throw new Error(`${pinnedName} differs from the pinned direct-Pascal output at byte ${offset}: generated length ${actual.length}, pinned length ${pinned.length}`);
+  }
+}
+
+comparePinnedOutput(pascalPath, 'MSGTIK.OUT');
+comparePinnedOutput(cellPath, 'MSGCEL.OUT');
 
 const caseNames = [
   'hold', 'expire-current', 'expire-before', 'nonzero-x', 'byte-wrap', 'zero-x-side-y', 'zero-wrap',
