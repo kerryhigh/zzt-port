@@ -565,6 +565,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_oop_bind_zero_remove_checks', '-Wl,--export=oop_bind_zero_remove_output_ptr',
 	'-Wl,--export=run_oop_bind_fit_checks', '-Wl,--export=oop_bind_fit_output_ptr',
 	'-Wl,--export=run_oop_bind_reverse_fit_checks', '-Wl,--export=oop_bind_reverse_fit_output_ptr',
+	'-Wl,--export=run_oop_stat_adjacent_free_checks', '-Wl,--export=oop_stat_adjacent_free_output_ptr',
 	'-Wl,--export=run_oop_bind_repeat_checks', '-Wl,--export=oop_bind_repeat_output_ptr',
 	'-Wl,--export=run_oop_stat_move_capture_checks', '-Wl,--export=oop_stat_move_output_ptr', '-Wl,--export=oop_stat_move_output_count',
 	'-Wl,--export=run_stat_heap_growth_capture_checks', '-Wl,--export=stat_heap_growth_output_ptr',
@@ -937,6 +938,8 @@ if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill self-check fai
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo BoardClose OOM regression failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'stat-add-oom-smoke.js') $statAddOomWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo AddStat OOM regression failed with exit code $LASTEXITCODE." }
+& $node.Source (Join-Path $PSScriptRoot 'stat-adjacent-free-smoke.js') $oopMovementWasm
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo adjacent-free coalescing regression failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'window-file-smoke.js') $windowFileWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo window-file self-check failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'ui-save-callback-smoke.js') $uiSaveCallbackWasm `

@@ -320,6 +320,7 @@ static int16_t scroll_touch_outputs[2 * 416];
 static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
 #define OOP_BIND_ORDER_STAT_COUNT 7
 #define OOP_BIND_FIT_FIELDS 51
+#define OOP_STAT_ADJACENT_FREE_FIELDS 26
 #define OOP_BIND_ORDER_STAT_FIELDS 14
 #define OOP_BIND_ORDER_ALIAS_FIELDS 9
 #define OOP_BIND_ORDER_TILE_FIELDS 4
@@ -328,6 +329,7 @@ static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
 static int16_t oop_bind_order_outputs[OOP_BIND_ORDER_STRIDE];
 static int16_t oop_bind_fit_outputs[OOP_BIND_FIT_FIELDS];
 static int16_t oop_bind_reverse_fit_outputs[OOP_BIND_FIT_FIELDS];
+static int16_t oop_stat_adjacent_free_outputs[OOP_STAT_ADJACENT_FREE_FIELDS];
 #define OOP_BIND_REPEAT_PRE_FIELDS 22
 #define OOP_BIND_REPEAT_STAT_COUNT 6
 #define OOP_BIND_REPEAT_STAT_FIELDS 9
@@ -9933,6 +9935,93 @@ int32_t run_oop_bind_reverse_fit_checks(void) {
 
 int32_t oop_bind_reverse_fit_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_reverse_fit_outputs;
+}
+
+int32_t run_oop_stat_adjacent_free_checks(void) {
+	char block_small[32];
+	char block_large[48];
+	char keeper_script[16];
+	char replacement[64];
+	char *data_small;
+	char *data_large;
+	char *data_keeper;
+	zoo_stat template_stat;
+	int16_t count_after_remove;
+	int16_t *out = oop_stat_adjacent_free_outputs;
+
+	reset_movement_state("");
+	zoo_world_create(&state);
+	zoo_board_create(&state);
+	memset(block_small, 'A', sizeof(block_small));
+	memset(block_large, 'B', sizeof(block_large));
+	memset(keeper_script, 'K', sizeof(keeper_script));
+	memset(replacement, 'R', sizeof(replacement));
+	state.board.tiles[10][10].color = 0x12;
+	state.board.tiles[11][10].color = 0x23;
+	state.board.tiles[12][10].color = 0x34;
+	state.board.tiles[20][10].color = 0x67;
+	memset(&template_stat, 0, sizeof(template_stat));
+
+	template_stat.data = block_small;
+	template_stat.data_len = (int16_t) sizeof(block_small);
+	zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stats[1].data == NULL || !state.board.stats[1].data_in_heap) return 1;
+	data_small = state.board.stats[1].data;
+	template_stat.data = block_large;
+	template_stat.data_len = (int16_t) sizeof(block_large);
+	zoo_stat_add(&state, 11, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stats[2].data == NULL || !state.board.stats[2].data_in_heap) return 2;
+	data_large = state.board.stats[2].data;
+	template_stat.data = keeper_script;
+	template_stat.data_len = (int16_t) sizeof(keeper_script);
+	zoo_stat_add(&state, 12, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stats[3].data == NULL || !state.board.stats[3].data_in_heap) return 3;
+	data_keeper = state.board.stats[3].data;
+	if (state.board.stat_count != 3) return 4;
+
+	zoo_stat_remove(&state, 1);
+	zoo_stat_remove(&state, 1);
+	count_after_remove = state.board.stat_count;
+	if (count_after_remove != 1 || state.board.stats[1].data != data_keeper) return 5;
+
+	template_stat.data = replacement;
+	template_stat.data_len = (int16_t) sizeof(replacement);
+	zoo_stat_add(&state, 20, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stat_count != 2 || state.board.stats[2].data == NULL
+		|| memcmp(state.board.stats[2].data, replacement, sizeof(replacement)) != 0) return 6;
+
+	*out++ = count_after_remove;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[1].data != NULL ? (uint8_t) state.board.stats[1].data[0] : -1;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.tiles[12][10].element;
+	*out++ = state.board.tiles[12][10].color;
+	*out++ = state.board.stats[2].x;
+	*out++ = state.board.stats[2].y;
+	*out++ = state.board.stats[2].cycle;
+	*out++ = state.board.stats[2].data_len;
+	*out++ = state.board.stats[2].under.element;
+	*out++ = state.board.stats[2].under.color;
+	*out++ = state.board.stats[2].data == data_small;
+	*out++ = state.board.stats[2].data == data_large;
+	*out++ = state.board.stats[2].data == data_keeper;
+	*out++ = (uint8_t) state.board.stats[2].data[0];
+	*out++ = (uint8_t) state.board.stats[2].data[sizeof(replacement) - 1];
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	*out++ = state.board.tiles[20][10].element;
+	*out++ = state.board.tiles[20][10].color;
+	*out++ = state.board.stats[2].data_pos;
+	*out++ = state.board.stats[1].data == data_keeper;
+	if (out != oop_stat_adjacent_free_outputs + OOP_STAT_ADJACENT_FREE_FIELDS) return 7;
+	return 0;
+}
+
+int32_t oop_stat_adjacent_free_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_stat_adjacent_free_outputs;
 }
 
 int32_t run_oop_bind_repeat_checks(void) {

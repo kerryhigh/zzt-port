@@ -100,6 +100,7 @@ param(
     [switch]$StatMoveOnly,
     [switch]$StatHeapGrowthOnly,
     [switch]$StatAddOomOnly,
+    [switch]$StatAdjacentFreeOnly,
     [switch]$StatBoardChangeOnly,
     [switch]$BoardEnterOnly,
     [switch]$BoardEdgeOnly,
@@ -326,6 +327,7 @@ if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($StatHeapGrowthOnly) { $stageName = 'pascal-compat-stat-heap-growth' }
 if ($StatAddOomOnly) { $stageName = 'pascal-compat-stat-add-oom' }
+if ($StatAdjacentFreeOnly) { $stageName = 'pascal-compat-stat-adjacent-free' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($NegativeZeroAliasOnly) { $stageName = 'pascal-compat-negative-zero-alias' }
@@ -7915,6 +7917,49 @@ if ($BindFitOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat, runtime, and D/DP forward/reverse fragmented first-fit comparisons passed.'
+    return
+}
+
+if ($StatAdjacentFreeOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ADJFRE.PAS') -Destination (Join-Path $stageRoot 'ADJFRE.PAS')
+    Invoke-DosboxSession 'ADJFRE-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'ADJFRE-COMPILE' @('TPC.EXE /EBIN /UBIN ADJFRE.PAS > ADJFRE.LOG')
+    $compileLogPath = Join-Path $stageRoot 'ADJFRE.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal ADJFRE compilation reported an error. See $compileLogPath."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Remove-Item -LiteralPath (Join-Path $stageRoot 'ADJFRE.OUT') -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession "ADJFRE-RUN-$sessionIndex" @('BIN\ADJFRE.EXE')
+        $capturePath = Join-Path $stageRoot 'ADJFRE.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal ADJFRE session $sessionIndex did not write ADJFRE.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "ADJFRE$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ADJFRE1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ADJFRE2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal adjacent-free sessions did not produce byte-identical output.'
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-adjacent-free.js' `
+            (Join-Path $stageRoot 'ADJFRE1.OUT') `
+            (Join-Path $stageRoot 'ADJFRE2.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production adjacent-free coalescing comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Direct Pascal and production adjacent-free coalescing probe passed in two repeated sessions; all 26 fields matched.'
     return
 }
 

@@ -12384,6 +12384,97 @@
       "differential_comparisons_passed": 0,
       "production_harness_assertions_passed": 21,
       "production_harness_assertions_total": 21
+    },
+    {
+      "id": "2026-12-11-e2-06-stat-adjacent-free-coalescing",
+      "date": "2026-12-11",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "routine": "GAME.PAS::AddStat/RemoveStat adjacent script-block free and reuse",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 and E2-06 remain partial",
+      "acceptance_case_status": "partial",
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 26,
+      "fields_total": 26,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 75,
+      "direct_pascal_raw_output_sha256": "8E92C9FD492E02D2FCBF4F903AB488BA17B6B4B695527F168BB33AB35C37DF7B",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "production_harness_fields_matched": 26,
+      "production_harness_fields_total": 26,
+      "production_harness_assertions_passed": 26,
+      "production_harness_assertions_total": 26,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "new_acceptance_case_ids": [],
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-26",
+      "inventory_case_count": 59,
+      "source_revision": "e299a920b6a30e2fec2d97f7e8106ae9b1d0f25d",
+      "source_tree_sha": "defdc6b6230e26e004a73a4422d6dbfced321afa",
+      "worktree_changes_included_in_checkpoint": true,
+      "publication_status": "pending",
+      "direct_pascal_probe": "tools/pascal-compat/ADJFRE.PAS",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove",
+        "tools/runtime-compat/oop_movement.c::run_oop_stat_adjacent_free_checks"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-stat-adjacent-free.js",
+      "production_smoke": "tools/runtime-compat/stat-adjacent-free-smoke.js",
+      "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-adjacent-free.md",
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-11-e2-06-adjacent-free.out",
+        "size_bytes": 75,
+        "line_count": 1,
+        "raw_record_separator": "0D 0A",
+        "sha256": "8E92C9FD492E02D2FCBF4F903AB488BA17B6B4B695527F168BB33AB35C37DF7B",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true,
+        "line_endings": "DOS CRLF"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored build artifact)",
+        "bytes": 318215,
+        "sha256": "4031C4976998595B2ECD20DEFA76DCCA421F217CBCC022B006B2CA9AFB49909A"
+      },
+      "source_hashes": {
+        "production_zoo_game_sha256": "5ACA5421C6C3C703403AA8A2B37DA5BFE5BD96493335D5A2168998859775B848",
+        "pascal_reference_game_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_probe_sha256": "5352BED3C501F8CF7D3D3E27CD18467C31D8A19AA50CA51F2D714CA32ED62708",
+        "pascal_verifier_sha256": "20D38E95B8A5D8738CFAC6E5093B50C1B7C067D9E3506ABBFDA114D455612C3B",
+        "production_harness_sha256": "299BBB38C82AD30B4E276C8A2AA12370D7D93D7216B756E8D588321D9B4F0838",
+        "production_smoke_sha256": "CF79C73F208EF94E3529B77F5BFFB0050565B8E202DD3623A5F50553FDE3164C",
+        "production_comparator_sha256": "7ADF9FC343CA2B0A2FDE459A4C6564ABC521AB2481ED21BC7FC47C0680197073",
+        "runtime_verifier_sha256": "273D16774EECBDA74557C752FBA8502795510CC80BE7ECAAD76BE1DE9B92BA21"
+      },
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatAdjacentFreeOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; compiled original Pascal and ran two fresh sessions, full focused runtime suite and direct comparator)",
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (exit 0; invoked inside the focused command)"
+      ],
+      "oracle_interventions": "The probe initializes IoTmpBuf and substitutes a no-op VideoWriteText only to suppress display output. It invokes unchanged WorldCreate, BoardCreate, AddStat, and RemoveStat; no Pascal gameplay source is patched. The production harness uses controlled allocator imports and calls the actual shared stat APIs. Comparisons assert logical allocation identity relationships without numeric host-pointer equality.",
+      "diagnostic_notes": "The initial capture draft emitted Boolean tests for script bytes. That fixture/schema mistake was corrected to capture the raw byte values; the final clean rerun passed.",
+      "summary": "Two fresh compiled-Pascal sessions were byte-identical. The adjacent-free AddStat/RemoveStat history matched 26/26 production fields, including reuse of the first of two consecutive freed blocks by a 64-byte script. The production regression asserted all 26 expected fields and the complete focused runtime suite exited 0. D+DP+P; no new case, integrated fixture, clean-suite, or blocker closure credit. E2-06-AC002 remains partial.",
+      "detail": "AddStat 32/48/16-byte scripts; RemoveStat(1) twice; AddStat 64 bytes; keeper script, tile state, replacement bytes and alias relationships matched."
     }
   ]
 }
