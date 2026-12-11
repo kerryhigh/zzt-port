@@ -45,6 +45,9 @@ tools/compatibility/evidence/2026-12-05-e2-05-oop-play-sound-alias-state.out -te
 *.HI -text
 *.HLP -text whitespace=-blank-at-eol,-blank-at-eof
 *.BIN -text
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-label-close-select.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-label-close-select-events.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-label-close-select-screen.out -text whitespace=cr-at-eol
 *.EXE binary
 *.TPL binary
 *.JAR binary

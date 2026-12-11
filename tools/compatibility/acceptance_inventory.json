@@ -7988,6 +7988,96 @@
         "clean_suite_credit": false,
         "blocker_closure_credit": false,
         "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-origin-matrix.md"
+      },
+      "label_close_select_differential": {
+        "date": "2026-12-10",
+        "result": "passed; E2-08-AC002 remains partial",
+        "evidence_class": "D+DP",
+        "probe": "tools/pascal-compat/WINLABEL.PAS::TextWindowSelect",
+        "production_harness": "tools/runtime-compat/window_label.c::run_window_label_render_checks",
+        "production_routines": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_hyperlink",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text"
+        ],
+        "comparator": "tools/pascal-compat/compare-window-label.js",
+        "cases": [
+          {
+            "case_id": "E2-08-AC002-LABEL-MISSING-SUPPLEMENT",
+            "behavior": "missing-label Enter leaves Pascal selection accepted at its current line; production handler requests close",
+            "pascal_line_pos": 1,
+            "pascal_rejected": false,
+            "pascal_input_key": 13,
+            "production_line_pos": 0,
+            "production_close_requested": true,
+            "production_hyperlink": "",
+            "ordered_cell_writes": 852,
+            "final_screen_bytes": 4000,
+            "result": "passed"
+          },
+          {
+            "case_id": "E2-08-AC002-LABEL-AS-SELECT-SUPPLEMENT",
+            "behavior": "hyperlink-as-select stores target and accepts Enter; production handler requests close",
+            "pascal_line_pos": 1,
+            "pascal_rejected": false,
+            "pascal_input_key": 13,
+            "pascal_hyperlink": "mIxEd",
+            "production_line_pos": 0,
+            "production_close_requested": true,
+            "production_hyperlink": "mIxEd",
+            "ordered_cell_writes": 852,
+            "final_screen_bytes": 4000,
+            "result": "passed"
+          }
+        ],
+        "supplemental_paths_matched": 2,
+        "supplemental_paths_total": 2,
+        "full_comparator_cases_matched": 4,
+        "full_comparator_cases_total": 4,
+        "previous_jump_paths_reused": 2,
+        "ordered_cell_events_matched": 5112,
+        "ordered_cell_events_total": 5112,
+        "event_fields_matched": 20448,
+        "event_fields_total": 20448,
+        "final_screen_bytes_matched": 16000,
+        "final_screen_bytes_total": 16000,
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "differential_comparisons": 1,
+        "differential_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "unexplained_differences": 0,
+        "oracle_output_files": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-label-close-select.out",
+            "bytes": 78,
+            "sha256": "4A7989197CD334F170AA004DB25B137AC61230F98CAA2B284491E65170DCC9E3"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-label-close-select-events.out",
+            "bytes": 99786,
+            "sha256": "747B431E371D731F64F2CBEBF988488BE17AB3A8B121F1AAF5A8AA2A873C33E1"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-label-close-select-screen.out",
+            "bytes": 54432,
+            "sha256": "752197B49C3A64436932055D8960A46C8CD03D96D47CDBAF95C5B64E88949510"
+          }
+        ],
+        "production_wasm_bytes": 6046,
+        "production_wasm_sha256": "A6228ED1E05EDB29D822239F46D3F55F035D4A5486A95351F70318A311A41B25",
+        "tested_source_revision": "ad00b3f72be302892d5eb97c843e6ba5f8000e5a",
+        "tested_source_tree_sha": "351eb84ffffc969a99305ba82ff2945203b6e67e",
+        "published_source_commit": "02e530830428cf973ca83991eb7a81e4f9fb35af",
+        "published_parent": "bc924bdadf6abb203aadf1d8f4cab22092ae0d54",
+        "published_tree_sha": "351eb84ffffc969a99305ba82ff2945203b6e67e",
+        "published_checkpoint_verified": true,
+        "published_branch_readback_verified": true,
+        "acceptance_status_changed": false,
+        "new_acceptance_cases": 0,
+        "integrated_fixture_credit": false,
+        "clean_suite_credit": false,
+        "blocker_closure_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-label-close-select.md"
       }
     },
     {
