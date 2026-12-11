@@ -6,7 +6,8 @@ if (!pascalPath || !cellPath || !wasmPath) {
 }
 
 const caseNames = [
-  'hold', 'expire-current', 'expire-before', 'nonzero-x', 'byte-wrap', 'zero-x-side-y', 'zero-wrap'
+  'hold', 'expire-current', 'expire-before', 'nonzero-x', 'byte-wrap', 'zero-x-side-y', 'zero-wrap',
+  'replace', 'clear'
 ];
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== caseNames.length) {
@@ -54,6 +55,8 @@ for (let i = 0; i < caseNames.length; i++) {
     [1, 1, 4, 254],
     [1, 1, 4, 1],
     [1, 1, 4, 255],
+    [1, 1, 3, 200],
+    [0, 1, 3, -1],
   ][i];
   if (values.slice(0, 4).some((value, index) => value !== expectedHeaders[index])) {
     throw new Error(`Unexpected Turbo Pascal message-timer header in case ${caseNames[i]}: ${values.slice(0, 4).join(' ')}`);
@@ -109,7 +112,7 @@ for (let i = 0; i < caseNames.length; i++) {
     comparedEvents += actualCount;
   }
 
-  console.log(`Turbo Pascal versus production message timer: state and final row match across seven cases; ordered y=24 cell writes match (${comparedEvents} events, ${comparedEventFields} event fields), including attributes and CP437 bytes.`);
+  console.log(`Turbo Pascal versus production message timer: state and final row match across nine cases; ordered y=24 cell writes match (${comparedEvents} events, ${comparedEventFields} event fields), including attributes and CP437 bytes.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

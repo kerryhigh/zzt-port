@@ -283,9 +283,9 @@ static int16_t transporter_tick_write_x;
 static int16_t transporter_tick_write_y;
 static int16_t transporter_tick_write_color;
 static int16_t transporter_tick_write_character;
-static int16_t message_timer_outputs[7 * 138];
+static int16_t message_timer_outputs[9 * 138];
 #define MESSAGE_TIMER_CELL_EVENT_CAPACITY 512
-#define MESSAGE_TIMER_CELL_CASE_COUNT 7
+#define MESSAGE_TIMER_CELL_CASE_COUNT 9
 #define MESSAGE_TIMER_CELL_STRIDE (2 + (MESSAGE_TIMER_CELL_EVENT_CAPACITY * 4))
 static int16_t message_timer_cell_outputs[MESSAGE_TIMER_CELL_CASE_COUNT * MESSAGE_TIMER_CELL_STRIDE];
 static int16_t message_row_event_fields[MESSAGE_TIMER_CELL_EVENT_CAPACITY * 4];
@@ -4962,6 +4962,22 @@ int32_t run_message_timer_capture_checks(void) {
 	reset_message_timer_state(0, "ZERO", 1, 0, 0, false);
 	zoo_element_defs[ZOO_E_MESSAGE_TIMER].tick_func(&state, 1);
 	capture_message_timer_state(7, 0, 0);
+
+	reset_message_timer_state(3, "OLD", 1, 0, 0, false);
+	memset(message_row_chars, 0, sizeof(message_row_chars));
+	memset(message_row_colors, 0, sizeof(message_row_colors));
+	message_row_event_count = 0;
+	message_row_event_overflow = 0;
+	zoo_display_message(&state, 200, "NEW");
+	capture_message_timer_state(8, 0, 0);
+
+	reset_message_timer_state(3, "OLD", 1, 0, 0, false);
+	memset(message_row_chars, 0, sizeof(message_row_chars));
+	memset(message_row_colors, 0, sizeof(message_row_colors));
+	message_row_event_count = 0;
+	message_row_event_overflow = 0;
+	zoo_display_message(&state, 0, "");
+	capture_message_timer_state(9, 0, 0);
 	return 0;
 }
 

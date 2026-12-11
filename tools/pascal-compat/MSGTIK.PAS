@@ -144,6 +144,18 @@ begin
 	ElementDefs[E_MESSAGE_TIMER].TickProc(1);
 	WriteSnapshot('zero-wrap', 0, 0);
 
+	{ Replacing an active message first removes its timer and redraws the border. }
+	SetupTimer(3, 'OLD', 1, 0, 0, false);
+	ClearCapturedRow;
+	DisplayMessage(200, 'NEW');
+	WriteSnapshot('replace', 0, 0);
+
+	{ An empty display request removes the active timer but retains its message text. }
+	SetupTimer(3, 'OLD', 1, 0, 0, false);
+	ClearCapturedRow;
+	DisplayMessage(0, '');
+	WriteSnapshot('clear', 0, 0);
+
 	Close(output);
 	Close(cellOutput);
 end.
