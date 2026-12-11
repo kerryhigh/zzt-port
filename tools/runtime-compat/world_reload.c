@@ -21,6 +21,15 @@ static int load_count;
 static int32_t missing_reload_output[19];
 #define WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT (2 + ((ZOO_MAX_ELEMENT + 1) * 5))
 static int16_t world_create_editor_settings_output[WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT];
+#define EDITOR_MODE_CAPTURE_COUNT 9
+#define EDITOR_MODE_STATE_COUNT 6
+#define EDITOR_MODE_STATE_FIELDS 3
+#define EDITOR_MODE_PREFIX_COUNT ((EDITOR_MODE_STATE_COUNT * EDITOR_MODE_STATE_FIELDS) + 1)
+#define EDITOR_MODE_OUTPUT_COUNT (EDITOR_MODE_PREFIX_COUNT + (EDITOR_MODE_CAPTURE_COUNT * 4))
+static int16_t editor_mode_output[EDITOR_MODE_OUTPUT_COUNT];
+static int editor_mode_write_count;
+static int editor_mode_write_overflow;
+static zoo_video_driver editor_mode_video;
 static int16_t world_create_message_flags_output[11];
 #define WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT (11 * 21)
 static int16_t world_create_string_tails_output[WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT];
@@ -36,6 +45,23 @@ static int game_debug_cell_event_count;
 static int game_debug_cell_event_overflow;
 #define PLAYER_DEBUG_PROMPT_FIELDS 24
 static int16_t player_debug_prompt_output[PLAYER_DEBUG_PROMPT_FIELDS];
+
+static void editor_mode_write(zoo_video_driver *drv, int16_t x, int16_t y,
+    uint8_t color, uint8_t character) {
+    int offset;
+    (void) drv;
+    if (editor_mode_write_count >= EDITOR_MODE_CAPTURE_COUNT) {
+        editor_mode_write_overflow = 1;
+        editor_mode_write_count++;
+        return;
+    }
+    offset = EDITOR_MODE_PREFIX_COUNT + editor_mode_write_count * 4;
+    editor_mode_output[offset + 0] = x;
+    editor_mode_output[offset + 1] = y;
+    editor_mode_output[offset + 2] = color;
+    editor_mode_output[offset + 3] = character;
+    editor_mode_write_count++;
+}
 
 static void game_debug_cell_write(zoo_video_driver *drv, int16_t x, int16_t y,
     uint8_t color, uint8_t character) {
@@ -404,6 +430,89 @@ int32_t run_world_create_force_darkness_check(void) {
 	return state.force_darkness_off ? 1 : 0;
 }
 
+int32_t run_editor_elements_mode_check(void) {
+	int16_t expected_draws[EDITOR_MODE_CAPTURE_COUNT * 4] = {
+		9, 9, 0x07, 0xB0,
+		10, 9, 0x07, 0xB0,
+		9, 9, 0x4D, 0xB0,
+		10, 9, 0x4D, 219,
+		9, 9, 0x07, 0xB0,
+		10, 9, 0x07, 0xB0,
+		9, 9, 0x4D, ' ',
+		9, 9, 0x4D, 0xB0,
+		9, 9, 0x4D, ' '
+	};
+	int16_t expected_modes[EDITOR_MODE_STATE_COUNT * EDITOR_MODE_STATE_FIELDS] = {
+		0, ' ', ZOO_COLOR_CHOICE_ON_BLACK,
+		1, 0xB0, ZOO_COLOR_CHOICE_ON_BLACK,
+		0, ' ', ZOO_COLOR_CHOICE_ON_BLACK,
+		0, ' ', ZOO_COLOR_CHOICE_ON_BLACK,
+		1, 0xB0, ZOO_COLOR_CHOICE_ON_BLACK,
+		0, ' ', ZOO_COLOR_CHOICE_ON_BLACK
+	};
+	int i;
+
+	memset(editor_mode_output, 0, sizeof(editor_mode_output));
+	memset(&editor_mode_video, 0, sizeof(editor_mode_video));
+	editor_mode_video.func_write = editor_mode_write;
+	editor_mode_write_count = 0;
+	editor_mode_write_overflow = 0;
+	zoo_state_init(&state);
+	zoo_world_create(&state);
+	state.d_video = &editor_mode_video;
+	state.board.info.is_dark = true;
+	state.world.info.torch_ticks = 0;
+	state.board.stats[0].x = 1;
+	state.board.stats[0].y = 1;
+	state.board.tiles[10][10].element = ZOO_E_INVISIBLE;
+	state.board.tiles[10][10].color = 0x4D;
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[11][10].color = 0x4D;
+	editor_mode_output[0] = state.force_darkness_off ? 1 : 0;
+	editor_mode_output[1] = state.editor_mode_active ? 0xB0 : zoo_element_defs[ZOO_E_INVISIBLE].character;
+	editor_mode_output[2] = zoo_element_defs[ZOO_E_INVISIBLE].color;
+	zoo_board_draw_tile(&state, 10, 10);
+	zoo_board_draw_tile(&state, 11, 10);
+	zoo_editor_set_active(&state, true);
+	editor_mode_output[3] = state.force_darkness_off ? 1 : 0;
+	editor_mode_output[4] = state.editor_mode_active ? 0xB0 : zoo_element_defs[ZOO_E_INVISIBLE].character;
+	editor_mode_output[5] = zoo_element_defs[ZOO_E_INVISIBLE].color;
+	zoo_board_draw_tile(&state, 10, 10);
+	zoo_board_draw_tile(&state, 11, 10);
+	zoo_editor_set_active(&state, false);
+	editor_mode_output[6] = state.force_darkness_off ? 1 : 0;
+	editor_mode_output[7] = state.editor_mode_active ? 0xB0 : zoo_element_defs[ZOO_E_INVISIBLE].character;
+	editor_mode_output[8] = zoo_element_defs[ZOO_E_INVISIBLE].color;
+	zoo_board_draw_tile(&state, 10, 10);
+	zoo_board_draw_tile(&state, 11, 10);
+	state.board.info.is_dark = false;
+	editor_mode_output[9] = state.force_darkness_off ? 1 : 0;
+	editor_mode_output[10] = state.editor_mode_active ? 0xB0 : zoo_element_defs[ZOO_E_INVISIBLE].character;
+	editor_mode_output[11] = zoo_element_defs[ZOO_E_INVISIBLE].color;
+	zoo_board_draw_tile(&state, 10, 10);
+	zoo_editor_set_active(&state, true);
+	editor_mode_output[12] = state.force_darkness_off ? 1 : 0;
+	editor_mode_output[13] = state.editor_mode_active ? 0xB0 : zoo_element_defs[ZOO_E_INVISIBLE].character;
+	editor_mode_output[14] = zoo_element_defs[ZOO_E_INVISIBLE].color;
+	zoo_board_draw_tile(&state, 10, 10);
+	zoo_editor_set_active(&state, false);
+	editor_mode_output[15] = state.force_darkness_off ? 1 : 0;
+	editor_mode_output[16] = state.editor_mode_active ? 0xB0 : zoo_element_defs[ZOO_E_INVISIBLE].character;
+	editor_mode_output[17] = zoo_element_defs[ZOO_E_INVISIBLE].color;
+	zoo_board_draw_tile(&state, 10, 10);
+	editor_mode_output[EDITOR_MODE_PREFIX_COUNT - 1] = editor_mode_write_count;
+	if (editor_mode_write_overflow || editor_mode_write_count != EDITOR_MODE_CAPTURE_COUNT) return 1;
+	for (i = 0; i < EDITOR_MODE_STATE_COUNT * EDITOR_MODE_STATE_FIELDS; i++) {
+		if (editor_mode_output[i] != expected_modes[i]) return 2 + i;
+	}
+	if (state.force_darkness_off || state.editor_mode_active) return 20;
+	expected_draws[15] = zoo_element_defs[ZOO_E_SOLID].character;
+	for (i = 0; i < EDITOR_MODE_CAPTURE_COUNT * 4; i++) {
+		if (editor_mode_output[EDITOR_MODE_PREFIX_COUNT + i] != expected_draws[i]) return 21 + i;
+	}
+	return 0;
+}
+
 int32_t run_world_create_message_flags_check(void) {
 	int16_t i;
 	bool *flags[11];
@@ -768,4 +877,12 @@ uint32_t player_debug_prompt_output_ptr(void) {
 
 int32_t player_debug_prompt_output_count(void) {
     return PLAYER_DEBUG_PROMPT_FIELDS;
+}
+
+uint32_t editor_mode_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_mode_output;
+}
+
+int32_t editor_mode_output_count(void) {
+	return EDITOR_MODE_OUTPUT_COUNT;
 }

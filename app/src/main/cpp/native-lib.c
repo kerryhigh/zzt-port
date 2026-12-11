@@ -73,10 +73,6 @@ static void video_write(zoo_video_driver *driver, int16_t x, int16_t y,
                         uint8_t color, uint8_t character) {
     (void) driver;
     if (x < 0 || x >= ZOO_BOARD_WIDTH || y < 0 || y >= ZOO_BOARD_HEIGHT) return;
-    if (editor_active && game.board.tiles[x + 1][y + 1].element == ZOO_E_INVISIBLE) {
-        color = ZOO_COLOR_CHOICE_ON_BLACK;
-        character = 0xB0;
-    }
     size_t offset = ((size_t) y * ZOO_BOARD_WIDTH + (size_t) x) * 2;
     board_frame[offset] = character;
     board_frame[offset + 1] = color;
@@ -377,7 +373,7 @@ Java_com_kerry_zzt_ZztNative_editorBegin(JNIEnv *env, jclass clazz) {
     editor_active = true;
     zoo_editor_context_reset_modified(&editor_context);
     game.game_state = GS_NONE;
-    game.force_darkness_off = true;
+    zoo_editor_set_active(&game, true);
     zoo_board_draw_ordered(&game);
     return reset_world ? 1 : 0;
 }
@@ -424,6 +420,7 @@ Java_com_kerry_zzt_ZztNative_editorResetLoadedWorld(JNIEnv *env, jclass clazz) {
     zoo_world_create(&game);
     if (game.error_value != 0) return game.error_value;
     zoo_editor_stat_settings_init(&editor_context);
+    zoo_editor_set_active(&game, true);
     game.current_stat_tick = game.board.stat_count + 1;
     game.game_paused = false;
     game.game_title_exit_requested = false;
@@ -445,6 +442,7 @@ Java_com_kerry_zzt_ZztNative_editorNewWorld(JNIEnv *env, jclass clazz) {
     if (game.error_value != 0) return game.error_value;
 
     zoo_editor_stat_settings_init(&editor_context);
+    zoo_editor_set_active(&game, true);
     game.current_tick = 0;
     game.current_stat_tick = game.board.stat_count + 1;
     game.game_tick_state = 0;
@@ -462,7 +460,7 @@ Java_com_kerry_zzt_ZztNative_editorEnd(JNIEnv *env, jclass clazz) {
     if (!ready || !editor_active) return;
     editor_clipboard_clear();
     editor_active = false;
-    game.force_darkness_off = false;
+    zoo_editor_set_active(&game, false);
     game.game_state = editor_previous_game_state;
     game.current_tick = game.func_random(&game, 100);
     game.current_stat_tick = game.board.stat_count + 1;

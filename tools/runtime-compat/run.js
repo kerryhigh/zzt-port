@@ -145,6 +145,20 @@ function pascalSoundParse(input) {
   if (worldCreateDarknessResult !== 0) throw new Error('WorldCreate ForceDarknessOff reset check returned ' + worldCreateDarknessResult);
   console.log('WorldCreate: InitElementsGame clears ForceDarknessOff');
 
+  const editorModeResult = reloadInstance.exports.run_editor_elements_mode_check();
+  if (editorModeResult !== 0) throw new Error(`Editor element mode/draw check returned ${editorModeResult}`);
+  const editorModeCount = reloadInstance.exports.editor_mode_output_count();
+  if (editorModeCount !== 55) throw new Error(`Editor element mode captured ${editorModeCount} values, expected 55`);
+  const editorMode = new Int16Array(reloadInstance.exports.memory.buffer,
+    reloadInstance.exports.editor_mode_output_ptr(), editorModeCount);
+  const editorModeStates = Array.from(editorMode.slice(0, 18));
+  if ([editorModeStates[0], editorModeStates[3], editorModeStates[6],
+       editorModeStates[9], editorModeStates[12], editorModeStates[15]].join(',') !== '0,1,0,0,1,0'
+      || editorMode[18] !== 9) {
+    throw new Error(`Editor element mode transitions/draw count differ: ${editorModeStates.join(',')}; ${editorMode[18]}`);
+  }
+  console.log('Editor mode: game/editor/game definitions and dark/lit Invisible rendering retain tile color and restore correctly');
+
   const worldCreateMessageFlagsResult = reloadInstance.exports.run_world_create_message_flags_check();
   if (worldCreateMessageFlagsResult !== 0) throw new Error(`WorldCreate ResetMessageNotShownFlags check returned ${worldCreateMessageFlagsResult}`);
   const worldCreateMessageFlagsCount = reloadInstance.exports.world_create_message_flags_output_count();

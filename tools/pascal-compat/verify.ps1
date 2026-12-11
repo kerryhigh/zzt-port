@@ -38,6 +38,7 @@ param(
 	[switch]$BoardTileOnly,
 	[switch]$BoardBorderOnly,
 	[switch]$ElementDefinitionsOnly,
+	[switch]$EditorElementsOnly,
     [switch]$TransitionCellsOnly,
 	[switch]$ElementMoveOnly,
 	[switch]$GamePromptEndPlayOnly,
@@ -287,6 +288,7 @@ if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
 if ($PausePlayerCellOnly) { $stageName = 'pascal-compat-pause-player-cell' }
 if ($PauseOnErrorOnly) { $stageName = 'pascal-compat-pause-on-error' }
 if ($BoardTileOnly) { $stageName = 'pascal-compat-board-tile' }
+if ($EditorElementsOnly) { $stageName = 'pascal-compat-editor-elements' }
 if ($BoardBorderOnly) { $stageName = 'pascal-compat-board-border' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopScriptEntryPushOnly) { $stageName = 'pascal-compat-oop-script-entry-push' }
@@ -801,6 +803,7 @@ $probeFiles = @(
     @{ Source = 'RANDTIM.PAS'; DosName = 'RANDTIM.PAS'; Program = 'RANDTIM'; CompileFlags = '/B /EBIN' },
     @{ Source = 'INPUTBUF.PAS'; DosName = 'INPUTBUF.PAS'; Program = 'INPUTBUF'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ELDEFPRB.PAS'; DosName = 'ELDEFPRB.PAS'; Program = 'ELDEFPRB'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'ELMODE.PAS'; DosName = 'ELMODE.PAS'; Program = 'ELMODE'; CompileFlags = '/B /EBIN /UBIN /ISRC /USRC' },
     @{ Source = 'DEFCB.PAS'; DosName = 'DEFCB.PAS'; Program = 'DEFCB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'WORLDSAV.PAS'; DosName = 'WORLDSAV.PAS'; Program = 'WORLDSAV'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLRTORCH.PAS'; DosName = 'PLRTORCH.PAS'; Program = 'PLRTORCH'; CompileFlags = '/B /EBIN /UBIN' },
@@ -5381,6 +5384,60 @@ if ($ElementDefinitionsOnly) {
 	return
 }
 
+if ($EditorElementsOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine units for the editor element-mode probe.'
+	Invoke-DosboxSession 'EDITORELEMENTS-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ELMODE.PAS') -Destination (Join-Path $stageRoot 'ELMODE.PAS')
+	Invoke-DosboxSession 'EDITORELEMENTS-COMPILE' @(
+		'TPC.EXE /B /EBIN /UBIN /ISRC /USRC ELMODE.PAS > ELMODE.LOG'
+	) 'max'
+	$compileLog = Join-Path $stageRoot 'ELMODE.LOG'
+	if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'ELMODE.EXE') -PathType Leaf) -or
+		[IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal editor element-mode probe compilation failed. See $compileLog."
+	}
+	foreach ($sessionIndex in 1..2) {
+		Invoke-DosboxSession "EDITORELEMENTS-RUN-$sessionIndex" @('BIN\ELMODE.EXE') 'max'
+		$probeOutput = Join-Path $stageRoot 'ELMODE.OUT'
+		if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+			throw "Direct Pascal editor element-mode session $sessionIndex did not write ELMODE.OUT."
+		}
+		Copy-Item -LiteralPath $probeOutput -Destination (Join-Path $stageRoot "ELMODE$sessionIndex.OUT") -Force
+	}
+	$firstCapture = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ELMODE1.OUT'))
+	$secondCapture = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ELMODE2.OUT'))
+	if ($firstCapture.Length -ne $secondCapture.Length -or
+		[Convert]::ToBase64String($firstCapture) -cne [Convert]::ToBase64String($secondCapture)) {
+		throw 'Fresh direct Pascal editor element-mode captures differed.'
+	}
+	$oraclePath = Join-Path $PSScriptRoot 'oracle-outputs\ELMODE.OUT'
+	if (-not (Test-Path -LiteralPath $oraclePath -PathType Leaf)) {
+		throw 'Pinned direct Pascal editor element-mode oracle is missing.'
+	}
+	$oracleBytes = [IO.File]::ReadAllBytes($oraclePath)
+	if ($firstCapture.Length -ne $oracleBytes.Length -or
+		[Convert]::ToBase64String($firstCapture) -cne [Convert]::ToBase64String($oracleBytes)) {
+		throw 'Fresh direct Pascal editor element-mode output differs from the pinned oracle.'
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-editor-mode.js' `
+			(Join-Path $stageRoot 'ELMODE1.OUT') `
+			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo editor element-mode comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Fresh direct Pascal repeat, shared runtime, and D/DP editor element-mode comparison passed.'
+	return
+}
+
 if ($GamePromptEndPlayOnly) {
 	Write-Host 'Compiling the reconstructed Pascal engine units for the GamePromptEndPlay decision probe.'
 	Invoke-DosboxSession 'GAMEPROMPT-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
@@ -8873,7 +8930,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'TILEOUT', 'BORDRPR', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'FWDNNIL', 'SELZERO', 'SELNNIL')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'TILEOUT', 'ELMODE', 'BORDRPR', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'FWDNNIL', 'SELZERO', 'SELNNIL')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -11649,6 +11706,22 @@ try {
         (Join-Path $stageRoot 'ELDEFPRB.OUT') `
         (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_element_defs.inc')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production element-definition comparison failed with exit code $LASTEXITCODE." }
+	$editorModeOracle = Join-Path $PSScriptRoot 'oracle-outputs\ELMODE.OUT'
+	$editorModeOutput = Join-Path $stageRoot 'ELMODE.OUT'
+	if (-not (Test-Path -LiteralPath $editorModeOracle -PathType Leaf) -or
+		-not (Test-Path -LiteralPath $editorModeOutput -PathType Leaf)) {
+		throw 'Pinned or fresh direct Pascal editor element-mode output is missing.'
+	}
+	$editorModeOracleBytes = [IO.File]::ReadAllBytes($editorModeOracle)
+	$editorModeBytes = [IO.File]::ReadAllBytes($editorModeOutput)
+	if ($editorModeBytes.Length -ne $editorModeOracleBytes.Length -or
+		[Convert]::ToBase64String($editorModeBytes) -cne [Convert]::ToBase64String($editorModeOracleBytes)) {
+		throw 'Direct Pascal editor element-mode output differs from its pinned oracle.'
+	}
+	& node 'tools/pascal-compat/compare-editor-mode.js' `
+		(Join-Path $stageRoot 'ELMODE.OUT') `
+		(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo editor element-mode comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-default-element-callbacks.js' `
         (Join-Path $stageRoot 'DEFCB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

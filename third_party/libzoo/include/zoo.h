@@ -544,6 +544,7 @@ typedef struct s_zoo_state {
 	bool game_paused;
 	bool game_paused_blink;
 	bool force_darkness_off;
+	bool editor_mode_active;
 
 	char oop_char;
 	char oop_word[21];

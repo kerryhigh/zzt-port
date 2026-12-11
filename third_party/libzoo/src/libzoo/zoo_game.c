@@ -366,6 +366,7 @@ void zoo_world_create(zoo_state *state) {
 	state->player_dir_x = 0;
 	state->player_dir_y = 0;
 	state->force_darkness_off = false;
+	state->editor_mode_active = false;
 	zoo_reset_message_flags(state);
 
 	zoo_board_create(state);
@@ -433,6 +434,9 @@ void zoo_board_draw_tile(zoo_state *state, int16_t x, int16_t y) {
 		} else if (zoo_element_defs[tile->element].has_draw_func) {
 			zoo_element_defs[tile->element].draw_func(state, x, y, &ch);
 			state->d_video->func_write(state->d_video, video_x, video_y, tile->color, ch);
+		} else if (tile->element == ZOO_E_INVISIBLE && state->editor_mode_active) {
+			/* InitElementsEditor changes Invisible's character to CP437 176. */
+			state->d_video->func_write(state->d_video, video_x, video_y, tile->color, 0xB0);
 		} else if (tile->element < ZOO_E_TEXT_MIN) {
 			state->d_video->func_write(state->d_video, video_x, video_y, tile->color, zoo_element_defs[tile->element].character);
 		} else {

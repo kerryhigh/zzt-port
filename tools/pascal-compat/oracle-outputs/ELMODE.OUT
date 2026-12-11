@@ -1,0 +1,15 @@
+mode 0 32 255
+draw 1 9 9 7 176
+draw 1 10 9 7 176
+mode 1 176 255
+draw 1 9 9 77 176
+draw 1 10 9 77 219
+mode 0 32 255
+draw 1 9 9 7 176
+draw 1 10 9 7 176
+mode 0 32 255
+draw 1 9 9 77 32
+mode 1 176 255
+draw 1 9 9 77 176
+mode 0 32 255
+draw 1 9 9 77 32

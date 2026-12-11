@@ -26,6 +26,12 @@ void zoo_editor_context_init(zoo_editor_context *context) {
     zoo_editor_stat_settings_init(context);
 }
 
+void zoo_editor_set_active(zoo_state *state, bool active) {
+    if (state == NULL) return;
+    state->force_darkness_off = active;
+    state->editor_mode_active = active;
+}
+
 void zoo_editor_stat_settings_init(zoo_editor_context *context) {
     if (context == NULL) return;
     for (int i = 0; i <= ZOO_MAX_ELEMENT; i++) {

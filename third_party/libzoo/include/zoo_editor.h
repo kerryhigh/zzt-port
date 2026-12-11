@@ -22,6 +22,8 @@ typedef struct {
 
 void zoo_editor_context_init(zoo_editor_context *context);
 void zoo_editor_stat_settings_init(zoo_editor_context *context);
+/* Match InitElementsEditor/InitElementsGame's darkness and Invisible-glyph mode. */
+void zoo_editor_set_active(zoo_state *state, bool active);
 void zoo_editor_context_clear_clipboard(zoo_editor_context *context);
 void zoo_editor_context_reset_modified(zoo_editor_context *context);
 bool zoo_editor_context_was_modified(const zoo_editor_context *context);
