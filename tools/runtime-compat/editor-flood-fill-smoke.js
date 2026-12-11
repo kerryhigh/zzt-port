@@ -133,6 +133,21 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (textWindowEditAlias.some((value, index) => value !== expectedTextWindowEditAlias[index])) {
     throw new Error('Shared TextWindowEdit split/alias state differs: ' + textWindowEditAlias.join(','));
   }
+  const middleAliasResult = instance.exports.run_text_window_edit_middle_alias_checks();
+  if (middleAliasResult !== 0) {
+    throw new Error('Shared TextWindowEdit middle-line split/alias production check failed: ' + middleAliasResult);
+  }
+  const middleAliasPointer = instance.exports.text_window_edit_middle_alias_output_ptr();
+  const middleAlias = Array.from(new Int16Array(
+    instance.exports.memory.buffer,
+    middleAliasPointer,
+    28
+  ));
+  const expectedMiddleAlias = [4, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
+    3, 79, 78, 69, 2, 65, 66, 3, 67, 68, 69, 5, 84, 72, 82, 69, 69];
+  if (middleAlias.some((value, index) => value !== expectedMiddleAlias[index])) {
+    throw new Error('Shared TextWindowEdit middle-line split/alias state differs: ' + middleAlias.join(','));
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);

@@ -2790,6 +2790,12 @@ end;
         }
         $aliasFirstCopy = Join-Path $stageRoot 'EDTALIAS-A.OUT'
         Copy-Item -LiteralPath $aliasFirstOutput -Destination $aliasFirstCopy -Force
+        $middleAliasFirstOutput = Join-Path $statStageRoot 'EDTMID.OUT'
+        if (-not (Test-Path -LiteralPath $middleAliasFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit middle-line split/alias probe did not write EDTMID.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $middleAliasFirstCopy = Join-Path $stageRoot 'EDTMID-A.OUT'
+        Copy-Item -LiteralPath $middleAliasFirstOutput -Destination $middleAliasFirstCopy -Force
     }
     Invoke-DosboxSession ($probeName + '-RUN-B') @("BIN\$probeName.EXE") 'max' $statStageRoot
     $secondOutput = Join-Path $statStageRoot ($probeName + '.OUT')
@@ -2974,6 +2980,27 @@ end;
         }
         Copy-Item -LiteralPath $aliasSecondOutput -Destination (Join-Path $stageRoot 'EDTALIAS.OUT') -Force
         Write-Host "Direct Pascal TextWindowEdit split/alias captures repeated identically: SHA-256 $aliasSecondHash."
+
+        $middleAliasSecondOutput = Join-Path $statStageRoot 'EDTMID.OUT'
+        if (-not (Test-Path -LiteralPath $middleAliasSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit middle-line split/alias capture did not write EDTMID.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $middleAliasFirstHash = (Get-FileHash -LiteralPath $middleAliasFirstCopy -Algorithm SHA256).Hash
+        $middleAliasSecondHash = (Get-FileHash -LiteralPath $middleAliasSecondOutput -Algorithm SHA256).Hash
+        if ($middleAliasFirstHash -ne $middleAliasSecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit middle-line split/alias captures differ: $middleAliasFirstHash versus $middleAliasSecondHash."
+        }
+        $middleAliasOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTMID.OUT'
+        if (Test-Path -LiteralPath $middleAliasOracleOutput -PathType Leaf) {
+            $middleAliasDirectText = [regex]::Replace([IO.File]::ReadAllText($middleAliasSecondOutput), "`r`n?", "`n")
+            $middleAliasOracleText = [regex]::Replace([IO.File]::ReadAllText($middleAliasOracleOutput), "`r`n?", "`n")
+            if ($middleAliasDirectText -cne $middleAliasOracleText) {
+                $middleAliasOracleHash = (Get-FileHash -LiteralPath $middleAliasOracleOutput -Algorithm SHA256).Hash
+                throw "Direct Pascal TextWindowEdit middle-line split/alias output differs from its pinned oracle after DOS text line-ending normalization: $middleAliasSecondHash versus $middleAliasOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $middleAliasSecondOutput -Destination (Join-Path $stageRoot 'EDTMID.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit middle-line split/alias captures repeated identically: SHA-256 $middleAliasSecondHash."
     }
     $stageOutput = Join-Path $stageRoot ($probeName + '.OUT')
     Copy-Item -LiteralPath $secondOutput -Destination $stageOutput -Force

@@ -173,6 +173,7 @@ static int16_t editor_update_stat_text_outputs[6];
 static int16_t text_window_edit_outputs[9];
 static int16_t text_window_edit_branch_outputs[9];
 static int16_t text_window_edit_alias_outputs[14];
+static int16_t text_window_edit_middle_alias_outputs[28];
 #define TEXT_WINDOW_EDIT_TRACE_STEPS 23
 #define TEXT_WINDOW_EDIT_TRACE_LINES 4
 #define TEXT_WINDOW_EDIT_TRACE_LINE_BYTES 50
@@ -1127,6 +1128,95 @@ int32_t run_text_window_edit_alias_checks(void) {
 	return 0;
 }
 
+int32_t run_text_window_edit_middle_alias_checks(void) {
+	static const int16_t expected[28] = {
+		4, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
+		3, 'O', 'N', 'E', 2, 'A', 'B', 3, 'C', 'D', 'E',
+		5, 'T', 'H', 'R', 'E', 'E'
+	};
+	static const uint8_t keys[] = {
+		ZOO_WINDOW_KEY_DOWN, ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT,
+		ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_ESCAPE
+	};
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	char *original_first, *original_middle, *original_third;
+	int16_t *output = text_window_edit_middle_alias_outputs;
+	int result;
+
+	clear_state();
+	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	game.board.data_heap = (char *) editor_board_data_heap;
+	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
+	game.board.data_heap_used = 0;
+	memset(output, 0, sizeof(text_window_edit_middle_alias_outputs));
+	zoo_window_append_pascal(&game, &window, "ONE");
+	zoo_window_append_pascal(&game, &window, "ABCDE");
+	zoo_window_append_pascal(&game, &window, "THREE");
+	if (window.line_count != 3 || window.pascal_heap_line_records == NULL) return 1;
+	original_first = window.pascal_heap_line_records[0];
+	original_middle = window.pascal_heap_line_records[1];
+	original_third = window.pascal_heap_line_records[2];
+	if (original_first == NULL || original_middle == NULL || original_third == NULL) return 2;
+	if (!zoo_window_edit_begin(&game, &window, &edit, 50, 18)) return 3;
+	for (size_t i = 0; i < sizeof(keys); i++) {
+		bool active = zoo_window_edit_key(&game, &window, &edit, keys[i]);
+		if (active != (i + 1 < sizeof(keys))) return (int32_t) i + 4;
+	}
+	if (window.line_count != 4
+			|| window.pascal_heap_line_records[0] != original_first
+			|| window.pascal_heap_line_records[1] != original_middle
+			|| window.pascal_heap_line_records[2] == original_middle
+			|| window.pascal_heap_line_records[3] != original_third
+			|| window.pascal_heap_line_records[0] == window.pascal_heap_line_records[1]
+			|| window.pascal_heap_line_records[0] == window.pascal_heap_line_records[2]
+			|| window.pascal_heap_line_records[0] == window.pascal_heap_line_records[3]
+			|| window.pascal_heap_line_records[1] == window.pascal_heap_line_records[2]
+			|| window.pascal_heap_line_records[1] == window.pascal_heap_line_records[3]
+			|| window.pascal_heap_line_records[2] == window.pascal_heap_line_records[3]
+			|| zoo_window_line_length_at(&window, 0) != 3
+			|| memcmp(window.lines[0], "ONE", 3) != 0
+			|| zoo_window_line_length_at(&window, 1) != 2
+			|| memcmp(window.lines[1], "AB", 2) != 0
+			|| zoo_window_line_length_at(&window, 2) != 3
+			|| memcmp(window.lines[2], "CDE", 3) != 0
+			|| zoo_window_line_length_at(&window, 3) != 5
+			|| memcmp(window.lines[3], "THREE", 5) != 0) return 10;
+	output[0] = window.line_count;
+	output[1] = window.pascal_heap_line_records[0] == original_first;
+	output[2] = window.pascal_heap_line_records[1] == original_middle;
+	output[3] = window.pascal_heap_line_records[2] == original_middle;
+	output[4] = window.pascal_heap_line_records[3] == original_third;
+	output[5] = window.pascal_heap_line_records[0] != window.pascal_heap_line_records[1];
+	output[6] = window.pascal_heap_line_records[0] != window.pascal_heap_line_records[2];
+	output[7] = window.pascal_heap_line_records[0] != window.pascal_heap_line_records[3];
+	output[8] = window.pascal_heap_line_records[1] != window.pascal_heap_line_records[2];
+	output[9] = window.pascal_heap_line_records[1] != window.pascal_heap_line_records[3];
+	output[10] = window.pascal_heap_line_records[2] != window.pascal_heap_line_records[3];
+	output[11] = zoo_window_line_length_at(&window, 0);
+	output[12] = (uint8_t) window.lines[0][0];
+	output[13] = (uint8_t) window.lines[0][1];
+	output[14] = (uint8_t) window.lines[0][2];
+	output[15] = zoo_window_line_length_at(&window, 1);
+	output[16] = (uint8_t) window.lines[1][0];
+	output[17] = (uint8_t) window.lines[1][1];
+	output[18] = zoo_window_line_length_at(&window, 2);
+	output[19] = (uint8_t) window.lines[2][0];
+	output[20] = (uint8_t) window.lines[2][1];
+	output[21] = (uint8_t) window.lines[2][2];
+	output[22] = zoo_window_line_length_at(&window, 3);
+	output[23] = (uint8_t) window.lines[3][0];
+	output[24] = (uint8_t) window.lines[3][1];
+	output[25] = (uint8_t) window.lines[3][2];
+	output[26] = (uint8_t) window.lines[3][3];
+	output[27] = (uint8_t) window.lines[3][4];
+	for (int i = 0; i < 28; i++) {
+		if (output[i] != expected[i]) return 20 + i;
+	}
+	zoo_window_close(&window);
+	return 0;
+}
+
 uint32_t text_window_edit_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_outputs;
 }
@@ -1137,6 +1227,10 @@ uint32_t text_window_edit_branch_output_ptr(void) {
 
 uint32_t text_window_edit_alias_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_alias_outputs;
+}
+
+uint32_t text_window_edit_middle_alias_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_middle_alias_outputs;
 }
 
 uint32_t text_window_edit_branch_trace_output_ptr(void) {

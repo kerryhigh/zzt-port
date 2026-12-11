@@ -87,6 +87,33 @@ if (pascal.length !== expectedPascal.length || pascal.some((value, index) => val
       throw new Error(`Pascal/shared TextWindowEdit first divergence at split/alias field ${aliasDifference + 1}: Pascal ${directAlias[aliasDifference]}, production ${productionAlias[aliasDifference]}`);
     }
     console.log(`Direct Turbo Pascal/shared TextWindowEdit Enter split: ${directAlias.length}/${directAlias.length} line, alias-identity, and exposed-byte fields match.`);
+
+    const middleAliasPath = path.join(path.dirname(pascalPath), 'EDTMID.OUT');
+    const middleAliasLine = fs.readFileSync(middleAliasPath, 'ascii').trim();
+    const directMiddleAlias = middleAliasLine.split(/\s+/).map(Number);
+    const expectedMiddleAlias = [4, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
+      3, 79, 78, 69, 2, 65, 66, 3, 67, 68, 69, 5, 84, 72, 82, 69, 69];
+    if (directMiddleAlias.length !== expectedMiddleAlias.length
+        || directMiddleAlias.some((value, index) => value !== expectedMiddleAlias[index])) {
+      throw new Error(`Direct Pascal TextWindowEdit middle-line split/alias output differs: ${directMiddleAlias.join(',')}`);
+    }
+    const middleAliasResult = exports.run_text_window_edit_middle_alias_checks();
+    if (middleAliasResult !== 0) {
+      throw new Error(`Shared TextWindowEdit middle-line split/alias check returned ${middleAliasResult}`);
+    }
+    const middleAliasPointer = exports.text_window_edit_middle_alias_output_ptr();
+    const productionMiddleAlias = Array.from(new Int16Array(
+      exports.memory.buffer,
+      middleAliasPointer,
+      expectedMiddleAlias.length
+    ));
+    const middleAliasDifference = directMiddleAlias.findIndex(
+      (value, index) => value !== productionMiddleAlias[index]
+    );
+    if (middleAliasDifference >= 0) {
+      throw new Error(`Pascal/shared TextWindowEdit middle split first divergence at field ${middleAliasDifference + 1}: Pascal ${directMiddleAlias[middleAliasDifference]}, production ${productionMiddleAlias[middleAliasDifference]}`);
+    }
+    console.log(`Direct Turbo Pascal/shared TextWindowEdit middle-line split: ${directMiddleAlias.length}/${directMiddleAlias.length} shifted allocation-identity and line-byte fields match.`);
   }
 })().catch((error) => {
   console.error(error);

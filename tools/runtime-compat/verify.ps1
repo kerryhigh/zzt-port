@@ -822,6 +822,7 @@ $editorFloodArgs = @(
 	'-Wl,--export=run_text_window_edit_checks', '-Wl,--export=text_window_edit_output_ptr',
 	'-Wl,--export=run_text_window_edit_branch_checks', '-Wl,--export=text_window_edit_branch_output_ptr',
 	'-Wl,--export=run_text_window_edit_alias_checks', '-Wl,--export=text_window_edit_alias_output_ptr',
+	'-Wl,--export=run_text_window_edit_middle_alias_checks', '-Wl,--export=text_window_edit_middle_alias_output_ptr',
 	'-Wl,--export=text_window_edit_branch_trace_output_ptr',
     '-Wl,--export=run_editor_board_info_checks', '-Wl,--export=run_editor_append_board_checks',
     '-Wl,--export=run_editor_clear_board_checks',

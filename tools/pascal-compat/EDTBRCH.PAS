@@ -80,6 +80,54 @@ begin
 	Close(outputFile);
 	TextWindowFree(textWindowLimitState);
 end;
+procedure CaptureTextWindowEditMiddleAlias;
+var
+	outputFile: text;
+	originalFirst, originalMiddle, originalThird: PTextWindowLine;
+	firstLine, secondLine, thirdLine, fourthLine: PTextWindowLine;
+begin
+	TextWindowInitState(textWindowLimitState);
+	TextWindowAppend(textWindowLimitState, 'ONE');
+	TextWindowAppend(textWindowLimitState, 'ABCDE');
+	TextWindowAppend(textWindowLimitState, 'THREE');
+	originalFirst := PTextWindowLine(textWindowLimitState.Lines[1]);
+	originalMiddle := PTextWindowLine(textWindowLimitState.Lines[2]);
+	originalThird := PTextWindowLine(textWindowLimitState.Lines[3]);
+	InputProbeSetEditorTape(KEY_DOWN + KEY_RIGHT + KEY_RIGHT + KEY_ENTER + KEY_ESCAPE);
+	TextWindowEdit(textWindowLimitState);
+	firstLine := nil;
+	secondLine := nil;
+	thirdLine := nil;
+	fourthLine := nil;
+	if textWindowLimitState.LineCount >= 1 then
+		firstLine := PTextWindowLine(textWindowLimitState.Lines[1]);
+	if textWindowLimitState.LineCount >= 2 then
+		secondLine := PTextWindowLine(textWindowLimitState.Lines[2]);
+	if textWindowLimitState.LineCount >= 3 then
+		thirdLine := PTextWindowLine(textWindowLimitState.Lines[3]);
+	if textWindowLimitState.LineCount >= 4 then
+		fourthLine := PTextWindowLine(textWindowLimitState.Lines[4]);
+	Assign(outputFile, 'EDTMID.OUT');
+	Rewrite(outputFile);
+	WriteLn(outputFile,
+		textWindowLimitState.LineCount, ' ', Ord(firstLine = originalFirst), ' ',
+		Ord(secondLine = originalMiddle), ' ', Ord(thirdLine = originalMiddle), ' ',
+		Ord(fourthLine = originalThird), ' ', Ord(firstLine <> secondLine), ' ',
+		Ord(firstLine <> thirdLine), ' ', Ord(firstLine <> fourthLine), ' ',
+		Ord(secondLine <> thirdLine), ' ', Ord(secondLine <> fourthLine), ' ',
+		Ord(thirdLine <> fourthLine), ' ',
+		TextWindowAliasLength(firstLine), ' ', TextWindowAliasByte(firstLine, 1), ' ',
+		TextWindowAliasByte(firstLine, 2), ' ', TextWindowAliasByte(firstLine, 3), ' ',
+		TextWindowAliasLength(secondLine), ' ', TextWindowAliasByte(secondLine, 1), ' ',
+		TextWindowAliasByte(secondLine, 2), ' ',
+		TextWindowAliasLength(thirdLine), ' ', TextWindowAliasByte(thirdLine, 1), ' ',
+		TextWindowAliasByte(thirdLine, 2), ' ', TextWindowAliasByte(thirdLine, 3), ' ',
+		TextWindowAliasLength(fourthLine), ' ', TextWindowAliasByte(fourthLine, 1), ' ',
+		TextWindowAliasByte(fourthLine, 2), ' ', TextWindowAliasByte(fourthLine, 3), ' ',
+		TextWindowAliasByte(fourthLine, 4), ' ', TextWindowAliasByte(fourthLine, 5));
+	Close(outputFile);
+	TextWindowFree(textWindowLimitState);
+end;
 procedure CaptureTextWindowLimitCase(initialLines: integer; var outputFile: text);
 var
 	i: integer;
@@ -291,6 +339,7 @@ begin
 	EditorLoop;
 	CaptureTextWindowEditKeyCheckpoints;
 	CaptureTextWindowEditAlias;
+	CaptureTextWindowEditMiddleAlias;
 	CaptureTextWindowEditLimits;
 	CaptureTextWindowCharLimits;
 	CaptureTextWindowEmptyEscape;
