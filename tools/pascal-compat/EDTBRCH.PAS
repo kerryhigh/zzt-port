@@ -139,9 +139,11 @@ begin
 	TextWindowAppend(textWindowLimitState, 'ABCDE');
 	retainedLine := PTextWindowLine(textWindowLimitState.Lines[1]);
 	tape := '';
-	if edgeCase = 2 then
+	if edgeCase >= 2 then
 		for i := 1 to 5 do tape := tape + KEY_RIGHT;
-	tape := tape + KEY_ENTER + KEY_ESCAPE;
+	tape := tape + KEY_ENTER;
+	if edgeCase = 3 then tape := tape + KEY_ENTER;
+	tape := tape + KEY_ESCAPE;
 	TextWindowEditProbeReset;
 	InputProbeSetEditorTape(tape);
 	TextWindowEdit(textWindowLimitState);
@@ -178,6 +180,7 @@ begin
 	Rewrite(outputFile);
 	CaptureTextWindowEditSplitEdgeCase(1, outputFile);
 	CaptureTextWindowEditSplitEdgeCase(2, outputFile);
+	CaptureTextWindowEditSplitEdgeCase(3, outputFile);
 	Close(outputFile);
 end;
 procedure CaptureTextWindowLimitCase(initialLines: integer; var outputFile: text);

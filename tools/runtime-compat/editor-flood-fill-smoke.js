@@ -153,10 +153,11 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
     throw new Error('Shared TextWindowEdit split-edge production check failed: ' + splitEdgeResult);
   }
   const splitEdgePointer = instance.exports.text_window_edit_split_edge_output_ptr();
-  const splitEdge = Array.from(new Int16Array(instance.exports.memory.buffer, splitEdgePointer, 34));
+  const splitEdge = Array.from(new Int16Array(instance.exports.memory.buffer, splitEdgePointer, 51));
   const expectedSplitEdge = [
     1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 5, 65, 66, 67, 68, 69,
-    2, 1, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0
+    2, 1, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0,
+    3, 2, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0
   ];
   if (splitEdge.some((value, index) => value !== expectedSplitEdge[index])) {
     throw new Error('Shared TextWindowEdit split-edge state differs: ' + splitEdge.join(','));

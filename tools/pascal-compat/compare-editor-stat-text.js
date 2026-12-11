@@ -119,7 +119,8 @@ if (pascal.length !== expectedPascal.length || pascal.some((value, index) => val
     const splitEdgeLines = fs.readFileSync(splitEdgePath, 'ascii').trim().split(/\r?\n/);
     const expectedSplitEdges = [
       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 5, 65, 66, 67, 68, 69],
-      [2, 1, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0]
+      [2, 1, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0],
+      [3, 2, 1, 0, 1, 5, 65, 66, 67, 68, 69, 0, 0, 0, 0, 0, 0]
     ];
     if (splitEdgeLines.length !== expectedSplitEdges.length) {
       throw new Error(`Direct Pascal TextWindowEdit split-edge output has ${splitEdgeLines.length} rows; expected ${expectedSplitEdges.length}`);
@@ -150,7 +151,7 @@ if (pascal.length !== expectedPascal.length || pascal.some((value, index) => val
       const field = splitEdgeDifference % expectedSplitEdges[0].length + 1;
       throw new Error(`Pascal/shared TextWindowEdit split-edge first divergence at case ${row}, field ${field}: Pascal ${directSplitEdges[splitEdgeDifference]}, production ${productionSplitEdges[splitEdgeDifference]}`);
     }
-    console.log(`Direct Turbo Pascal/shared TextWindowEdit split at line start/end: ${directSplitEdges.length}/${directSplitEdges.length} final alias and content fields match; Escape removes the empty trailing end-split line.`);
+    console.log(`Direct Turbo Pascal/shared TextWindowEdit split at line start/end and repeated end: ${directSplitEdges.length}/${directSplitEdges.length} final alias and content fields match; Escape removes one empty trailing line.`);
   }
 })().catch((error) => {
   console.error(error);

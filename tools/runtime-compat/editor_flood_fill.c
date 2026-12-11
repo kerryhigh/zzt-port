@@ -174,7 +174,7 @@ static int16_t text_window_edit_outputs[9];
 static int16_t text_window_edit_branch_outputs[9];
 static int16_t text_window_edit_alias_outputs[14];
 static int16_t text_window_edit_middle_alias_outputs[28];
-static int16_t text_window_edit_split_edge_outputs[34];
+static int16_t text_window_edit_split_edge_outputs[51];
 #define TEXT_WINDOW_EDIT_TRACE_STEPS 23
 #define TEXT_WINDOW_EDIT_TRACE_LINES 4
 #define TEXT_WINDOW_EDIT_TRACE_LINE_BYTES 50
@@ -1227,15 +1227,22 @@ static int32_t run_text_window_edit_split_edge_case(int16_t scenario, int16_t *o
 		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT,
 		ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_ESCAPE
 	};
-	const uint8_t *keys = scenario == 1 ? start_keys : end_keys;
-	size_t key_count = scenario == 1 ? sizeof(start_keys) : sizeof(end_keys);
+	static const uint8_t repeated_end_keys[] = {
+		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT,
+		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT,
+		ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_ESCAPE
+	};
+	const uint8_t *keys = scenario == 1 ? start_keys
+		: (scenario == 2 ? end_keys : repeated_end_keys);
+	size_t key_count = scenario == 1 ? sizeof(start_keys)
+		: (scenario == 2 ? sizeof(end_keys) : sizeof(repeated_end_keys));
 	zoo_text_window window = {0};
 	zoo_text_window_edit_state edit = {0};
 	char *retained_record;
 	char *first_record, *second_record;
 	int16_t offset = 0;
 
-	if (scenario != 1 && scenario != 2) return 1;
+	if (scenario < 1 || scenario > 3) return 1;
 	clear_state();
 	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
 	game.board.data_heap = (char *) editor_board_data_heap;
@@ -1276,6 +1283,8 @@ int32_t run_text_window_edit_split_edge_checks(void) {
 	if (result != 0) return result;
 	result = run_text_window_edit_split_edge_case(2, text_window_edit_split_edge_outputs + 17);
 	if (result != 0) return result + 40;
+	result = run_text_window_edit_split_edge_case(3, text_window_edit_split_edge_outputs + 34);
+	if (result != 0) return result + 80;
 	return 0;
 }
 
