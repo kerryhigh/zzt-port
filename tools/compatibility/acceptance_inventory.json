@@ -11440,12 +11440,32 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:81",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1416"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
+          "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ABORTUP.PAS",
+          "tools/pascal-compat/compare-player-unpaused-abort.js",
+          "tools/runtime-compat/oop_movement.c::run_integrated_unpaused_end_play_check",
+          "tools/pascal-compat/verify.ps1 -GamePromptEndPlayOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-unpaused-player-abort-continuation.md",
+          "tools/compatibility/evidence/2026-12-11-e2-01-gameplayloop-prompt-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/pascal-compat/oracle-outputs/ABORTUP.OUT",
+            "bytes": 55,
+            "sha256": "A4B9EB2826DABC46B2BBC51E89C11D26E8C4A81DC5D916D7274371983C6051FE",
+            "git_blob_sha": "1bc6390bfbd99b63e5b5dcb02726eea39bc0721f",
+            "pinned": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial: one unpaused Q/Yes continuation through the actual Pascal GamePlayLoop and production zoo_tick matched 24/24 named fields. This reuses the existing two-session focused run, its two passing direct differential invocations, and one passing runtime suite; broader lifecycle routes remain open.",
+        "scope_status": "shared_engine_mapping_verified_partial; existing focused evidence reused, other gameplay-loop transitions remain open",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-01-gameplayloop-prompt-routine-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-GAMEPRINTREGISTERMESSAGE",
@@ -16020,12 +16040,41 @@
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:35",
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1302"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_resolve_end_play"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ABORTIN.PAS",
+          "tools/pascal-compat/ABORTUP.PAS",
+          "tools/pascal-compat/compare-player-abort.js",
+          "tools/pascal-compat/compare-player-unpaused-abort.js",
+          "tools/runtime-compat/oop_movement.c::run_integrated_unpaused_end_play_check",
+          "tools/pascal-compat/verify.ps1 -GamePromptEndPlayOnly",
+          "tools/compatibility/evidence/2026-12-11-e2-03-unpaused-player-abort-continuation.md",
+          "tools/compatibility/evidence/2026-12-11-e2-01-gameplayloop-prompt-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/pascal-compat/oracle-outputs/ABORT.OUT",
+            "bytes": 83,
+            "sha256": "B81BBC6D066E636BF3EEC8A236376CF2F7BF51C8AF94314716899B37A00E9511",
+            "git_blob_sha": "8ae2771c0da7ddc1c561e86320a82288ea132471",
+            "pinned": true
+          },
+          {
+            "path": "tools/pascal-compat/oracle-outputs/ABORTUP.OUT",
+            "bytes": 55,
+            "sha256": "A4B9EB2826DABC46B2BBC51E89C11D26E8C4A81DC5D916D7274371983C6051FE",
+            "git_blob_sha": "1bc6390bfbd99b63e5b5dcb02726eea39bc0721f",
+            "pinned": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial: the existing direct compiled-Pascal/production evidence covers seven prompt/death decision cases and one unpaused Q/Yes continuation (24/24 named fields), with two focused comparator invocations and one runtime suite passing. Prompt drawing and physical key acquisition are frontend adapters; other prompt/caller transitions remain open.",
+        "scope_status": "shared_engine_mapping_verified_partial; existing focused evidence reused, other prompt and caller transitions remain open",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-01-gameplayloop-prompt-routine-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-INITEDITORSTATSETTINGS",
@@ -66221,6 +66270,30 @@
     "unexplained_mismatches": 0,
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-addstat-current-routine-mapping.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-addstat-current-routine-mapping.json",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_16": {
+    "revision": "engine-2.0-initial-freeze-correction-24",
+    "previous_revision": "engine-2.0-initial-freeze-correction-24",
+    "date": "2026-12-11",
+    "reason": "Complete source-to-production metadata for the existing GamePlayLoop and GamePromptEndPlay routine rows by reusing the already recorded focused E2-03 D/DP/P evidence. This is a mapping-only update; the frozen acceptance IDs, count, and scope are unchanged.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-GAMEPLAYLOOP",
+      "E2-04-ROUTINE-ELEMENTS-GAMEPROMPTENDPLAY"
+    ],
+    "new_direct_pascal_sessions": 0,
+    "new_direct_differential_comparisons": 0,
+    "reused_direct_pascal_sessions": 2,
+    "reused_direct_differential_comparisons": 2,
+    "reused_runtime_suites": 1,
+    "reused_behavior_fields_matched": "24/24 for the unpaused continuation plus seven prompt/death decision cases",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-01-gameplayloop-prompt-routine-mapping.md",
     "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,

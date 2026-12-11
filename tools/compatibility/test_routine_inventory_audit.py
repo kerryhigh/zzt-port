@@ -93,7 +93,7 @@ class ZztStartupAdapterAuditTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(result["explicit_platform_startup_adapter_exclusions"], 2)
         self.assertEqual(result["startup_adapter_exclusion_errors"], [])
-        self.assertEqual(result["scope_mapping_still_required"], 44)
+        self.assertEqual(result["scope_mapping_still_required"], 42)
 
     def test_rejects_missing_exclusion_reason(self):
         code, result = self.check_inventory(lambda row: row.update(exclusion_reason=""))
