@@ -12304,8 +12304,8 @@
       "evidence_class": "D+S+P",
       "result": "passed_direct_Pascal_and_production_terminal_allocation_failure_regression",
       "acceptance_case_status": "complete",
-      "source_revision": "8aa52e61b7a1ddde3b00ca3a701c59cbd54e11ae",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "6e1df8b32cd10631083c180979dca8717c5f99fa",
+      "worktree_changes_included_in_checkpoint": false,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
@@ -12376,7 +12376,11 @@
       "oracle_interventions": "OOMADD.PAS uses the unchanged reconstructed source and default Turbo Pascal HeapError handler. It initializes the world using the established IoTmpBuf/transition-table startup order, captures only defined preflight fields, reserves the remainder of the heap, then invokes real AddStat. No Pascal gameplay routine is patched. The error segment:offset and post-halt values are excluded. Production uses the actual zoo_stat_add body extracted by tools/runtime-compat/extract_stat_add.py with controlled failing allocator dependencies.",
       "diagnostic_notes": "An earlier hook-based capture attempt timed out and was discarded; the final probe uses no HeapError hook and does not write from the fatal allocation path. The timeout was a harness setup issue, not an engine result.",
       "summary": "Two fresh direct Pascal sessions repeated the same 20-byte preflight and stopped with runtime error 203 at AddStat. A pre-fix production capture showed both failed AddStat calls returned with terminal_error=0 and replaced both tiles. The shared implementation now latches NOMEM before tile replacement; the 21-field production regression and complete focused runtime suite pass. D+S+P; no DP is possible after the original halts. One evidence-justified E2-06 case was added; no blocker, integrated fixture, or clean-suite gate closes.",
-      "detail": "AddStat OOM: Pascal MaxAvail 257 before a 255-byte script allocation; original runtime error 203; production terminal NOMEM with unchanged tile and repeated-call stop."
+      "detail": "AddStat OOM: Pascal MaxAvail 257 before a 255-byte script allocation; original runtime error 203; production terminal NOMEM with unchanged tile and repeated-call stop.",
+      "published_revision": "a55c5570ff949918010b77fbf3e8ac0f084b29a3",
+      "new_acceptance_case_ids": [
+        "E2-06-AC006"
+      ]
     }
   ]
 }

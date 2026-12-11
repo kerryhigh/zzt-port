@@ -2261,6 +2261,20 @@ def main() -> None:
             source_revision = item.get("source_revision", "not recorded")
             if item.get("worktree_changes_included_in_checkpoint"):
                 source_revision += " plus recorded worktree changes"
+            new_acceptance_case_ids = item.get("new_acceptance_case_ids", [])
+            if new_acceptance_case_ids:
+                acceptance_scope_summary = (
+                    "adds evidence-justified acceptance case(s) "
+                    + ", ".join(new_acceptance_case_ids)
+                    + "; no integrated fixture or blocker closure"
+                )
+            elif item.get("new_acceptance_cases", 0):
+                acceptance_scope_summary = (
+                    f"adds {item['new_acceptance_cases']} acceptance case(s); "
+                    "no integrated fixture or blocker closure"
+                )
+            else:
+                acceptance_scope_summary = "no new acceptance case, integrated fixture, or blocker closure"
             lines.append(
                 f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{FOCUSED_DIFFERENTIAL_ROUTINE_OVERRIDES.get(item.get('id'), item.get('routine', 'routine not recorded'))}]`: "
                 f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
@@ -2269,7 +2283,7 @@ def main() -> None:
                 f"{comparison_summary}"
                 f"{field_summary}; "
                 f"runtime suite {runtime_suite_summary}; source `{source_revision}`{published_suffix}; "
-                f"toolchain: {toolchain_summary}; no new acceptance case, integrated fixture, or blocker closure. "
+                f"toolchain: {toolchain_summary}; {acceptance_scope_summary}. "
                 f"[evidence]({item.get('evidence', 'not recorded')})."
             )
     if self_nonnil_alias:
