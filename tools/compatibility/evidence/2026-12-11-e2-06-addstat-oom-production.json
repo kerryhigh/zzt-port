@@ -1,0 +1,29 @@
+{
+  "tested_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+  "production_harness": "tools/runtime-compat/stat_add_oom.c",
+  "wasm_sha256": "048410B11D179BB72FB63E1ABE65FAA841B7A359459D4162A27D1CEE0BC31160",
+  "fields": [
+    1,
+    1,
+    255,
+    -1,
+    0,
+    53,
+    20,
+    10,
+    1,
+    0,
+    53,
+    0,
+    2,
+    255,
+    1,
+    255,
+    1,
+    0,
+    53,
+    2,
+    1
+  ],
+  "interpretation": "After the fix, AddStat latches ZOO_ERROR_NOMEM after the partial stat append, leaves both target tiles unchanged, and the subsequent AddStat makes no allocation attempts."
+}

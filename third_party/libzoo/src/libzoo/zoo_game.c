@@ -557,6 +557,8 @@ void zoo_board_draw_ordered(zoo_state *state) {
 void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element, int16_t color, int16_t tcycle, const zoo_stat *stat_template) {
 	zoo_stat *stat;
 
+	if (state->terminal_error) return;
+
 	if (state->board.stat_count < ZOO_MAX_STAT) {
 		state->board.stat_count++;
 		stat = &(state->board.stats[state->board.stat_count]);
@@ -612,6 +614,10 @@ void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element, int
 					}
 				}
 				free(source_copy);
+				if (stat->data == NULL) {
+					state->terminal_error = ZOO_ERROR_NOMEM;
+					return;
+				}
 			}
 		}
 

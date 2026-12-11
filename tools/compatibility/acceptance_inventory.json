@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-25",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-26",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -6891,6 +6891,58 @@
         "D",
         "DP"
       ]
+    },
+    {
+      "id": "E2-06-AC006",
+      "blocker": "E2-06",
+      "kind": "acceptance_requirement",
+      "requirement": "For a non-null script whose AddStat allocation cannot complete, directly verify the original fatal GetMem contract and the shared engine terminal-error model: source-ordered partial stat fields are retained, the destination tile is not replaced, ZOO_ERROR_NOMEM is latched, and later AddStat/game operations stop. Exercise a controlled heap where the script-copy, board-data-heap, and fallback allocations all fail. Do not compare post-halt Pascal state or numeric host pointers.",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:320",
+      "status": "complete",
+      "evidence_class": "D+S+P",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/OOMADD.PAS (unchanged Pascal AddStat under controlled heap exhaustion)",
+        "tools/pascal-compat/verify.ps1 -StatAddOomOnly (two fresh direct Pascal sessions)",
+        "tools/runtime-compat/stat_add_oom.c (actual extracted production function; injected total allocation failure and repeated-call check)",
+        "tools/runtime-compat/stat-add-oom-smoke.js",
+        "tools/runtime-compat/verify.ps1"
+      ],
+      "oracle_output": "tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.out: 20 bytes, SHA-256 8CA217B35332C97515A582BD22A3AA67C17155DE1403EA39916195D13BF64FC0; two fresh sessions identical. The original then halts with runtime error 203. Pre-fix and post-fix production captures are stored beside the Markdown evidence.",
+      "verification_result": "D: two fresh Turbo Pascal 5.5/DOSBox-X sessions repeated PRE 257 0 255 0 53, then stopped with runtime error 203 at AddStat; OOMRET.OUT was absent. S: GAME.PAS increments StatCount, copies the stat and sets its defined fields before GetMem, while tile replacement follows GetMem/Move. P: the focused runtime suite passed after the shared function was changed to latch ZOO_ERROR_NOMEM before tile mutation; the checked result retains StatCount=1, DataLen=255, DataPos=0, x/y=20/10, cycle=1 and Under=Empty/color 0x35, with null data and unchanged target; a later AddStat makes no further allocation attempts. DP is inapplicable because Pascal halts before returning post-failure state.",
+      "required_evidence_classes": [
+        "D",
+        "S",
+        "P"
+      ],
+      "direct_differential_not_applicable": "The original process terminates with runtime error 203 at GetMem and has no post-failure return state.",
+      "production_source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:898-920; third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+      "verification": {
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_pascal_output_bytes": 20,
+        "direct_pascal_output_sha256": "8CA217B35332C97515A582BD22A3AA67C17155DE1403EA39916195D13BF64FC0",
+        "direct_pascal_preflight_max_avail": 257,
+        "script_data_len": 255,
+        "pascal_runtime_error": 203,
+        "direct_differential_comparisons": 0,
+        "production_runtime_suite_runs": 1,
+        "production_runtime_suite_runs_passed": 1,
+        "production_runtime_suite_exit_code": 0,
+        "production_fields_matched": 21,
+        "production_fields_total": 21,
+        "pre_fix_production_terminal_error": 0,
+        "pre_fix_production_destination_tiles_replaced": 2,
+        "post_fix_production_terminal_error": -1,
+        "post_fix_production_destination_tiles_replaced": 0,
+        "unexplained_mismatches": 0,
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "blocker_closed": false
+      }
     },
     {
       "id": "E2-07-AC001",
@@ -66170,7 +66222,7 @@
     ]
   },
   "summary": {
-    "acceptance_cases": 58,
+    "acceptance_cases": 59,
     "routines": 223,
     "element_callbacks": 58,
     "branch_sites": 991,
@@ -66190,7 +66242,7 @@
     "oop_bind_selectors": 3,
     "oop_parser_error_paths": 9
   },
-  "change_policy": "Frozen finite acceptance scope. Corrections 1 and 3 correct source inventory accounting/locations without changing acceptance IDs. Correction 2 adds E2-02-AC006 after direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 4 adds only E2-02-AC007 after a direct Pascal differential established a material controlled nil self-alias discrepancy in .BRD BoardOpen. Future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 5 adds only E2-02-AC008 after direct Pascal/production evidence demonstrated a controlled nonnil self-alias mismatch; future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 6 adds only E2-02-AC009 after a direct Pascal differential established a controlled nonnil forward-alias mismatch in .BRD BoardOpen; future mandatory additions remain limited to newly demonstrated material compatibility defects.",
+  "change_policy": "Frozen finite acceptance scope. Corrections 1 and 3 correct source inventory accounting/locations without changing acceptance IDs. Correction 2 adds E2-02-AC006 after direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 4 adds only E2-02-AC007 after a direct Pascal differential established a material controlled nil self-alias discrepancy in .BRD BoardOpen. Future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 5 adds only E2-02-AC008 after direct Pascal/production evidence demonstrated a controlled nonnil self-alias mismatch; future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 6 adds only E2-02-AC009 after a direct Pascal differential established a controlled nonnil forward-alias mismatch in .BRD BoardOpen; future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 7 adds only E2-06-AC006 after two direct compiled-Pascal sessions and an injected production regression demonstrated that failed AddStat script allocation previously continued and replaced the destination tile instead of entering a fatal terminal state; future mandatory additions remain limited to newly demonstrated material compatibility defects.",
   "source_inventory_correction": {
     "revision": "engine-2.0-initial-freeze-correction-1",
     "date": "2026-11-30",
@@ -66632,5 +66684,17 @@
     "published_tree": "abd224aaf6561dc69b77d7045fa3ebe5821d953c",
     "published_parent": "219942b00582e0fdf21e8a946ab063949258c846",
     "published_checkpoint_verified": true
+  },
+  "acceptance_inventory_correction_5": {
+    "revision": "engine-2.0-initial-freeze-correction-26",
+    "previous_revision": "engine-2.0-initial-freeze-correction-25",
+    "date": "2026-12-11",
+    "reason": "Two fresh compiled-Pascal sessions reproduced runtime error 203 at AddStat's script GetMem. A controlled pre-fix production run continued with a null script buffer and replaced both destination tiles. One finite case is added within existing E2-06 allocation-failure scope.",
+    "added_case_ids": [
+      "E2-06-AC006"
+    ],
+    "case_count_before": 58,
+    "case_count_after": 59,
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.md"
   }
 }

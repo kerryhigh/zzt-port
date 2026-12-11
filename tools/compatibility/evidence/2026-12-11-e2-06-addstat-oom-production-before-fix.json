@@ -1,0 +1,30 @@
+{
+  "baseline_local_source_revision": "8aa52e61b7a1ddde3b00ca3a701c59cbd54e11ae",
+  "extracted_source": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+  "production_harness": "tools/runtime-compat/stat_add_oom.c",
+  "wasm_sha256": "8FC4F32B31360D83D39573FF3F1404118B167AAB0509D2E0EFDD8951E7A9A2EF",
+  "fields": [
+    2,
+    1,
+    255,
+    0,
+    36,
+    44,
+    20,
+    10,
+    1,
+    0,
+    53,
+    0,
+    4,
+    255,
+    2,
+    255,
+    2,
+    36,
+    44,
+    4,
+    2
+  ],
+  "interpretation": "Before the fix, both failed AddStat calls returned, left terminal_error at zero, and replaced both target tiles with Object color 0x2C."
+}

@@ -99,6 +99,7 @@ param(
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatHeapGrowthOnly,
+    [switch]$StatAddOomOnly,
     [switch]$StatBoardChangeOnly,
     [switch]$BoardEnterOnly,
     [switch]$BoardEdgeOnly,
@@ -324,6 +325,7 @@ if ($BindSelectorAliasOnly) { $stageName = 'pascal-compat-bind-selector-alias' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($StatHeapGrowthOnly) { $stageName = 'pascal-compat-stat-heap-growth' }
+if ($StatAddOomOnly) { $stageName = 'pascal-compat-stat-add-oom' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($NegativeZeroAliasOnly) { $stageName = 'pascal-compat-negative-zero-alias' }
@@ -7913,6 +7915,59 @@ if ($BindFitOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat, runtime, and D/DP forward/reverse fragmented first-fit comparisons passed.'
+    return
+}
+
+if ($StatAddOomOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOMADD.PAS') -Destination (Join-Path $stageRoot 'OOMADD.PAS')
+    Invoke-DosboxSession 'OOMADD-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLog = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLog."
+    }
+    Invoke-DosboxSession 'OOMADD-COMPILE' @('TPC.EXE /EBIN /UBIN OOMADD.PAS > OOMADD.LOG')
+    $compileLog = Join-Path $stageRoot 'OOMADD.LOG'
+    if ([IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal OOMADD compilation reported an error. See $compileLog."
+    }
+
+    foreach ($sessionIndex in 1..2) {
+        Remove-Item -LiteralPath (Join-Path $stageRoot 'OOMADD.OUT') -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath (Join-Path $stageRoot 'OOMRET.OUT') -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath (Join-Path $stageRoot 'TWRUN.LOG') -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession "OOMADD-RUN-$sessionIndex" @('BIN\OOMADD.EXE > TWRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWRUN.LOG'
+        if (-not (Test-Path -LiteralPath $runLog -PathType Leaf)) {
+            throw "Turbo Pascal OOMADD runtime log was not created in session $sessionIndex."
+        }
+        $runLogText = [IO.File]::ReadAllText($runLog)
+        if ($runLogText -notmatch 'Runtime error\s+203') {
+            throw "Original AddStat heap exhaustion did not terminate with Turbo Pascal runtime error 203 in session $sessionIndex. Log: $runLogText"
+        }
+        $capturePath = Join-Path $stageRoot 'OOMADD.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Turbo Pascal OOMADD did not capture its deterministic preflight state in session $sessionIndex."
+        }
+        $captureText = ([IO.File]::ReadAllText($capturePath)).Trim()
+        if ($captureText -notmatch '^PRE\s+(\d+)\s+0\s+255\s+0\s+53$') {
+            throw "Turbo Pascal OOMADD preflight state was unexpected in session ${sessionIndex}: $captureText"
+        }
+        if ([int]$Matches[1] -le 255) {
+            throw "Turbo Pascal OOMADD preflight did not have enough heap to reserve a controlled sub-255-byte remainder in session ${sessionIndex}: $captureText"
+        }
+        if (Test-Path -LiteralPath (Join-Path $stageRoot 'OOMRET.OUT') -PathType Leaf) {
+            throw "Original AddStat unexpectedly returned after the controlled heap exhaustion in session $sessionIndex."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "OOMADD$sessionIndex.OUT") -Force
+    }
+
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'OOMADD1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'OOMADD2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal OOMADD sessions did not produce byte-identical state captures.'
+    }
+    Write-Host "Direct Pascal AddStat OOM preflight (two repeated sessions): $([Text.Encoding]::ASCII.GetString($firstRun).Trim()); both stopped with runtime error 203."
     return
 }
 

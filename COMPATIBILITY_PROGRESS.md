@@ -2,9 +2,9 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-11 — `TXTWIND.PAS::TextWindowOpenFile resource entry Seek exactly at EOF; production zoo_window_append_resource_data`; Exact-EOF FileOffset test: Pascal and production state is open=1, LineCount=1, EntryCount=1, IOResult=0; undefined line bytes are omitted; source `d1f15227aa626cf1c5a83f5064c487b21dd9bae8`; published [commit `f23054fbf7a46f890e6e1bf4a738532024e2e677`](https://github.com/kerryhigh/zzt-port/commit/f23054fbf7a46f890e6e1bf4a738532024e2e677); [evidence](tools/compatibility/evidence/2026-12-11-e2-06-resource-offset-at-eof.md)  
+**Most recent focused engine verification:** 2026-12-11 — `GAME.PAS::AddStat and shared zoo_game.c::zoo_stat_add under script-allocation exhaustion`; AddStat OOM: Pascal MaxAvail 257 before a 255-byte script allocation; original runtime error 203; production terminal NOMEM with unchanged tile and repeated-call stop; source `8aa52e61b7a1ddde3b00ca3a701c59cbd54e11ae plus recorded worktree changes`; [evidence](tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.md)  
 **Last full regression-suite run:** 2026-12-08 — source `41d1afed344bc18a43d9c5fe084ab2f11b729c17` (reused staging directories; not the E2-11 fresh-staging gate)  
-**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-25` (acceptance scope frozen 2026-12-04; source-inventory updates 2026-11-30, 2026-12-08, 2026-12-09, 2026-12-11; location correction 2026-12-04)  
+**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-26` (acceptance scope frozen 2026-12-04; source-inventory updates 2026-11-30, 2026-12-08, 2026-12-09, 2026-12-11; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
 
 Acceptance status counts are generated from the frozen checklist inventory and the latest recorded full-suite verification. Supplemental focused evidence is reported separately and does not add acceptance closure. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.
@@ -18,7 +18,7 @@ Acceptance status counts are generated from the frozen checklist inventory and t
 | E2-03 | partial | 2/4 | 2 | 0 | 50.0% |
 | E2-04 | partial | 1/5 | 3 | 1 | 20.0% |
 | E2-05 | partial | 4/5 | 1 | 0 | 80.0% |
-| E2-06 | partial | 0/5 | 4 | 1 | 0.0% |
+| E2-06 | partial | 1/6 | 4 | 1 | 16.7% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-08 | partial | 4/5 | 1 | 0 | 80.0% |
 | E2-09 | partial | 2/5 | 3 | 0 | 40.0% |
@@ -29,8 +29,8 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **29**; partial: **21**; pending: **8**; failing: **0**.
-- Required evidence classes mapped: **58/58**; D: 46, S: 16, P: 15, DP: 52, I: 10 cases (categories can overlap; required evidence is not a passing result).
+- Passing/complete: **30**; partial: **21**; pending: **8**; failing: **0**.
+- Required evidence classes mapped: **59/59**; D: 47, S: 17, P: 16, DP: 52, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **8**; IDs: E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **643**; explicitly excluded adapter/presentation entries: **112**.
@@ -523,10 +523,10 @@ Total unclassified source inventory entries: **643**; explicitly excluded: **112
 
 ### Current development attempt
 
-- Focused E2-06 case `2026-12-11-e2-06-resource-offset-at-eof`: 1/1 selected route; 7/7 fields matched. Direct Pascal sessions: 4/4; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
-- Source `d1f15227aa626cf1c5a83f5064c487b21dd9bae8` (tree `49497cee9ed989c04f5e387125fcceb2e62bfb53`); published source checkpoint [`f23054fbf7a46f890e6e1bf4a738532024e2e677`](https://github.com/kerryhigh/zzt-port/commit/f23054fbf7a46f890e6e1bf4a738532024e2e677). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Toolchain: TP 5.5; DOSBox-X 2022.09.0; Android NDK/Clang 27.2.12479018 / Clang 18.0.3; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in the linked focused evidence.
-- Evidence: [`tools/compatibility/evidence/2026-12-11-e2-06-resource-offset-at-eof.md`](tools/compatibility/evidence/2026-12-11-e2-06-resource-offset-at-eof.md).
+- Focused E2-06 case `2026-12-11-e2-06-addstat-oom`: not recorded/not recorded selected route; field-level totals not emitted. Direct Pascal sessions: 2/2; differential invocations: not recorded/0; runtime-suite executions: 1/1; unexplained mismatches: 0.
+- Source `8aa52e61b7a1ddde3b00ca3a701c59cbd54e11ae` (tree `not recorded`); publication pending: not recorded. This verifies and closes `E2-06-AC006` only; it does not close blocker `E2-06` or earn clean-suite credit.
+- Toolchain: TP 5.5; DOSBox-X 2022.09.0; Android NDK/Clang not recorded; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in the linked focused evidence.
+- Evidence: [`tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.md`](tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.md).
 
 ### E2-04 focused callback refresh
 
@@ -639,7 +639,6 @@ Total unclassified source inventory entries: **643**; explicitly excluded: **112
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-11: Two fresh TP 5.5/DOSBox-X sessions repeat the 36-byte TextWindowEdit Enter-split capture. The direct D/DP comparison matches the line count, original/new allocation identity, and exposed AB/CDE bytes in 14/14 fields; the production runtime suite passes. This supplements E2-06 AC002/AC003/AC004 only; these cases remain partial and no integrated, clean-suite, or blocker-closure credit is claimed. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-text-window-edit-split-alias.md)
 - 2026-12-11: Two fresh TP 5.5/DOSBox-X sessions repeat the 70-byte middle-line split capture. Direct D/DP matches 28/28 fields covering shifted original allocation identities, all six pairwise identity relations among four live line allocations, and all four line contents; the focused production runtime suite passes. This supplements E2-06 AC002/AC003/AC004 only; those cases remain partial, with no integrated, clean-suite, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-text-window-middle-split-alias.md)
 - 2026-12-11: Two fresh compiled-Pascal sessions repeat the pinned start/end final capture and per-key trace. Direct D/DP final-state comparison matches 2/2 routes and 34/34 fields; focused production runtime verification passes once. Start Enter leaves an empty prefix and ABCDE; end Enter temporarily adds an empty trailing row that the original post-loop cleanup removes after Escape. This supplements E2-06 AC002/AC003/AC004 only; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-text-window-split-edges.md)
 - 2026-12-11: Two fresh compiled-Pascal sessions repeated the expanded final capture and per-key trace. The 3-route final-state comparison matched 51/51 fields; the focused production runtime suite passed once. Two Enter presses at line end produce three rows through Escape; the original post-loop cleanup removes one empty trailing row, leaving ABCDE and one empty row. This supplements E2-06 AC002/AC003/AC004 only; it adds no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-text-window-repeated-end-split.md)
@@ -647,6 +646,7 @@ Total unclassified source inventory entries: **643**; explicitly excluded: **112
 - 2026-12-11: A bounded D/DP matrix covered all possible truncated payload-prefix lengths for one declared five-byte resource line. Four direct Pascal sessions across two verifier runs repeated byte-identical output; both Pascal/production comparisons matched 5/5 routes and 50/50 defined bytes, and both production runtime suites passed. One initial harness export omission was fixed before the passing runs. E2-06-AC002/AC004 remain partial and no acceptance, integrated-fixture, clean-suite, or blocker-closure credit is claimed. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-truncated-resource-matrix.md)
 - 2026-12-11: A direct D/DP probe exposed that the original open routine reports one line for an entry offset beyond EOF, while production previously reported no open. The shared engine now preserves the defined line-count/open result. Two post-fix differential runs matched 7/7 fields and both runtime suites passed. The initial pre-fix mismatch is resolved; unread line contents remain allocator-dependent. E2-06-AC002/AC004 remain partial and no acceptance, fixture, clean-suite, or blocker closure is credited. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-resource-offset-past-eof.md)
 - 2026-12-11: The exact-EOF FileOffset route directly matches the original Pascal-defined open result, line count, resource header count, and final IOResult. Two focused D/DP/P runs each repeat two fresh Pascal sessions and match 7/7 fields; the production runtime suite passes on both runs. This confirms the past-EOF route's defined outcome at the exact boundary. No engine semantic code changed; E2-06-AC002/AC004 remain partial and no acceptance, E2-10 fixture, clean-suite, or blocker credit is added. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-resource-offset-at-eof.md)
+- 2026-12-11: Two fresh direct Pascal sessions repeated the same 20-byte preflight and stopped with runtime error 203 at AddStat. A pre-fix production capture showed both failed AddStat calls returned with terminal_error=0 and replaced both tiles. The shared implementation now latches NOMEM before tile replacement; the 21-field production regression and complete focused runtime suite pass. D+S+P; no DP is possible after the original halts. One evidence-justified E2-06 case was added; no blocker, integrated fixture, or clean-suite gate closes. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.md)
 
 ## Latest E2-04 focused follow-ups
 
@@ -984,6 +984,7 @@ Total unclassified source inventory entries: **643**; explicitly excluded: **112
 - 2026-12-11 E2-06 `[TXTWIND.PAS::TextWindowOpenFile; shared zoo_window_append_resource_data payload short-read handling]`: D+S+DP+P; 4/4 sessions passed; direct differential invocations 2/2 passed; 5/5 focused comparison routes and 50/50 fields matched; runtime suite 2/2 runs passed (last exit 0); source `af709383a13c13656e5e41a2ec3907d29256b684`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018 / Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-truncated-resource-matrix.md).
 - 2026-12-11 E2-06 `[TXTWIND.PAS::TextWindowOpenFile resource entry Seek beyond EOF; production zoo_window_append_resource_data]`: D+S+DP+P; 8/8 sessions passed; direct differential invocations 2/3 passed; 1/1 focused comparison routes and 7/7 fields matched; runtime suite 2/2 runs passed (last exit 0); source `70a79db7f6ddaaa74204bc5752a84df381cb4a4e`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018 / Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-resource-offset-past-eof.md).
 - 2026-12-11 E2-06 `[TXTWIND.PAS::TextWindowOpenFile resource entry Seek exactly at EOF; production zoo_window_append_resource_data]`: D+S+DP+P; 4/4 sessions passed; direct differential invocations 2/2 passed; 1/1 focused comparison routes and 7/7 fields matched; runtime suite 2/2 runs passed (last exit 0); source `d1f15227aa626cf1c5a83f5064c487b21dd9bae8`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018 / Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-resource-offset-at-eof.md).
+- 2026-12-11 E2-06 `[GAME.PAS::AddStat and shared zoo_game.c::zoo_stat_add under script-allocation exhaustion]`: D+S+P; 2/2 sessions passed; direct differential invocations not recorded/0 passed; focused comparison routes not counted; field-level totals not emitted by this comparator; runtime suite 1/1 runs passed (last exit 0); source `8aa52e61b7a1ddde3b00ca3a701c59cbd54e11ae plus recorded worktree changes`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; NDK/Clang 30.0.16248370 / Clang 21.0.0; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-11-e2-06-addstat-oom.md).
 
 ## Latest E2-02 controlled non-nil self-alias differential
 

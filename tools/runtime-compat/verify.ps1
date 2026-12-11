@@ -45,6 +45,7 @@ $uiSaveCallbackWasm = Join-Path $buildDir 'ui_save_callback.wasm'
 $boardEdgeFunction = Join-Path $buildDir 'board_edge_production.inc'
 $editorFloodWasm = Join-Path $buildDir 'editor_flood_fill.wasm'
 $boardCloseOomWasm = Join-Path $buildDir 'board_close_oom.wasm'
+$statAddOomWasm = Join-Path $buildDir 'stat_add_oom.wasm'
 $editorWindowLimitsWasm = Join-Path $buildDir 'text_window_edit_limits.wasm'
 $boardCreateFunction = Join-Path $buildDir 'zoo_board_create_production.inc'
 $pascalStringHelpersFunction = Join-Path $buildDir 'zoo_pascal_string_helpers.inc'
@@ -888,6 +889,22 @@ $boardCloseOomArgs = @(
 )
 & $clang @boardCloseOomArgs
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo BoardClose OOM harness compilation failed with exit code $LASTEXITCODE." }
+$statAddOomArgs = @(
+	'--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+	'-ffunction-sections', '-fdata-sections',
+	'-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
+	'-I', $buildDir,
+	'-Wl,--no-entry', '-Wl,--export=run_stat_add_oom_checks',
+	'-Wl,--export=stat_add_oom_results_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
+	'-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+	(Join-Path $PSScriptRoot 'stat_add_oom.c'),
+	'-o', $statAddOomWasm
+)
+& $clang @statAddOomArgs
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo AddStat OOM harness compilation failed with exit code $LASTEXITCODE." }
 $editorWindowLimitsArgs = @(
 	'--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_ENABLE_EDITOR_CONSTANTS',
 	'-DEDITOR_ALLOCATION_POOL_SIZE=4194304', '-DEDITOR_ALLOCATION_RECORDS=4096',
@@ -918,6 +935,8 @@ if ($LASTEXITCODE -ne 0) { throw "Game tick exit checks failed with exit code $L
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill self-check failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'board-close-oom-smoke.js') $boardCloseOomWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo BoardClose OOM regression failed with exit code $LASTEXITCODE." }
+& $node.Source (Join-Path $PSScriptRoot 'stat-add-oom-smoke.js') $statAddOomWasm
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo AddStat OOM regression failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'window-file-smoke.js') $windowFileWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo window-file self-check failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'ui-save-callback-smoke.js') $uiSaveCallbackWasm `
