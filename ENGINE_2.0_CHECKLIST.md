@@ -296,6 +296,8 @@ Scope note: `GamePrintRegisterMessage` is called by `ZZT.PAS` after `SoundUninst
 
 - [~] Supplemental E2-05-AC002 duplicate same-object label case: two fresh compiled-Pascal captures repeat byte-identically; two focused D/DP comparisons match the first `#SEND GO` label at byte 23, execute its `#CYCLE 17` body, and terminate with 127/127 complete comparison fields (8/8 for the two new routes) per run; shared runtime suite passes 2/2. This does not add an acceptance ID, integrated fixture, clean-suite credit, or blocker closure. The full command cursor/state matrix and other compound cases remain open. See [duplicate same-object label evidence](tools/compatibility/evidence/2026-12-09-e2-05-oop-send-duplicate-labels.md).
 
+- [x] Supplemental E2-05-AC002 direct `#SEND` layout: with a locked duplicate followed by two unlocked duplicate named targets, direct Pascal and production match 22/22 added route fields and 149/149 total comparator fields. Two focused runs repeat the direct output across fresh DOSBox-X sessions; both runtime suites pass. This covers the second unlocked recipient layout only; the complete OOP state matrix remains open. No new acceptance ID, integrated fixture, clean-suite credit, or blocker closure. See [multiple unlocked target evidence](tools/compatibility/evidence/2026-12-10-e2-05-oop-send-multiple-unlocked-targets.md).
+
 ### E2-06 — Stat operations, heap, text-window allocations, and `#BIND` — [~]
 
 - [ ] Compare `AddStat`, `RemoveStat`, `MoveStat`, board preparation, board cleanup, and all `#BIND` selectors under controlled source-faithful startup allocation and free histories.
