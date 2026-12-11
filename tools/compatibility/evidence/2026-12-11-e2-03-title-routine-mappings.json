@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-11-e2-03-title-routine-mappings",
+  "date": "2026-12-11",
+  "blocker": "E2-03",
+  "evidence_class": [
+    "D",
+    "DP",
+    "S"
+  ],
+  "mapping_only_reuses_existing_evidence": true,
+  "no_new_test_runs": true,
+  "inventory_revision": "engine-2.0-initial-freeze-correction-30",
+  "acceptance_case_count": 59,
+  "acceptance_case_ids_changed": [],
+  "source_revision": "b1ede6755b4c676ac036840eb1b4128c75827a30",
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "third_party/libzoo/src/libzoo/zoo.c": "f0c9386219231dc27ed08a5769d3ced44f9cf8b9fe1e3c235e930c5a9ec55442",
+    "third_party/libzoo/src/libzoo/zoo_game.c": "5aca5421c6c3c703403aa8a2b37da5bfe5bd96493335d5a2168998859775b848",
+    "third_party/libzoo/src/libzoo/zoo_game_io.c": "78d059e98a03ab98eb56509537d871a1aa8e534723603500fbaeb9f0e9680644",
+    "third_party/libzoo/src/libzoo/zoo_input.c": "a7187535c96dbdb4e77edb13448ae951b199b41036f4adf6cb21f474fceb010e"
+  },
+  "routine_mapping_ids": [
+    "E2-03-ROUTINE-GAME-GAMETITLELOOP",
+    "E2-03-ROUTINE-GAME-GAMEWORLDLOAD"
+  ],
+  "partial_branch_mapping_ids": [
+    "E2-03-BR-GAME-1619",
+    "E2-03-BR-GAME-1621",
+    "E2-03-BR-GAME-1628",
+    "E2-03-BR-GAME-1630",
+    "E2-03-BR-GAME-1636",
+    "E2-03-BR-GAME-1642",
+    "E2-03-BR-GAME-1660",
+    "E2-03-BR-GAME-1678"
+  ],
+  "selector_adapter_exclusion_ids": [
+    "E2-03-BR-GAME-0837",
+    "E2-03-BR-GAME-0845",
+    "E2-03-BR-GAME-0848",
+    "E2-03-BR-GAME-0849",
+    "E2-03-BR-GAME-0861",
+    "E2-03-BR-GAME-0863"
+  ],
+  "reused_routes": [
+    {
+      "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+      "route": "GameTitleLoop W -> GameWorldLoad .ZZT -> P -> one paused cycle -> title",
+      "evidence_class": [
+        "D",
+        "DP"
+      ],
+      "fields_matched": 10360,
+      "fields_total": 10360,
+      "checkpoints": [
+        "P",
+        "C",
+        "T"
+      ],
+      "raw_oracle": "Transient TITLWLD/INTEGPR.OUT; hash and length documented in evidence."
+    },
+    {
+      "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+      "route": "GameTitleLoop P -> WorldLoad .ZZT -> board/player start -> cycle -> title",
+      "evidence_class": [
+        "D",
+        "DP"
+      ],
+      "fields_matched": 10360,
+      "fields_total": 10360,
+      "checkpoints": [
+        "P",
+        "C",
+        "T"
+      ],
+      "raw_oracle": "Transient TITLP/INTEGPR.OUT; hash and length documented in evidence."
+    },
+    {
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
+      "route": "W-select malformed current-board file -> P -> paused cycle -> title",
+      "evidence_class": [
+        "D",
+        "DP"
+      ],
+      "fields_matched": 36,
+      "fields_total": 36,
+      "checkpoints": [
+        "P",
+        "C",
+        "T"
+      ],
+      "exclusion": "Allocator-dependent bytes beyond the zero-length board record are excluded."
+    },
+    {
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+      "route": "W-select file with absent trailing boards -> P -> paused cycle -> title",
+      "evidence_class": [
+        "D",
+        "DP"
+      ],
+      "fields_matched": 10278,
+      "fields_total": 10278,
+      "checkpoints": [
+        "P",
+        "C",
+        "T"
+      ]
+    },
+    {
+      "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+      "route": "Existing direct title restore/refusal/cancel/retry and quit/abort route set",
+      "evidence_class": [
+        "D",
+        "DP"
+      ],
+      "metric": "See report; route-scoped captures are not summed into an acceptance total."
+    }
+  ],
+  "remaining_limits": [
+    "The frontend has no one-to-one shared title-menu loop.",
+    "DOS directory search, title-window rendering, selection input, display-name aliasing, and host filesystem/path behavior are not compared.",
+    "Other title commands, full transition combinations, and Engine 2.0 integrated/clean-suite requirements remain open."
+  ],
+  "acceptance_closure_credit": false,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "blocker_closure_credit": false
+}

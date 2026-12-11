@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-28",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-30",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -11638,12 +11638,36 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:86",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1610"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_return_title",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_start",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-refused-abort-return.md"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial source-to-production mapping. Existing original GameTitleLoop W selection -> P play -> return route matched 10,360/10,360 fields at P/C/T; title-P reload and malformed-board routes are separately recorded. Shared play/reload/restore/return/tick APIs map the captured transitions, but no single shared title-menu loop exists. Other menu commands, full successful/refused/cancelled transition combinations, and E2-03-AC001 remain open. No new test or E2-10 credit.",
+        "scope_status": "shared_engine_mapping_verified_partial; title_menu_dispatch_remains_frontend_owned"
       },
       {
         "id": "E2-03-ROUTINE-GAME-GAMEUPDATESIDEBAR",
@@ -11670,12 +11694,34 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:62",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:829"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_read",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-refused-abort-return.md"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial source-to-production mapping for selected .ZZT/.SAV content loading. Existing title W/P and R captures run original Pascal GameWorldLoad/WorldLoad and compare resulting shared state/file bytes on their documented routes. The selector is driven at its selection boundary; DOS directory enumeration, selector rendering/input, display-name aliasing, and physical host path behavior were not compared and belong to platform adapters. No new test or E2-03 acceptance closure.",
+        "scope_status": "shared_engine_mapping_verified_partial; selector_and_filesystem_adapter_out_of_engine_scope"
       },
       {
         "id": "E2-03-ROUTINE-GAME-GAMEWORLDSAVE",
@@ -24415,9 +24461,17 @@
         "routine": "GameWorldLoad",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:837",
         "source_text": "if extension = '.ZZT' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ],
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_file_selector_adapter",
+        "scope_resolution": "This branch implements the DOS file selector title/list, directory search or display-name preparation. It is frontend/filesystem adapter behavior excluded from the platform-independent Engine 2.0 gate. Selected world bytes and the shared WorldLoad result remain engine scope and are mapped separately; no parity or runtime test credit is claimed for this adapter branch.",
+        "exclusion_reason": "Platform file enumeration, selector presentation/input, and path/display-name adaptation are outside Engine 2.0 scope.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ]
       },
       {
         "id": "E2-03-BR-GAME-0845",
@@ -24429,9 +24483,17 @@
         "routine": "GameWorldLoad",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:845",
         "source_text": "while DosError = 0 do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ],
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_file_selector_adapter",
+        "scope_resolution": "This branch implements the DOS file selector title/list, directory search or display-name preparation. It is frontend/filesystem adapter behavior excluded from the platform-independent Engine 2.0 gate. Selected world bytes and the shared WorldLoad result remain engine scope and are mapped separately; no parity or runtime test credit is claimed for this adapter branch.",
+        "exclusion_reason": "Platform file enumeration, selector presentation/input, and path/display-name adaptation are outside Engine 2.0 scope.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ]
       },
       {
         "id": "E2-03-BR-GAME-0848",
@@ -24443,9 +24505,17 @@
         "routine": "GameWorldLoad",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:848",
         "source_text": "for i := 1 to WorldFileDescCount do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ],
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_file_selector_adapter",
+        "scope_resolution": "This branch implements the DOS file selector title/list, directory search or display-name preparation. It is frontend/filesystem adapter behavior excluded from the platform-independent Engine 2.0 gate. Selected world bytes and the shared WorldLoad result remain engine scope and are mapped separately; no parity or runtime test credit is claimed for this adapter branch.",
+        "exclusion_reason": "Platform file enumeration, selector presentation/input, and path/display-name adaptation are outside Engine 2.0 scope.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ]
       },
       {
         "id": "E2-03-BR-GAME-0849",
@@ -24457,9 +24527,17 @@
         "routine": "GameWorldLoad",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:849",
         "source_text": "if entryName = WorldFileDescKeys[i] then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ],
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_file_selector_adapter",
+        "scope_resolution": "This branch implements the DOS file selector title/list, directory search or display-name preparation. It is frontend/filesystem adapter behavior excluded from the platform-independent Engine 2.0 gate. Selected world bytes and the shared WorldLoad result remain engine scope and are mapped separately; no parity or runtime test credit is claimed for this adapter branch.",
+        "exclusion_reason": "Platform file enumeration, selector presentation/input, and path/display-name adaptation are outside Engine 2.0 scope.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ]
       },
       {
         "id": "E2-03-BR-GAME-0861",
@@ -24471,9 +24549,17 @@
         "routine": "GameWorldLoad",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:861",
         "source_text": "if (textWindow.LinePos < textWindow.LineCount) and not TextWindowRejected then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ],
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_file_selector_adapter",
+        "scope_resolution": "This branch implements the DOS file selector title/list, directory search or display-name preparation. It is frontend/filesystem adapter behavior excluded from the platform-independent Engine 2.0 gate. Selected world bytes and the shared WorldLoad result remain engine scope and are mapped separately; no parity or runtime test credit is claimed for this adapter branch.",
+        "exclusion_reason": "Platform file enumeration, selector presentation/input, and path/display-name adaptation are outside Engine 2.0 scope.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ]
       },
       {
         "id": "E2-03-BR-GAME-0863",
@@ -24485,9 +24571,17 @@
         "routine": "GameWorldLoad",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:863",
         "source_text": "if Pos(' ', entryName) <> 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ],
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_file_selector_adapter",
+        "scope_resolution": "This branch implements the DOS file selector title/list, directory search or display-name preparation. It is frontend/filesystem adapter behavior excluded from the platform-independent Engine 2.0 gate. Selected world bytes and the shared WorldLoad result remain engine scope and are mapped separately; no parity or runtime test credit is claimed for this adapter branch.",
+        "exclusion_reason": "Platform file enumeration, selector presentation/input, and path/display-name adaptation are outside Engine 2.0 scope.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md"
+        ]
       },
       {
         "id": "E2-03-BR-GAME-0885",
@@ -26571,9 +26665,25 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1619",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "Original title loop repeats around selected play/return and restore routes; full exit and retry matrix remains partial.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_return_title",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1621",
@@ -26585,9 +26695,25 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1621",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "Inner title/play loop repeats for W/P/R and quit/abort captures; other menu choices and loop exits remain partial.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1628",
@@ -26599,9 +26725,26 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1628",
         "source_text": "case UpCase(InputKeyPressed) of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "Direct title-loop tapes exercise W, P, R, and Q routes. This is a partial case-dispatch mapping; A, E, S, H, debug, and every refusal combination are not represented by this mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_return_title"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1630",
@@ -26613,9 +26756,25 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1630",
         "source_text": "if GameWorldLoad('.ZZT') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "The successful W/.ZZT selection branch is compared through world load, play, and return. A complete W selection refusal matrix is not established.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_read"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1636",
@@ -26627,9 +26786,25 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1636",
         "source_text": "if World.Info.IsSave and not DebugEnabled then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "Existing title-P routes cover the IsSave reload path and ordinary title-play path; retry/failure coverage remains partial.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_reload",
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1642",
@@ -26641,9 +26816,25 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1642",
         "source_text": "if startPlay then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "Selected P/R routes enter play; W-selection routes return to title without starting play. These captured cases cover both observed outcomes, not every upstream menu route.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_start"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1650",
@@ -26669,9 +26860,25 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1660",
         "source_text": "if GameWorldLoad('.SAV') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "Existing R routes include successful restore, refused/empty restore, and cancel-then-retry. Complete malformed and I/O failure coverage remains elsewhere in E2-02/E2-03.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1678",
@@ -26683,9 +26890,25 @@
         "routine": "GameTitleLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1678",
         "source_text": "if startPlay then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TITLEIN.PAS",
+          "tools/pascal-compat/compare-title-lifecycle.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-w-world-selection.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-title-p-world-reload.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-lifecycle-transition-coverage.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        ],
+        "verification_result": "The successful P/R title routes reach this play-start continuation, and title return is captured. This branch mapping does not close the broader transition case.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_start",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
+        ],
+        "scope_status": "shared_transition_mapping_partial"
       },
       {
         "id": "E2-03-BR-GAME-1703",
@@ -66859,7 +67082,8 @@
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
     "clean_suite_credit": false,
-    "blocker_closure_credit": false  },
+    "blocker_closure_credit": false
+  },
   "source_inventory_mapping_correction_21": {
     "revision": "engine-2.0-initial-freeze-correction-28",
     "previous_revision": "engine-2.0-initial-freeze-correction-27",
@@ -66900,6 +67124,43 @@
     "unexplained_mismatches": 0,
     "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-gameworldsave-source-mapping.md",
     "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_23": {
+    "revision": "engine-2.0-initial-freeze-correction-30",
+    "previous_revision": "engine-2.0-initial-freeze-correction-29",
+    "date": "2026-12-11",
+    "reason": "Map the frozen GameTitleLoop and GameWorldLoad routine records to already captured shared world/play/restore paths. Resolve only GameWorldLoad branches that are DOS selector/filesystem adapter work; do not add test or acceptance scope.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped": [
+      "E2-03-ROUTINE-GAME-GAMETITLELOOP",
+      "E2-03-ROUTINE-GAME-GAMEWORLDLOAD"
+    ],
+    "branch_inventory_ids_mapped_or_scoped": [
+      "E2-03-BR-GAME-1619",
+      "E2-03-BR-GAME-1621",
+      "E2-03-BR-GAME-1628",
+      "E2-03-BR-GAME-1630",
+      "E2-03-BR-GAME-1636",
+      "E2-03-BR-GAME-1642",
+      "E2-03-BR-GAME-1660",
+      "E2-03-BR-GAME-1678",
+      "E2-03-BR-GAME-0837",
+      "E2-03-BR-GAME-0845",
+      "E2-03-BR-GAME-0848",
+      "E2-03-BR-GAME-0849",
+      "E2-03-BR-GAME-0861",
+      "E2-03-BR-GAME-0863"
+    ],
+    "new_direct_pascal_sessions": 0,
+    "new_direct_differential_comparisons": 0,
+    "reused_evidence_only": true,
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+    "new_acceptance_cases": 0,
+    "acceptance_case_count": 59,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
     "clean_suite_credit": false,
