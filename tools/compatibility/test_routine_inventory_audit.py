@@ -93,7 +93,7 @@ class ZztStartupAdapterAuditTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(result["explicit_platform_startup_adapter_exclusions"], 2)
         self.assertEqual(result["startup_adapter_exclusion_errors"], [])
-        self.assertEqual(result["scope_mapping_still_required"], 33)
+        self.assertEqual(result["scope_mapping_still_required"], 29)
 
     def test_rejects_missing_exclusion_reason(self):
         code, result = self.check_inventory(lambda row: row.update(exclusion_reason=""))
@@ -188,6 +188,91 @@ class TitleRoutineMappingAuditTests(unittest.TestCase):
             self.assertTrue(row["exclusion_reason"])
             self.assertIn(self.evidence_path, row["exclusion_evidence"])
 
+
+class GameDebugPromptMappingAuditTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.inventory = json.loads(audit.INVENTORY_PATH.read_text(encoding="utf-8"))
+        cls.routines = {
+            row["id"]: row for row in cls.inventory["source_inventory"]["routines"]
+        }
+
+    def test_debug_prompt_mapping_resolves_evidence_and_stays_partial(self):
+        row = self.routines["E2-03-ROUTINE-GAME-GAMEDEBUGPROMPT"]
+        self.assertTrue({"D", "DP", "P", "S"}.issubset(set(row["evidence_class"].split("+"))))
+        self.assertIn("partial", row["scope_status"])
+        self.assertTrue(row["verification_result"].startswith("Current DebugPromptOnly focus rerun passed"))
+        for implementation in row["production_implementation"]:
+            relative_path, symbols = implementation.rsplit("::", 1)
+            source = (audit.ROOT / relative_path).read_text(encoding="utf-8")
+            for symbol in symbols.split("/"):
+                self.assertRegex(source, rf"\b{symbol}\s*\(")
+        for fixture in row["test_fixture"]:
+            self.assertTrue((audit.ROOT / fixture).is_file(), fixture)
+        for output in row["oracle_output"]["files"]:
+            self.assertTrue((audit.ROOT / output["path"]).is_file(), output["path"])
+        self.assertTrue(
+            (audit.ROOT / row["mapping_evidence"]).is_file(), row["mapping_evidence"]
+        )
+
+    def test_debug_prompt_mapping_correction_does_not_close_acceptance(self):
+        correction = self.inventory["source_inventory_mapping_correction_24"]
+        self.assertEqual(correction["revision"], "engine-2.0-initial-freeze-correction-31")
+        self.assertEqual(correction["acceptance_case_count"], 59)
+        self.assertEqual(correction["acceptance_case_ids_changed"], [])
+        self.assertEqual(correction["new_direct_pascal_sessions"], 8)
+        self.assertEqual(correction["new_direct_differential_comparisons"], 4)
+        self.assertEqual(correction["routine_specific_comparison"], "16/16 command routes; 4000/4000 state fields")
+        self.assertFalse(correction["acceptance_closure_credit"])
+        self.assertEqual(correction["integrated_fixture_credit"], 0)
+        self.assertFalse(correction["clean_suite_credit"])
+        self.assertFalse(correction["blocker_closure_credit"])
+
+
+class TransitionDrawingRoutineMappingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.inventory = json.loads(audit.INVENTORY_PATH.read_text(encoding="utf-8"))
+        cls.routines = {
+            row["id"]: row for row in cls.inventory["source_inventory"]["routines"]
+        }
+        cls.row_ids = {
+            "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOFILL",
+            "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOBOARD",
+            "E2-03-ROUTINE-GAME-TRANSITIONDRAWBOARDCHANGE",
+        }
+
+    def test_transition_routine_rows_link_current_production_and_oracle(self):
+        self.assertTrue(self.row_ids.issubset(self.routines))
+        for row_id in self.row_ids:
+            row = self.routines[row_id]
+            self.assertTrue({"D", "DP", "S"}.issubset(set(row["evidence_class"].split("+"))))
+            self.assertIn("partial", row["scope_status"])
+            for implementation in row["production_implementation"]:
+                relative_path, symbols = implementation.rsplit("::", 1)
+                source = (audit.ROOT / relative_path).read_text(encoding="utf-8")
+                for symbol in symbols.split("/"):
+                    self.assertRegex(source, rf"\b{symbol}\s*\(")
+            for fixture in row["test_fixture"]:
+                self.assertTrue((audit.ROOT / fixture).is_file(), fixture)
+            for output in row["oracle_output"]["files"]:
+                self.assertTrue((audit.ROOT / output["path"]).is_file(), output["path"])
+            self.assertTrue((audit.ROOT / row["mapping_evidence"]).is_file())
+
+    def test_transition_mapping_reuses_frozen_scope_without_closing_cases(self):
+        correction = self.inventory["source_inventory_mapping_correction_25"]
+        self.assertEqual(correction["revision"], "engine-2.0-initial-freeze-correction-32")
+        self.assertEqual(correction["acceptance_case_count"], 59)
+        self.assertEqual(correction["acceptance_case_ids_changed"], [])
+        self.assertEqual(correction["new_direct_pascal_sessions"], 2)
+        self.assertEqual(correction["new_direct_differential_comparisons"], 1)
+        self.assertEqual(correction["current_tree_routes_matched"], "2/2")
+        self.assertEqual(correction["current_tree_ordered_cell_writes_matched"], "4670/4670")
+        self.assertEqual(correction["current_tree_event_fields_matched"], "18680/18680")
+        self.assertFalse(correction["acceptance_closure_credit"])
+        self.assertEqual(correction["integrated_fixture_credit"], 0)
+        self.assertFalse(correction["clean_suite_credit"])
+        self.assertFalse(correction["blocker_closure_credit"])
 
 if __name__ == "__main__":
     unittest.main()

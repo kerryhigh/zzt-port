@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-30",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-32",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -11551,12 +11551,71 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:85",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1354"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/DEBUGCE.PAS",
+          "tools/pascal-compat/POPCEL.PAS",
+          "tools/pascal-compat/PLAYERQ.PAS",
+          "tools/pascal-compat/verify.ps1",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/compare-game-debug-cells.js",
+          "tools/pascal-compat/compare-popup-prompt-cells.js",
+          "tools/pascal-compat/compare-player-debug-prompt.js",
+          "tools/runtime-compat/world_reload.c",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+              "bytes": 8471,
+              "sha256": "e0b199f39bd303ed05f9037b68e0414cd108e7f75a437c8cd468dd79013c00e3",
+              "raw_capture_bytes": 8487,
+              "raw_capture_sha256": "4831fddcc7806725133726ae5188091e49bc14594bf4badd1f395bf22da12f9a",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/pascal-compat/oracle-outputs/DEBUGCE.OUT",
+              "bytes": 105,
+              "sha256": "6818654e0215e505fae72acfe3c1675d4f7cde872e3b9f96973d10b8b2781fa2",
+              "raw_capture_bytes": 106,
+              "raw_capture_sha256": "04c9e709a81bfba1fc71ab4bf079a58958dc3fdd1320785d291aeaa4fcc85dbe",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/pascal-compat/oracle-outputs/POPCEL.OUT",
+              "bytes": 7695,
+              "sha256": "f85824447f94be97c58969be3cfb13f2625226cc0f09f603b4ebd5593fc22ed3",
+              "raw_capture_bytes": 7696,
+              "raw_capture_sha256": "b1d5ba59a37afdf1c5fe17141dda15e225999665e45c652aaf9d3fc241176e96",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/pascal-compat/oracle-outputs/PLAYERQ.OUT",
+              "bytes": 74,
+              "sha256": "5942ced8d72ff3ec696bf1c09916cd0d2daed69d7a21a9f7578a9e340acbb0cf",
+              "raw_capture_bytes": 75,
+              "raw_capture_sha256": "3bff560c60fb95bd15317c69ce741265f037ebe695ed03e582096d9f22f35f4b",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "note": "Fresh DOS text captures use CRLF; repository oracle outputs normalize line endings to LF before fixed-hash verification."
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current DebugPromptOnly focus rerun passed. GameDebugPrompt matched 16/16 controlled commands and 4000/4000 state fields; its two fresh Pascal captures were byte-identical. The routine-to-shared-command mapping is partial: prompt editing, keyboard dispatch, visible sidebar writes, and physical sound remain unverified.",
+        "scope_status": "shared_engine_mapping_verified_partial; prompt editing, keyboard dispatch, visible sidebar output, and physical sound remain unverified",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-game-debug-prompt-current-recheck.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-GAMEDRAWSIDEBAR",
@@ -12233,12 +12292,42 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:78",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1301"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_fill_transition",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_transition",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TRNDRAW.PAS",
+          "tools/pascal-compat/compare-transition-cells.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out",
+              "bytes": 166688,
+              "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "current_run_capture": {
+            "path": "build/pascal-compat-transition-cells/TRNDRAW.OUT",
+            "ignored_generated_artifact": true,
+            "bytes": 166688,
+            "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae"
+          },
+          "note": "Current focused run regenerated the two-session direct capture; it remains byte-identical to the committed 2026-12-10 raw Pascal capture."
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Current-tree TransitionCellsOnly rerun passed direct compiled-Pascal/production comparison: 2/2 ordered routes, 4670/4670 writes, and 18680/18680 event fields matched. The captured board-change sequence is the source composition of fill then board output; broader BoardChange lifecycle remains elsewhere in the inventory. This remains partial transition output coverage.",
+        "scope_status": "shared_engine_mapping_verified_partial; controlled transition output only; editor Invisible output and broader lifecycle remain open",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-transition-source-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOBOARD",
@@ -12249,12 +12338,41 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:48",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:416"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_transition",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TRNDRAW.PAS",
+          "tools/pascal-compat/compare-transition-cells.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out",
+              "bytes": 166688,
+              "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "current_run_capture": {
+            "path": "build/pascal-compat-transition-cells/TRNDRAW.OUT",
+            "ignored_generated_artifact": true,
+            "bytes": 166688,
+            "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae"
+          },
+          "note": "Current focused run regenerated the two-session direct capture; it remains byte-identical to the committed 2026-12-10 raw Pascal capture."
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Current-tree TransitionCellsOnly rerun passed direct compiled-Pascal/production comparison: 2/2 ordered routes, 4670/4670 writes, and 18680/18680 event fields matched. The controlled board path maps the transition-order writes, original border writes, and current board tile writes. This remains partial transition output coverage.",
+        "scope_status": "shared_engine_mapping_verified_partial; controlled transition output only; editor Invisible output and broader lifecycle remain open",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-transition-source-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOFILL",
@@ -12265,12 +12383,39 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:45",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:358"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_fill_transition"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TRNDRAW.PAS",
+          "tools/pascal-compat/compare-transition-cells.js",
+          "tools/pascal-compat/verify.ps1",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out",
+              "bytes": 166688,
+              "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "current_run_capture": {
+            "path": "build/pascal-compat-transition-cells/TRNDRAW.OUT",
+            "ignored_generated_artifact": true,
+            "bytes": 166688,
+            "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae"
+          },
+          "note": "Current focused run regenerated the two-session direct capture; it remains byte-identical to the committed 2026-12-10 raw Pascal capture."
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Current-tree TransitionCellsOnly rerun passed direct compiled-Pascal/production comparison: 2/2 ordered routes, 4670/4670 writes, and 18680/18680 event fields matched. The controlled `#219` fill rows with colors `$44` and `$05` map to the shared fill transition. This remains partial transition output coverage.",
+        "scope_status": "shared_engine_mapping_verified_partial; controlled transition output only; editor Invisible output and broader lifecycle remain open",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-transition-source-mapping.md",
+        "last_evidence_date": "2026-12-11"
       },
       {
         "id": "E2-03-ROUTINE-GAME-WORLDCREATE",
@@ -67159,6 +67304,88 @@
     "new_direct_differential_comparisons": 0,
     "reused_evidence_only": true,
     "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-title-routine-mappings.md",
+    "new_acceptance_cases": 0,
+    "acceptance_case_count": 59,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_24": {
+    "revision": "engine-2.0-initial-freeze-correction-31",
+    "previous_revision": "engine-2.0-initial-freeze-correction-30",
+    "date": "2026-12-11",
+    "reason": "Map the frozen GAME.PAS GameDebugPrompt routine to the shared debug command and its verified flag/sound helpers using the current-source focused compiled-Pascal recheck. Preserve the partial status because UI prompt editing, keyboard dispatch, visible sidebar output, and physical sound are outside the captured routes.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped": [
+      "E2-03-ROUTINE-GAME-GAMEDEBUGPROMPT"
+    ],
+    "new_direct_pascal_sessions": 8,
+    "new_direct_pascal_sessions_note": "One DebugPromptOnly invocation ran four direct probe programs with two fresh sessions each; only two sessions are the GameDebugPrompt routine route, and the other six sessions are collateral prompt/cell/player-route probes.",
+    "new_direct_differential_comparisons": 4,
+    "new_direct_differential_comparisons_note": "Four focused comparators ran; the routine-specific GameDebugPrompt state comparison is one of the four.",
+    "routine_specific_comparison": "16/16 command routes; 4000/4000 state fields",
+    "collateral_route_comparisons": [
+      "ZAP cell output 8/8 writes, 32/32 fields",
+      "PopupPromptString restore 306/306 writes, 1224/1224 fields",
+      "ElementPlayerTick ? debug route 24/24 state fields"
+    ],
+    "runtime_suite": "1 run passed; exit 0",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-game-debug-prompt-current-recheck.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-game-debug-prompt-current-recheck.json",
+    "new_acceptance_cases": 0,
+    "acceptance_case_count": 59,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_25": {
+    "revision": "engine-2.0-initial-freeze-correction-32",
+    "previous_revision": "engine-2.0-initial-freeze-correction-31",
+    "date": "2026-12-11",
+    "reason": "Map the three frozen GAME.PAS transition drawing routines to the existing shared transition and board-cell output functions. Rerun the focused direct Pascal/production cell capture against the current tree because zoo_board_draw_tile gained an editor-only Invisible path after the prior comparison.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped": [
+      "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOFILL",
+      "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOBOARD",
+      "E2-03-ROUTINE-GAME-TRANSITIONDRAWBOARDCHANGE"
+    ],
+    "new_direct_pascal_sessions": 2,
+    "new_direct_differential_comparisons": 1,
+    "current_tree_routes_matched": "2/2",
+    "current_tree_ordered_cell_writes_matched": "4670/4670",
+    "current_tree_event_fields_matched": "18680/18680",
+    "current_tree_pascal_capture_bytes": 166688,
+    "current_tree_pascal_capture_sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae",
+    "current_engine_revision": "41244d7c0866f525361835bc7b4ba18b7d0a0159",
+    "current_engine_tree_sha": "4e2f7a7bc267262c99b0f656fe88f6a9901e41b8",
+    "function_body_comparison": {
+      "zoo_board_draw_transition": {
+        "current_sha256": "3e4f261d0c3bf0502f13bce4f6991d672dede3e76f2202180ab019dcff2e803c",
+        "tested_2026_12_10_sha256": "3e4f261d0c3bf0502f13bce4f6991d672dede3e76f2202180ab019dcff2e803c",
+        "body_identical_to_tested_source": true
+      },
+      "zoo_board_draw_fill_transition": {
+        "current_sha256": "b721dabae5173f1e3fbc07e79110b029c55f337f50e8cf31e28c8f81465e3287",
+        "tested_2026_12_10_sha256": "b721dabae5173f1e3fbc07e79110b029c55f337f50e8cf31e28c8f81465e3287",
+        "body_identical_to_tested_source": true
+      },
+      "zoo_board_draw_border": {
+        "current_sha256": "662d5b42794cb384836cf5cefae26d5ea41b3ac88f9c8a6f662f76d3ab8b7586",
+        "tested_2026_12_10_sha256": "662d5b42794cb384836cf5cefae26d5ea41b3ac88f9c8a6f662f76d3ab8b7586",
+        "body_identical_to_tested_source": true
+      },
+      "zoo_board_draw_tile": {
+        "current_sha256": "f20f00a0ea5770ba66cd3fc5ae8057a405bb085ba13a551273bd481ceccf0afb",
+        "tested_2026_12_10_sha256": "95324db7f4ce4be4eb98ef22f3b2a97dac553a601e387a1b416588c9bcd35282",
+        "body_identical_to_tested_source": false
+      }
+    },
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-transition-source-mapping.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-11-e2-03-transition-source-mapping.json",
     "new_acceptance_cases": 0,
     "acceptance_case_count": 59,
     "acceptance_closure_credit": false,

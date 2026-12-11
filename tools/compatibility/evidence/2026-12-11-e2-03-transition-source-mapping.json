@@ -1,0 +1,130 @@
+{
+  "id": "2026-12-11-e2-03-transition-current-recheck",
+  "date": "2026-12-11",
+  "date_utc": "2026-12-11",
+  "blocker": "E2-03",
+  "related_acceptance_cases": [
+    "E2-03-AC001",
+    "E2-08-AC002",
+    "E2-08-AC005"
+  ],
+  "acceptance_case_status": "partial",
+  "routine_ids": [
+    "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOFILL",
+    "E2-03-ROUTINE-GAME-TRANSITIONDRAWTOBOARD",
+    "E2-03-ROUTINE-GAME-TRANSITIONDRAWBOARDCHANGE"
+  ],
+  "routine": "GAME.PAS::TransitionDrawToFill / TransitionDrawToBoard / TransitionDrawBoardChange",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-32",
+  "inventory_case_count": 59,
+  "evidence_class": "D+DP+S",
+  "result": "passed_current_tree_transition_cell_differential; selected output mapping only",
+  "source_revision": "41244d7c0866f525361835bc7b4ba18b7d0a0159",
+  "source_tree_sha": "4e2f7a7bc267262c99b0f656fe88f6a9901e41b8",
+  "worktree_changes_included_in_checkpoint": false,
+  "direct_pascal_sessions": 2,
+  "direct_pascal_sessions_passed": 2,
+  "direct_pascal_output_repeated_identically": true,
+  "direct_pascal_capture_bytes": 166688,
+  "direct_pascal_capture_sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae",
+  "direct_differential_comparisons": 1,
+  "direct_differential_comparisons_passed": 1,
+  "cases_matched": 2,
+  "cases_total": 2,
+  "ordered_cell_writes_matched": 4670,
+  "ordered_cell_writes_total": 4670,
+  "fields_matched": 18680,
+  "fields_total": 18680,
+  "unexplained_mismatches": 0,
+  "runtime_suite_runs": 1,
+  "runtime_suite_runs_passed": 1,
+  "runtime_suite_exit_code": 0,
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "third_party/libzoo/src/libzoo/zoo_game.c": "5aca5421c6c3c703403aa8a2b37da5bfe5bd96493335d5a2168998859775b848",
+    "tools/pascal-compat/TRNDRAW.PAS": "9cbcb87e264ccdbb2857748a1ca345d6a6736984e98edcebbf692d33c3394bab",
+    "tools/pascal-compat/compare-transition-cells.js": "dd929e0cf20181beca6d7a5390a723b9e9f2354494d228b5463c576d8aaa5f8a",
+    "tools/pascal-compat/verify.ps1": "20d38e95b8a5d8738cfac6e5093b50c1b7c067d9e3506abbfda114d455612c3b",
+    "tools/runtime-compat/oop_movement.c": "299bbb38c82ad30b4e276c8a2aa12370d7d93d7216b756e8d588321d9b4f0838",
+    "tools/runtime-compat/verify.ps1": "273d16774eecbda74557c752fba8502795510cc80be7ecaad76be1de9b92ba21"
+  },
+  "production_function_body_sha256": {
+    "zoo_board_draw_transition": {
+      "current_sha256": "3e4f261d0c3bf0502f13bce4f6991d672dede3e76f2202180ab019dcff2e803c",
+      "tested_2026_12_10_sha256": "3e4f261d0c3bf0502f13bce4f6991d672dede3e76f2202180ab019dcff2e803c",
+      "body_identical_to_tested_source": true
+    },
+    "zoo_board_draw_fill_transition": {
+      "current_sha256": "b721dabae5173f1e3fbc07e79110b029c55f337f50e8cf31e28c8f81465e3287",
+      "tested_2026_12_10_sha256": "b721dabae5173f1e3fbc07e79110b029c55f337f50e8cf31e28c8f81465e3287",
+      "body_identical_to_tested_source": true
+    },
+    "zoo_board_draw_border": {
+      "current_sha256": "662d5b42794cb384836cf5cefae26d5ea41b3ac88f9c8a6f662f76d3ab8b7586",
+      "tested_2026_12_10_sha256": "662d5b42794cb384836cf5cefae26d5ea41b3ac88f9c8a6f662f76d3ab8b7586",
+      "body_identical_to_tested_source": true
+    },
+    "zoo_board_draw_tile": {
+      "current_sha256": "f20f00a0ea5770ba66cd3fc5ae8057a405bb085ba13a551273bd481ceccf0afb",
+      "tested_2026_12_10_sha256": "95324db7f4ce4be4eb98ef22f3b2a97dac553a601e387a1b416588c9bcd35282",
+      "body_identical_to_tested_source": false
+    }
+  },
+  "oracle_output": {
+    "files": [
+      {
+        "path": "tools/compatibility/evidence/2026-12-10-e2-08-transition-cell-events.out",
+        "bytes": 166688,
+        "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae",
+        "fresh_sessions": 2,
+        "byte_identical": true
+      }
+    ],
+    "current_run_capture": {
+      "path": "build/pascal-compat-transition-cells/TRNDRAW.OUT",
+      "ignored_generated_artifact": true,
+      "bytes": 166688,
+      "sha256": "53a87c7cdac129fa38f9751ca7124330ea25c6dc3b7ebd0fa191c1af9518b5ae"
+    },
+    "note": "Current focused run regenerated the two-session direct capture; it remains byte-identical to the committed 2026-12-10 raw Pascal capture."
+  },
+  "production_wasm_bytes": 180666,
+  "production_wasm_sha256": "8a331d254af58b90f13f33a534d3c339252d88a2a7f381702f19b0bd557bd184",
+  "production_implementation": [
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_fill_transition",
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_transition",
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+  ],
+  "test_fixture": [
+    "tools/pascal-compat/TRNDRAW.PAS",
+    "tools/pascal-compat/compare-transition-cells.js",
+    "tools/pascal-compat/verify.ps1",
+    "tools/runtime-compat/oop_movement.c",
+    "tools/runtime-compat/verify.ps1"
+  ],
+  "verification_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TransitionCellsOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+  "verification_exit_code": 0,
+  "oracle_intervention": "TRNDRAW.PAS assigns a capture-only VideoWriteText procedure and a deterministic transition permutation after normal WorldCreate/BoardCreate setup. The untouched Pascal transition drawing routines run; no gameplay source is patched.",
+  "source_change_boundary": "The current shared zoo_board_draw_tile body includes an editor-only Invisible tile branch absent at the older tested revision. This current-tree rerun used a normal game-mode board and the fixture tiles (empty, normal, solid, white text), so that branch is not covered by this transition output matrix.",
+  "scope_limitations": [
+    "The fixture uses the controlled fill glyph #219 and colors $44/$05.",
+    "The transition permutation is deterministic; RNG table generation is verified by a separate probe.",
+    "Editor-mode Invisible output during a transition and the broader BoardChange/restore lifecycle remain open."
+  ],
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "blocker_closure_credit": false,
+  "toolchain": {
+    "turbo_pascal": "Borland Turbo Pascal 5.5; proprietary, excluded from repository",
+    "turbo_pascal_tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dosbox_x": "2022.09.0",
+    "dosbox_x_executable_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+    "android_ndk": "27.2.12479018 / Clang 18.0.3",
+    "node": "v22.19.0",
+    "python": "3.13.7",
+    "pascal_verify_shell": "Windows PowerShell 5.1"
+  },
+  "evidence": "tools/compatibility/evidence/2026-12-11-e2-03-transition-source-mapping.md"
+}
