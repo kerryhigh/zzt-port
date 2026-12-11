@@ -54,6 +54,30 @@ const fs = require('node:fs');
   }
   console.log('Shared TextWindowOpenFile: last embedded duplicate wins; * forces the matching external file; an unmatched resource name falls back to an external file.');
 
+  const truncatedHeaderResult = instance.exports.run_window_resource_truncated_header_checks();
+  if (truncatedHeaderResult !== 0) {
+    throw new Error(`Truncated resource-header capture returned ${truncatedHeaderResult}`);
+  }
+  const truncatedHeaderLength = instance.exports.window_resource_truncated_header_output_len();
+  const truncatedHeaderOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_resource_truncated_header_output_ptr(), truncatedHeaderLength);
+  const expectedTruncatedHeaderOutput = Uint8Array.from([
+    1, 0, 0xFF, 0xFF, 0, 0, 8, 69, 88, 84, 69, 82, 78, 65, 76
+  ]);
+  if (truncatedHeaderLength !== expectedTruncatedHeaderOutput.length ||
+      truncatedHeaderOutput.some((byte, index) => byte !== expectedTruncatedHeaderOutput[index])) {
+    throw new Error(`Truncated resource-header output differs: ${Array.from(truncatedHeaderOutput).join(',')}`);
+  }
+  if (instance.exports.window_resource_truncated_header_resource_open_count() !== 1 ||
+      instance.exports.window_resource_truncated_header_external_open_count() !== 1 ||
+      instance.exports.window_resource_truncated_header_path_failures() !== 0 ||
+      instance.exports.window_resource_truncated_header_open_result() !== 1 ||
+      instance.exports.window_resource_truncated_header_io_result() !== 0 ||
+      instance.exports.window_resource_truncated_header_entry_count() !== -1) {
+    throw new Error('Truncated resource-header fallback or final IOResult differs');
+  }
+  console.log('Shared TextWindowOpenFile: one-byte ZZT.DAT header sets EntryCount=-1 and falls back to TRUNC.HLP with IOResult=0.');
+
   const length = instance.exports.window_file_output_len();
   if (length <= 0) throw new Error('Window-file capture produced no bytes');
   const output = new Uint8Array(instance.exports.memory.buffer,

@@ -49,6 +49,7 @@ typedef struct {
     int open_count;
     int external_open_count;
     int path_failures;
+    size_t data_file_length;
 } resource_data_driver;
 
 typedef struct {
@@ -107,6 +108,14 @@ static int resource_data_io_result;
 static int resource_data_entry_count;
 static uint8_t resource_precedence_output[128];
 static int resource_precedence_output_length;
+static uint8_t resource_truncated_header_output[128];
+static int resource_truncated_header_output_length;
+static int resource_truncated_header_open_count;
+static int resource_truncated_header_external_open_count;
+static int resource_truncated_header_path_failures;
+static int resource_truncated_header_open_result;
+static int resource_truncated_header_io_result;
+static int resource_truncated_header_entry_count;
 static const char *const save_paths[SAVE_CASES] = {
     "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
     "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
@@ -424,13 +433,14 @@ static zoo_io_handle open_resource_data(zoo_io_driver *base, const char *filenam
     resource_data_driver *driver = (resource_data_driver *) base;
     static const uint8_t external_duplicate[] = {'E','X','T','E','R','N','A','L'};
     static const uint8_t external_fallback[] = {'F','A','L','L','B','A','C','K'};
+    static const uint8_t external_truncated[] = {'E','X','T','E','R','N','A','L'};
     if (mode != MODE_READ) {
         driver->path_failures++;
         return zoo_io_open_file_empty();
     }
     if (strcmp(filename, "ZZT.DAT") == 0) {
         driver->open_count++;
-        return zoo_io_open_file_mem(resource_data_file, sizeof(resource_data_file), MODE_READ);
+        return zoo_io_open_file_mem(resource_data_file, driver->data_file_length, MODE_READ);
     }
     if (strcmp(filename, "DUP.HLP") == 0) {
         driver->external_open_count++;
@@ -439,6 +449,10 @@ static zoo_io_handle open_resource_data(zoo_io_driver *base, const char *filenam
     if (strcmp(filename, "FALLBACK.HLP") == 0) {
         driver->external_open_count++;
         return zoo_io_open_file_mem((uint8_t *) external_fallback, sizeof(external_fallback), MODE_READ);
+    }
+    if (strcmp(filename, "TRUNC.HLP") == 0) {
+        driver->external_open_count++;
+        return zoo_io_open_file_mem((uint8_t *) external_truncated, sizeof(external_truncated), MODE_READ);
     }
     driver->path_failures++;
     return zoo_io_open_file_empty();
@@ -458,6 +472,7 @@ int run_window_resource_file_checks(void) {
     memset(&driver, 0, sizeof(driver));
     build_resource_data_file();
     driver.base.func_open_file = open_resource_data;
+    driver.data_file_length = sizeof(resource_data_file);
     zoo_io_set_resource_data_filename(&driver.base, "ZZT.DAT");
     arena_used = 0;
     allocation_count = 0;
@@ -544,6 +559,7 @@ int run_window_resource_precedence_checks(void) {
     memset(&driver, 0, sizeof(driver));
     build_resource_precedence_file();
     driver.base.func_open_file = open_resource_data;
+    driver.data_file_length = sizeof(resource_data_file);
     zoo_io_set_resource_data_filename(&driver.base, "ZZT.DAT");
     arena_used = 0;
     allocation_count = 0;
@@ -590,6 +606,76 @@ int run_window_resource_precedence_checks(void) {
     if (resource_data_open_count != 2 || resource_data_external_open_count != 2 ||
         resource_data_path_failures != 0 || resource_data_io_result != 0 ||
         resource_data_entry_count != 2 || resource_data_open_result != 1) return 5;
+    return 0;
+}
+
+static int append_resource_truncated_header_byte(uint8_t value) {
+    if (resource_truncated_header_output_length >= (int) sizeof(resource_truncated_header_output)) return 0;
+    resource_truncated_header_output[resource_truncated_header_output_length++] = value;
+    return 1;
+}
+
+int run_window_resource_truncated_header_checks(void) {
+    zoo_text_window window;
+    resource_data_driver driver;
+    static const uint8_t expected_line[] = {'E','X','T','E','R','N','A','L'};
+    int result, i;
+
+    memset(&window, 0, sizeof(window));
+    memset(&driver, 0, sizeof(driver));
+    memset(resource_data_file, 0, sizeof(resource_data_file));
+    resource_data_file[0] = 1;
+    driver.data_file_length = 1;
+    driver.base.func_open_file = open_resource_data;
+    zoo_io_set_resource_data_filename(&driver.base, "ZZT.DAT");
+    arena_used = 0;
+    allocation_count = 0;
+    resource_truncated_header_output_length = 0;
+    result = zoo_window_open_file(&driver.base, &window, "trunc.hlp");
+    resource_truncated_header_open_result = result ? 1 : 0;
+    resource_truncated_header_io_result = zoo_io_result(&driver.base);
+    resource_truncated_header_entry_count = driver.base.resource_data_header.entry_count;
+    resource_truncated_header_open_count = driver.open_count;
+    resource_truncated_header_external_open_count = driver.external_open_count;
+    resource_truncated_header_path_failures = driver.path_failures;
+
+    if (!append_resource_truncated_header_byte((uint8_t) (window.line_count & 0xFF)) ||
+        !append_resource_truncated_header_byte((uint8_t) ((window.line_count >> 8) & 0xFF)) ||
+        !append_resource_truncated_header_byte((uint8_t) (resource_truncated_header_entry_count & 0xFF)) ||
+        !append_resource_truncated_header_byte((uint8_t) ((resource_truncated_header_entry_count >> 8) & 0xFF)) ||
+        !append_resource_truncated_header_byte((uint8_t) (resource_truncated_header_io_result & 0xFF)) ||
+        !append_resource_truncated_header_byte((uint8_t) ((resource_truncated_header_io_result >> 8) & 0xFF))) {
+        zoo_window_close(&window);
+        return 1;
+    }
+    for (i = 0; i < window.line_count; i++) {
+        size_t length = zoo_window_line_length_at(&window, i);
+        size_t j;
+        if (length > 255 || !append_resource_truncated_header_byte((uint8_t) length)) {
+            zoo_window_close(&window);
+            return 2;
+        }
+        for (j = 0; j < length; j++) {
+            if (!append_resource_truncated_header_byte((uint8_t) window.lines[i][j])) {
+                zoo_window_close(&window);
+                return 3;
+            }
+        }
+    }
+    if (!result || window.line_count != 1 || zoo_window_line_length_at(&window, 0) != sizeof(expected_line) ||
+        resource_truncated_header_open_count != 1 || resource_truncated_header_external_open_count != 1 ||
+        resource_truncated_header_path_failures != 0 || resource_truncated_header_io_result != 0 ||
+        resource_truncated_header_entry_count != -1) {
+        zoo_window_close(&window);
+        return 4;
+    }
+    for (i = 0; i < (int) sizeof(expected_line); i++) {
+        if (window.lines[0][i] != expected_line[i]) {
+            zoo_window_close(&window);
+            return 5 + i;
+        }
+    }
+    zoo_window_close(&window);
     return 0;
 }
 
@@ -815,3 +901,11 @@ int window_resource_precedence_path_failures(void) { return resource_data_path_f
 int window_resource_precedence_open_result(void) { return resource_data_open_result; }
 int window_resource_precedence_io_result(void) { return resource_data_io_result; }
 int window_resource_precedence_entry_count(void) { return resource_data_entry_count; }
+uint8_t *window_resource_truncated_header_output_ptr(void) { return resource_truncated_header_output; }
+int window_resource_truncated_header_output_len(void) { return resource_truncated_header_output_length; }
+int window_resource_truncated_header_resource_open_count(void) { return resource_truncated_header_open_count; }
+int window_resource_truncated_header_external_open_count(void) { return resource_truncated_header_external_open_count; }
+int window_resource_truncated_header_path_failures(void) { return resource_truncated_header_path_failures; }
+int window_resource_truncated_header_open_result(void) { return resource_truncated_header_open_result; }
+int window_resource_truncated_header_io_result(void) { return resource_truncated_header_io_result; }
+int window_resource_truncated_header_entry_count(void) { return resource_truncated_header_entry_count; }
