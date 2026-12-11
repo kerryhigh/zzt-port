@@ -151,7 +151,20 @@ const expectedCellEvents = cellRows.map((row, i) => {
   const bombPositionBytes = fs.readFileSync(bombPositionPath);
   const bombPositionPointer = instance.exports.draw_surroundings_bomb_position_output_ptr();
   const bombPositionEventCapacity = 512;
-  const bombPositionStride = 8 + (bombPositionEventCapacity * 4);
+  const bombDamageStateFieldCount = 37;
+  const bombPositionStride = 8 + (bombPositionEventCapacity * 4) + bombDamageStateFieldCount;
+  const bombDamageStateNames = [
+    'health', 'board time seconds', 'stat count', 'message length',
+    'message byte 1', 'message byte 2', 'message byte 3', 'message byte 4', 'message byte 5',
+    'player stat x', 'player stat y', 'player tile element', 'player tile attribute',
+    'message-tile element', 'message-tile attribute',
+    'message stat x', 'message stat y', 'message stat cycle', 'message stat P1', 'message stat P2', 'message stat P3',
+    'message stat step x', 'message stat step y', 'message stat follower', 'message stat leader',
+    'message stat under element', 'message stat under attribute',
+    'sound priority', 'sound buffer length',
+    'sound byte 1', 'sound byte 2', 'sound byte 3', 'sound byte 4',
+    'sound byte 5', 'sound byte 6', 'sound byte 7', 'sound byte 8'
+  ];
   const actualBombPosition = new Int16Array(instance.exports.memory.buffer, bombPositionPointer, bombPositionStride);
   let bombOffset = 0;
   let bombCasesCompared = 0;
@@ -197,9 +210,27 @@ const expectedCellEvents = cellRows.map((row, i) => {
         if (field % 4 >= 2 && (actual < 0 || actual > 255)) throw new Error(`Out-of-range production byte ${actual} in ${caseLabel}`);
         bombFieldsCompared++;
       }
+      const damageStateOffset = bombOffset + 16 + (expectedCount * 8);
+      const actualDamageStateOffset = 8 + (expectedCount * 4);
+      for (let field = 0; field < bombDamageStateFieldCount; field++) {
+        const expectedValue = bombPositionBytes.readInt16LE(damageStateOffset + field * 2);
+        const actual = actualBombPosition[actualDamageStateOffset + field];
+        if (actual !== expectedValue) {
+          throw new Error(`DrawPlayerSurroundings ${caseLabel} ${bombDamageStateNames[field]} differs: production ${actual}, Turbo Pascal ${expectedValue}`);
+        }
+        bombFieldsCompared++;
+      }
+      const expectedPlayerDamage = bombPositionBytes.readInt16LE(damageStateOffset);
+      const expectedMessageLength = bombPositionBytes.readInt16LE(damageStateOffset + 6);
+      const expectedTimerElement = bombPositionBytes.readInt16LE(damageStateOffset + 26);
+      const expectedSoundLength = bombPositionBytes.readInt16LE(damageStateOffset + 56);
+      if (expectedPlayerDamage !== 90 || expectedMessageLength !== 5 || expectedTimerElement < 0
+        || expectedSoundLength !== 8) {
+        throw new Error(`Turbo Pascal ${caseLabel} did not exercise the expected player-damage/message/sound path: health=${expectedPlayerDamage}, message length=${expectedMessageLength}, timer tile element=${expectedTimerElement}, sound length=${expectedSoundLength}`);
+      }
       bombEventsCompared += expectedCount;
       bombCasesCompared++;
-      bombOffset += 16 + expectedCount * 8;
+      bombOffset += 16 + (expectedCount * 8) + (bombDamageStateFieldCount * 2);
     }
   }
   if (bombOffset !== bombPositionBytes.length) {
@@ -207,7 +238,7 @@ const expectedCellEvents = cellRows.map((row, i) => {
   }
 
   console.log(`Turbo Pascal versus production DrawPlayerSurroundings: all seven centered Random(7) outcomes and final tile fields match (77/77 fields); phase 0 matches ${positionCasesCompared}/1500 origins (${positionEventsCompared} writes, ${positionFieldsCompared} fields), including clipped coordinates, attributes, and CP437 bytes; centered seed writes also match (${cellEventsCompared} writes, ${cellFieldsCompared} fields).`);
-  console.log(`Phase 1 bomb-origin matrix: ${bombCasesCompared}/1500 origins match (${bombEventsCompared} ordered writes, ${bombEventsCompared * 4} event fields, ${bombFieldsCompared} total fields); controlled RandSeed changed at ${bombRandomStatesChanged} origins; tile outcomes, attributes, and CP437 bytes match.`);
+  console.log(`Phase 1 bomb-origin matrix: ${bombCasesCompared}/1500 origins match (${bombEventsCompared} ordered writes, ${bombEventsCompared * 4} event fields, ${bombDamageStateFieldCount * bombCasesCompared} player-damage/message/stat/sound state fields, ${bombFieldsCompared} total fields); controlled RandSeed changed at ${bombRandomStatesChanged} origins; tile outcomes, attributes, and CP437 bytes match.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

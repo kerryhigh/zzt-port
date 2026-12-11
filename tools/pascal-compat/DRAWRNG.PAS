@@ -1,8 +1,9 @@
 program DrawSurroundingsRandomProbe;
-uses Crt, Video, GameVars, Elements, Game;
+uses Crt, Video, GameVars, Elements, Game, Sounds;
 
 const
 	CellEventCapacity = 512;
+	BombDamageStateFieldCount = 37;
 
 type
 	TCellEvent = record
@@ -65,6 +66,51 @@ var
 begin
 	recordValue := value;
 	Write(bombPositionOutput, recordValue);
+end;
+
+procedure WriteBombDamageState(x, y: integer);
+var
+	stateIndex, stateMessageLength, stateSoundLength: integer;
+begin
+	WriteBombPositionInteger(World.Info.Health);
+	WriteBombPositionInteger(World.Info.BoardTimeSec);
+	WriteBombPositionInteger(Board.StatCount);
+	stateMessageLength := Length(Board.Info.Message);
+	WriteBombPositionInteger(stateMessageLength);
+	for stateIndex := 1 to 5 do
+		if stateIndex <= stateMessageLength then
+			WriteBombPositionInteger(Ord(Board.Info.Message[stateIndex]))
+		else
+			WriteBombPositionInteger(-1);
+	WriteBombPositionInteger(Board.Stats[0].X);
+	WriteBombPositionInteger(Board.Stats[0].Y);
+	WriteBombPositionInteger(Board.Tiles[x][y].Element);
+	WriteBombPositionInteger(Board.Tiles[x][y].Color);
+	WriteBombPositionInteger(Board.Tiles[0][0].Element);
+	WriteBombPositionInteger(Board.Tiles[0][0].Color);
+	if Board.StatCount >= 1 then begin
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].X);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].Y);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].Cycle);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].P1);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].P2);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].P3);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].StepX);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].StepY);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].Follower);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].Leader);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].Under.Element);
+		WriteBombPositionInteger(Board.Stats[Board.StatCount].Under.Color);
+	end else
+		for stateIndex := 1 to 12 do WriteBombPositionInteger(-1);
+	WriteBombPositionInteger(SoundCurrentPriority);
+	stateSoundLength := Length(SoundBuffer);
+	WriteBombPositionInteger(stateSoundLength);
+	for stateIndex := 1 to 8 do
+		if stateIndex <= stateSoundLength then
+			WriteBombPositionInteger(Ord(SoundBuffer[stateIndex]))
+		else
+			WriteBombPositionInteger(-1);
 end;
 
 procedure SetupBoard;
@@ -183,6 +229,7 @@ begin
 					WriteBombPositionInteger(Color);
 					WriteBombPositionInteger(Character);
 				end;
+			WriteBombDamageState(positionX, positionY);
 		end;
 	Close(output);
 	Close(cellOutput);

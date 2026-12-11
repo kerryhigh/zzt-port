@@ -189,7 +189,8 @@ static int32_t draw_phase2_nonbreakable_outputs[30];
 #define DRAW_SURROUNDINGS_CELL_STRIDE (2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4))
 #define DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY 247
 #define DRAW_SURROUNDINGS_POSITION_OUTPUT_STRIDE (4 + (DRAW_SURROUNDINGS_POSITION_EVENT_CAPACITY * 4))
-#define DRAW_SURROUNDINGS_BOMB_POSITION_OUTPUT_STRIDE (8 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4))
+#define DRAW_SURROUNDINGS_BOMB_DAMAGE_STATE_FIELDS 37
+#define DRAW_SURROUNDINGS_BOMB_POSITION_OUTPUT_STRIDE (8 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4) + DRAW_SURROUNDINGS_BOMB_DAMAGE_STATE_FIELDS)
 static int16_t draw_surroundings_cell_outputs[DRAW_SURROUNDINGS_CELL_CASE_COUNT * DRAW_SURROUNDINGS_CELL_STRIDE];
 static int16_t draw_surroundings_position_outputs[DRAW_SURROUNDINGS_POSITION_OUTPUT_STRIDE];
 static int16_t draw_surroundings_bomb_position_outputs[DRAW_SURROUNDINGS_BOMB_POSITION_OUTPUT_STRIDE];
@@ -3730,6 +3731,19 @@ static void reset_draw_surroundings_rng_state(uint32_t initial_seed) {
 	state.board.stats[0].y = 12;
 	state.board.stats[0].under.element = ZOO_E_EMPTY;
 	state.board.stats[0].under.color = 0x70;
+	/* Match BoardCreate's out-of-board ring; SetupBoard overwrites the interior. */
+	for (x = 0; x <= ZOO_BOARD_WIDTH + 1; x++) {
+		state.board.tiles[x][0].element = ZOO_E_BOARD_EDGE;
+		state.board.tiles[x][0].color = 0;
+		state.board.tiles[x][ZOO_BOARD_HEIGHT + 1].element = ZOO_E_BOARD_EDGE;
+		state.board.tiles[x][ZOO_BOARD_HEIGHT + 1].color = 0;
+	}
+	for (y = 0; y <= ZOO_BOARD_HEIGHT + 1; y++) {
+		state.board.tiles[0][y].element = ZOO_E_BOARD_EDGE;
+		state.board.tiles[0][y].color = 0;
+		state.board.tiles[ZOO_BOARD_WIDTH + 1][y].element = ZOO_E_BOARD_EDGE;
+		state.board.tiles[ZOO_BOARD_WIDTH + 1][y].color = 0;
+	}
 	for (x = 1; x <= ZOO_BOARD_WIDTH; x++) {
 		for (y = 1; y <= ZOO_BOARD_HEIGHT; y++) {
 			state.board.tiles[x][y].element = ZOO_E_SOLID;
@@ -3836,6 +3850,8 @@ uint32_t draw_surroundings_position_output_ptr(void) {
 int32_t run_draw_surroundings_bomb_position_check(int32_t x, int32_t y) {
 	int16_t *out = draw_surroundings_bomb_position_outputs;
 	int event_index;
+	int state_index;
+	size_t message_length;
 	if (x < 1 || x > ZOO_BOARD_WIDTH || y < 1 || y > ZOO_BOARD_HEIGHT) return 1;
 	reset_draw_surroundings_rng_state(0);
 	state.board.tiles[30][12].element = ZOO_E_SOLID;
@@ -3863,6 +3879,41 @@ int32_t run_draw_surroundings_bomb_position_check(int32_t x, int32_t y) {
 		for (field = 0; field < 4; field++)
 			*out++ = draw_surroundings_cell_events[event_offset + field];
 	}
+	*out++ = state.world.info.health;
+	*out++ = state.world.info.board_time_sec;
+	*out++ = state.board.stat_count;
+	message_length = strlen(state.board.info.message);
+	*out++ = (int16_t) message_length;
+	for (state_index = 0; state_index < 5; state_index++)
+		*out++ = state_index < (int) message_length
+			? (uint8_t) state.board.info.message[state_index] : -1;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.board.tiles[x][y].element;
+	*out++ = state.board.tiles[x][y].color;
+	*out++ = state.board.tiles[0][0].element;
+	*out++ = state.board.tiles[0][0].color;
+	if (state.board.stat_count >= 1) {
+		zoo_stat *message_stat = &state.board.stats[state.board.stat_count];
+		*out++ = message_stat->x;
+		*out++ = message_stat->y;
+		*out++ = message_stat->cycle;
+		*out++ = message_stat->p1;
+		*out++ = message_stat->p2;
+		*out++ = message_stat->p3;
+		*out++ = message_stat->step_x;
+		*out++ = message_stat->step_y;
+		*out++ = message_stat->follower;
+		*out++ = message_stat->leader;
+		*out++ = message_stat->under.element;
+		*out++ = message_stat->under.color;
+	} else {
+		for (state_index = 0; state_index < 12; state_index++) *out++ = -1;
+	}
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (state_index = 0; state_index < 8; state_index++)
+		*out++ = state_index < state.sound.buffer_len ? state.sound.buffer[state_index] : -1;
 	return 0;
 }
 
